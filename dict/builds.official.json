@@ -8,13 +8,32 @@
       "official": {
         "out/vs/sessions/sessions.desktop.main.js": "51eb5985eafa7c4c56171d2fdfd8c109f5327d28249344d0fe9369d32a1f57e0",
         "out/vs/workbench/windsurf-chat-client/index.js": "71155dcb6054fc69f80e142e9fbe5d585c59605a4af3d091293d00ae00c69832",
-        "language-pack/main.i18n.json": "aad85b5853d1958198b9d19739f716652100ed1d003083049bed7c5971bd7067",
+        "language-pack/main.i18n.json": "dd07fd811a728567b1360c4d48f55f5717bf4145df1e7245412bd846c6e14517",
         "out/vs/workbench/devin-webapp-host/assets/entry-host-editor-mode-menu-DkFgenhN.js": "8be0496b300957ca1f6a2f507f326a4bfc81123a180d9f4519ad7816bc3490e8",
         "out/nls.messages.json": "3d56eff9424d777f4a6c3c0a71f7ef791e4ffa6f5ec3cde44a3c4b5524955507"
       },
-      "basis": "checksums+markers",
+      "basis": "checksums+openvsx-language-pack",
       "recordedAt": "2026-11-13T10:38:10.680Z",
-      "recordedFrom": "C:\\Devin\\App\\resources\\app"
+      "recordedFrom": "C:\\Devin\\App\\resources\\app",
+      "packSource": {
+        "kind": "openvsx",
+        "extension": "MS-CEINTL.vscode-language-pack-zh-hans",
+        "version": "1.131.0",
+        "vsixSha256": "7ffc9dbe980f95942ed56752c1d6ca5f40855013aedd34cf40257929be4d1895",
+        "fileInVsix": "extension/translations/main.i18n.json",
+        "verifiedAt": "2026-11-14T01:38:00Z",
+        "note": "语言包不在 product.json.checksums 内，旧扩展补丁也不留引擎 marker；只能靠 Open VSX 原件独立核验"
+      },
+      "history": [
+        {
+          "at": "2026-11-14T01:38:00Z",
+          "action": "correct-poisoned-pack-baseline",
+          "previous": {
+            "language-pack/main.i18n.json": "aad85b5853d1958198b9d19739f716652100ed1d003083049bed7c5971bd7067"
+          },
+          "reason": "aad85b58 是旧扩展 n1n3vasthr33h 的补丁态（同目录 main.i18n.json.zh-state.json 记 sourceHash=dd07fd81、patchedHash=aad85b58）；Open VSX 1.131.0 原件实测为 dd07fd81"
+        }
+      ]
     }
   },
   "recordedAt": "2026-11-13T10:38:10.680Z",
