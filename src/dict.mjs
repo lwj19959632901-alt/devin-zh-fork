@@ -116,6 +116,10 @@ export function assetPaths(paths) {
     goodwayWebReviewed: path.join(root, 'staging/goodway/data/web-reviewed.zh.json'),
     goodwayWebSettings: path.join(root, 'staging/goodway/data/web-settings.zh.json'),
     goodwayWebShortcuts: path.join(root, 'staging/goodway/data/web-shortcuts.zh.json'),
+    // B5：goodway 还有一批未接入的 en→zh 源（设置页静态文案的主要缺口）
+    goodwaySettingsDisplay: path.join(root, 'staging/goodway/data/settings-display.zh.json'),
+    goodwayDisplay: path.join(root, 'staging/goodway/data/display.zh.json'),
+    goodwayPartsDir: path.join(root, 'staging/goodway/data'),
     goodwayGlossary: path.join(root, 'staging/goodway/data/glossary.json'),
   };
 }
@@ -146,6 +150,37 @@ export function mergeFlatLayers(layers) {
     }
   }
   return { values: out, origin };
+}
+
+/**
+ * 把 goodway 那批“扁平 / 一层嵌套”的 en→zh 源拍平成 `{en: zh}`（B5）。
+ * - 扁平文件（`settings-display.zh.json`、`a.json`~`e.json`）原样收字符串；
+ * - 嵌套文件（`display.zh.json`：`{nav:{en:zh}, mode:{…}, menu:{…}}`）递归取字符串叶子，
+ *   键仍是英文原文（DOM 层按文本节点精确/模板匹配）；
+ * - 数组（`model-descriptions` 的 names/descriptions）跳过 —— 那不是 en→zh 映射。
+ * 同名键先到先得（调用方按优先级顺序传入，不能反转）。
+ * @param {Array<object|null|undefined>} docs
+ * @returns {{values:Record<string,string>, duplicates:number}}
+ */
+export function flattenFlatSources(docs) {
+  const out = {};
+  let duplicates = 0;
+  const walk = (node) => {
+    if (!node || typeof node !== 'object' || Array.isArray(node)) return;
+    for (const [k, v] of Object.entries(node)) {
+      if (typeof v === 'string') {
+        if (Object.hasOwn(out, k)) {
+          if (out[k] !== v) duplicates++;
+          continue;
+        }
+        out[k] = v;
+      } else if (v && typeof v === 'object' && !Array.isArray(v)) {
+        walk(v);
+      }
+    }
+  };
+  for (const d of docs) walk(d);
+  return { values: out, duplicates };
 }
 
 /**

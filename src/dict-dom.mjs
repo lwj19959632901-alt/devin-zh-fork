@@ -1,7 +1,7 @@
 // T06：L4 DOM 词典（corrections > dom-dict > ui-dict；含 goodway 人工补充，禁 91 条正则）。
 import path from 'node:path';
 import { writeFileAtomicSync } from './fsx.mjs';
-import { assetPaths, mergeFlatLayers, countEntries, readAssetMap } from './dict.mjs';
+import { assetPaths, mergeFlatLayers, countEntries, readAssetMap, flattenFlatSources } from './dict.mjs';
 import { validateDomDict } from './validate.mjs';
 import { validateError } from './errors.mjs';
 import { domTemplateGuard } from './util.mjs';
@@ -57,6 +57,17 @@ export function buildDomDict({ paths, log }) {
   const gwSettings = readAssetMap(assets.goodwayWebSettings) || {};
   const gwShortcuts = readAssetMap(assets.goodwayWebShortcuts) || {};
 
+  // B5：goodway 未接入的源（设置页静态文案的主要缺口）。
+  // 实机证据：设置页 “General editor preferences open in a separate page” 仍是英文，
+  // 而 settings-display.zh.json 里就有对应中文。
+  const gwSettingsDisplay = readAssetMap(assets.goodwaySettingsDisplay) || {};
+  const gwDisplay = readAssetMap(assets.goodwayDisplay) || {};
+  const gwPartsDocs = ['a.json', 'b.json', 'c.json', 'd.json', 'e.json'].map((n) =>
+    readAssetMap(path.join(assets.goodwayPartsDir, n)),
+  );
+  const gwParts = flattenFlatSources(gwPartsDocs);
+  const gwExtra = flattenFlatSources([gwSettingsDisplay, gwDisplay]);
+
   const layers = [
     { name: 'corrections', values: corr || {} },
     { name: 'goodway-reviewed', values: gwReviewed },
@@ -64,6 +75,9 @@ export function buildDomDict({ paths, log }) {
     { name: 'goodway-shortcuts', values: gwShortcuts },
     { name: 'dom-dict', values: dom },
     { name: 'ui-dict', values: ui },
+    // B5：优先级低于 dom-dict（任务要求），也低于 ui-dict（不与既有三条补充层抢译法）
+    { name: 'goodway-dom-parts', values: gwParts.values },
+    { name: 'goodway-dom-extra', values: gwExtra.values },
   ];
   // DOM 词典是扁平 {en: zh}：必须用 mergeFlatLayers（mergeLayers 是 ns 感知的，会把扁平键全跳过）
   const { values: merged, origin } = mergeFlatLayers(layers);
@@ -83,6 +97,11 @@ export function buildDomDict({ paths, log }) {
     else exact++;
   }
 
+  // B5 覆盖增量：只统计“最终被保留、且首个提供者是新增层”的键（origin 只记胜出层）
+  const addedByNewSources = Object.keys(guarded.values).filter(
+    (k) => origin[k] === 'goodway-dom-parts' || origin[k] === 'goodway-dom-extra',
+  );
+
   const report = {
     dom: {
       union,
@@ -96,6 +115,22 @@ export function buildDomDict({ paths, log }) {
         goodwayReviewed: Object.keys(gwReviewed).length,
         goodwaySettings: Object.keys(gwSettings).length,
         goodwayShortcuts: Object.keys(gwShortcuts).length,
+        goodwayDomParts: Object.keys(gwParts.values).length,
+        goodwayDomExtra: Object.keys(gwExtra.values).length,
+      },
+      // B5 留痕：新增源接入后实际“新增覆盖”的英文条数 + 抽样 + 源计数
+      b5: {
+        sources: {
+          settingsDisplay: Object.keys(gwSettingsDisplay).length,
+          display: Object.keys(gwDisplay).length,
+          parts: Object.keys(gwParts.values).length,
+          extra: Object.keys(gwExtra.values).length,
+          partsDuplicates: gwParts.duplicates,
+          extraOverlapDuplicates: gwExtra.duplicates,
+        },
+        added: addedByNewSources.length,
+        addedTemplates: addedByNewSources.filter((k) => /\{\d+\}|\{\{[^}]+\}\}/.test(k)).length,
+        samples: addedByNewSources.slice(0, 8).map((en) => ({ en, zh: guarded.values[en] })),
       },
       rejected: v.rejected.length,
       byReason: v.stats.byReason,

@@ -27,8 +27,8 @@
    }
   },
   "report.json": {
-   "sha256": "9df2b9d7984c9a78a0765bd4d22e29cf3a114b6d6c3846ff0d132667b884732e",
-   "bytes": 10763,
+   "sha256": "8676b966c491cc0e7dc1909514aaa17d6c363da831a42f3b6e52d561cc41f31c",
+   "bytes": 13021,
    "totals": {
     "translation": 4796,
     "review": 319,
@@ -652,8 +652,8 @@
    "role": "dict"
   },
   "dom.json": {
-   "sha256": "f0e110a84f54c35f9a053dbb2bb9fd20d3477936c57c2b45e450175510a64ab4",
-   "bytes": 15,
+   "sha256": "f4b6b5885e7e1263e780ec916061c8a3e5b865be59c028a61bf00f07ca65f632",
+   "bytes": 1319257,
    "role": "dict"
   },
   "mt-queue.json": {
@@ -667,8 +667,8 @@
    "role": "dict"
   },
   "report.json": {
-   "sha256": "9df2b9d7984c9a78a0765bd4d22e29cf3a114b6d6c3846ff0d132667b884732e",
-   "bytes": 10763,
+   "sha256": "8676b966c491cc0e7dc1909514aaa17d6c363da831a42f3b6e52d561cc41f31c",
+   "bytes": 13021,
    "role": "dict"
   },
   "plural-report.json": {
