@@ -70,21 +70,34 @@ export function sha256FileSync(file) {
   return h.digest('hex');
 }
 
-/** 流式复制并 fsync 目标；返回字节数 */
+/**
+ * 流式复制并 **fsync 目标文件**，成功后才 resolve（B7）。
+ * 备份/暂存是崩溃恢复的安全前提：只写完 page cache 就返回，断电后备份可能是半截，
+ * 所以这里失败即抛（调用方不得把它降级为 warning）。
+ * @returns {Promise<number>} 字节数
+ */
 export async function copyFileStream(src, dst) {
   ensureDir(path.dirname(dst));
-  return new Promise((resolve, reject) => {
+  const bytes = await new Promise((resolve, reject) => {
+    let n = 0;
     const rs = fs.createReadStream(src);
     const ws = fs.createWriteStream(dst);
-    let bytes = 0;
     rs.on('error', reject);
     ws.on('error', reject);
-    ws.on('close', () => resolve(bytes));
+    ws.on('finish', () => resolve(n));
     rs.on('data', (d) => {
-      bytes += d.length;
+      n += d.length;
     });
     rs.pipe(ws);
   });
+  // 真正落盘：写流 close 只保证交给 OS，不保证 fsync
+  const fd = fs.openSync(dst, 'r+');
+  try {
+    fs.fsyncSync(fd);
+  } finally {
+    fs.closeSync(fd);
+  }
+  return bytes;
 }
 
 /** 把可读流写入目标（用于拼装 prefix+scaffold+suffix） */

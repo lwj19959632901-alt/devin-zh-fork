@@ -54,13 +54,81 @@ test('H1：死 pid 的孤儿锁 → 回收后重新获取', () => {
   lock.release();
 });
 
-test('H1：损坏锁 → 回收后重新获取', () => {
+test('H1：新鲜损坏锁 → 先重读一次再回收（corrupt-lock 竞态；B6）', () => {
   const dir = tmpDir();
   const lockPath = path.join(dir, '.devin-zh.lock');
+  // mtime 很新（刚创建）：另一个进程可能刚 O_EXCL 创建、内容还没写完
   fs.writeFileSync(lockPath, 'not-json{{');
-  const lock = acquireLock({ lockPath, command: 'rollback-dict' });
+  const logs = [];
+  const log = { info: (m, d) => logs.push({ level: 'info', m, d }), warn: (m, d) => logs.push({ level: 'warn', m, d }) };
+  const lock = acquireLock({ lockPath, command: 'rollback-dict', log });
+  assert.ok(
+    logs.some((l) => /重读一次/.test(l.m)),
+    '新鲜损坏锁应先重读一次再判定',
+  );
   assert.equal(JSON.parse(fs.readFileSync(lockPath, 'utf8')).command, 'rollback-dict');
   lock.release();
+});
+
+test('B6：存活 pid + 锁龄超过 6h → 仍然拒绝（不再按年龄抢锁）', async () => {
+  const dir = tmpDir();
+  const lockPath = path.join(dir, '.devin-zh.lock');
+  const child = sleepProc();
+  try {
+    fs.writeFileSync(lockPath, JSON.stringify({ pid: child.pid, command: 'patch', startedAt: new Date().toISOString() }));
+    const old = new Date(Date.now() - 7 * 60 * 60 * 1000);
+    fs.utimesSync(lockPath, old, old);
+    assert.throws(() => acquireLock({ lockPath, command: 'patch' }), (e) => {
+      assert.equal(e.code, 6);
+      return /另一个补丁器实例/.test(e.message) && /存活|正在运行/.test(e.message);
+    });
+    assert.equal(fs.existsSync(lockPath), true, '无 --force-unlock 不得删除活锁');
+    // 日志不得把存活 pid 标成“pid 已死”
+    const logs = [];
+    try {
+      acquireLock({ lockPath, command: 'patch', log: { warn: (m, d) => logs.push({ m, d }), info: () => {} } });
+    } catch {
+      /* 预期抛错 */
+    }
+    assert.equal(
+      logs.some((l) => /pid 已死/.test(l.m)),
+      false,
+      '存活 pid 不得被记成“pid 已死”',
+    );
+  } finally {
+    child.kill();
+  }
+});
+
+test('B6：--force-unlock 必须打印 pid/command/startedAt 并写 ack 后才删活锁', async () => {
+  const dir = tmpDir();
+  const lockPath = path.join(dir, '.devin-zh.lock');
+  const child = sleepProc();
+  try {
+    const startedAt = new Date().toISOString();
+    fs.writeFileSync(lockPath, JSON.stringify({ pid: child.pid, command: 'patch', startedAt }));
+    const logs = [];
+    const lock = acquireLock({
+      lockPath,
+      command: 'restore',
+      forceUnlock: true,
+      manifestDir: dir,
+      log: { info: () => {}, warn: (m, d) => logs.push({ m, d }) },
+    });
+    const doc = JSON.parse(fs.readFileSync(lockPath, 'utf8'));
+    assert.equal(doc.pid, process.pid, '强制解锁后应重新持有锁');
+    assert.ok(logs.some((l) => /--force-unlock/.test(l.m) && new RegExp(String(child.pid)).test(l.m)));
+    const ackPath = path.join(dir, 'force-unlock.ack.json');
+    assert.equal(fs.existsSync(ackPath), true, '必须写 ack 留痕');
+    const ack = JSON.parse(fs.readFileSync(ackPath, 'utf8'));
+    assert.equal(ack.kind, 'force-unlock-ack');
+    assert.equal(ack.pid, child.pid);
+    assert.equal(ack.command, 'patch');
+    assert.equal(ack.startedAt, startedAt);
+    lock.release();
+  } finally {
+    child.kill();
+  }
 });
 
 test('H1：锁冲突错误对象带 pid/持锁命令详情', async () => {

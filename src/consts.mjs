@@ -72,7 +72,10 @@ export const JOURNAL_NAME = '.devin-zh-journal.json';
 
 /** H1 单实例锁：<app>/out/.devin-zh.lock（O_EXCL 创建，内容含 pid+时间戳） */
 export const LOCK_NAME = '.devin-zh.lock';
-/** H1 过期锁回收上限：超过该时长且 pid 已死 → 回收 */
+/**
+ * H1 锁龄：**只用于诊断输出**（B6 起不再作为抢锁条件）。
+ * 是否回收锁只看 pid 是否存活；存活即拒绝，除非显式 --force-unlock。
+ */
 export const LOCK_STALE_MS = 6 * 60 * 60 * 1000;
 
 /** H5 --force-unknown 的 ack 文件名（写入 <userdata>/Devin/devin-zh-desktop/） */

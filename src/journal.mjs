@@ -19,10 +19,13 @@ export function writeJournal(journalPath, entries, meta = {}) {
     dictHash: meta.dictHash || null,
     entries,
   };
-  const { tmp } = writeFileAtomicSync(journalPath, JSON.stringify(doc, null, 2) + '\n');
+  const first = writeFileAtomicSync(journalPath, JSON.stringify(doc, null, 2) + '\n');
   // 原子写已 fsync 文件；再 fsync 目录以确认目录项落盘（Windows 上通常不支持，如实记录）
   const dirSync = fsyncDirSync(path.dirname(journalPath));
-  doc.fsync = { file: true, dir: dirSync.ok, dirReason: dirSync.reason, tmp };
+  // B7：fsync 结论必须**写进文件**（以前只挂在返回对象上，文件里没有 → 名不副实）。
+  // 第二次原子写同样 fsync 文件；上面的 fsyncDir 已覆盖目录项。
+  doc.fsync = { file: true, dir: dirSync.ok, dirReason: dirSync.reason ?? null, tmp: first.tmp, recordedAt: new Date().toISOString() };
+  writeFileAtomicSync(journalPath, JSON.stringify(doc, null, 2) + '\n');
   return doc;
 }
 
@@ -37,8 +40,10 @@ export function removeJournal(journalPath) {
 /**
  * 对账：崩溃后下一次运行调用。
  * - 全部 afterHash 命中 → 视为已提交，删 journal（可选补做后置步骤）
- * - 否则把已变成 afterHash 的文件用 beforeCopy 回滚，删 journal
- * @returns {{action:'none'|'completed'|'rolledback'|'manual', details:[]}}
+ * - 否则把已变成 afterHash / 目标缺失但有 beforeCopy 的文件用 beforeCopy 回滚，删 journal
+ * - **B7：出现“既非 afterHash 也非 beforeHash”的第三方内容 → 保留 journal，返回 manual**
+ *   （以前会把它当“无需回滚”并删 journal，等于丢失唯一的崩溃现场记录）
+ * @returns {{action:'none'|'completed'|'rolledback'|'manual', details:[], unresolved?:[], rolled?:string[]}}
  */
 export function reconcileJournal(journalPath, { log, dryRun = false } = {}) {
   if (!exists(journalPath)) return { action: 'none', details: [] };
@@ -47,17 +52,27 @@ export function reconcileJournal(journalPath, { log, dryRun = false } = {}) {
     doc = readJournal(journalPath);
   } catch {
     log?.warn?.('journal 损坏，无法对账；保留文件不动，请人工检查', { journalPath });
-    return { action: 'manual', details: [{ reason: 'corrupt-journal' }] };
+    return { action: 'manual', details: [{ reason: 'corrupt-journal', journalPath }], unresolved: [{ reason: 'corrupt-journal' }] };
   }
   const entries = doc.entries || [];
   const details = [];
+  const unresolved = [];
   let allAfter = true;
   for (const e of entries) {
     const cur = exists(e.target) ? sha256FileSync(e.target) : null;
-    const isAfter = cur && cur === e.afterHash;
-    const isBefore = cur && cur === e.beforeHash;
-    details.push({ rel: e.rel, cur, isAfter: !!isAfter, isBefore: !!isBefore });
+    const isAfter = !!cur && cur === e.afterHash;
+    const isBefore = !!cur && cur === e.beforeHash;
+    const rec = { rel: e.rel, cur, isAfter, isBefore, missing: !cur };
+    details.push(rec);
     if (!isAfter) allAfter = false;
+    if (!isAfter && !isBefore) {
+      if (!cur) {
+        // 目标缺失：有 beforeCopy 就能恢复；没有则只能人工
+        if (!e.beforeCopy || !exists(e.beforeCopy)) unresolved.push({ ...rec, reason: 'missing-target-no-before-copy' });
+      } else {
+        unresolved.push({ ...rec, reason: 'third-party-hash' });
+      }
+    }
   }
 
   if (allAfter) {
@@ -66,14 +81,24 @@ export function reconcileJournal(journalPath, { log, dryRun = false } = {}) {
     return { action: 'completed', details };
   }
 
-  // 回滚：只处理“已是 afterHash / 缺失且暂存存在”的条目
+  if (unresolved.length) {
+    log?.error?.('journal 对账：存在无法自动判定的条目（第三方内容/缺 beforeCopy），**保留 journal** 等人工处理', {
+      journalPath,
+      unresolved: unresolved.map((u) => ({ rel: u.rel, reason: u.reason })),
+    });
+    return { action: 'manual', details, unresolved };
+  }
+
+  // 回滚：处理“已是 afterHash”或“目标缺失但有 beforeCopy”的条目
   const rolled = [];
   for (const e of entries) {
     const cur = exists(e.target) ? sha256FileSync(e.target) : null;
-    if (cur && cur === e.afterHash) {
+    const isAfter = !!cur && cur === e.afterHash;
+    const restoreMissing = !cur && e.beforeCopy && exists(e.beforeCopy);
+    if (isAfter || restoreMissing) {
       if (!e.beforeCopy || !exists(e.beforeCopy)) {
         log?.error?.('journal 回滚缺 before 副本，无法自动恢复', { rel: e.rel, beforeCopy: e.beforeCopy });
-        return { action: 'manual', details };
+        return { action: 'manual', details, unresolved: [{ rel: e.rel, reason: 'missing-before-copy' }] };
       }
       if (!dryRun) {
         const buf = fs.readFileSync(e.beforeCopy);
