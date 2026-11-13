@@ -1,5 +1,6 @@
 // builds.json：构建指纹 + 官方哈希（5 条）+ officialSource 门禁。
 // P1-2：official 缺失或 officialSource==="UNVERIFIED" 时，patch / --restore 一律拒绝。
+// P1-1：packUnverified=true 同样拒绝；判定统一收口到 officialVerification（唯一事实源）。
 import path from 'node:path';
 import { gateError, usageError } from './errors.mjs';
 import {
@@ -55,33 +56,75 @@ export function officialFor(doc, commit) {
   return { official, source, recordedAt };
 }
 
-/** 断言官方哈希可用；返回 map。不可用时抛 GateError（退出码 3） */
-export function assertOfficialVerified(doc, commit) {
-  const { official, source } = officialFor(doc, commit);
+/**
+ * 统一判定“官方哈希是否可信”。**不抛异常**，供 runGate / restore / --verify 共用，
+ * 避免三处各写一份内联判断（P1-1：assertOfficialVerified 曾是死代码）。
+ *
+ * 判据（三条同时满足才 trusted）：
+ *   ① officialSource 不是 UNVERIFIED/MISSING/空；
+ *   ② build.packUnverified !== true（语言包哈希不能是活体自证 —— B2）；
+ *   ③ 5 条 official 键齐全。
+ *
+ * 注意：“可信 + 无 packSource”是放行的（见 P1-1 说明）：packUnverified 是 recordOfficial
+ * 显式写下的**否定标记**；老基线没有 packSource 字段不代表语言包哈希来自活体，只是没有
+ * 独立溯源元数据。gate-check 的预检基线口径更严（无 packHash 即 baseline-hash-only），
+ * 因为那份基线是“实测录制”的，无法靠 officialSource 自证。
+ *
+ * @returns {{official:object, source:string|null, recordedAt:string|null, build:object|null,
+ *   missing:string[], packUnverified:boolean, trusted:boolean, reason:string|null}}
+ */
+export function officialVerification(doc, commit) {
+  const { official, source, recordedAt } = officialFor(doc, commit);
   const build = getBuild(doc, commit);
-  const keys = officialKeysFor(build);
-  const missing = keys.filter((k) => !official[k]);
-  if (source === 'UNVERIFIED' || source === 'MISSING' || !source) {
+  const missing = officialKeysFor(build).filter((k) => !official[k]);
+  const packUnverified = !!build?.packUnverified;
+  const sourceTrusted = !!source && source !== 'UNVERIFIED' && source !== 'MISSING';
+  let reason = null;
+  if (!sourceTrusted) reason = 'official-source-unverified';
+  else if (packUnverified) reason = 'pack-unverified';
+  else if (missing.length) reason = 'official-missing';
+  return {
+    official,
+    source,
+    recordedAt,
+    build,
+    missing,
+    packUnverified,
+    trusted: !reason,
+    reason,
+  };
+}
+
+/**
+ * 断言官方哈希可用；返回 map。不可用时抛 GateError（退出码 3）。
+ * P1-1：patch（runGate）与 --restore 都必须走这里，packUnverified 不再能绕过。
+ * @param {object} [opts]
+ * @param {string} [opts.hint] 追加到错误信息末尾的处置提示（restore 用来补 --force-from-backup）
+ */
+export function assertOfficialVerified(doc, commit, { hint = '' } = {}) {
+  const v = officialVerification(doc, commit);
+  if (v.trusted) return v.official;
+  const tail = hint ? `\n${hint}` : '';
+  if (v.reason === 'official-source-unverified') {
     throw gateError(
       '官方哈希未核验（builds.json.officialSource=UNVERIFIED）：拒绝 patch / --restore。\n' +
         '请先重装或修复安装到官方 3.12.59，再运行：\n' +
         '  node src/cli.mjs patch --record-official --from-install-dir <干净安装目录> [--pack-vsix <官方 VSIX>]\n' +
-        '然后再执行 patch。',
-      { missing, officialSource: source, packUnverified: !!build?.packUnverified },
+        '然后再执行 patch。' +
+        tail,
+      { missing: v.missing, officialSource: v.source, packUnverified: v.packUnverified },
     );
   }
   // B2：语言包哈希若是活体自证（无独立来源），即使 officialSource 被手工改过也一律拒绝
-  if (build?.packUnverified) {
+  if (v.reason === 'pack-unverified') {
     throw gateError(
       '语言包官方哈希未核验（builds.json.packUnverified=true）：拒绝 patch / --restore。\n' +
-        '请用 --pack-vsix <官方 VSIX> 或 --pack-sha <与 builds.official.json 一致的 sha256> 重新记录。',
-      { officialSource: source, packUnverified: true },
+        '请用 --pack-vsix <官方 VSIX> 或 --pack-sha <与 builds.official.json 一致的 sha256> 重新记录。' +
+        tail,
+      { officialSource: v.source, packUnverified: true },
     );
   }
-  if (missing.length) {
-    throw gateError(`官方哈希缺项：${missing.join(', ')}`, { missing, officialSource: source });
-  }
-  return official;
+  throw gateError(`官方哈希缺项：${v.missing.join(', ')}${tail}`, { missing: v.missing, officialSource: v.source });
 }
 
 /* -------------------- product.json 语义校验（B1） -------------------- */

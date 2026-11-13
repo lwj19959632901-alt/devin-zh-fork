@@ -16,3 +16,4 @@ import './tests/unit/journal.test.mjs';
 import './tests/integration/dict-artifacts.test.mjs';
 import './tests/integration/fixture-flow.test.mjs';
 import './tests/integration/gates.test.mjs';
+import './tests/integration/official-verify.test.mjs';

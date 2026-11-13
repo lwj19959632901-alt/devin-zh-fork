@@ -10,7 +10,7 @@ import {
   ensureDir,
 } from './fsx.mjs';
 import { gateError, validateError } from './errors.mjs';
-import { loadBuilds, getBuild, assertOfficialVerified, officialFor, officialKeysFor } from './builds.mjs';
+import { loadBuilds, getBuild, assertOfficialVerified, officialVerification } from './builds.mjs';
 import { discoverTargets } from './targets.mjs';
 import { readState, removeState, writeManifest, readManifest, emptyManifest, languagePrefRecord } from './state.mjs';
 import { createStageDir, snapshotBefore, commitStaged, cleanupStage } from './commit.mjs';
@@ -131,20 +131,26 @@ export async function restore({ paths, log, opts = {} }) {
   const build = getBuild(doc, paths.product.commit);
   if (!build) throw gateError(`builds.json 未登记该 commit：${paths.product.commit}`);
 
-  const { official: officialAll, source } = officialFor(doc, paths.product.commit);
-  const missing = officialKeysFor(build).filter((k) => !officialAll[k]);
-  const officialVerified = source !== 'UNVERIFIED' && source !== 'MISSING' && !!source && missing.length === 0;
+  // P1-1：官方哈希判定统一走 officialVerification（officialSource / packUnverified / 缺项）。
+  // 默认分支直接调 assertOfficialVerified —— 与 patch 的门禁同一实现，不能一处松一处紧。
+  const verification = officialVerification(doc, paths.product.commit);
+  const officialAll = verification.official;
+  const officialVerified = verification.trusted;
   const forceFromBackup = !!opts.forceFromBackup;
   if (!officialVerified && !forceFromBackup) {
-    throw gateError(
-      '官方哈希未核验（builds.json.officialSource=UNVERIFIED）：拒绝 --restore（P1-2）。\n' +
-        '处置 A（推荐）：重装/修复安装到官方 3.12.59，运行 patch --record-official --from-install-dir <干净安装目录> 后再 --restore。\n' +
-        '处置 B（显式确认，H5）：--restore --force-from-backup —— 从 .en-backup 还原（备份自洽校验仍然全量执行，但不保证为官方原件）。',
-      { missing, officialSource: source },
-    );
+    assertOfficialVerified(doc, paths.product.commit, {
+      hint:
+        '处置 B（显式确认，H5）：--restore --force-from-backup —— 从 .en-backup 还原' +
+        '（备份自洽校验仍然全量执行，但不保证为官方原件）。',
+    });
   }
   if (!officialVerified && forceFromBackup) {
-    log?.warn?.('--force-from-backup：官方哈希未核验，按显式确认从 .en-backup 还原（自洽校验仍全量执行）', { missing, officialSource: source });
+    log?.warn?.('--force-from-backup：官方哈希未核验，按显式确认从 .en-backup 还原（自洽校验仍全量执行）', {
+      missing: verification.missing,
+      officialSource: verification.source,
+      packUnverified: verification.packUnverified,
+      reason: verification.reason,
+    });
   }
 
   const targets = discoverTargets(paths, { log, allowZero: !!opts.forcePartial });
@@ -258,7 +264,7 @@ export async function restore({ paths, log, opts = {} }) {
         payload: {
           at: new Date().toISOString(),
           pid: process.pid,
-          officialSource: source,
+          officialSource: verification.source,
           restored: plan.map((p) => ({ rel: p.rel, backupHash: p.backupHash, unverified: !!p.unverified })),
           note: '用户显式 --force-from-backup：从 .en-backup 还原，官方哈希未核验（P1-2 降级分支）。',
         },

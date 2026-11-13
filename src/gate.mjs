@@ -1,7 +1,7 @@
 // 版本门禁：fail-closed。未知构建/未核验官方哈希 → 退出码 3，0 写入。
 // --force-unknown 仅允许在“锚点 dry-run 全部命中 + acorn 通过”时使用（DESIGN §7.4）。
 import { gateError } from './errors.mjs';
-import { loadBuilds, checkGate, officialFor, officialKeysFor } from './builds.mjs';
+import { loadBuilds, checkGate, assertOfficialVerified, officialVerification } from './builds.mjs';
 import { TARGET_BUILD } from './consts.mjs';
 
 export function formatGateTable(rows) {
@@ -53,19 +53,20 @@ export async function runGate({ paths, log, opts = {}, requireOfficial = true })
   }
 
   if (requireOfficial) {
-    const { official, source } = officialFor(doc, paths.product.commit);
-    const missing = officialKeysFor(res.build).filter((k) => !official[k]);
-    if (source === 'UNVERIFIED' || missing.length) {
-      if (!opts.forceUnknown) {
-        throw gateError(
-          '官方哈希未核验（builds.json.officialSource=UNVERIFIED）：拒绝 patch / --restore。\n' +
-            '请先重装或修复安装到官方 3.12.59，再运行：\n' +
-            '  node src/cli.mjs patch --record-official --from-install-dir <干净安装目录> [--pack <语言包目录>]\n' +
-            '然后重新执行 patch。',
-          { missing, officialSource: source },
-        );
+    // P1-1：官方哈希的判定只在这里实现一次 —— officialSource / packUnverified / 缺项
+    // 三条判据由 assertOfficialVerified 统一负责（restore 也调它）。
+    if (!opts.forceUnknown) {
+      assertOfficialVerified(doc, paths.product.commit);
+    } else {
+      const v = officialVerification(doc, paths.product.commit);
+      if (!v.trusted) {
+        log?.warn?.('--force-unknown：官方哈希未核验，继续（不允许 --restore）', {
+          reason: v.reason,
+          missing: v.missing,
+          officialSource: v.source,
+          packUnverified: v.packUnverified,
+        });
       }
-      log?.warn?.('--force-unknown：官方哈希未核验，继续（不允许 --restore）', { missing, officialSource: source });
     }
   }
 
