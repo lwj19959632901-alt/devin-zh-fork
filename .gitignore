@@ -1,0 +1,9 @@
+# 第三方克隆与可重建物，不入库
+recon/
+_test/
+node_modules/
+*.tmp
+*.log
+backup/old-extension/
+dict/_work/test-dict/
+dict/_work/en-catalog.json

@@ -1,0 +1,213 @@
+{
+  "checks": 243,
+  "failures": 29,
+  "ok": false,
+  "bundle": "{{LOCAL_PATH}}",
+  "marker": {
+    "i18n": true,
+    "dom": true
+  },
+  "namespaces": {
+    "expected": 350,
+    "covered": 350,
+    "missing": 0
+  },
+  "samples": {
+    "cjk": {
+      "requested": 200,
+      "sampled": 200,
+      "failed": 0,
+      "candidates": 1050
+    },
+    "placeholder": {
+      "requested": 50,
+      "sampled": 50,
+      "failed": 29,
+      "candidates": 700
+    },
+    "dom": {
+      "requested": 10,
+      "sampled": 10,
+      "hit": 10,
+      "exact": 20,
+      "templates": 0
+    }
+  },
+  "failureList": [
+    {
+      "name": "format:ns217.greet",
+      "reason": "placeholder-mismatch",
+      "en": "Hello {{name}}",
+      "zh": "你好"
+    },
+    {
+      "name": "format:ns102.greet",
+      "reason": "placeholder-mismatch",
+      "en": "Hello {{name}}",
+      "zh": "你好"
+    },
+    {
+      "name": "format:ns193.greet",
+      "reason": "placeholder-mismatch",
+      "en": "Hello {{name}}",
+      "zh": "你好"
+    },
+    {
+      "name": "format:ns005.greet",
+      "reason": "placeholder-mismatch",
+      "en": "Hello {{name}}",
+      "zh": "你好"
+    },
+    {
+      "name": "format:ns011.greet",
+      "reason": "placeholder-mismatch",
+      "en": "Hello {{name}}",
+      "zh": "你好"
+    },
+    {
+      "name": "format:ns236.greet",
+      "reason": "placeholder-mismatch",
+      "en": "Hello {{name}}",
+      "zh": "你好"
+    },
+    {
+      "name": "format:ns097.greet",
+      "reason": "placeholder-mismatch",
+      "en": "Hello {{name}}",
+      "zh": "你好"
+    },
+    {
+      "name": "format:ns242.greet",
+      "reason": "placeholder-mismatch",
+      "en": "Hello {{name}}",
+      "zh": "你好"
+    },
+    {
+      "name": "format:ns245.greet",
+      "reason": "placeholder-mismatch",
+      "en": "Hello {{name}}",
+      "zh": "你好"
+    },
+    {
+      "name": "format:ns202.greet",
+      "reason": "placeholder-mismatch",
+      "en": "Hello {{name}}",
+      "zh": "你好"
+    },
+    {
+      "name": "format:ns108.greet",
+      "reason": "placeholder-mismatch",
+      "en": "Hello {{name}}",
+      "zh": "你好"
+    },
+    {
+      "name": "format:ns169.greet",
+      "reason": "placeholder-mismatch",
+      "en": "Hello {{name}}",
+      "zh": "你好"
+    },
+    {
+      "name": "format:ns047.greet",
+      "reason": "placeholder-mismatch",
+      "en": "Hello {{name}}",
+      "zh": "你好"
+    },
+    {
+      "name": "format:ns016.greet",
+      "reason": "placeholder-mismatch",
+      "en": "Hello {{name}}",
+      "zh": "你好"
+    },
+    {
+      "name": "format:ns014.greet",
+      "reason": "placeholder-mismatch",
+      "en": "Hello {{name}}",
+      "zh": "你好"
+    },
+    {
+      "name": "format:ns077.greet",
+      "reason": "placeholder-mismatch",
+      "en": "Hello {{name}}",
+      "zh": "你好"
+    },
+    {
+      "name": "format:ns334.greet",
+      "reason": "placeholder-mismatch",
+      "en": "Hello {{name}}",
+      "zh": "你好"
+    },
+    {
+      "name": "format:ns020.greet",
+      "reason": "placeholder-mismatch",
+      "en": "Hello {{name}}",
+      "zh": "你好"
+    },
+    {
+      "name": "format:ns182.greet",
+      "reason": "placeholder-mismatch",
+      "en": "Hello {{name}}",
+      "zh": "你好"
+    },
+    {
+      "name": "format:ns187.greet",
+      "reason": "placeholder-mismatch",
+      "en": "Hello {{name}}",
+      "zh": "你好"
+    },
+    {
+      "name": "format:ns084.greet",
+      "reason": "placeholder-mismatch",
+      "en": "Hello {{name}}",
+      "zh": "你好"
+    },
+    {
+      "name": "format:ns188.greet",
+      "reason": "placeholder-mismatch",
+      "en": "Hello {{name}}",
+      "zh": "你好"
+    },
+    {
+      "name": "format:ns044.greet",
+      "reason": "placeholder-mismatch",
+      "en": "Hello {{name}}",
+      "zh": "你好"
+    },
+    {
+      "name": "format:ns025.greet",
+      "reason": "placeholder-mismatch",
+      "en": "Hello {{name}}",
+      "zh": "你好"
+    },
+    {
+      "name": "format:ns196.greet",
+      "reason": "placeholder-mismatch",
+      "en": "Hello {{name}}",
+      "zh": "你好"
+    },
+    {
+      "name": "format:ns027.greet",
+      "reason": "placeholder-mismatch",
+      "en": "Hello {{name}}",
+      "zh": "你好"
+    },
+    {
+      "name": "format:ns035.greet",
+      "reason": "placeholder-mismatch",
+      "en": "Hello {{name}}",
+      "zh": "你好"
+    },
+    {
+      "name": "format:ns036.greet",
+      "reason": "placeholder-mismatch",
+      "en": "Hello {{name}}",
+      "zh": "你好"
+    },
+    {
+      "name": "format:ns300.greet",
+      "reason": "placeholder-mismatch",
+      "en": "Hello {{name}}",
+      "zh": "你好"
+    }
+  ],
+  "generatedAt": "2026-11-13T11:19:45.575Z"
+}

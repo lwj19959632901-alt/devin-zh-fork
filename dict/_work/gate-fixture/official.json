@@ -1,0 +1,22 @@
+{
+  "schema": "devin-zh-builds-official/v1",
+  "builds": {
+    "fixturecommit": {
+      "version": "1.141.2",
+      "windsurfVersion": "3.12.59",
+      "date": "2026-11-13T00:00:00Z",
+      "official": {
+        "out/vs/sessions/sessions.desktop.main.js": "02b87ffe1399a4db14269d2f5039370eb4b0e05aafe3fd73b431804f3a7136a6",
+        "out/vs/workbench/windsurf-chat-client/index.js": "bb05dc3b77c7776610ed5eaa9bdc2e1abcc87d370b278552340f1c6dd65c2500",
+        "language-pack/main.i18n.json": "fc59280523e0cc59ad9ff9748aedd6a37f4b72e837e58335b0c92b30b3bff10f",
+        "out/vs/workbench/devin-webapp-host/assets/entry-host-editor-mode-menu-TEST.js": "0c01fdaa5758f96bb396cfe469decf572dae82d3e1efc099d504650727a9ceda",
+        "out/nls.messages.json": "d24bf63378b23ba4767444a24461164cc01f1e718be215c6f436866b28b9972e"
+      },
+      "basis": "checksums+markers",
+      "recordedAt": "2026-11-13T09:59:39.324Z",
+      "recordedFrom": "{{LOCAL_PATH}}"
+    }
+  },
+  "recordedAt": "2026-11-13T09:59:39.324Z",
+  "recordedFrom": "{{LOCAL_PATH}}"
+}

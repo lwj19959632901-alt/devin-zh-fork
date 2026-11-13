@@ -1,0 +1,112 @@
+{
+ "runTag": "1794562483383",
+ "i18next": {
+  "enNamespaces": 350,
+  "enStringKeys": 15539,
+  "mergedHit": 10729,
+  "targetFromDesign": 10743,
+  "gap": 4796,
+  "untranslatableSkipped": 14,
+  "bySource": {},
+  "sources": {
+   "kl": {
+    "in": 11747,
+    "hit": 7883,
+    "bad": 12,
+    "extra": 3852,
+    "reasons": {
+     "placeholder-mismatch": 4,
+     "no-cjk": 5,
+     "tag-mismatch": 3
+    }
+   },
+   "up": {
+    "in": 8645,
+    "hit": 6891,
+    "bad": 31,
+    "extra": 1723,
+    "reasons": {
+     "placeholder-mismatch": 24,
+     "no-cjk": 7
+    }
+   },
+   "gw": {
+    "in": 15251,
+    "hit": 5408,
+    "bad": 8,
+    "extra": 4125,
+    "reasons": {
+     "identity": 7,
+     "no-cjk": 1
+    }
+   }
+  },
+  "fromDist": {}
+ },
+ "review": {
+  "enNamespaces": 48,
+  "enStringKeys": 1147,
+  "mergedHit": 828,
+  "targetFromDesign": 828,
+  "gap": 319,
+  "untranslatableSkipped": 0,
+  "sources": {
+   "up": {
+    "in": 1042,
+    "hit": 828,
+    "bad": 0,
+    "extra": 214,
+    "reasons": {}
+   }
+  }
+ },
+ "langpack": {
+  "modules": 2190,
+  "keys": 27543,
+  "packModules": 1954,
+  "packEntries": 20881,
+  "packIdentity": 685,
+  "gapA": 2286,
+  "gapB": 3848,
+  "gapTotal": 6134,
+  "designTargets": {
+   "A": 2314,
+   "B": 3902,
+   "total": 6216
+  },
+  "klarkxyCover": {
+   "A": 194,
+   "B": 229,
+   "total": 423
+  },
+  "devinModules": 307,
+  "devinGap": 2048
+ },
+ "queue": {
+  "total": 11249,
+  "byClass": {
+   "i18next": 4796,
+   "review": 319,
+   "pack-A": 2286,
+   "pack-B": 3848
+  },
+  "byBatch": {
+   "1": 3926,
+   "2": 7323
+  },
+  "batchClass": {
+   "1": {
+    "i18next": 1483,
+    "review": 319,
+    "pack-A": 878,
+    "pack-B": 1246
+   },
+   "2": {
+    "i18next": 3313,
+    "pack-A": 1408,
+    "pack-B": 2602
+   }
+  }
+ },
+ "designTotal": 11331
+}

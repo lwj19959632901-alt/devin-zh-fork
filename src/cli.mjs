@@ -1,0 +1,253 @@
+#!/usr/bin/env node
+// T01：CLI 入口 —— 参数解析、帮助、退出码、--dry-run、日志。
+// 退出码：0 成功 / 2 用法错误 / 3 版本未适配或官方哈希未核验 / 4 锚点失配或旧补丁态
+//         / 5 校验失败 / 6 权限、进程占用或资源不足（DESIGN §8.3；README 同步）
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createLogger } from './log.mjs';
+import { EXIT } from './consts.mjs';
+import { PatchError, usageError } from './errors.mjs';
+import { resolvePaths } from './paths.mjs';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+
+const HELP = `Devin Desktop 汉化补丁器（devin-zh-desktop）
+
+用法：
+  node src/cli.mjs patch [options]                 应用补丁（幂等）
+  node src/cli.mjs --restore [--dry-run]           还原官方原版（要求官方哈希已核验）
+  node src/cli.mjs --verify                       全量对账（manifest/marker/12 checksums/pack/机翻层）
+  node src/cli.mjs patch --record-official --from-install-dir <干净安装目录> [--pack <语言包目录>]
+                                                  从干净安装记录 5 条官方哈希
+  node src/cli.mjs --rollback-dict --layer mt-batch1|mt-batch2
+                                                  禁用某机翻层 → 还原 → 重打（其它层不受影响）
+  node src/cli.mjs dict [--mt-batch2]             离线构建词库（L2/L3/L1/L4 + 校验报告）
+  node src/cli.mjs detect                         启动检测器（OTA 后提示，不改文件）
+  node src/cli.mjs --help                         本帮助
+
+通用选项：
+  --app <dir>                 安装目录（默认 C:\\Devin\\App\\resources\\app）
+  --exe <path>                Devin.exe（默认 C:\\Devin\\App\\Devin.exe）
+  --updater <path>            inno_updater.exe
+  --userdata <dir>            用户数据目录（默认 %APPDATA%\\Devin）
+  --pack <dir>                语言包扩展目录（默认自动发现）
+  --dict <dir>                词库目录（默认 <repo>/dict）
+  --builds <file>             门禁表（默认 <dict>/builds.json）
+  --dry-run                   只解析/暂存/acorn 校验，不写目标
+  --json                      结构化日志（stderr，单行 JSON）
+  --log-file <file>           日志落盘（JSONL）
+  --quiet / --verbose         日志级别
+  --verify-after              打完后自动跑 --verify
+  --skip-process-check        跳过 Devin/inno_updater 进程检查（仅测试用）
+  --no-acorn                  跳过 acorn 语法门禁（不建议）
+  --no-dom                    关闭 L4 DOM 层
+  --no-nls                    关闭 L1 NLS 层（只打 i18next）
+  --no-term-normalize         关闭术语归一（会话/智能体/仓库…）
+  --mt-batch2                 构建/注入第二批机翻（可选）
+
+门禁绕过（谨慎）：
+  --force-unknown             允许“构建未适配/官方哈希未核验”继续（必须同时 --dry-run）
+  --force-partial             允许某 bundle 锚点 0 命中时跳过（报告里列出未汉化文件）
+  --force-with-old-extension  保留旧扩展：强制写 autoApply=false/paused=true 并读回验证
+
+退出码：0 成功 / 2 用法 / 3 版本或官方哈希 / 4 锚点或旧补丁态 / 5 校验 / 6 环境
+`;
+
+function parseArgs(argv) {
+  const out = { _: [], opts: {} };
+  const takesValue = new Set([
+    '--app',
+    '--exe',
+    '--updater',
+    '--userdata',
+    '--pack',
+    '--dict',
+    '--builds',
+    '--log-file',
+    '--from-install-dir',
+    '--layer',
+    '--fill-translation',
+    '--fill-review',
+    '--fill-langpack',
+    '--fill-langpack-batch2',
+  ]);
+  const booleans = new Set([
+    '--dry-run',
+    '--json',
+    '--quiet',
+    '--verbose',
+    '--verify-after',
+    '--skip-process-check',
+    '--no-acorn',
+    '--no-dom',
+    '--no-nls',
+    '--no-term-normalize',
+    '--mt-batch2',
+    '--force-unknown',
+    '--force-partial',
+    '--force-with-old-extension',
+    '--record-official',
+    '--restore',
+    '--verify',
+    '--rollback-dict',
+    '--launch',
+    '--no-launch',
+    '--help',
+    '-h',
+  ]);
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (!a.startsWith('-')) {
+      out._.push(a);
+      continue;
+    }
+    if (a === '-h') {
+      out.opts.help = true;
+      continue;
+    }
+    if (takesValue.has(a)) {
+      const v = argv[++i];
+      if (v === undefined) throw usageError(`参数 ${a} 需要值`);
+      out.opts[a.slice(2).replace(/-([a-z])/g, (_, c) => c.toUpperCase())] = v;
+      continue;
+    }
+    if (booleans.has(a)) {
+      out.opts[a.slice(2).replace(/-([a-z])/g, (_, c) => c.toUpperCase())] = true;
+      continue;
+    }
+    throw usageError(`未知参数：${a}（--help 查看用法）`);
+  }
+  return out;
+}
+
+function normalizeOpts(raw) {
+  return {
+    app: raw.app,
+    exe: raw.exe,
+    updater: raw.updater,
+    userdata: raw.userdata,
+    pack: raw.pack,
+    dict: raw.dict,
+    builds: raw.builds,
+    dryRun: !!raw.dryRun,
+    json: !!raw.json,
+    logFile: raw.logFile,
+    level: raw.verbose ? 'debug' : raw.quiet ? 'warn' : 'info',
+    verifyAfter: !!raw.verifyAfter,
+    skipProcessCheck: !!raw.skipProcessCheck,
+    acorn: !raw.noAcorn,
+    domLayer: !raw.noDom,
+    nlsLayer: !raw.noNls,
+    termNormalize: !raw.noTermNormalize,
+    mtBatch2: !!raw.mtBatch2,
+    forceUnknown: !!raw.forceUnknown,
+    forcePartial: !!raw.forcePartial,
+    forceWithOldExtension: !!raw.forceWithOldExtension,
+    recordOfficial: !!raw.recordOfficial,
+    fromInstallDir: raw.fromInstallDir,
+    launch: !!raw.launch,
+    noLaunch: !!raw.noLaunch,
+    layer: raw.layer,
+    fillTranslation: raw.fillTranslation,
+    fillReview: raw.fillReview,
+    fillLangpack: raw.fillLangpack,
+    fillLangpackBatch2: raw.fillLangpackBatch2,
+  };
+}
+
+async function main(argv) {
+  const { _, opts: rawOpts } = parseArgs(argv);
+  if (rawOpts.help || rawOpts.h || argv.length === 0) {
+    process.stdout.write(HELP);
+    return EXIT.OK;
+  }
+  const opts = normalizeOpts(rawOpts);
+  const log = createLogger({ level: opts.level, json: opts.json, logFile: opts.logFile });
+
+  const paths = resolvePaths(opts);
+
+  // ---- 模式路由 ----
+  if (rawOpts.verify || _.includes('verify')) {
+    const { verifyAll } = await import('./verify.mjs');
+    const r = await verifyAll({ paths, log });
+    return r.exitCode;
+  }
+
+  if (rawOpts.restore || _.includes('restore')) {
+    const { restore } = await import('./restore.mjs');
+    const r = await restore({ paths, log, opts });
+    log?.out?.(`还原${r.dryRun ? '计划' : '完成'}：${r.restored.length} 个文件`);
+    return EXIT.OK;
+  }
+
+  if (rawOpts.rollbackDict || _.includes('rollback-dict')) {
+    const { rollbackDictLayer } = await import('./patch.mjs');
+    const r = await rollbackDictLayer({ paths, log, opts });
+    log?.out?.(`已回滚机翻层 ${r.layer} 并重打：changed=${r.changed}`);
+    return EXIT.OK;
+  }
+
+  if (_.includes('detect')) {
+    const { detect } = await import('./startup-detector.mjs');
+    const r = detect({ paths, log });
+    return r.code;
+  }
+
+  if (_.includes('dict') || _.includes('build-dict')) {
+    const { buildAllDicts } = await import('./dict-build.mjs');
+    const r = await buildAllDicts({ paths, log, opts });
+    log?.out?.(`词库构建完成：${r.files.join(', ')}`);
+    return EXIT.OK;
+  }
+
+  const isPatch = _.includes('patch') || _.length === 0 || (rawOpts.recordOfficial && !_.length);
+  if (isPatch) {
+    if (opts.recordOfficial) {
+      if (!opts.fromInstallDir) throw usageError('--record-official 需要 --from-install-dir <干净安装目录>');
+      const { recordOfficial } = await import('./builds.mjs');
+      const r = await recordOfficial({
+        paths,
+        fromDir: opts.fromInstallDir,
+        packMain: paths.packMain,
+        log,
+      });
+      log?.out?.(`已记录官方哈希（officialSource=${r.officialSource}）`);
+      if (r.officialSource === 'UNVERIFIED') {
+        log?.warn?.('干净安装自检未全绿，officialSource 仍为 UNVERIFIED；patch/--restore 会继续拒绝');
+        return EXIT.GATE;
+      }
+      return EXIT.OK;
+    }
+
+    const { runPatch } = await import('./patch.mjs');
+    if (opts.launch && !opts.noLaunch) {
+      const { launchFlow } = await import('./launch.mjs');
+      const r = await launchFlow({ paths, log, opts, runPatchFn: runPatch });
+      if (r.patchError) return r.patchError.code || EXIT.VALIDATE;
+      return EXIT.OK;
+    }
+    const r = await runPatch({ paths, log, opts });
+    if (opts.json) process.stdout.write(JSON.stringify({ ok: true, changed: r.changed, dictHash: r.dictHash || null, dryRun: !!r.dryRun }) + '\n');
+    else log?.out?.(r.dryRun ? 'dry-run 完成（未写入目标）' : r.idempotent ? '无变化（changed=0）' : `补丁完成：changed=${r.changed}`);
+    return EXIT.OK;
+  }
+
+  throw usageError(`未知命令：${_.join(' ')}（--help 查看用法）`);
+}
+
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+if (isMain) {
+  main(process.argv.slice(2))
+    .then((code) => process.exit(code))
+    .catch((err) => {
+      const code = err instanceof PatchError ? err.code : EXIT.VALIDATE;
+      const logger = createLogger({ level: 'info' });
+      logger.error(err.message || String(err), err.detail ? { detail: err.detail } : undefined);
+      if (!(err instanceof PatchError)) {
+        logger.error('未预期错误', { stack: (err.stack || '').split('\n').slice(0, 6).join(' | ') });
+      }
+      process.exit(code);
+    });
+}
+
+export { main, parseArgs, normalizeOpts, HELP };

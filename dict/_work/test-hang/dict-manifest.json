@@ -1,0 +1,118 @@
+{
+ "schema": "devin-zh-dict-manifest/v1",
+ "generatedAt": "2026-11-13T11:16:17.041Z",
+ "model": "spark-x2.6",
+ "provenance": "mt-spark-x2.6",
+ "tools": {
+  "lane": "node C:/Users/<user>/.zcode/skills/local-ai/llm.mjs chat --cloud spark \"<prompt>\"",
+  "gaps": "tools/derive-gaps.mjs",
+  "filler": "tools/fill-missing.mjs",
+  "gate": "tools/gate-check.mjs"
+ },
+ "gapsSource": {
+  "file": "{{LOCAL_PATH}}",
+  "entries": 1
+ },
+ "evidence": {
+  "gaps.json": {
+   "sha256": "bf062e076e39e9e1a13fed00c4c4ad11419708ba513efd597095a634315f9928",
+   "bytes": 139,
+   "totals": null
+  }
+ },
+ "counts": {
+  "filled": 0,
+  "byClass": {
+   "i18next": 0,
+   "review": 0,
+   "pack-A": 0,
+   "pack-B": 0
+  },
+  "rejected": 1,
+  "rejectedByClass": {
+   "i18next": 1
+  },
+  "rejectedByReason": {
+   "batch-failed": 1
+  },
+  "brandRejected": 0,
+  "termFixes": 0,
+  "punctNormalized": 0,
+  "remaining": 1,
+  "thisRun": {
+   "batch": "all",
+   "runTag": "1794568560281",
+   "ok": 0,
+   "rejected": 1,
+   "batchFailed": 1
+  }
+ },
+ "droppedKeys": {
+  "present": false,
+  "file": "{{LOCAL_PATH}}",
+  "total": 0,
+  "bySource": {},
+  "namespaces": 0,
+  "samples": []
+ },
+ "punctNormalization": {
+  "entries": 0,
+  "samples": [],
+  "note": "U+2018/2019/201C/201D/2013/2014 仅用于匹配归一；译文原样落盘"
+ },
+ "files": {
+  "zh.fill.translation.json": {
+   "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "bytes": 2,
+   "role": "mt-fill"
+  },
+  "zh.fill.review.json": {
+   "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "bytes": 2,
+   "role": "mt-fill"
+  },
+  "langpack.fill.json": {
+   "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "bytes": 2,
+   "role": "mt-fill"
+  },
+  "gaps.json": {
+   "sha256": "bf062e076e39e9e1a13fed00c4c4ad11419708ba513efd597095a634315f9928",
+   "bytes": 139,
+   "role": "dict"
+  }
+ },
+ "fills": {
+  "translation": {
+   "name": "zh.fill.translation.json",
+   "entries": 0
+  },
+  "review": {
+   "name": "zh.fill.review.json",
+   "entries": 0
+  },
+  "langpack": {
+   "name": "langpack.fill.json",
+   "entries": 0
+  }
+ },
+ "validation": {
+  "rules": [
+   "placeholder-multiset: {{x}} 与 {0}/{name} 多重集逐条相等",
+   "tag-count: <tag> 名称×次数相等",
+   "mnemonic-equal: &&F 与 (&F) 均计 1，总数严格相等",
+   "percent: %s / %% 计数相等",
+   "identifier: URL/反引号代码/快捷键/CLI 参数/路径 逐字保留",
+   "no-explanation / no-code-fence / no-wrapped-quotes / single-paragraph",
+   "no-cjk-or-brand / control-char / length<=max(12,2n+10)",
+   "brand-lint: 英文含 Devin 而译文含 VS Code/Windsurf/Cursor → brand-swapped",
+   "punct-normalize: 引号/破折号归一后匹配并留痕"
+  ],
+  "rejectedFile": "dict/_work/rejected.jsonl",
+  "watchdog": {
+   "timeoutMs": "--timeout",
+   "idleMs": "--idle-timeout",
+   "action": "kill child + batch-failed"
+  }
+ }
+}

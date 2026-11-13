@@ -1,0 +1,368 @@
+// T08 注入器：统一正则（每文件新建）+ 固定 marker + 流式拼接（不把 54 MB 整体读进内存）。
+// 关键点（DESIGN §3.1/§3.2）：禁止共享 /g 正则的 lastIndex；写入前 marker 计数必须为 0，写入后为 1。
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { ensureDir, exists, countOccurrences, sha256FileSync, readBuffer } from './fsx.mjs';
+import { anchorError, validateError } from './errors.mjs';
+import { MARKER, MARKER_COMMENT, DOM_MARKER, DOM_MARKER_COMMENT } from './consts.mjs';
+import { INJECT_RE_SRC, newInjectRe } from './targets.mjs';
+import { jsonForJs } from './util.mjs';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+
+/** 在文件里流式查找注入锚点，返回绝对字节偏移与捕获变量 */
+export function findAnchor(file, { chunkSize = 8 * 1024 * 1024, overlap = 8192 } = {}) {
+  const size = fs.statSync(file).size;
+  const fd = fs.openSync(file, 'r');
+  try {
+    let pos = 0;
+    let carry = '';
+    let carryStart = 0;
+    const hits = [];
+    const seen = new Set();
+    while (pos < size) {
+      const toRead = Math.min(chunkSize, size - pos);
+      const buf = Buffer.allocUnsafe(toRead);
+      let read = 0;
+      while (read < toRead) {
+        const n = fs.readSync(fd, buf, read, toRead - read, pos + read);
+        if (n <= 0) break;
+        read += n;
+      }
+      const chunk = buf.subarray(0, read).toString('latin1');
+      const text = carry + chunk;
+      const base = carryStart;
+      // 每次新建正则：禁止共享 /g 的 lastIndex（DESIGN §3.1 原则 5）
+      const re = new RegExp(INJECT_RE_SRC, 'g');
+      let m;
+      while ((m = re.exec(text))) {
+        const abs = base + m.index;
+        if (seen.has(abs)) continue;
+        seen.add(abs);
+        hits.push({
+          offset: abs,
+          endOffset: abs + m[0].length,
+          match: m[0],
+          i18nVar: m[1],
+          pluginVar: m[2],
+          resVar: m[3],
+        });
+      }
+      carry = text.slice(Math.max(0, text.length - overlap));
+      carryStart = base + text.length - carry.length;
+      pos += read;
+      if (read === 0) break;
+    }
+    return hits.sort((a, b) => a.offset - b.offset);
+  } finally {
+    fs.closeSync(fd);
+  }
+}
+
+/** 断言锚点唯一；返回单个命中 */
+export function requireUniqueAnchor(file, { log } = {}) {
+  const hits = findAnchor(file);
+  if (hits.length === 0) {
+    throw anchorError(`注入锚点命中 0 次：${path.basename(file)}（构建未适配或锚点漂移；0 命中即中止，不产出半截补丁）`, {
+      file,
+    });
+  }
+  if (hits.length > 1) {
+    throw anchorError(`注入锚点命中 ${hits.length} 次：${path.basename(file)}（歧义，中止）`, {
+      file,
+      offsets: hits.map((h) => h.offset),
+    });
+  }
+  log?.debug?.('锚点命中', { file: path.basename(file), offset: hits[0].offset, vars: [hits[0].i18nVar, hits[0].pluginVar, hits[0].resVar] });
+  return hits[0];
+}
+
+/**
+ * 生成注入脚手架（marker 紧跟 resources:）。
+ *
+ * 与 DESIGN §3.2 伪代码的差异（有意为之，报告里单列）：
+ * §3.2 的 `r.en[n]=Object.assign({},r.en[n],d)` 只做**一层**合并（n 是 locale 名），
+ * 会把整个 translation/review 目录换成中文键集，丢掉未翻译的英文键
+ * （与 §2.3 “按命名空间的浅合并、保留 5,000+ 条未翻译英文键”冲突，也是 klarkxy 明确警告的坑）。
+ * 这里做**两层**合并：locale → namespace → key，英文键完整保留。
+ */
+export function buildScaffold({ resVar, payload }) {
+  const P = jsonForJs(payload);
+  return (
+    `resources:${MARKER_COMMENT}(r=>{` +
+    `try{const k='devin-language',v=localStorage.getItem(k);` +
+    `if(v&&v!=='en'){localStorage.setItem(k,'en');` +
+    `if(typeof window!=='undefined')window.__devinZhLangReset=v;}}catch(e){}` +
+    `const P=${P};` +
+    `for(const L in P){const d=P[L];if(!d||typeof d!=='object')continue;` +
+    `r.en=r.en||{};const b=r.en[L]=r.en[L]||{};` +
+    `for(const n in d){const m=d[n];if(!m||typeof m!=='object')continue;` +
+    `b[n]=Object.assign({},b[n],m);}}` +
+    `return r;})(` +
+    `${resVar}),`
+  );
+}
+
+/** 计算替换区间：只替换 `resources:<res>,` 这一段 */
+export function planReplacement(hit) {
+  const relStart = hit.match.indexOf('resources:');
+  if (relStart < 0) throw anchorError('锚点匹配内找不到 resources: 段');
+  const startByte = hit.offset + relStart;
+  const endByte = startByte + 'resources:'.length + hit.resVar.length + 1; // 含逗号
+  const expect = `resources:${hit.resVar},`;
+  return { startByte, endByte, expect };
+}
+
+/**
+ * 把 prefix + scaffold + suffix 流式写入 dst。
+ * @returns {bytesInjected}
+ */
+export function spliceFile({ src, dst, startByte, endByte, scaffold }) {
+  ensureDir(path.dirname(dst));
+  const size = fs.statSync(src).size;
+  // 校验边界：读 startByte 附近确认就是 'resources:<res>,'
+  const fd = fs.openSync(src, 'r');
+  let actual;
+  try {
+    const len = endByte - startByte;
+    const buf = Buffer.allocUnsafe(len);
+    fs.readSync(fd, buf, 0, len, startByte);
+    actual = buf.toString('latin1');
+  } finally {
+    fs.closeSync(fd);
+  }
+  if (actual !== `resources:${scaffold.resVar},`) {
+    throw anchorError('替换区间与预期不符（锚点漂移）', { startByte, endByte, actual: actual.slice(0, 80) });
+  }
+
+  const outFd = fs.openSync(dst, 'w');
+  try {
+    const copyRange = (from, to) => {
+      if (to <= from) return;
+      const step = 8 * 1024 * 1024;
+      for (let p = from; p < to; p += step) {
+        const len = Math.min(step, to - p);
+        const buf = Buffer.allocUnsafe(len);
+        const rfd = fs.openSync(src, 'r');
+        try {
+          let got = 0;
+          while (got < len) {
+            const n = fs.readSync(rfd, buf, got, len - got, p + got);
+            if (n <= 0) break;
+            got += n;
+          }
+        } finally {
+          fs.closeSync(rfd);
+        }
+        fs.writeSync(outFd, buf.subarray(0, len));
+      }
+    };
+    copyRange(0, startByte);
+    fs.writeSync(outFd, Buffer.from(scaffold.text, 'utf8'));
+    copyRange(endByte, size);
+    fs.fsyncSync(outFd);
+  } finally {
+    fs.closeSync(outFd);
+  }
+  return { injectedBytes: Buffer.byteLength(scaffold.text, 'utf8'), outSize: fs.statSync(dst).size };
+}
+
+/**
+ * 注入一个 bundle（不落盘到目标，只写 staged 文件）。
+ * @returns {{staged, injectedBytes, beforeHash, afterHash, offset, vars}}
+ */
+export async function injectBundle({ srcFile, stagedFile, payload, log, expectMarkerFree = true }) {
+  if (expectMarkerFree) {
+    const markerCount = await countOccurrences(srcFile, MARKER_COMMENT);
+    if (markerCount !== 0) {
+      throw anchorError(`目标已含 marker（计数 ${markerCount}），拒绝二次注入：${path.basename(srcFile)}`, { markerCount });
+    }
+  }
+  const hit = requireUniqueAnchor(srcFile, { log });
+  const { startByte, endByte } = planReplacement(hit);
+  const scaffold = { text: buildScaffold({ resVar: hit.resVar, payload }), resVar: hit.resVar };
+  const beforeHash = sha256FileSync(srcFile);
+  const { injectedBytes } = spliceFile({ src: srcFile, dst: stagedFile, startByte, endByte, scaffold });
+  const afterMarker = await countOccurrences(stagedFile, MARKER_COMMENT);
+  if (afterMarker !== 1) throw validateError(`注入后 marker 计数应为 1，实际 ${afterMarker}`, { file: stagedFile });
+  return {
+    staged: stagedFile,
+    injectedBytes,
+    beforeHash,
+    afterHash: sha256FileSync(stagedFile),
+    offset: hit.offset,
+    vars: { i18n: hit.i18nVar, plugin: hit.pluginVar, res: hit.resVar },
+  };
+}
+
+/* ------------------------------ DOM 追加 ------------------------------ */
+
+const DOM_SKIP_SELECTOR = 'pre,code,textarea,input,select,option,script,style,.monaco-editor,[contenteditable]';
+const DOM_TARGET_SELECTOR =
+  'button,a,label,span,p,div,li,td,th,h1,h2,h3,h4,h5,h6,summary,figcaption,legend,strong,em,small';
+
+function escapeRegExp(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/** 模板键 → [正则源码, 输出模板]；只处理 {n} 型 slot（{{name}} 跳过，避免错配） */
+export function compileTemplates(entries) {
+  const out = [];
+  for (const [en, zh] of entries) {
+    if (/\{\{[^}]+\}\}/.test(en)) continue;
+    const slots = [...en.matchAll(/\{(\d+)\}/g)];
+    if (!slots.length) continue;
+    // slot 必须含数字、不得是整句（DESIGN §2.5 上游防护）
+    const literals = en.split(/\{\d+\}/);
+    if (literals.some((p) => p.length > 80)) continue;
+    let n = 0;
+    const src = '^' + escapeRegExp(en).replace(/\\\{(\d+)\\\}/g, () => '(.+?)') + '$';
+    const outTpl = zh.replace(/\{(\d+)\}/g, () => `$${++n}`);
+    if (!src.includes('(.+?)')) continue;
+    out.push([src, outTpl]);
+  }
+  return out;
+}
+
+/** 生成 DOM 运行时 IIFE（白名单 MutationObserver，异常整层自禁用） */
+export function buildDomRuntime(domEntries) {
+  const exact = {};
+  const pairs = [];
+  let templates = 0;
+  for (const [en, zh] of Object.entries(domEntries)) {
+    if (typeof en !== 'string' || typeof zh !== 'string') continue;
+    if (en.length < 2) continue; // 长度 ≤1 的键默认禁用
+    exact[en] = zh;
+    if (/\{\d+\}/.test(en)) pairs.push([en, zh]);
+  }
+  const tpl = compileTemplates(pairs);
+  templates = tpl.length;
+  const payload = jsonForJs({ exact, tpl });
+  const code = `
+;(function(){
+if(typeof document==='undefined')return;
+try{
+var P=${payload};
+var EX=P.exact||{}, TPL=(P.tpl||[]).map(function(p){return [new RegExp(p[0]),p[1]];});
+var SKIP=${JSON.stringify(DOM_SKIP_SELECTOR)};
+var SEL=${JSON.stringify(DOM_TARGET_SELECTOR)};
+function tr(s){
+  if(typeof s!=='string'||!s)return null;
+  if(Object.prototype.hasOwnProperty.call(EX,s))return EX[s];
+  for(var i=0;i<TPL.length;i++){var m=s.match(TPL[i][0]);if(m){var o=TPL[i][1];for(var j=1;j<m.length;j++){o=o.split('$'+j).join(m[j]);}return o;}}
+  return null;
+}
+function visit(root){
+  var els=root.querySelectorAll?root.querySelectorAll(SEL):[];
+  for(var i=0;i<els.length;i++){
+    var el=els[i];
+    if(el.closest&&el.closest(SKIP))continue;
+    if(el.getAttribute&&el.getAttribute('data-devin-zh')==='1')continue;
+    var c=el.firstChild;
+    while(c){var nx=c.nextSibling;
+      if(c.nodeType===3){var t=c.nodeValue;
+        if(t&&t.length<=200){var v=tr(t.trim());
+          if(v&&v!==t.trim()){var pad=t.match(/^\\s+/);c.nodeValue=(pad?pad[0]:'')+v;}}}
+      c=nx;}
+    if(el.setAttribute)el.setAttribute('data-devin-zh','1');
+  }
+}
+var mo=new MutationObserver(function(list){
+  for(var i=0;i<list.length;i++){var an=list[i].addedNodes;
+    for(var j=0;j<an.length;j++){if(an[j].nodeType===1)visit(an[j]);}}});
+mo.observe(document.documentElement,{childList:true,subtree:true});
+visit(document.documentElement);
+if(typeof window!=='undefined')window.__devinZhDom={exact:Object.keys(EX).length,templates:TPL.length};
+}catch(e){if(typeof window!=='undefined')window.__devinZhDom=null;}
+})();
+`;
+  return { code: `\n;${DOM_MARKER_COMMENT}` + code, stats: { exact: Object.keys(exact).length, templates } };
+}
+
+export async function appendDomRuntime({ srcFile, stagedFile, domEntries, log }) {
+  const markerCount = await countOccurrences(srcFile, DOM_MARKER_COMMENT);
+  if (markerCount !== 0) throw anchorError(`目标已含 DOM marker：${path.basename(srcFile)}`);
+  const { code: runtime, stats: domStats } = buildDomRuntime(domEntries);
+  const beforeHash = sha256FileSync(srcFile);
+  const src = fs.statSync(srcFile).size;
+  const outFd = fs.openSync(stagedFile, 'w');
+  try {
+    const step = 8 * 1024 * 1024;
+    const rfd = fs.openSync(srcFile, 'r');
+    try {
+      for (let p = 0; p < src; p += step) {
+        const len = Math.min(step, src - p);
+        const buf = Buffer.allocUnsafe(len);
+        let got = 0;
+        while (got < len) {
+          const n = fs.readSync(rfd, buf, got, len - got, p + got);
+          if (n <= 0) break;
+          got += n;
+        }
+        fs.writeSync(outFd, buf.subarray(0, got));
+      }
+    } finally {
+      fs.closeSync(rfd);
+    }
+    fs.writeSync(outFd, Buffer.from(runtime, 'utf8'));
+    fs.fsyncSync(outFd);
+  } finally {
+    fs.closeSync(outFd);
+  }
+  const after = await countOccurrences(stagedFile, DOM_MARKER_COMMENT);
+  if (after !== 1) throw validateError(`DOM marker 计数应为 1，实际 ${after}`);
+  log?.debug?.('DOM 运行时已追加', { file: path.basename(srcFile), ...domStats });
+  return {
+    staged: stagedFile,
+    injectedBytes: Buffer.byteLength(runtime, 'utf8'),
+    beforeHash,
+    afterHash: sha256FileSync(stagedFile),
+    domStats,
+  };
+}
+
+/* --------------------------- acorn 子进程门禁 --------------------------- */
+
+export function parseWithAcorn(file, { log, timeoutMs = 600000, memoryMb = 4096 } = {}) {
+  const worker = path.join(HERE, 'acorn-worker.mjs');
+  return new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, [`--max-old-space-size=${memoryMb}`, worker, file, '--module'], {
+      stdio: ['ignore', 'pipe', 'pipe'],
+      windowsHide: true,
+    });
+    let out = '';
+    let err = '';
+    const timer = setTimeout(() => {
+      child.kill('SIGKILL');
+      reject(validateError(`acorn 子进程超时（${timeoutMs} ms）：${path.basename(file)}`));
+    }, timeoutMs);
+    child.stdout.on('data', (d) => (out += d.toString()));
+    child.stderr.on('data', (d) => (err += d.toString()));
+    child.on('error', (e) => {
+      clearTimeout(timer);
+      reject(validateError(`acorn 子进程启动失败：${e.message}`));
+    });
+    child.on('close', (code) => {
+      clearTimeout(timer);
+      const line = out.trim().split('\n').filter(Boolean).pop();
+      let res = null;
+      try {
+        res = line ? JSON.parse(line) : null;
+      } catch {
+        res = null;
+      }
+      if (!res) {
+        reject(validateError(`acorn 子进程无有效输出（exit=${code}）`, { stderr: err.slice(0, 2000) }));
+        return;
+      }
+      if (!res.ok) {
+        reject(validateError(`acorn 解析失败：${path.basename(file)} — ${res.error}`, res));
+        return;
+      }
+      log?.debug?.('acorn parse OK', { file: path.basename(file), ms: res.ms, heapMB: Math.round((res.heapUsed || 0) / 1048576) });
+      resolve(res);
+    });
+  });
+}

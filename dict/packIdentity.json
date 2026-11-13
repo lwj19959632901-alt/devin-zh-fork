@@ -1,0 +1,4207 @@
+[
+ {
+  "module": "vs/base/browser/ui/actionbar/actionViewItems",
+  "key": "titleLabel",
+  "en": "{0} ({1})",
+  "zh": "{0} ({1})"
+ },
+ {
+  "module": "vs/base/common/errorMessage",
+  "key": "stackTrace.format",
+  "en": "{0}: {1}",
+  "zh": "{0}: {1}"
+ },
+ {
+  "module": "vs/base/common/keybindingLabels",
+  "key": "altKey",
+  "en": "Alt",
+  "zh": "Alt"
+ },
+ {
+  "module": "vs/base/common/keybindingLabels",
+  "key": "altKey.long",
+  "en": "Alt",
+  "zh": "Alt"
+ },
+ {
+  "module": "vs/base/common/keybindingLabels",
+  "key": "cmdKey.long",
+  "en": "Command",
+  "zh": "Command"
+ },
+ {
+  "module": "vs/base/common/keybindingLabels",
+  "key": "ctrlKey",
+  "en": "Ctrl",
+  "zh": "Ctrl"
+ },
+ {
+  "module": "vs/base/common/keybindingLabels",
+  "key": "ctrlKey.long",
+  "en": "Control",
+  "zh": "Control"
+ },
+ {
+  "module": "vs/base/common/keybindingLabels",
+  "key": "optKey.long",
+  "en": "Option",
+  "zh": "Option"
+ },
+ {
+  "module": "vs/base/common/keybindingLabels",
+  "key": "shiftKey",
+  "en": "Shift",
+  "zh": "Shift"
+ },
+ {
+  "module": "vs/base/common/keybindingLabels",
+  "key": "shiftKey.long",
+  "en": "Shift",
+  "zh": "Shift"
+ },
+ {
+  "module": "vs/base/common/keybindingLabels",
+  "key": "superKey",
+  "en": "Super",
+  "zh": "Super"
+ },
+ {
+  "module": "vs/base/common/keybindingLabels",
+  "key": "superKey.long",
+  "en": "Super",
+  "zh": "Super"
+ },
+ {
+  "module": "vs/base/common/keybindingLabels",
+  "key": "windowsKey",
+  "en": "Windows",
+  "zh": "Windows"
+ },
+ {
+  "module": "vs/base/common/keybindingLabels",
+  "key": "windowsKey.long",
+  "en": "Windows",
+  "zh": "Windows"
+ },
+ {
+  "module": "vs/code/node/cliProcessMain",
+  "key": "cli",
+  "en": "CLI",
+  "zh": "CLI"
+ },
+ {
+  "module": "vs/editor/common/config/editorOptions",
+  "key": "inlineSuggest.edits.longDistanceHintContextLineCount",
+  "en": "Controls how many lines of surrounding context are shown above and below the target line in the long distance inline suggestion preview. Set to 0 to only show the target line.",
+  "zh": "Controls how many lines of surrounding context are shown above and below the target line in the long distance inline suggestion preview. Set to 0 to only show the target line."
+ },
+ {
+  "module": "vs/editor/common/editorContextKeys",
+  "key": "multiDiffEditorItemAllUnchangedRegionsShown",
+  "en": "Whether all unchanged regions of a multi diff editor file are revealed",
+  "zh": "Whether all unchanged regions of a multi diff editor file are revealed"
+ },
+ {
+  "module": "vs/editor/common/editorContextKeys",
+  "key": "multiDiffEditorRenderSideBySide",
+  "en": "Whether the multi diff editor renders diffs side by side instead of inline",
+  "zh": "Whether the multi diff editor renders diffs side by side instead of inline"
+ },
+ {
+  "module": "vs/editor/common/languages",
+  "key": "Null",
+  "en": "null",
+  "zh": "Null",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/editor/common/languages",
+  "key": "symbolAriaLabel",
+  "en": "{0} ({1})",
+  "zh": "{0} ({1})"
+ },
+ {
+  "module": "vs/editor/contrib/find/browser/findWidget",
+  "key": "findInputAriaLabelWithHint",
+  "en": "{0}, {1}",
+  "zh": "{0}，{1}",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/editor/contrib/find/browser/findWidget",
+  "key": "replaceInputAriaLabelWithHint",
+  "en": "{0}, {1}",
+  "zh": "{0}，{1}",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/editor/contrib/gotoSymbol/browser/peek/referencesController",
+  "key": "metaTitle.N",
+  "en": "{0} ({1})",
+  "zh": "{0} ({1})"
+ },
+ {
+  "module": "vs/editor/contrib/suggest/browser/suggestWidget",
+  "key": "label",
+  "en": "{0}, {1}",
+  "zh": "{0}，{1}",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/editor/contrib/suggest/browser/suggestWidget",
+  "key": "label.desc",
+  "en": "{0}, {1}, {2}",
+  "zh": "{0}，{1}，{2}",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/editor/contrib/suggest/browser/suggestWidget",
+  "key": "label.detail",
+  "en": "{0} {1}, {2}",
+  "zh": "{0} {1}，{2}",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/editor/contrib/suggest/browser/suggestWidget",
+  "key": "label.full",
+  "en": "{0} {1}, {2}, {3}",
+  "zh": "{0} {1}，{2}，{3}",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/platform/actions/browser/menuEntryActionViewItem",
+  "key": "content",
+  "en": "{0} ({1})",
+  "zh": "{0} ({1})"
+ },
+ {
+  "module": "vs/platform/actions/browser/menuEntryActionViewItem",
+  "key": "titleAndKbAndAlt",
+  "en": "{0}\n[{1}] {2}",
+  "zh": "{0}\r\n[{1}] {2}",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/platform/actionWidget/browser/actionList",
+  "key": "actionList.header.dismiss",
+  "en": "Dismiss",
+  "zh": "Dismiss"
+ },
+ {
+  "module": "vs/platform/agentHost/common/agentHostCustomizationConfig",
+  "key": "agentHost.config.githubEnterpriseUri.description",
+  "en": "Optional base URI of a GitHub Enterprise instance (for example \"https://ghe.example.com\" for GitHub Enterprise Server, or \"https://tenant.ghe.com\" for GitHub Enterprise Cloud). When set, the agent host authenticates and makes GitHub API calls against this instance instead of github.com. Normally pushed by the connected VS Code client from the selected enterprise account's authorization server; remote agent host operators can set it directly in the remote `agent-host-config.json`.",
+  "zh": "Optional base URI of a GitHub Enterprise instance (for example \"https://ghe.example.com\" for GitHub Enterprise Server, or \"https://tenant.ghe.com\" for GitHub Enterprise Cloud). When set, the agent host authenticates and makes GitHub API calls against this instance instead of github.com. Normally pushed by the connected VS Code client from the `github-enterprise.uri` setting; remote agent host operators can set it directly in the remote `agent-host-config.json`.",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/platform/agentHost/common/agentHostCustomizationConfig",
+  "key": "agentHost.config.githubEnterpriseUri.title",
+  "en": "GitHub Enterprise URI",
+  "zh": "GitHub Enterprise URI"
+ },
+ {
+  "module": "vs/platform/agentHost/common/agentHostEnablementService",
+  "key": "agentHostEnabled",
+  "en": "Whether Agent Host features are available and AI features are enabled in this window.",
+  "zh": "Whether the local agent host process is enabled.",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/platform/agentHost/common/agentHostEnablementService",
+  "key": "chat.editor.localAgent.enabled",
+  "en": "When enabled, shows the VS Code local chat harness in the chat picker. This setting is ignored in virtual workspaces, where the local chat harness is always available.",
+  "zh": "When enabled, shows the VS Code local chat harness in the chat picker.",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/platform/agentHost/common/agentHostEnablementService",
+  "key": "chatAgentHostConfigurationTitle",
+  "en": "Chat Agent Host",
+  "zh": "Chat Agent Host"
+ },
+ {
+  "module": "vs/platform/agentHost/common/agentHostSchema",
+  "key": "agentHost.config.codexAgentEnabled.title",
+  "en": "Codex Agent",
+  "zh": "Codex Agent"
+ },
+ {
+  "module": "vs/platform/agentHost/common/agentHostSchema",
+  "key": "agentHost.config.mcpServers.url.title",
+  "en": "URL",
+  "zh": "URL"
+ },
+ {
+  "module": "vs/platform/agentHost/common/agentHostStarter.config.contribution",
+  "key": "chat.agentHost.byokModels.enabled",
+  "en": "When enabled, extension-provided BYOK ('bring your own key') models can run in agent-host sessions. Changes are synchronized to the running agent host and do not require a restart.",
+  "zh": "When enabled, the agent host wires up the BYOK ('bring your own key') language-model bridge so extension-provided BYOK models can run in agent-host sessions. Requires `#chat.agentHost.enabled#`. The agent host process must be restarted for changes to take effect.",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/platform/agentHost/common/copilotCliConfig",
+  "key": "agentHost.config.enableCustomTerminalTool.description",
+  "en": "When enabled, Copilot SDK sessions use Agent Host's terminal tool override instead of the SDK's default terminal behavior.",
+  "zh": "When enabled, Copilot SDK sessions use Agent Host's terminal tool override instead of the SDK's default terminal behavior."
+ },
+ {
+  "module": "vs/platform/agentHost/common/copilotCliConfig",
+  "key": "agentHost.config.enableCustomTerminalTool.title",
+  "en": "Use Agent Host Terminal Tool",
+  "zh": "Use Agent Host Terminal Tool"
+ },
+ {
+  "module": "vs/platform/agentHost/common/copilotCliConfig",
+  "key": "agentHost.config.modelCapabilityOverrides.description",
+  "en": "Per-model overrides for Copilot SDK sessions. Use `*` to match every model. Intended for experimentation.",
+  "zh": "Per-model capability overrides for Copilot SDK sessions, keyed by model id. Aliasing a model id to a known `family` routes it to that family's tuned system prompt without changing the model id sent to the runtime. Only affects Copilot SDK sessions; intended for experimentation.",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/platform/agentHost/common/copilotCliConfig",
+  "key": "agentHost.config.modelCapabilityOverrides.entry.description",
+  "en": "A single capability override. The property key is the model id.",
+  "zh": "A single capability override. The property key is the model id."
+ },
+ {
+  "module": "vs/platform/agentHost/common/copilotCliConfig",
+  "key": "agentHost.config.modelCapabilityOverrides.entry.title",
+  "en": "Capability Override",
+  "zh": "Capability Override"
+ },
+ {
+  "module": "vs/platform/agentHost/common/copilotCliConfig",
+  "key": "agentHost.config.modelCapabilityOverrides.family.description",
+  "en": "Route the model to another family's tuned system prompt and tool profile (e.g. `claude-opus-4.8`). The model id sent to the runtime is unaffected, so the session still runs on the selected model.",
+  "zh": "Alias the model's family for prompt/capability routing (e.g. `claude-opus-4-8`).",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/platform/agentHost/common/copilotCliConfig",
+  "key": "agentHost.config.modelCapabilityOverrides.family.title",
+  "en": "Family",
+  "zh": "Family"
+ },
+ {
+  "module": "vs/platform/agentHost/common/copilotCliConfig",
+  "key": "agentHost.config.modelCapabilityOverrides.title",
+  "en": "Model Capability Overrides",
+  "zh": "Model Capability Overrides"
+ },
+ {
+  "module": "vs/platform/agentHost/common/copilotCliConfig",
+  "key": "agentHost.config.opus48Prompt.description",
+  "en": "When enabled, Copilot SDK sessions running a Claude Opus 4.8 model apply Opus 4.8-tuned system-prompt section overrides on top of the default system message.",
+  "zh": "When enabled, Copilot SDK sessions running a Claude Opus 4.8 model apply Opus 4.8-tuned system-prompt section overrides on top of the default system message."
+ },
+ {
+  "module": "vs/platform/agentHost/common/copilotCliConfig",
+  "key": "agentHost.config.opus48Prompt.title",
+  "en": "Opus 4.8 Agent Prompt",
+  "zh": "Opus 4.8 Agent Prompt"
+ },
+ {
+  "module": "vs/platform/agentHost/common/copilotCliConfig",
+  "key": "agentHost.config.rubberDuck.description",
+  "en": "When enabled, the coding agent uses a rubber duck critic subagent to review code changes using a complementary model.",
+  "zh": "When enabled, the coding agent uses a rubber duck critic subagent to review code changes using a complementary model."
+ },
+ {
+  "module": "vs/platform/agentHost/common/copilotCliConfig",
+  "key": "agentHost.config.rubberDuck.title",
+  "en": "Rubber Duck Agent",
+  "zh": "Rubber Duck Agent"
+ },
+ {
+  "module": "vs/platform/agentHost/node/agentService",
+  "key": "agentHost.download.agentSdkTitle",
+  "en": "Downloading {0} Agent",
+  "zh": "Downloading {0} agent",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/platform/agentHost/node/agentService",
+  "key": "agentHost.importedSessionFallback",
+  "en": "New Session",
+  "zh": "New Session"
+ },
+ {
+  "module": "vs/platform/agentHost/node/claude/claudeAgent",
+  "key": "claudeAgent.displayName",
+  "en": "Claude",
+  "zh": "Claude"
+ },
+ {
+  "module": "vs/platform/agentHost/node/codex/codexAgent",
+  "key": "codex.sessionConfig.permissionsPreset",
+  "en": "Approvals",
+  "zh": "Approvals"
+ },
+ {
+  "module": "vs/platform/agentHost/node/codex/codexAgent",
+  "key": "codex.sessionConfig.permissionsPreset.autoReview",
+  "en": "Auto-Review",
+  "zh": "Auto-Review"
+ },
+ {
+  "module": "vs/platform/agentHost/node/codex/codexAgent",
+  "key": "codex.sessionConfig.permissionsPreset.autoReviewDescription",
+  "en": "Same sandboxed access as Default, but approval requests are routed through the auto-reviewer instead of prompting you.",
+  "zh": "Same workspace access as Default, but approval requests are routed through the auto-reviewer instead of prompting you.",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/platform/agentHost/node/codex/codexAgent",
+  "key": "codex.sessionConfig.permissionsPreset.default",
+  "en": "Default Permissions",
+  "zh": "Default Permissions"
+ },
+ {
+  "module": "vs/platform/agentHost/node/codex/codexAgent",
+  "key": "codex.sessionConfig.permissionsPreset.defaultDescription",
+  "en": "Codex can read and edit workspace files and run routine local commands under the platform sandbox. It asks before using the internet or requesting broader access.",
+  "zh": "Codex can read and edit files in the workspace and run routine local commands. It asks before using the internet or going beyond the workspace.",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/platform/agentHost/node/codex/codexAgent",
+  "key": "codex.sessionConfig.permissionsPreset.fullAccess",
+  "en": "Full Access",
+  "zh": "Full Access"
+ },
+ {
+  "module": "vs/platform/agentHost/node/codex/codexAgent",
+  "key": "codex.sessionConfig.permissionsPreset.fullAccessDescription",
+  "en": "Codex can edit files outside the workspace and use the internet without asking. Use only when you want full machine access.",
+  "zh": "Codex can edit files outside the workspace and use the internet without asking. Use only when you want full machine access."
+ },
+ {
+  "module": "vs/platform/agentHost/node/codex/codexAgent",
+  "key": "codex.sessionConfig.permissionsPresetDescription",
+  "en": "How much Codex can do on its own before asking for approval.",
+  "zh": "How much Codex can do on its own before asking for approval."
+ },
+ {
+  "module": "vs/platform/agentHost/node/codex/codexAgent",
+  "key": "codexAgent.displayName",
+  "en": "Codex",
+  "zh": "Codex"
+ },
+ {
+  "module": "vs/platform/agentHost/node/copilot/copilotAgent",
+  "key": "copilotAgent.description",
+  "en": "Copilot SDK agent running in the local agent host process",
+  "zh": "Copilot SDK agent running in the local agent host process"
+ },
+ {
+  "module": "vs/platform/agentHost/node/copilot/copilotSystemNotification",
+  "key": "agentHost.copilot.systemNotification.agentIdle",
+  "en": "Background agent {0} is complete",
+  "zh": "Background agent {0} is complete"
+ },
+ {
+  "module": "vs/platform/agentHost/node/copilot/copilotToolDisplay",
+  "key": "copilot.permission.create.title",
+  "en": "Create file?",
+  "zh": "Create file?"
+ },
+ {
+  "module": "vs/platform/agentHost/node/copilot/copilotToolDisplay",
+  "key": "toolComplete.task",
+  "en": "Delegated task",
+  "zh": "Delegated task"
+ },
+ {
+  "module": "vs/platform/agentHost/node/copilot/copilotToolDisplay",
+  "key": "toolInvoke.task",
+  "en": "Delegating task",
+  "zh": "Delegating task"
+ },
+ {
+  "module": "vs/platform/agentHost/node/localCommands/bangLocalCommand",
+  "key": "agentHostBang.background",
+  "en": "Command is running in the background",
+  "zh": "Command is running in the background"
+ },
+ {
+  "module": "vs/platform/agentHost/node/localCommands/bangLocalCommand",
+  "key": "agentHostBang.exited",
+  "en": "Command exited with code {0}",
+  "zh": "Command exited with code {0}"
+ },
+ {
+  "module": "vs/platform/agentHost/node/localCommands/bangLocalCommand",
+  "key": "agentHostBang.failed",
+  "en": "Failed to run command",
+  "zh": "Failed to run command"
+ },
+ {
+  "module": "vs/platform/agentHost/node/localCommands/bangLocalCommand",
+  "key": "agentHostBang.interactive",
+  "en": "Command opened an interactive terminal",
+  "zh": "Command opened an interactive terminal"
+ },
+ {
+  "module": "vs/platform/agentHost/node/localCommands/bangLocalCommand",
+  "key": "agentHostBang.ran",
+  "en": "Ran command",
+  "zh": "Ran command"
+ },
+ {
+  "module": "vs/platform/agentHost/node/localCommands/bangLocalCommand",
+  "key": "agentHostBang.shellExited",
+  "en": "Shell exited unexpectedly",
+  "zh": "Shell exited unexpectedly"
+ },
+ {
+  "module": "vs/platform/agentHost/node/localCommands/bangLocalCommand",
+  "key": "agentHostBang.terminal",
+  "en": "Terminal",
+  "zh": "Terminal"
+ },
+ {
+  "module": "vs/platform/agentHost/node/localCommands/bangLocalCommand",
+  "key": "agentHostBang.timedOut",
+  "en": "Command timed out",
+  "zh": "Command timed out"
+ },
+ {
+  "module": "vs/platform/agentHost/node/localCommands/renameLocalCommand",
+  "key": "agentHostRename.renamed",
+  "en": "Renamed: {0}",
+  "zh": "Renamed: {0}"
+ },
+ {
+  "module": "vs/platform/agentHost/node/shared/sessionServerTools",
+  "key": "toolComplete.createSession",
+  "en": "Created session",
+  "zh": "Created session"
+ },
+ {
+  "module": "vs/platform/agentHost/node/shared/sessionServerTools",
+  "key": "toolComplete.deleteSession",
+  "en": "Deleted session",
+  "zh": "Deleted session"
+ },
+ {
+  "module": "vs/platform/agentHost/node/shared/sessionServerTools",
+  "key": "toolInvoke.createChat",
+  "en": "Create chat",
+  "zh": "Creating chat",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/platform/agentHost/node/shared/sessionServerTools",
+  "key": "toolInvoke.createSession",
+  "en": "Creating session",
+  "zh": "Creating session"
+ },
+ {
+  "module": "vs/platform/agentHost/node/shared/sessionServerTools",
+  "key": "toolInvoke.deleteSession",
+  "en": "Deleting session",
+  "zh": "Deleting session"
+ },
+ {
+  "module": "vs/platform/agentHost/node/shared/sessionServerTools",
+  "key": "toolInvoke.getCurrentSession",
+  "en": "Get current session",
+  "zh": "Checking current session",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/platform/agentHost/node/shared/sessionServerTools",
+  "key": "toolInvoke.getSessionContext",
+  "en": "Read session context",
+  "zh": "Reading session context",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/platform/agentHost/node/shared/sessionServerTools",
+  "key": "toolInvoke.listSessions",
+  "en": "List sessions",
+  "zh": "Checking sessions",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/platform/agentHost/node/shared/sessionServerTools",
+  "key": "toolInvoke.sendMessage",
+  "en": "Send message",
+  "zh": "Sending message",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/platform/agentHost/node/shared/sessionServerTools",
+  "key": "toolName.createChat",
+  "en": "Create Chat",
+  "zh": "Create Chat"
+ },
+ {
+  "module": "vs/platform/agentHost/node/shared/sessionServerTools",
+  "key": "toolName.createSession",
+  "en": "Create Session",
+  "zh": "Create Session"
+ },
+ {
+  "module": "vs/platform/agentHost/node/shared/sessionServerTools",
+  "key": "toolName.deleteSession",
+  "en": "Delete Session",
+  "zh": "Delete Session"
+ },
+ {
+  "module": "vs/platform/agentHost/node/shared/sessionServerTools",
+  "key": "toolName.getCurrentSession",
+  "en": "Get Current Session",
+  "zh": "Get Current Session"
+ },
+ {
+  "module": "vs/platform/agentHost/node/shared/sessionServerTools",
+  "key": "toolName.getSessionContext",
+  "en": "Get Session Context",
+  "zh": "Get Session Context"
+ },
+ {
+  "module": "vs/platform/agentHost/node/shared/sessionServerTools",
+  "key": "toolName.listSessions",
+  "en": "List Sessions",
+  "zh": "List Sessions"
+ },
+ {
+  "module": "vs/platform/agentHost/node/shared/sessionServerTools",
+  "key": "toolName.sendMessage",
+  "en": "Send Message",
+  "zh": "Send Message"
+ },
+ {
+  "module": "vs/platform/browserView/common/browserView",
+  "key": "browserZoomPercent",
+  "en": "{0}%",
+  "zh": "{0}%"
+ },
+ {
+  "module": "vs/platform/files/common/files",
+  "key": "sizeB",
+  "en": "{0}B",
+  "zh": "{0} B",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/platform/files/common/files",
+  "key": "sizeGB",
+  "en": "{0}GB",
+  "zh": "{0} GB",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/platform/files/common/files",
+  "key": "sizeKB",
+  "en": "{0}KB",
+  "zh": "{0} KB",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/platform/files/common/files",
+  "key": "sizeMB",
+  "en": "{0}MB",
+  "zh": "{0} MB",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/platform/files/common/files",
+  "key": "sizeTB",
+  "en": "{0}TB",
+  "zh": "{0} TB",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/platform/keybinding/common/abstractKeybindingService",
+  "key": "keybindingLabel",
+  "en": "{0} ({1})",
+  "zh": "{0} ({1})"
+ },
+ {
+  "module": "vs/platform/menubar/electron-main/menubar",
+  "key": "miCancellingUpdate",
+  "en": "Cancelling Update...",
+  "zh": "Cancelling Update..."
+ },
+ {
+  "module": "vs/platform/quickinput/browser/commandsQuickAccess",
+  "key": "commandPickAriaLabelWithKeybinding",
+  "en": "{0}, {1}",
+  "zh": "{0}, {1}"
+ },
+ {
+  "module": "vs/platform/quickinput/browser/helpQuickAccess",
+  "key": "helpPickAriaLabel",
+  "en": "{0}, {1}",
+  "zh": "{0}, {1}"
+ },
+ {
+  "module": "vs/platform/quickinput/browser/quickInput",
+  "key": "quickInput.steps",
+  "en": "{0}/{1}",
+  "zh": "{0}/{1}"
+ },
+ {
+  "module": "vs/platform/request/common/request",
+  "key": "httpConfigurationTitle",
+  "en": "HTTP",
+  "zh": "HTTP"
+ },
+ {
+  "module": "vs/platform/theme/common/sizes/baseSizes",
+  "key": "bodyFontSize.deprecated",
+  "en": "Deprecated: use `fontSize.body1` instead.",
+  "zh": "Deprecated: use `fontSize.body1` instead."
+ },
+ {
+  "module": "vs/platform/theme/common/sizes/baseSizes",
+  "key": "bodyFontSizeSmall.deprecated",
+  "en": "Deprecated: use `fontSize.label1` instead.",
+  "zh": "Deprecated: use `fontSize.label1` instead."
+ },
+ {
+  "module": "vs/platform/theme/common/sizes/baseSizes",
+  "key": "bodyFontSizeXSmall.deprecated",
+  "en": "Deprecated: use `fontSize.body2` instead.",
+  "zh": "Deprecated: use `fontSize.body2` instead."
+ },
+ {
+  "module": "vs/platform/theme/common/sizes/baseSizes",
+  "key": "fontSizeBody1",
+  "en": "Primary body font size.",
+  "zh": "Primary body font size."
+ },
+ {
+  "module": "vs/platform/theme/common/sizes/baseSizes",
+  "key": "fontSizeBody2",
+  "en": "Secondary body font size.",
+  "zh": "Secondary body font size."
+ },
+ {
+  "module": "vs/platform/theme/common/sizes/baseSizes",
+  "key": "fontSizeHeading1",
+  "en": "Heading 1 font size (largest heading).",
+  "zh": "Heading 1 font size (largest heading)."
+ },
+ {
+  "module": "vs/platform/theme/common/sizes/baseSizes",
+  "key": "fontSizeHeading2",
+  "en": "Heading 2 font size (title).",
+  "zh": "Heading 2 font size (title)."
+ },
+ {
+  "module": "vs/platform/theme/common/sizes/baseSizes",
+  "key": "fontSizeHeading3",
+  "en": "Heading 3 font size (subtitle).",
+  "zh": "Heading 3 font size (subtitle)."
+ },
+ {
+  "module": "vs/platform/theme/common/sizes/baseSizes",
+  "key": "fontSizeLabel1",
+  "en": "Label 1 font size (section title, tabs).",
+  "zh": "Label 1 font size (section title, tabs)."
+ },
+ {
+  "module": "vs/platform/theme/common/sizes/baseSizes",
+  "key": "fontSizeLabel2",
+  "en": "Label 2 font size (metadata).",
+  "zh": "Label 2 font size (metadata)."
+ },
+ {
+  "module": "vs/platform/theme/common/sizes/baseSizes",
+  "key": "fontSizeLabel3",
+  "en": "Label 3 font size (badge).",
+  "zh": "Label 3 font size (badge)."
+ },
+ {
+  "module": "vs/platform/theme/common/sizes/baseSizes",
+  "key": "fontWeightRegular",
+  "en": "Regular font weight (400) for body, labels and metadata.",
+  "zh": "Regular font weight (400) for body, labels and metadata."
+ },
+ {
+  "module": "vs/platform/theme/common/sizes/baseSizes",
+  "key": "fontWeightSemiBold",
+  "en": "SemiBold font weight (600) for headings and strong emphasis.",
+  "zh": "SemiBold font weight (600) for headings and strong emphasis."
+ },
+ {
+  "module": "vs/platform/update/common/update.config.contribution",
+  "key": "updateMode",
+  "en": "Configure whether you receive automatic updates. The updates are fetched from a Devin online service.",
+  "zh": "Configure whether you receive automatic updates. The updates are fetched from a Microsoft online service.",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/sessions/browser/parts/menubar.contribution",
+  "key": "mSelection",
+  "en": "&&Selection",
+  "zh": "&&Selection"
+ },
+ {
+  "module": "vs/sessions/browser/parts/mobile/contributions/mobileChangesView",
+  "key": "changesView.rowAria",
+  "en": "{0}, {1}, +{2} -{3}",
+  "zh": "{0}，{1}，+{2} -{3}",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/sessions/browser/parts/mobile/contributions/mobileDiffView",
+  "key": "diffView.position",
+  "en": "{0} / {1}",
+  "zh": "{0}/{1}",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/sessions/browser/parts/sessionReadOnlyBanner",
+  "key": "sessionReadOnlyBanner.message",
+  "en": "This chat is read-only",
+  "zh": "This chat is read-only"
+ },
+ {
+  "module": "vs/sessions/common/categories",
+  "key": "agents",
+  "en": "Agents",
+  "zh": "Agent",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/sessions/common/contextkeys",
+  "key": "agentSessionsHasDockedDetails",
+  "en": "Whether the desktop active editor has a docked detail panel (a managed Changes/Files tab or a text file editor)",
+  "zh": "Whether the single-pane active editor has a docked detail panel (a managed Changes/Files tab or a text file editor)",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/sessions/common/contextkeys",
+  "key": "isQuickChatSession",
+  "en": "Whether the session in scope is a workspace-less quick chat",
+  "zh": "Whether the session in scope is a workspace-less quick chat"
+ },
+ {
+  "module": "vs/sessions/common/contextkeys",
+  "key": "sessionActiveChatIsClosable",
+  "en": "Whether the active chat surface can be closed, either by hiding a non-main chat or by removing a side-by-side chat group",
+  "zh": "Whether the session's active chat can be closed (hidden) from the tab strip, i.e. it is not the main chat. Includes read-only subagent chats. Used to scope the close-chat keybinding so it closes the tab instead of the session",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/sessions/common/contextkeys",
+  "key": "sessionActiveChatIsDeletable",
+  "en": "Whether the session's active chat can be permanently deleted from the tab strip, i.e. it is a real, user-created non-main chat (not the main chat and not a tool-spawned subagent chat, which are transient children). Used to scope the delete-chat keybinding",
+  "zh": "Whether the session's active chat can be permanently deleted from the tab strip, i.e. it is a real, user-created non-main chat (not the main chat and not a tool-spawned subagent chat, which are transient children). Used to scope the delete-chat keybinding"
+ },
+ {
+  "module": "vs/sessions/common/contextkeys",
+  "key": "sessionChatsPickerVisible",
+  "en": "Whether the chats picker (chats within the active session) is visible",
+  "zh": "Whether the chats picker (chats within the active session) is visible"
+ },
+ {
+  "module": "vs/sessions/common/contextkeys",
+  "key": "sessionHasMultipleOpenChats",
+  "en": "Whether the session view's session has more than one open chat (the tabs shown in the strip, including in-composer drafts). Used to scope chat-to-chat navigation (next/previous chat, the Ctrl+Tab chat switcher)",
+  "zh": "Whether the session view's session has more than one open chat (the tabs shown in the strip, including in-composer drafts). Used to scope chat-to-chat navigation (next/previous chat, the Ctrl+Tab chat switcher)"
+ },
+ {
+  "module": "vs/sessions/common/contextkeys",
+  "key": "sessionsBlockedSessionsVisible",
+  "en": "Whether the blocked-sessions dropdown (surfacing sessions that require input) is open in the sessions titlebar",
+  "zh": "Whether the blocked-sessions dropdown (surfacing sessions that require input) is open in the sessions titlebar"
+ },
+ {
+  "module": "vs/sessions/common/contextkeys",
+  "key": "sessionShouldShowChatTabs",
+  "en": "Whether the session view's chat tab strip is shown, i.e. the session has more than one chat actually showing as a tab. A single visible tab always hides the strip",
+  "zh": "Whether the session view's chat tab strip is shown, i.e. the session has more than one chat (counting closed chats) or its single remaining chat's title diverged from the session title. Used to hide the header New Chat button, which the tab strip then offers instead",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/sessions/common/contextkeys",
+  "key": "sessionSupportsFork",
+  "en": "Whether the session view's session supports forking a chat from a turn into a new peer chat",
+  "zh": "Whether the session view's session supports forking a chat from a turn into a new peer chat"
+ },
+ {
+  "module": "vs/sessions/contrib/agentFeedback/browser/agentFeedbackEditorInputContribution",
+  "key": "altEnter",
+  "en": "Alt+Enter",
+  "zh": "Alt+Enter"
+ },
+ {
+  "module": "vs/sessions/contrib/aiCustomizationTreeView/browser/aiCustomizationTreeViewViews",
+  "key": "fileAriaLabel",
+  "en": "{0}, {1}",
+  "zh": "{0}，{1}",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/sessions/contrib/automations/browser/automationDialog",
+  "key": "automation.form.branch.detached",
+  "en": "({0})",
+  "zh": "({0})"
+ },
+ {
+  "module": "vs/sessions/contrib/automations/browser/automationDialog",
+  "key": "automation.form.branch.noRepo",
+  "en": "no git repo",
+  "zh": "no git repo"
+ },
+ {
+  "module": "vs/sessions/contrib/automations/browser/automationDialog",
+  "key": "automation.form.branch.unknown",
+  "en": "—",
+  "zh": "—"
+ },
+ {
+  "module": "vs/sessions/contrib/automations/browser/automationDialog",
+  "key": "automation.form.day",
+  "en": "Day of week",
+  "zh": "Day of week"
+ },
+ {
+  "module": "vs/sessions/contrib/automations/browser/automationDialog",
+  "key": "automation.form.folderRequired",
+  "en": "Workspace folder is required.",
+  "zh": "Workspace folder is required."
+ },
+ {
+  "module": "vs/sessions/contrib/automations/browser/automationDialog",
+  "key": "automation.form.harnessChip.action",
+  "en": "Automations Harness Chip",
+  "zh": "Automations Harness Chip"
+ },
+ {
+  "module": "vs/sessions/contrib/automations/browser/automationDialog",
+  "key": "automation.form.interval",
+  "en": "Schedule",
+  "zh": "Schedule"
+ },
+ {
+  "module": "vs/sessions/contrib/automations/browser/automationDialog",
+  "key": "automation.form.isolationGroup.action",
+  "en": "Automations Isolation Group",
+  "zh": "Automations Isolation Group"
+ },
+ {
+  "module": "vs/sessions/contrib/automations/browser/automationDialog",
+  "key": "automation.form.name",
+  "en": "Name",
+  "zh": "Name"
+ },
+ {
+  "module": "vs/sessions/contrib/automations/browser/automationDialog",
+  "key": "automation.form.namePlaceholder",
+  "en": "e.g. Morning standup notes",
+  "zh": "e.g. Morning standup notes"
+ },
+ {
+  "module": "vs/sessions/contrib/automations/browser/automationDialog",
+  "key": "automation.form.nameRequired",
+  "en": "Name is required.",
+  "zh": "Name is required."
+ },
+ {
+  "module": "vs/sessions/contrib/automations/browser/automationDialog",
+  "key": "automation.form.prompt.placeholder",
+  "en": "Describe what you want to automate",
+  "zh": "Describe what you want to automate"
+ },
+ {
+  "module": "vs/sessions/contrib/automations/browser/automationDialog",
+  "key": "automation.form.promptRequired",
+  "en": "Prompt is required.",
+  "zh": "Prompt is required."
+ },
+ {
+  "module": "vs/sessions/contrib/automations/browser/automationDialog",
+  "key": "automation.form.time",
+  "en": "Time",
+  "zh": "Time"
+ },
+ {
+  "module": "vs/sessions/contrib/automations/browser/automationDialog",
+  "key": "automation.form.workspacePicker.action",
+  "en": "Automations Workspace Picker",
+  "zh": "Automations Workspace Picker"
+ },
+ {
+  "module": "vs/sessions/contrib/automations/browser/automationDialog",
+  "key": "automation.interval.daily",
+  "en": "Daily",
+  "zh": "Daily"
+ },
+ {
+  "module": "vs/sessions/contrib/automations/browser/automationDialog",
+  "key": "automation.interval.hourly",
+  "en": "Hourly",
+  "zh": "Hourly"
+ },
+ {
+  "module": "vs/sessions/contrib/automations/browser/automationDialog",
+  "key": "automation.interval.manual",
+  "en": "Manual",
+  "zh": "Manual"
+ },
+ {
+  "module": "vs/sessions/contrib/automations/browser/automationDialog",
+  "key": "automation.interval.weekly",
+  "en": "Weekly",
+  "zh": "Weekly"
+ },
+ {
+  "module": "vs/sessions/contrib/automations/browser/automationDialogService",
+  "key": "automation.dialog.cancel",
+  "en": "Cancel",
+  "zh": "Cancel"
+ },
+ {
+  "module": "vs/sessions/contrib/automations/browser/automationDialogService",
+  "key": "automation.dialog.create",
+  "en": "Create",
+  "zh": "Create"
+ },
+ {
+  "module": "vs/sessions/contrib/automations/browser/automationDialogService",
+  "key": "automation.dialog.createDescription",
+  "en": "Define a prompt that will run on a schedule against the selected target.",
+  "zh": "Define a prompt that Copilot will run on a schedule against the selected folder.",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/sessions/contrib/automations/browser/automationDialogService",
+  "key": "automation.dialog.createTitle",
+  "en": "New automation",
+  "zh": "New automation"
+ },
+ {
+  "module": "vs/sessions/contrib/automations/browser/automationDialogService",
+  "key": "automation.dialog.editDescription",
+  "en": "Update the schedule, prompt, or run target for this automation.",
+  "zh": "Update the schedule, prompt, or run target for this automation."
+ },
+ {
+  "module": "vs/sessions/contrib/automations/browser/automationDialogService",
+  "key": "automation.dialog.editTitle",
+  "en": "Edit automation",
+  "zh": "Edit automation"
+ },
+ {
+  "module": "vs/sessions/contrib/automations/browser/automationDialogService",
+  "key": "automation.dialog.save",
+  "en": "Save",
+  "zh": "Save"
+ },
+ {
+  "module": "vs/sessions/contrib/automations/browser/automationRunner",
+  "key": "automationRunFailed",
+  "en": "Automation '{0}' failed: {1}",
+  "zh": "Automation '{0}' failed: {1}"
+ },
+ {
+  "module": "vs/sessions/contrib/automations/browser/automations.contribution",
+  "key": "chat.automations.enabled",
+  "en": "Enables the Automations feature: scheduling agent sessions to run on a cadence. When disabled, the Automations entry in the Customizations sidebar, the Automations section in the Customizations editor, and the Automation option in the new-session composer are hidden, and scheduled automations are not dispatched.",
+  "zh": "Enables the Automations feature: scheduling agent sessions to run on a cadence. When disabled, the Automations entry in the Customizations sidebar, the Automations section in the Customizations editor, and the Automation option in the new-session composer are hidden, and scheduled automations are not dispatched."
+ },
+ {
+  "module": "vs/sessions/contrib/automations/browser/automations.contribution",
+  "key": "chat.automations.runTimeoutMinutes",
+  "en": "Maximum number of minutes an automation run is allowed to take before it is ended. Prevents a single hung run from permanently blocking subsequent runs.",
+  "zh": "Maximum number of minutes a scheduled automation run is allowed to take before the scheduler cancels it and marks it failed. Prevents a single hung run from permanently blocking subsequent scheduled runs.",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/sessions/contrib/changes/browser/changes.contribution",
+  "key": "sessionChangesEditor.label",
+  "en": "Changes",
+  "zh": "Changes"
+ },
+ {
+  "module": "vs/sessions/contrib/changes/browser/changesActions",
+  "key": "agentSessions.changes.collapseUnchangedRegions",
+  "en": "Collapse Unchanged Regions",
+  "zh": "Collapse Unchanged Regions"
+ },
+ {
+  "module": "vs/sessions/contrib/changes/browser/changesActions",
+  "key": "agentSessions.changes.expandFullFile",
+  "en": "Expand Full File",
+  "zh": "Expand Full File"
+ },
+ {
+  "module": "vs/sessions/contrib/changes/browser/changesActions",
+  "key": "agentSessions.changes.openFile",
+  "en": "Open File",
+  "zh": "Open File"
+ },
+ {
+  "module": "vs/sessions/contrib/changes/browser/changesetReviewActions",
+  "key": "changeset.viewed",
+  "en": "Viewed",
+  "zh": "Mark as Viewed",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/sessions/contrib/changes/browser/changesView",
+  "key": "changesView.diffStats.file",
+  "en": "1 file",
+  "zh": "1 file"
+ },
+ {
+  "module": "vs/sessions/contrib/changes/browser/changesView",
+  "key": "changesView.diffStats.files",
+  "en": "{0} files",
+  "zh": "{0} files"
+ },
+ {
+  "module": "vs/sessions/contrib/changes/browser/changesViewActions",
+  "key": "agentSessions.collapseAllDiffs",
+  "en": "Collapse All Diffs",
+  "zh": "Collapse All Diffs"
+ },
+ {
+  "module": "vs/sessions/contrib/changes/browser/changesViewActions",
+  "key": "agentSessions.expandAllDiffs",
+  "en": "Expand All Diffs",
+  "zh": "Expand All Diffs"
+ },
+ {
+  "module": "vs/sessions/contrib/changes/browser/changesViewActions",
+  "key": "agentSessions.setChangesListViewMode",
+  "en": "View as List",
+  "zh": "View as List"
+ },
+ {
+  "module": "vs/sessions/contrib/changes/browser/changesViewActions",
+  "key": "agentSessions.setChangesTreeViewMode",
+  "en": "View as Tree",
+  "zh": "View as Tree"
+ },
+ {
+  "module": "vs/sessions/contrib/changes/browser/changesViewActions",
+  "key": "changes",
+  "en": "Changes",
+  "zh": "Changes"
+ },
+ {
+  "module": "vs/sessions/contrib/changes/browser/changesViewActions",
+  "key": "changesView.headerActions",
+  "en": "Changes Actions",
+  "zh": "Changes Actions"
+ },
+ {
+  "module": "vs/sessions/contrib/changes/browser/checksWidget",
+  "key": "ci.checkAriaLabel",
+  "en": "{0}, {1}",
+  "zh": "{0}、{1}",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/sessions/contrib/changes/browser/checksWidget",
+  "key": "ci.checkTitle",
+  "en": "{0}: {1}",
+  "zh": "{0}: {1}"
+ },
+ {
+  "module": "vs/sessions/contrib/changes/browser/sessionChangesEditorInput",
+  "key": "sessionChangesEditor.name",
+  "en": "Changes",
+  "zh": "Changes"
+ },
+ {
+  "module": "vs/sessions/contrib/changes/browser/sessionChangesService",
+  "key": "sessions.changes.title",
+  "en": "Session Changes",
+  "zh": "Session Changes"
+ },
+ {
+  "module": "vs/sessions/contrib/changes/browser/sessionsChangesAccessibilityHelp",
+  "key": "sessionsChanges.checks",
+  "en": "The Checks section lists the continuous integration checks for the session's pull request. Its header is a button: press Enter or Space to collapse or expand it{0}.",
+  "zh": "The Checks section lists the continuous integration checks for the session's pull request. Its header is a button: press Enter or Space to collapse or expand it{0}."
+ },
+ {
+  "module": "vs/sessions/contrib/changes/browser/sessionsChangesAccessibilityHelp",
+  "key": "sessionsChanges.diffView",
+  "en": "Use Diff View in the editor title area's More Actions menu to select inline, side-by-side, or automatic layout. The Toggle Preferred Diff View command switches between inline and automatic layout{0}.",
+  "zh": "File diffs can be shown side by side or inline. Use the Toggle Diff View command to switch between them{0}.",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/sessions/contrib/changes/browser/sessionsChangesAccessibilityHelp",
+  "key": "sessionsChanges.overview",
+  "en": "You are in the Changes view. It shows the files changed by the current session as a tree, followed by a collapsible Checks section.",
+  "zh": "You are in the Changes view. It shows the files changed by the current session as a tree, followed by two collapsible sections: Other Files and Checks.",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/sessions/contrib/changes/browser/sessionsChangesAccessibilityHelp",
+  "key": "sessionsChanges.tree",
+  "en": "Use the up and down arrow keys to move between changed files, and the left and right arrow keys to collapse or expand folders. Press Enter to open the selected file's diff.",
+  "zh": "Use the up and down arrow keys to move between changed files, and the left and right arrow keys to collapse or expand folders. Press Enter to open the selected file's diff."
+ },
+ {
+  "module": "vs/sessions/contrib/changes/browser/sessionsChangesAccessibilityHelp",
+  "key": "sessionsChanges.viewMode",
+  "en": "The Changes view can show files as a tree or a flat list. Use the view's toolbar actions to switch between Tree and List modes.",
+  "zh": "The Changes view can show files as a tree or a flat list. Use the view's toolbar actions to switch between Tree and List modes."
+ },
+ {
+  "module": "vs/sessions/contrib/chat/browser/mobile/mobileWorkspacePickerSheet",
+  "key": "mobileWorkspacePicker.cancel",
+  "en": "Cancel",
+  "zh": "Cancel"
+ },
+ {
+  "module": "vs/sessions/contrib/chat/browser/mobile/mobileWorkspacePickerSheet",
+  "key": "mobileWorkspacePicker.selectCurrentFolder",
+  "en": "Select '{0}'",
+  "zh": "Select '{0}'"
+ },
+ {
+  "module": "vs/sessions/contrib/chat/browser/newChatVoice",
+  "key": "agentsVoice.connecting",
+  "en": "Connecting...",
+  "zh": "Connecting..."
+ },
+ {
+  "module": "vs/sessions/contrib/chat/browser/newChatVoice",
+  "key": "agentsVoice.disconnect",
+  "en": "Disconnect Voice Mode",
+  "zh": "Disconnect Voice Mode"
+ },
+ {
+  "module": "vs/sessions/contrib/chat/browser/newChatVoice",
+  "key": "agentsVoice.openSettings",
+  "en": "Voice Mode Settings",
+  "zh": "Voice Mode Settings"
+ },
+ {
+  "module": "vs/sessions/contrib/chat/browser/newChatVoice",
+  "key": "agentsVoice.pttStopInChat",
+  "en": "Voice Mode: Stop Recording",
+  "zh": "Voice Mode: Stop Recording"
+ },
+ {
+  "module": "vs/sessions/contrib/chat/browser/newChatVoice",
+  "key": "agentsVoice.startVoiceInChat",
+  "en": "Voice Mode",
+  "zh": "Voice Mode"
+ },
+ {
+  "module": "vs/sessions/contrib/chat/browser/runScriptAction",
+  "key": "npmTaskCommandPreview",
+  "en": "npm run {0}",
+  "zh": "npm run {0}"
+ },
+ {
+  "module": "vs/sessions/contrib/chat/browser/runScriptAction",
+  "key": "runActionTooltipKeybinding",
+  "en": "{0} ({1})",
+  "zh": "{0} ({1})"
+ },
+ {
+  "module": "vs/sessions/contrib/chat/browser/sessionsChatAccessibilityHelp",
+  "key": "sessionsChat.quickChat",
+  "en": "To start a workspace-less quick chat, use the New Quick Chat command{0} or the plus button on the Chats section in the sessions list. When consolidated remote workspaces are enabled, this opens the new-session composer, where you can choose No workspace. Otherwise, it starts a workspace-less chat directly. The Toggle Side Panel command is disabled for quick chats.",
+  "zh": "To start a workspace-less quick chat, use the New Quick Chat command{0} or the plus button on the Chats section in the sessions list. A quick chat has no workspace, so the workspace picker does not apply and the Toggle Side Panel command is disabled.",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/sessions/contrib/chat/browser/sessionTypePicker",
+  "key": "sessionTypePicker.itemAriaLabel",
+  "en": "{0}, {1}",
+  "zh": "{0}，{1}",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/sessions/contrib/chat/browser/variableCompletions",
+  "key": "fileEntryDescription",
+  "en": "{0} ({1})",
+  "zh": "{0} ({1})"
+ },
+ {
+  "module": "vs/sessions/contrib/editor/browser/addTabActions",
+  "key": "newBrowserTab",
+  "en": "Browser",
+  "zh": "Browser"
+ },
+ {
+  "module": "vs/sessions/contrib/editor/browser/addTabActions",
+  "key": "newChangesTab",
+  "en": "Changes",
+  "zh": "Changes"
+ },
+ {
+  "module": "vs/sessions/contrib/editor/browser/addTabActions",
+  "key": "newFileTab",
+  "en": "Files",
+  "zh": "Files"
+ },
+ {
+  "module": "vs/sessions/contrib/editor/browser/addTabActions",
+  "key": "newSearchTab",
+  "en": "Search",
+  "zh": "Search"
+ },
+ {
+  "module": "vs/sessions/contrib/editor/browser/editor.contribution",
+  "key": "hideMainEditorPart",
+  "en": "Hide Editor",
+  "zh": "Hide Editor"
+ },
+ {
+  "module": "vs/sessions/contrib/editor/browser/emptyFileEditor",
+  "key": "emptyFileEditor.description",
+  "en": "Select a file from the Files view",
+  "zh": "Select a file from the Files view"
+ },
+ {
+  "module": "vs/sessions/contrib/editor/browser/emptyFileEditor",
+  "key": "emptyFileEditor.search",
+  "en": "Search Files",
+  "zh": "Search Files"
+ },
+ {
+  "module": "vs/sessions/contrib/editor/browser/emptyFileEditor",
+  "key": "emptyFileEditor.searchAria",
+  "en": "Search Files ({0})",
+  "zh": "Search Files ({0})"
+ },
+ {
+  "module": "vs/sessions/contrib/editor/browser/emptyFileEditor",
+  "key": "emptyFileEditor.searchAriaNoKeybinding",
+  "en": "Search Files",
+  "zh": "Search Files"
+ },
+ {
+  "module": "vs/sessions/contrib/editor/browser/emptyFileEditor",
+  "key": "emptyFileEditor.searchTooltip",
+  "en": "Search Files ({0})",
+  "zh": "Search Files ({0})"
+ },
+ {
+  "module": "vs/sessions/contrib/editor/browser/emptyFileEditor",
+  "key": "emptyFileEditor.searchTooltipNoKeybinding",
+  "en": "Search Files",
+  "zh": "Search Files"
+ },
+ {
+  "module": "vs/sessions/contrib/editor/browser/emptyFileEditor.contribution",
+  "key": "emptyFileEditor.label",
+  "en": "File",
+  "zh": "File"
+ },
+ {
+  "module": "vs/sessions/contrib/editor/browser/emptyFileEditorInput",
+  "key": "emptyFileEditor.name",
+  "en": "Files",
+  "zh": "Files"
+ },
+ {
+  "module": "vs/sessions/contrib/providers/agentHost/browser/agentHostCodexApprovalsPicker",
+  "key": "agentHostCodexApprovalsPicker.ariaLabel",
+  "en": "Approvals Picker",
+  "zh": "Approvals Picker"
+ },
+ {
+  "module": "vs/sessions/contrib/providers/agentHost/browser/agentHostCodexApprovalsPicker",
+  "key": "agentHostCodexApprovalsPicker.triggerAriaLabel",
+  "en": "Pick Approvals, {0}",
+  "zh": "Pick Approvals, {0}"
+ },
+ {
+  "module": "vs/sessions/contrib/providers/agentHost/browser/agentHostCodexApprovalsPicker",
+  "key": "codexApprovals.learnMore",
+  "en": "Learn more about permissions",
+  "zh": "Learn more about permissions"
+ },
+ {
+  "module": "vs/sessions/contrib/providers/agentHost/browser/agentHostSessionConfigPicker",
+  "key": "agentHostNewSessionCodexApprovalsPicker",
+  "en": "Approvals",
+  "zh": "Approvals"
+ },
+ {
+  "module": "vs/sessions/contrib/providers/agentHost/browser/agentHostSessionConfigPicker",
+  "key": "agentHostRunningSessionCodexApprovalsPicker",
+  "en": "Approvals",
+  "zh": "Approvals"
+ },
+ {
+  "module": "vs/sessions/contrib/providers/agentHost/browser/agentHostSessionConfigPicker",
+  "key": "agentHostSessionConfig.triggerAria",
+  "en": "{0}: {1}",
+  "zh": "{0}: {1}"
+ },
+ {
+  "module": "vs/sessions/contrib/providers/agentHost/browser/baseAgentHostSessionsProvider",
+  "key": "copilotCLI",
+  "en": "Copilot",
+  "zh": "Copilot"
+ },
+ {
+  "module": "vs/sessions/contrib/providers/agentHost/browser/baseAgentHostSessionsProvider",
+  "key": "new chat",
+  "en": "New Chat",
+  "zh": "New Chat"
+ },
+ {
+  "module": "vs/sessions/contrib/providers/agentHost/browser/baseAgentHostSessionsProvider",
+  "key": "sessionNotCommitted",
+  "en": "Agent host session was not committed.",
+  "zh": "Agent host session was not committed."
+ },
+ {
+  "module": "vs/sessions/contrib/providers/remoteAgentHost/browser/remoteAgentHostActions",
+  "key": "connectViaSSHShort",
+  "en": "SSH",
+  "zh": "SSH...",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/sessions/contrib/providers/remoteAgentHost/browser/remoteAgentHostActions",
+  "key": "connectViaWSLShort",
+  "en": "WSL...",
+  "zh": "WSL..."
+ },
+ {
+  "module": "vs/sessions/contrib/sessions/browser/blockedSessionsIndicatorModel",
+  "key": "nSessionsFailingCI",
+  "en": "{0} sessions are failing CI",
+  "zh": "{0} sessions are failing CI"
+ },
+ {
+  "module": "vs/sessions/contrib/sessions/browser/blockedSessionsIndicatorModel",
+  "key": "nSessionsQuestion",
+  "en": "{0} sessions have questions",
+  "zh": "{0} sessions have questions"
+ },
+ {
+  "module": "vs/sessions/contrib/sessions/browser/blockedSessionsIndicatorModel",
+  "key": "nSessionsRequireInput",
+  "en": "{0} sessions require input",
+  "zh": "{0} sessions require input"
+ },
+ {
+  "module": "vs/sessions/contrib/sessions/browser/blockedSessionsIndicatorModel",
+  "key": "nSessionsTerminalApproval",
+  "en": "{0} sessions require terminal approval",
+  "zh": "{0} sessions require terminal approval"
+ },
+ {
+  "module": "vs/sessions/contrib/sessions/browser/blockedSessionsIndicatorModel",
+  "key": "oneSessionFailingCI",
+  "en": "1 session is failing CI",
+  "zh": "1 session is failing CI"
+ },
+ {
+  "module": "vs/sessions/contrib/sessions/browser/blockedSessionsIndicatorModel",
+  "key": "oneSessionQuestion",
+  "en": "1 session has a question",
+  "zh": "1 session has a question"
+ },
+ {
+  "module": "vs/sessions/contrib/sessions/browser/blockedSessionsIndicatorModel",
+  "key": "oneSessionRequiresInput",
+  "en": "1 session requires input",
+  "zh": "1 session requires input"
+ },
+ {
+  "module": "vs/sessions/contrib/sessions/browser/blockedSessionsIndicatorModel",
+  "key": "oneSessionTerminalApproval",
+  "en": "1 session requires terminal approval",
+  "zh": "1 session requires terminal approval"
+ },
+ {
+  "module": "vs/sessions/contrib/sessions/browser/blockedSessionsList",
+  "key": "sessionsRequiringInput",
+  "en": "Sessions requiring input",
+  "zh": "Sessions requiring input"
+ },
+ {
+  "module": "vs/sessions/contrib/sessions/browser/customizationsToolbar.contribution",
+  "key": "agents",
+  "en": "Agents",
+  "zh": "Agent",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/sessions/contrib/sessions/browser/sessions.contribution",
+  "key": "sessions.list.showEmptyDefaultGroups",
+  "en": "Controls whether the Chats group is shown in the sessions list even when it is empty.",
+  "zh": "Controls whether the Chats group is shown in the sessions list even when it is empty."
+ },
+ {
+  "module": "vs/sessions/contrib/sessions/browser/sessionsActions",
+  "key": "chatCompositeBar.reopenLastClosedChat",
+  "en": "Reopen Last Closed Chat",
+  "zh": "Reopen Last Closed Chat"
+ },
+ {
+  "module": "vs/sessions/contrib/sessions/browser/sessionsActions",
+  "key": "closeActiveChat",
+  "en": "Close",
+  "zh": "Close Chat",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/sessions/contrib/sessions/browser/sessionsActions",
+  "key": "closeAllChats",
+  "en": "Close All Chats",
+  "zh": "Close All Chats"
+ },
+ {
+  "module": "vs/sessions/contrib/sessions/browser/sessionsActions",
+  "key": "closedChatsGroup",
+  "en": "Closed",
+  "zh": "Closed"
+ },
+ {
+  "module": "vs/sessions/contrib/sessions/browser/sessionsActions",
+  "key": "deleteActiveChat",
+  "en": "Delete Chat",
+  "zh": "Delete Chat"
+ },
+ {
+  "module": "vs/sessions/contrib/sessions/browser/sessionsActions",
+  "key": "navigateNextChat",
+  "en": "Go to Next Chat",
+  "zh": "Go to Next Chat"
+ },
+ {
+  "module": "vs/sessions/contrib/sessions/browser/sessionsActions",
+  "key": "navigatePreviousChat",
+  "en": "Go to Previous Chat",
+  "zh": "Go to Previous Chat"
+ },
+ {
+  "module": "vs/sessions/contrib/sessions/browser/sessionsActions",
+  "key": "newCompact",
+  "en": "New",
+  "zh": "New"
+ },
+ {
+  "module": "vs/sessions/contrib/sessions/browser/sessionsActions",
+  "key": "newSessionButtonAriaLabel",
+  "en": "New Session ({0})",
+  "zh": "New Session ({0})"
+ },
+ {
+  "module": "vs/sessions/contrib/sessions/browser/sessionsActions",
+  "key": "newSessionButtonAriaLabelWithoutKeybinding",
+  "en": "New Session",
+  "zh": "New Session"
+ },
+ {
+  "module": "vs/sessions/contrib/sessions/browser/sessionsActions",
+  "key": "newSessionButtonTitle",
+  "en": "New Session ({0})",
+  "zh": "New Session ({0})"
+ },
+ {
+  "module": "vs/sessions/contrib/sessions/browser/sessionsActions",
+  "key": "newSessionButtonTitleWithoutKeybinding",
+  "en": "New Session",
+  "zh": "New Session"
+ },
+ {
+  "module": "vs/sessions/contrib/sessions/browser/sessionsActions",
+  "key": "openChatsGroup",
+  "en": "Open",
+  "zh": "Open"
+ },
+ {
+  "module": "vs/sessions/contrib/sessions/browser/sessionsActions",
+  "key": "quickSwitchNextChat",
+  "en": "Quick Switch to Next Chat",
+  "zh": "Quick Switch to Next Chat"
+ },
+ {
+  "module": "vs/sessions/contrib/sessions/browser/sessionsActions",
+  "key": "quickSwitchPreviousChat",
+  "en": "Quick Switch to Previous Chat",
+  "zh": "Quick Switch to Previous Chat"
+ },
+ {
+  "module": "vs/sessions/contrib/sessions/browser/sessionsActions",
+  "key": "searchChats",
+  "en": "Search chats by name",
+  "zh": "Search chats by name"
+ },
+ {
+  "module": "vs/sessions/contrib/sessions/browser/sessionsActions",
+  "key": "showChatsPicker",
+  "en": "Go to Chat in Session",
+  "zh": "Go to Chat in Session"
+ },
+ {
+  "module": "vs/sessions/contrib/sessions/browser/sessionsTitleBarWidget",
+  "key": "nSessionsApproved",
+  "en": "Approved {0} sessions",
+  "zh": "Approved {0} sessions"
+ },
+ {
+  "module": "vs/sessions/contrib/sessions/browser/sessionsTitleBarWidget",
+  "key": "oneSessionApproved",
+  "en": "Approved 1 session",
+  "zh": "Approved 1 session"
+ },
+ {
+  "module": "vs/sessions/contrib/sessions/browser/sessionsTitleBarWidget",
+  "key": "showAllSessions",
+  "en": "Show All Sessions",
+  "zh": "Show All Sessions"
+ },
+ {
+  "module": "vs/sessions/contrib/sessions/browser/views/sessionsList",
+  "key": "chatsSection",
+  "en": "Chats",
+  "zh": "Chats"
+ },
+ {
+  "module": "vs/sessions/contrib/sessions/browser/views/sessionsList",
+  "key": "noChats",
+  "en": "No chats",
+  "zh": "No chats"
+ },
+ {
+  "module": "vs/sessions/contrib/sessions/browser/views/sessionsList",
+  "key": "pendingVoiceResponse",
+  "en": "Voice response ready",
+  "zh": "Voice response ready"
+ },
+ {
+  "module": "vs/sessions/contrib/sessions/browser/views/sessionsList",
+  "key": "recent",
+  "en": "Recent",
+  "zh": "Recent"
+ },
+ {
+  "module": "vs/sessions/contrib/sessions/browser/views/sessionsViewActions",
+  "key": "newQuickChat",
+  "en": "New Quick Chat",
+  "zh": "New Quick Chat"
+ },
+ {
+  "module": "vs/sessions/electron-browser/parts/titlebarPart",
+  "key": "agentsWindowTitle",
+  "en": "Agents",
+  "zh": "Agent",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/sessions/services/sessions/common/session",
+  "key": "agentSessions.newChat",
+  "en": "New Chat",
+  "zh": "New Chat"
+ },
+ {
+  "module": "vs/sessions/services/sessions/common/session",
+  "key": "agentSessions.newSession",
+  "en": "New Session",
+  "zh": "New Session"
+ },
+ {
+  "module": "vs/workbench/api/browser/mainThreadChatSessions",
+  "key": "chatEditorContributionName",
+  "en": "{0}",
+  "zh": "{0}"
+ },
+ {
+  "module": "vs/workbench/api/browser/mainThreadTask",
+  "key": "task.label",
+  "en": "{0}: {1}",
+  "zh": "{0}: {1}"
+ },
+ {
+  "module": "vs/workbench/api/browser/viewsExtensionPoint",
+  "key": "view container id",
+  "en": "ID",
+  "zh": "ID"
+ },
+ {
+  "module": "vs/workbench/api/browser/viewsExtensionPoint",
+  "key": "view id",
+  "en": "ID",
+  "zh": "ID"
+ },
+ {
+  "module": "vs/workbench/api/common/configurationExtensionPoint",
+  "key": "setting name",
+  "en": "ID",
+  "zh": "ID"
+ },
+ {
+  "module": "vs/workbench/browser/actions/quickAccessActions",
+  "key": "quickOpenWithModes",
+  "en": "Quick Open",
+  "zh": "Quick Open"
+ },
+ {
+  "module": "vs/workbench/browser/parts/compositeBarActions",
+  "key": "numberBadge",
+  "en": "{0} ({1})",
+  "zh": "{0} ({1})"
+ },
+ {
+  "module": "vs/workbench/browser/parts/compositeBarActions",
+  "key": "titleKeybinding",
+  "en": "{0} ({1})",
+  "zh": "{0} ({1})"
+ },
+ {
+  "module": "vs/workbench/browser/parts/compositePart",
+  "key": "titleTooltip",
+  "en": "{0} ({1})",
+  "zh": "{0} ({1})"
+ },
+ {
+  "module": "vs/workbench/browser/parts/editor/binaryDiffEditor",
+  "key": "metadataDiff",
+  "en": "{0} ↔ {1}",
+  "zh": "{0} ↔ {1}"
+ },
+ {
+  "module": "vs/workbench/browser/parts/editor/breadcrumbs",
+  "key": "showEditorType",
+  "en": "Controls whether the breadcrumbs bar shows a dropdown to switch between the editors that can open the current file (for example the text editor and a custom editor). The dropdown only appears when a more specialized editor is available.",
+  "zh": "Controls whether the breadcrumbs bar shows a dropdown to switch between the editors that can open the current file (for example the text editor and a custom editor). The dropdown only appears when a more specialized editor is available."
+ },
+ {
+  "module": "vs/workbench/browser/parts/editor/breadcrumbsControl",
+  "key": "editorType.hover",
+  "en": "Editor: {0}",
+  "zh": "Editor: {0}"
+ },
+ {
+  "module": "vs/workbench/browser/parts/editor/editorGroupView",
+  "key": "reopenWith",
+  "en": "Reopen Editor With",
+  "zh": "Reopen Editor With"
+ },
+ {
+  "module": "vs/workbench/browser/parts/editor/editorQuickAccess",
+  "key": "entryAriaLabelWithGroup",
+  "en": "{0}, {1}",
+  "zh": "{0}, {1}"
+ },
+ {
+  "module": "vs/workbench/browser/parts/editor/editorStatus",
+  "key": "endOfLineCarriageReturnLineFeed",
+  "en": "CRLF",
+  "zh": "CRLF"
+ },
+ {
+  "module": "vs/workbench/browser/parts/editor/editorStatus",
+  "key": "endOfLineLineFeed",
+  "en": "LF",
+  "zh": "LF"
+ },
+ {
+  "module": "vs/workbench/browser/parts/editor/editorStatus",
+  "key": "inputModeOvertype",
+  "en": "OVR",
+  "zh": "OVR"
+ },
+ {
+  "module": "vs/workbench/browser/parts/editor/editorStatus",
+  "key": "languageDescriptionConfigured",
+  "en": "({0})",
+  "zh": "({0})"
+ },
+ {
+  "module": "vs/workbench/browser/parts/editor/editorTabsControl",
+  "key": "draggedEditorGroup",
+  "en": "{0} (+{1})",
+  "zh": "{0} (+{1})"
+ },
+ {
+  "module": "vs/workbench/browser/parts/editor/editorTypePicker",
+  "key": "builtinProviderDisplayName",
+  "en": "Built-in",
+  "zh": "Built-in"
+ },
+ {
+  "module": "vs/workbench/browser/parts/editor/editorTypePicker",
+  "key": "editorType.labelWithSource",
+  "en": "{0} - {1}",
+  "zh": "{0} - {1}"
+ },
+ {
+  "module": "vs/workbench/browser/parts/editor/editorTypePicker",
+  "key": "editorType.openModified",
+  "en": "Open Modified",
+  "zh": "Open Modified"
+ },
+ {
+  "module": "vs/workbench/browser/parts/editor/editorTypePicker",
+  "key": "editorType.openOriginal",
+  "en": "Open Original",
+  "zh": "Open Original"
+ },
+ {
+  "module": "vs/workbench/browser/parts/editor/editorTypePicker",
+  "key": "editorType.setDefault",
+  "en": "Set Default for '{0}'",
+  "zh": "Set Default for '{0}'"
+ },
+ {
+  "module": "vs/workbench/browser/parts/editor/editorTypePicker",
+  "key": "editorType.setDefaultDiff",
+  "en": "Set Default (Diff Only) for '{0}'",
+  "zh": "Set Default (Diff Only) for '{0}'"
+ },
+ {
+  "module": "vs/workbench/browser/parts/editor/editorTypePicker",
+  "key": "textDiffEditor",
+  "en": "Text Diff Editor",
+  "zh": "Text Diff Editor"
+ },
+ {
+  "module": "vs/workbench/browser/parts/editor/modalEditorPart",
+  "key": "navigationCounter",
+  "en": "{0} of {1}",
+  "zh": "{0}/{1}",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/browser/parts/titlebar/commandCenterControl",
+  "key": "label1",
+  "en": "{0} {1}",
+  "zh": "{0} {1}"
+ },
+ {
+  "module": "vs/workbench/browser/parts/titlebar/commandCenterControl",
+  "key": "label2",
+  "en": "{0} {1}",
+  "zh": "{0} {1}"
+ },
+ {
+  "module": "vs/workbench/browser/parts/titlebar/menubarControl",
+  "key": "cancellingUpdate",
+  "en": "Cancelling Update...",
+  "zh": "Cancelling Update..."
+ },
+ {
+  "module": "vs/workbench/common/editor/diffEditorInput",
+  "key": "sideBySideLabels",
+  "en": "{0} ↔ {1}",
+  "zh": "{0} ↔ {1}"
+ },
+ {
+  "module": "vs/workbench/common/editor/sideBySideEditorInput",
+  "key": "sideBySideLabels",
+  "en": "{0} - {1}",
+  "zh": "{0} - {1}"
+ },
+ {
+  "module": "vs/workbench/contrib/accessibility/browser/accessibilityConfiguration",
+  "key": "verbosity.automations",
+  "en": "Provide information about how to use Automations management views, including keyboard navigation and how to inspect scheduled runs.",
+  "zh": "Provide information about how to use the Automations section of the Agent Customizations editor, including keyboard navigation and how to inspect scheduled runs.",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/accessibility/browser/accessibilityConfiguration",
+  "key": "verbosity.sessionsChanges",
+  "en": "Provide information about how to access the Changes view accessibility help menu when the Changes view is focused.",
+  "zh": "Provide information about how to access the Changes view accessibility help menu when the Changes view is focused."
+ },
+ {
+  "module": "vs/workbench/contrib/accessibility/browser/accessibleView",
+  "key": "symbolLabel",
+  "en": "({0}) {1}",
+  "zh": "({0}) {1}"
+ },
+ {
+  "module": "vs/workbench/contrib/accessibility/browser/accessibleView",
+  "key": "symbolLabelAria",
+  "en": "({0}) {1}",
+  "zh": "({0}) {1}"
+ },
+ {
+  "module": "vs/workbench/contrib/agentsVoice/browser/agentsVoice.contribution",
+  "key": "agents.voice.handsFree",
+  "en": "When enabled, voice mode automatically re-enters listening after the assistant finishes speaking, so you can hold a hands-free back-and-forth conversation. When disabled, you start and end each turn manually, and ending the turn sends it. Turns are not ended automatically on trailing silence or a stop phrase unless {0} or {1} is explicitly configured.",
+  "zh": "When enabled, voice mode automatically re-enters listening after the assistant finishes speaking, so you can hold a hands-free back-and-forth conversation. When disabled, you start each turn manually. This controls only the auto-listen loop; how a turn ends is controlled by {0} and {1}.",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/agentsVoice/browser/agentsVoice.contribution",
+  "key": "agents.voice.showTranscript",
+  "en": "Show the voice transcript overlay in the chat input area while voice mode is active. Enable this to read responses as text when `#agents.voice.speakResponses#` is disabled.",
+  "zh": "Show the voice transcript overlay in the chat input area while voice mode is active. Enable this to read responses as text when `#agents.voice.speakResponses#` is disabled."
+ },
+ {
+  "module": "vs/workbench/contrib/agentsVoice/browser/agentsVoice.contribution",
+  "key": "agents.voice.speakResponses",
+  "en": "When enabled, the assistant reads responses aloud. When disabled, responses are not spoken; enable `#agents.voice.showTranscript#` to read them as a text transcript instead.",
+  "zh": "When enabled, the assistant reads responses aloud. When disabled, responses are not spoken; enable `#agents.voice.showTranscript#` to read them as a text transcript instead."
+ },
+ {
+  "module": "vs/workbench/contrib/agentsVoice/browser/agentsVoice.contribution",
+  "key": "agents.voice.turn.silenceMs",
+  "en": "Trailing silence in milliseconds before the backend ends the turn automatically. Set to `-1` to disable ending the turn on silence, in which case the turn ends only via a stop phrase ({0}) or manually. When enabled, the backend clamps this to its supported range (currently 200-5000 ms) and is the source of truth. When hands-free mode ({1}) is disabled, the turn is not ended on silence by default unless this setting is explicitly configured, so you keep manual control over when a turn is sent.",
+  "zh": "Trailing silence in milliseconds before the backend ends the turn automatically. Set to `-1` to disable ending the turn on silence, in which case the turn ends only via a stop phrase ({0}) or manually. When enabled, the backend clamps this to its supported range (currently 200-5000 ms) and is the source of truth.",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/agentsVoice/browser/agentsVoice.contribution",
+  "key": "agents.voice.turn.silenceMs.disabled",
+  "en": "Do not end the turn on trailing silence.",
+  "zh": "Do not end the turn on trailing silence."
+ },
+ {
+  "module": "vs/workbench/contrib/agentsVoice/browser/agentsVoice.contribution",
+  "key": "agents.voice.turn.stopPhrases",
+  "en": "Phrases that end the turn when spoken at the end of an utterance. Leave empty to disable ending the turn on a stop phrase, in which case the turn ends only on trailing silence ({0}) or manually. The backend strips the matched phrase from the transcript before it reaches the agent. When hands-free mode ({1}) is disabled, stop phrases do not end the turn by default unless this setting is explicitly configured, so you keep manual control over when a turn is sent.",
+  "zh": "Phrases that end the turn when spoken at the end of an utterance. Leave empty to disable ending the turn on a stop phrase, in which case the turn ends only on trailing silence ({0}) or manually. The backend strips the matched phrase from the transcript before it reaches the agent.",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/agentsVoice/browser/agentsVoice.contribution",
+  "key": "agents.voice.voice",
+  "en": "The voice used when the assistant reads responses aloud. Changing this while voice mode is connected takes effect immediately. Use [Voice Mode instructions](command:{0}) to customize Voice Mode behavior and terminology.",
+  "zh": "The voice used when the assistant reads responses aloud. Changing this while voice mode is connected takes effect immediately.",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/agentsVoice/browser/agentsVoice.contribution",
+  "key": "agentsVoice.openSettings",
+  "en": "Voice Mode Settings",
+  "zh": "Voice Mode Settings"
+ },
+ {
+  "module": "vs/workbench/contrib/authentication/browser/actions/manageTrustedMcpServersForAccountAction",
+  "key": "agentHostMcpServers",
+  "en": "MCP Servers in {0}",
+  "zh": "MCP Servers in {0}"
+ },
+ {
+  "module": "vs/workbench/contrib/authentication/browser/authentication.contribution",
+  "key": "authenticationid",
+  "en": "ID",
+  "zh": "ID"
+ },
+ {
+  "module": "vs/workbench/contrib/browserView/common/browserSearch",
+  "key": "browser.search.engine.duckduckgo",
+  "en": "DuckDuckGo",
+  "zh": "DuckDuckGo"
+ },
+ {
+  "module": "vs/workbench/contrib/browserView/common/browserSearch",
+  "key": "browser.search.engine.google",
+  "en": "Google",
+  "zh": "Google"
+ },
+ {
+  "module": "vs/workbench/contrib/browserView/common/browserSearch",
+  "key": "browser.search.engine.yahoo",
+  "en": "Yahoo!",
+  "zh": "Yahoo!"
+ },
+ {
+  "module": "vs/workbench/contrib/browserView/electron-browser/features/browserEditorChatFeatures",
+  "key": "workbench.browser.sendElementsToChat.attachImages",
+  "en": "Controls whether a screenshot of the selected element will be added to the chat.",
+  "zh": "Controls whether a screenshot of the selected element will be added to the chat."
+ },
+ {
+  "module": "vs/workbench/contrib/browserView/electron-browser/features/browserEditorEmulationFeatures",
+  "key": "browser.device.dprLabel",
+  "en": "DPR:",
+  "zh": "DPR:"
+ },
+ {
+  "module": "vs/workbench/contrib/browserView/electron-browser/features/browserEditorErrorFeatures",
+  "key": "browser.errorUrlLabel",
+  "en": "URL:",
+  "zh": "URL:"
+ },
+ {
+  "module": "vs/workbench/contrib/browserView/electron-browser/features/browserTabManagementFeatures",
+  "key": "browser.newTabPlacement",
+  "en": "Controls where new Integrated Browser tabs are opened.",
+  "zh": "Controls where new Integrated Browser tabs are opened."
+ },
+ {
+  "module": "vs/workbench/contrib/browserView/electron-browser/features/browserTabManagementFeatures",
+  "key": "browser.newTabPlacement.activeGroup",
+  "en": "New browser tabs open in the currently active editor group.",
+  "zh": "New browser tabs open in the currently active editor group."
+ },
+ {
+  "module": "vs/workbench/contrib/browserView/electron-browser/features/browserTabManagementFeatures",
+  "key": "browser.newTabPlacement.sideGroup",
+  "en": "New browser tabs open in a dedicated editor group to the side that is reused for subsequent tabs. The group is locked so other editors are not opened into it.",
+  "zh": "New browser tabs open in a dedicated editor group to the side that is reused for subsequent tabs. The group is locked so other editors are not opened into it."
+ },
+ {
+  "module": "vs/workbench/contrib/browserView/electron-browser/features/browserTabManagementFeatures",
+  "key": "browser.newTabPlacement.window",
+  "en": "New browser tabs open in a dedicated window that is reused for subsequent tabs. The window is locked so other editors are not opened into it.",
+  "zh": "New browser tabs open in a dedicated window that is reused for subsequent tabs. The window is locked so other editors are not opened into it."
+ },
+ {
+  "module": "vs/workbench/contrib/browserView/electron-browser/features/browserTabManagementFeatures",
+  "key": "browserEntryAriaLabelWithGroup",
+  "en": "{0}, {1}",
+  "zh": "{0}、{1}",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/bulkEdit/browser/preview/bulkEditTree",
+  "key": "rename.label",
+  "en": "{0} → {1}",
+  "zh": "{0} → {1}"
+ },
+ {
+  "module": "vs/workbench/contrib/bulkEdit/browser/preview/bulkEditTree",
+  "key": "title",
+  "en": "{0} - {1}",
+  "zh": "{0} - {1}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/accessibility/chatAccessibilityProvider",
+  "key": "noCodeBlocks",
+  "en": "{0}{1}{2} {3}",
+  "zh": "{0}{1}{2} {3}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/accessibility/chatAccessibilityProvider",
+  "key": "noCodeBlocksHint",
+  "en": "{0}{1}{2}{3}{4} {5}",
+  "zh": "{0}{1}{2}{3}{4} {5}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/accessibility/chatResponseAccessibleView",
+  "key": "todoItem",
+  "en": "{0} ({1})",
+  "zh": "{0} ({1})"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/actions/chatLanguageModelActions",
+  "key": "extensionOwner",
+  "en": "{0}",
+  "zh": "{0}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/actions/createPluginAction",
+  "key": "agents",
+  "en": "Agents",
+  "zh": "Agent",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentCustomizationItemProvider",
+  "key": "alwaysAdded",
+  "en": "always added",
+  "zh": "always added"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentCustomizationItemProvider",
+  "key": "alwaysIncluded",
+  "en": "This instruction is automatically included in every interaction.",
+  "zh": "This instruction is automatically included in every interaction."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentCustomizationItemProvider",
+  "key": "contextInstructions",
+  "en": "This instruction is automatically included when files matching '{0}' are in context.",
+  "zh": "This instruction is automatically included when files matching '{0}' are in context."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostChatInputPicker",
+  "key": "agentHostChatInputPicker.triggerAria",
+  "en": "{0}: {1}",
+  "zh": "{0}: {1}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostDownloadProgress",
+  "key": "agentHost.download.megabytes",
+  "en": "{0} MB",
+  "zh": "{0} MB"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostDownloadProgress",
+  "key": "agentHost.download.percent",
+  "en": "{0}%",
+  "zh": "{0}%"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostDownloadProgress",
+  "key": "agentHost.download.titleFallback",
+  "en": "Downloading",
+  "zh": "Downloading"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionHandler",
+  "key": "agentHost.preparingSession",
+  "en": "Preparing session…",
+  "zh": "Preparing session…"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionHandler",
+  "key": "agentHost.sessionLoadFailed",
+  "en": "This session couldn't be loaded.",
+  "zh": "This session couldn't be loaded."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionHandler",
+  "key": "agentHost.sessionLoadFailedLabel",
+  "en": "Couldn't open session",
+  "zh": "Couldn't open session"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSettings.contribution",
+  "key": "agentHostSettings.label",
+  "en": "Host Settings",
+  "zh": "Host Settings"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSettings.contribution",
+  "key": "openAgentHostSettings",
+  "en": "Open Host Settings",
+  "zh": "Open Host Settings"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSettingsFileSystemProvider",
+  "key": "agentHostSettings.header",
+  "en": "Agent host settings.",
+  "zh": "Agent host settings."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSettingsFileSystemProvider",
+  "key": "agentHostSettings.notObject",
+  "en": "Agent host settings must be a JSON object.",
+  "zh": "Agent host settings must be a JSON object."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSettingsFileSystemProvider",
+  "key": "agentHostSettings.parseError",
+  "en": "Failed to parse agent host settings as JSON.",
+  "zh": "Failed to parse agent host settings as JSON."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSettingsFileSystemProvider",
+  "key": "agentHostSettings.saveHint",
+  "en": "Edit values below and save to apply. Unknown properties are ignored.",
+  "zh": "Edit values below and save to apply. Unknown properties are ignored."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentSessionSettings.contribution",
+  "key": "agentSessionSettings.label",
+  "en": "Session Settings",
+  "zh": "Session Settings"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentSessionSettings.contribution",
+  "key": "openAgentSessionSettings",
+  "en": "Open Session Settings",
+  "zh": "Open Session Settings"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentSessionSettingsFileSystemProvider",
+  "key": "chatAgentSessionSettings.header",
+  "en": "Session settings for this agent host session.",
+  "zh": "Session settings for this agent host session."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentSessionSettingsFileSystemProvider",
+  "key": "chatAgentSessionSettings.notObject",
+  "en": "Agent session settings must be a JSON object.",
+  "zh": "Agent session settings must be a JSON object."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentSessionSettingsFileSystemProvider",
+  "key": "chatAgentSessionSettings.parseError",
+  "en": "Failed to parse agent session settings as JSON.",
+  "zh": "Failed to parse agent session settings as JSON."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentSessionSettingsFileSystemProvider",
+  "key": "chatAgentSessionSettings.saveHint",
+  "en": "Edit values below and save to apply. Unknown or non-mutable properties are ignored.",
+  "zh": "Edit values below and save to apply. Unknown or non-mutable properties are ignored."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/importLocalConversationToAgentSession",
+  "key": "chat.importConversation.subagent",
+  "en": "Subagent",
+  "zh": "Subagent"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/importLocalConversationToAgentSession",
+  "key": "chat.importConversation.toolFailed",
+  "en": "Tool failed.",
+  "zh": "Tool failed."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/stateToProgressAdapter",
+  "key": "agentHost.responseDetails.resolvedModel",
+  "en": "{0} ({1})",
+  "zh": "{0} ({1})"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/stateToProgressAdapter",
+  "key": "contextAttribution.category.system",
+  "en": "System",
+  "zh": "System"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/stateToProgressAdapter",
+  "key": "contextAttribution.category.userContext",
+  "en": "User Context",
+  "zh": "User Context"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/stateToProgressAdapter",
+  "key": "contextAttribution.label.mcpTools",
+  "en": "MCP Tools",
+  "zh": "MCP Tools"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/stateToProgressAdapter",
+  "key": "contextAttribution.label.messages",
+  "en": "Messages",
+  "zh": "Messages"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/stateToProgressAdapter",
+  "key": "contextAttribution.label.plugins",
+  "en": "Plugins",
+  "zh": "Plugins"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/stateToProgressAdapter",
+  "key": "contextAttribution.label.skills",
+  "en": "Skills",
+  "zh": "Skills"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/stateToProgressAdapter",
+  "key": "contextAttribution.label.subAgents",
+  "en": "Sub-agents",
+  "zh": "Sub-agents"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/stateToProgressAdapter",
+  "key": "contextAttribution.label.toolDefinitions",
+  "en": "Tool Definitions",
+  "zh": "Tool Definitions"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/stateToProgressAdapter",
+  "key": "contextAttribution.label.toolResults",
+  "en": "Tool Results",
+  "zh": "Tool Results"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentSessions",
+  "key": "chat.session.providerDescription.agentHostCopilot",
+  "en": "Run a Copilot SDK agent in the local agent host process.",
+  "zh": "Run a Copilot SDK agent in the local agent host process."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentSessions",
+  "key": "chat.session.providerLabel.agentHostCopilot",
+  "en": "Copilot",
+  "zh": "Copilot"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentSessions",
+  "key": "chat.session.providerLabel.background",
+  "en": "Copilot CLI",
+  "zh": "Copilot CLI"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/agentSessions/agentSessionsViewer",
+  "key": "pendingVoiceResponse",
+  "en": "Voice response ready",
+  "zh": "Voice response ready"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/aiCustomization/aiCustomizationListWidget",
+  "key": "agents",
+  "en": "Agents",
+  "zh": "Agent",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/aiCustomization/aiCustomizationListWidget",
+  "key": "itemAriaLabel",
+  "en": "{0}. {1}",
+  "zh": "{0}。{1}",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/aiCustomization/aiCustomizationManagementEditor",
+  "key": "agents",
+  "en": "Agents",
+  "zh": "Agent",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/aiCustomization/aiCustomizationWelcomePagePromptLaunchers",
+  "key": "agents",
+  "en": "Agents",
+  "zh": "Agent",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/aiCustomization/mcpListWidget",
+  "key": "activeSessionMcpServerStart",
+  "en": "Start Server",
+  "zh": "Start Server"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/aiCustomization/mcpListWidget",
+  "key": "activeSessionMcpServerStop",
+  "en": "Stop Server",
+  "zh": "Stop Server"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/aiCustomization/mcpListWidget",
+  "key": "mcpServerAriaLabelWithStatus",
+  "en": "{0}, {1}",
+  "zh": "{0}，{1}",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/aiCustomization/pluginListWidget",
+  "key": "pluginItemAriaLabel",
+  "en": "{0}. {1}",
+  "zh": "{0}。{1}",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/aiCustomization/toolsListWidget",
+  "key": "clientToolSet.copilotCli.description",
+  "en": "Copilot",
+  "zh": "Copilot CLI",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/aiCustomization/toolsListWidget",
+  "key": "confirmUninstallToolExtension",
+  "en": "Do you want to uninstall the extension '{0}'?",
+  "zh": "Do you want to uninstall the extension '{0}'?"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/aiCustomization/toolsListWidget",
+  "key": "confirmUninstallToolExtensionDetail",
+  "en": "This extension may contribute more than tools. Uninstalling it removes all of its contributions.",
+  "zh": "This extension may contribute more than tools. Uninstalling it removes all of its contributions."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/aiCustomization/toolsListWidget",
+  "key": "uninstallExtension",
+  "en": "Uninstall Extension",
+  "zh": "Uninstall Extension"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/aiCustomization/toolsListWidget",
+  "key": "uninstallExtensionBtn",
+  "en": "Uninstall Extension",
+  "zh": "Uninstall Extension"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/attachments/chatAttachmentWidgets",
+  "key": "chat.autoImageAttachment",
+  "en": "Attached image, {0}. Image support depends on the model selected by Auto.",
+  "zh": "Attached image, {0}. Image support depends on the model selected by Auto."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/attachments/chatAttachmentWidgets",
+  "key": "chat.autoImageAttachmentHover",
+  "en": "Image support depends on the model selected by Auto.",
+  "zh": "Image support depends on the model selected by Auto."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/attachments/chatAttachmentWidgets",
+  "key": "chat.unsupportedImageAttachment",
+  "en": "Image not sent because {0} does not support images: {1}",
+  "zh": "Image not sent because {0} does not support images: {1}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/attachments/chatAttachmentWidgets",
+  "key": "tool",
+  "en": "{0} - {1}",
+  "zh": "{0} - {1}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/attachments/chatAttachmentWidgets",
+  "key": "toolset",
+  "en": "{0} - {1}",
+  "zh": "{0} - {1}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chat.shared.contribution",
+  "key": "chat.agentHost.agentDebugLog.enabled",
+  "en": "Enable agent debug logging for agent host sessions: surface their debug events in the agent debug panel. Takes effect immediately; only sessions that run while this is enabled are captured.",
+  "zh": "Enable agent debug logging for agent host sessions: surface their debug events in the agent debug panel. Takes effect immediately; only sessions that run while this is enabled are captured."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chat.shared.contribution",
+  "key": "chat.agentHost.agentDebugLog.maxEventsInMemory",
+  "en": "Maximum number of debug events kept in memory per agent host session for the agent debug panel. Older events beyond this limit are dropped from the in-memory buffer, which also lowers the totals (such as token usage) shown in the panel overview.",
+  "zh": "Maximum number of debug events kept in memory per agent host session for the agent debug panel. Older events beyond this limit are dropped from the in-memory buffer, which also lowers the totals (such as token usage) shown in the panel overview."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chat.shared.contribution",
+  "key": "chat.byokUtilityModelDefault.copilot.description",
+  "en": "Use the default GitHub Copilot utility models.",
+  "zh": "Use the default GitHub Copilot utility models."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chat.shared.contribution",
+  "key": "chat.byokUtilityModelDefault.copilot.label",
+  "en": "GitHub Copilot",
+  "zh": "GitHub Copilot"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chat.shared.contribution",
+  "key": "chat.byokUtilityModelDefault.description",
+  "en": "Controls the default model used by built-in utility flows when the selected main agent model is a bring your own key (BYOK) model. This setting has no effect when the selected main agent model is provided by GitHub Copilot. A specific model configured in {0} or {1} takes precedence.",
+  "zh": "Controls the default model used by built-in utility flows when the selected main agent model is a bring your own key (BYOK) model. This setting has no effect when the selected main agent model is provided by GitHub Copilot. A specific model configured in {0} or {1} takes precedence."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chat.shared.contribution",
+  "key": "chat.byokUtilityModelDefault.mainAgent.description",
+  "en": "Use the selected BYOK main agent model.",
+  "zh": "Use the selected BYOK main agent model."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chat.shared.contribution",
+  "key": "chat.byokUtilityModelDefault.mainAgent.label",
+  "en": "Main Agent Model",
+  "zh": "Main Agent Model"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chat.shared.contribution",
+  "key": "chat.byokUtilityModelDefault.none.description",
+  "en": "Do not use a default utility model.",
+  "zh": "Do not use a default utility model."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chat.shared.contribution",
+  "key": "chat.byokUtilityModelDefault.none.label",
+  "en": "None",
+  "zh": "None"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chat.shared.contribution",
+  "key": "chat.customizations.promptMigration.enabled",
+  "en": "Controls whether the Chat Customizations editor offers to convert prompt files into skills for agent-host harnesses, which ignore prompt files. When disabled, the migration card and sidebar shortcut are hidden.",
+  "zh": "Controls whether the Chat Customizations editor shows the prompt file migration affordances for agent-host harnesses. When disabled, the migration card and sidebar shortcut are hidden.",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chat.shared.contribution",
+  "key": "chat.implicitContext.includeActiveEditor",
+  "en": "When enabled, the active editor is automatically forwarded as context, even when it would otherwise only be suggested. Selections and explicitly attached files are always included regardless of this setting.\n\nNote: this setting currently only applies to Agent Host sessions (such as Copilot).",
+  "zh": "When enabled, the active editor is automatically forwarded as context, even when it would otherwise only be suggested. Selections and explicitly attached files are always included regardless of this setting.\r\n\r\nNote: this setting currently only applies to Agent Host sessions (such as the Copilot CLI).",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chat.shared.contribution",
+  "key": "chat.toolReferenceName.description",
+  "en": "{0} - {1}",
+  "zh": "{0} - {1}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.aborted",
+  "en": "Aborted",
+  "zh": "Aborted"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.agentDiscovery",
+  "en": "Agent Discovery",
+  "zh": "Agent Discovery"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.compaction",
+  "en": "Context Compaction",
+  "zh": "Context Compaction"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.compactionFailed",
+  "en": "Context Compaction Failed",
+  "zh": "Context Compaction Failed"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.compactionTokens",
+  "en": "system={0}, conversation={1}, tools={2} tokens",
+  "zh": "system={0}, conversation={1}, tools={2} tokens"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.customizationDisabled",
+  "en": "disabled",
+  "zh": "disabled"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.customizationDiscovery",
+  "en": "Customization Discovery",
+  "zh": "Customization Discovery"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.customizationLoaded",
+  "en": "{0} loaded",
+  "zh": "{0} loaded"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.customizationLoadedSkipped",
+  "en": "{0} loaded, {1} disabled",
+  "zh": "{0} loaded, {1} disabled"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.customizationsResolved",
+  "en": "Resolve Customizations",
+  "zh": "Resolve Customizations"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.customizationsResolvedDetails",
+  "en": "{0} skills, {1} agents, {2} hooks, {3} instructions",
+  "zh": "{0} skills, {1} agents, {2} hooks, {3} instructions"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.hookDiscovery",
+  "en": "Hook Discovery",
+  "zh": "Hook Discovery"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.hookError",
+  "en": "Error Occurred",
+  "zh": "Error Occurred"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.hookErrorContext",
+  "en": "Error During {0}",
+  "zh": "Error During {0}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.hookFailed",
+  "en": "Hook Failed: {0}",
+  "zh": "Hook Failed: {0}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.hookRan",
+  "en": "Hook: {0}",
+  "zh": "Hook: {0}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.hookRecoverable",
+  "en": "Recoverable; retrying",
+  "zh": "Recoverable; retrying"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.hookUnrecoverable",
+  "en": "Unrecoverable",
+  "zh": "Unrecoverable"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.mcpDiscovery",
+  "en": "MCP Server Discovery",
+  "zh": "MCP Server Discovery"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.modelChanged",
+  "en": "Model Changed",
+  "zh": "Model Changed"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.modelChangeEffort",
+  "en": "{0} (reasoningEffort={1})",
+  "zh": "{0} (reasoningEffort={1})"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.modelChangeFromTo",
+  "en": "{0} → {1}",
+  "zh": "{0} → {1}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.permissionIntention",
+  "en": "intention: {0}",
+  "zh": "intention: {0}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.permissionKind",
+  "en": "kind: {0}",
+  "zh": "kind: {0}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.permissionPath",
+  "en": "path: {0}",
+  "zh": "path: {0}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.permissionPending",
+  "en": "Awaiting Permission: {0}",
+  "zh": "Awaiting Permission: {0}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.permissionPendingValue",
+  "en": "pending",
+  "zh": "pending"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.permissionResolved",
+  "en": "Permission {0}: {1}",
+  "zh": "Permission {0}: {1}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.permissionResult",
+  "en": "result: {0}",
+  "zh": "result: {0}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.promptDiscovery",
+  "en": "Prompt Discovery",
+  "zh": "Prompt Discovery"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.ruleDiscovery",
+  "en": "Instructions Discovery",
+  "zh": "Instructions Discovery"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.sessionCliVersion",
+  "en": "CLI {0}",
+  "zh": "CLI {0}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.sessionError",
+  "en": "Error",
+  "zh": "Error"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.sessionErrorTyped",
+  "en": "Error ({0})",
+  "zh": "Error ({0})"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.sessionRepoBranch",
+  "en": "{0}@{1}",
+  "zh": "{0}@{1}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.sessionWarning",
+  "en": "Warning",
+  "zh": "Warning"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.sessionWarningTyped",
+  "en": "Warning ({0})",
+  "zh": "Warning ({0})"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.skillDiscovery",
+  "en": "Skill Discovery",
+  "zh": "Skill Discovery"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.skillInvoked",
+  "en": "Skill Invoked: {0}",
+  "zh": "Skill Invoked: {0}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.subagentModel",
+  "en": "model: {0}",
+  "zh": "model: {0}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.subagentName",
+  "en": "agent: {0}",
+  "zh": "agent: {0}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.subagentTokens",
+  "en": "tokens: {0}",
+  "zh": "tokens: {0}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.subagentToolCalls",
+  "en": "tool calls: {0}",
+  "zh": "tool calls: {0}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostChatDebugProvider",
+  "key": "agentHost.debug.unknownError",
+  "en": "Unknown error",
+  "zh": "Unknown error"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostLogSources",
+  "key": "agentHostLogs.channel",
+  "en": "{0} (Log)",
+  "zh": "{0} (Log)"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostLogSources",
+  "key": "agentHostLogs.cliLog",
+  "en": "Copilot Logs",
+  "zh": "Copilot CLI Logs",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostLogSources",
+  "key": "agentHostLogs.events",
+  "en": "Session Events (events.jsonl)",
+  "zh": "Session Events (events.jsonl)"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostLogSources",
+  "key": "agentHostLogs.remoteProcess",
+  "en": "Remote Agent Host Log (agenthost.log)",
+  "zh": "Remote Agent Host Log (agenthost.log)"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostLogSources",
+  "key": "agentHostLogs.wire",
+  "en": "AHP Log",
+  "zh": "AHP Log"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/agentHostLogSources",
+  "key": "agentHostLogs.wireN",
+  "en": "AHP Log — {0}",
+  "zh": "AHP Log — {0}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugCacheExplorerView",
+  "key": "chatDebug.cache.agentItem",
+  "en": "{0} ({1})",
+  "zh": "{0} ({1})"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugCacheExplorerView",
+  "key": "chatDebug.cache.chunkIdxCol",
+  "en": "#",
+  "zh": "#"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugCacheExplorerView",
+  "key": "chatDebug.cache.noSignatureNote",
+  "en": "The request-side prompt (system instructions, tool catalog, and input messages) was not captured for this session, so the prompt-signature diff and root-cause findings are unavailable. The cache-hit numbers above come from reported token usage.",
+  "zh": "The request-side prompt (system instructions, tool catalog, and input messages) was not captured for this session, so the prompt-signature diff and root-cause findings are unavailable. The cache-hit numbers above come from reported token usage."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugCacheExplorerView",
+  "key": "chatDebug.cache.pctValue",
+  "en": "{0}%",
+  "zh": "{0}%"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugCacheExplorerView",
+  "key": "chatDebug.cache.segTooltip",
+  "en": "{0} ({1}): {2}",
+  "zh": "{0} ({1}): {2}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugCacheInsights",
+  "key": "chatDebug.cache.insight.model.detail",
+  "en": "{0} → {1}",
+  "zh": "{0} → {1}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugEnablement",
+  "key": "chatDebug.loggingDisabled",
+  "en": "Agent debug logging is turned off. Enable it to capture and view debug logs for this session.",
+  "zh": "Agent debug logging is turned off. Enable it to capture and view debug logs for this session."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugEnablement",
+  "key": "chatDebug.openSetting",
+  "en": "Enable in Settings",
+  "zh": "Enable in Settings"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugEnablement",
+  "key": "chatDebug.wireLogLoggingDisabled",
+  "en": "AHP logging is turned off. Enable it and reproduce the issue to capture and view client↔host protocol frames for this session.",
+  "zh": "AHP logging is turned off. Enable it and reproduce the issue to capture and view client↔host protocol frames for this session."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugHomeView",
+  "key": "chatDebug.copilotCliSessionWithId",
+  "en": "Copilot CLI: {0}",
+  "zh": "Copilot CLI：{0}",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugOverviewView",
+  "key": "chatDebug.ahpLog",
+  "en": "AHP Log",
+  "zh": "AHP Log"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.ahpLog",
+  "en": "AHP Log",
+  "zh": "AHP Log"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.title",
+  "en": "Agent Debug Logs",
+  "zh": "Agent Debug Logs"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.badge.notification",
+  "en": "notify",
+  "zh": "notify"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.badge.request",
+  "en": "request",
+  "zh": "request"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.badge.response",
+  "en": "response",
+  "zh": "response"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.chip.errors",
+  "en": "{0} errors",
+  "zh": "{0} errors"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.chip.frames",
+  "en": "{0} frames",
+  "zh": "{0} frames"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.chip.pending",
+  "en": "{0} pending",
+  "zh": "{0} pending"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.chip.requests",
+  "en": "{0} requests",
+  "zh": "{0} requests"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.chip.slowest",
+  "en": "slowest {0}",
+  "zh": "slowest {0}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.disabledHint",
+  "en": "AHP logging is disabled — enable {0} and reproduce to capture client↔host protocol frames.",
+  "zh": "AHP logging is disabled — enable {0} and reproduce to capture client↔host protocol frames."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.empty",
+  "en": "The AHP log is empty.",
+  "zh": "The AHP log is empty."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.enableToCapture",
+  "en": "No AHP log is available. Enable {0} and reproduce the issue to capture protocol frames.",
+  "zh": "No AHP log is available. Enable {0} and reproduce the issue to capture protocol frames."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.error",
+  "en": "Failed to read AHP log: {0}",
+  "zh": "Failed to read AHP log: {0}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.filterAria",
+  "en": "Filter AHP log frames",
+  "zh": "Filter AHP log frames"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.filterPlaceholder",
+  "en": "Filter by method, type, or id",
+  "zh": "Filter by method, type, or id"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.footerRemote",
+  "en": "remote",
+  "zh": "remote"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.footerTail",
+  "en": "Showing the most recent frames",
+  "zh": "Showing the most recent frames"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.frameId",
+  "en": "id: {0}",
+  "zh": "id: {0}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.inbound",
+  "en": "Agent Host → VS Code",
+  "zh": "Agent Host → VS Code"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.loading",
+  "en": "Loading…",
+  "zh": "Loading…"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.loadMore",
+  "en": "Load More ({0})",
+  "zh": "Load More ({0})"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.loadMoreTitle",
+  "en": "Load more frames",
+  "zh": "Load more frames"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.ms",
+  "en": "{0} ms",
+  "zh": "{0} ms"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.noFrames",
+  "en": "No AHP log was found yet for this session. Interact with the agent to capture protocol frames.",
+  "zh": "No AHP log was found yet for this session. Interact with the agent to capture protocol frames."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.noMatches",
+  "en": "No frames match '{0}'.",
+  "zh": "No frames match '{0}'."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.notAgentHost",
+  "en": "The AHP Log is available for Agent Host sessions.",
+  "zh": "The AHP Log is available for Agent Host sessions."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.openFile",
+  "en": "Open Full File",
+  "zh": "Open Full File"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.outbound",
+  "en": "VS Code → Agent Host",
+  "zh": "VS Code → Agent Host"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.refresh",
+  "en": "Refresh",
+  "zh": "Refresh"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.responseLabel",
+  "en": "(response)",
+  "zh": "(response)"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.s",
+  "en": "{0} s",
+  "zh": "{0} s"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.section.error",
+  "en": "Error",
+  "zh": "Error"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.section.params",
+  "en": "Params",
+  "zh": "Params"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.section.responseError",
+  "en": "Response Error",
+  "zh": "Response Error"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.section.result",
+  "en": "Result",
+  "zh": "Result"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.showingCount",
+  "en": "Showing {0} of {1} frames",
+  "zh": "Showing {0} of {1} frames"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.sourceLabel",
+  "en": "AHP log file",
+  "zh": "AHP log file"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.statusError",
+  "en": "error",
+  "zh": "error"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.statusErrorCode",
+  "en": "error {0}",
+  "zh": "error {0}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.statusPending",
+  "en": "pending",
+  "zh": "pending"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.truncatedFrame",
+  "en": "Large payload values were elided in the log. Open the full file for complete data.",
+  "zh": "Large payload values were elided in the log. Open the full file for complete data."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView",
+  "key": "chatDebug.wireLog.unavailable",
+  "en": "This AHP log is unavailable.",
+  "zh": "This AHP log is unavailable."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatEditing/chatEditingEditorOverlay",
+  "key": "0Of0",
+  "en": "—",
+  "zh": "—"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatImageCarouselService",
+  "key": "chatImageCarousel.currentInput",
+  "en": "Current Input",
+  "zh": "Current Input"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatSessions/chatSessions.contribution",
+  "key": "chatEditorContributionName",
+  "en": "{0}",
+  "zh": "{0}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatStatus/chatStatusDashboard",
+  "key": "quotaCreditsDisplay",
+  "en": "{0} / {1}",
+  "zh": "{0} / {1}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatStatus/chatStatusDashboard",
+  "key": "quotaDisplay",
+  "en": "{0}%",
+  "zh": "{0}%"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatTerminalCommandPaste",
+  "key": "paste",
+  "en": "Paste",
+  "zh": "Paste"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatTerminalCommandPaste",
+  "key": "pasteAndDontAskAgain",
+  "en": "Paste and Don't Ask Again",
+  "zh": "Paste and Don't Ask Again"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/chatTerminalCommandPaste",
+  "key": "terminalCommandPasteWarning",
+  "en": "The pasted text starts with \"{0}\", which will run the message as a terminal command when sent. Paste anyway?",
+  "zh": "The pasted text starts with \"{0}\", which will run the message as a terminal command when sent. Paste anyway?"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/defaultModelContribution",
+  "key": "modelLabelWithVendor",
+  "en": "{0} ({1})",
+  "zh": "{0} ({1})"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/pluginInstallService",
+  "key": "localNoPlugins",
+  "en": "No plugin or marketplace found in '{0}'. This folder does not contain a plugin or marketplace manifest.",
+  "zh": "No plugin or marketplace found in '{0}'. This folder does not contain a plugin or marketplace manifest."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/pluginInstallService",
+  "key": "localSourceNotFound",
+  "en": "The folder '{0}' does not exist or is not a directory.",
+  "zh": "The folder '{0}' does not exist or is not a directory."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/tools/clientToolSetsContribution",
+  "key": "clientToolSet.notebooks.description",
+  "en": "Jupyter Notebooks",
+  "zh": "Jupyter Notebooks"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/tools/clientToolSetsContribution",
+  "key": "clientToolSet.tasks.description",
+  "en": "Tasks and Problems",
+  "zh": "Tasks and Problems"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/tools/clientToolSetsContribution",
+  "key": "clientToolSet.tasks.detail",
+  "en": "Create and run tasks and inspect workspace problems.",
+  "zh": "Create and run tasks and inspect workspace problems."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/tools/clientToolSetsContribution",
+  "key": "clientToolSet.vscode.description",
+  "en": "VS Code",
+  "zh": "VS Code"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/tools/toolSetsContribution",
+  "key": "tool.description",
+  "en": "{1} ({0})\n\n{2}",
+  "zh": "{1} ({0})\r\n\r\n{2}",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/voiceClient/micCaptureService",
+  "key": "mic.hardwareMuted",
+  "en": "Your microphone appears to be muted or disabled, possibly by a hardware switch. Voice Mode won't hear you until it's re-enabled.",
+  "zh": "Your microphone appears to be muted or disabled, possibly by a hardware switch. Voice Mode won't hear you until it's re-enabled."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/widget/chatContentParts/chatMarkdownContentPart",
+  "key": "chat.codeblock.applyingPercentage",
+  "en": "({0}%)...",
+  "zh": "（{0}%）...",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/widget/chatContentParts/chatMcpAuthenticationContentPart",
+  "key": "mcp.auth.authenticating",
+  "en": "Authenticating {0}...",
+  "zh": "Authenticating {0}..."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/widget/chatContentParts/chatMcpAuthenticationContentPart",
+  "key": "mcp.auth.multiple",
+  "en": "The MCP servers {0} require authentication. [Authenticate](#authenticate)?",
+  "zh": "The MCP servers {0} require authentication. [Authenticate](#authenticate)?"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/widget/chatContentParts/chatMcpAuthenticationContentPart",
+  "key": "mcp.auth.single",
+  "en": "The MCP server {0} requires authentication. [Authenticate](#authenticate)?",
+  "zh": "The MCP server {0} requires authentication. [Authenticate](#authenticate)?"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/widget/chatContentParts/chatMcpServersStartingContentPart",
+  "key": "mcp.starting.servers",
+  "en": "Starting MCP servers {0}...",
+  "zh": "Starting MCP servers {0}..."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/widget/chatContentParts/chatQuestionCarouselPart",
+  "key": "chat.questionCarousel.labelWithKeybinding",
+  "en": "{0} ({1})",
+  "zh": "{0}({1})",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/widget/chatContentParts/chatQuestionCarouselPart",
+  "key": "chat.questionCarousel.listSeparator",
+  "en": ", ",
+  "zh": "、",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/widget/chatContentParts/chatQuestionCarouselPart",
+  "key": "chat.questionCarousel.stepIndicator",
+  "en": "{0}/{1}",
+  "zh": "{0}/{1}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/widget/chatContentParts/chatSuggestNextWidget",
+  "key": "chat.suggestNext.item",
+  "en": "{0}",
+  "zh": "{0}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/widget/chatContentParts/chatThinkingContentPart",
+  "key": "chat.thinking.duration.seconds",
+  "en": "{0}s",
+  "zh": "{0}s"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/widget/chatContentParts/chatThinkingContentPart",
+  "key": "chat.thinking.label",
+  "en": "{0}: {1}",
+  "zh": "{0}: {1}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/widget/chatContentParts/chatThinkingContentPart",
+  "key": "chat.thinking.shimmer",
+  "en": "{0}: ",
+  "zh": "{0}:",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/widget/chatContentParts/chatThinkingContentPart",
+  "key": "chat.thinking.titleWithDiff",
+  "en": "{0}, {1}, {2}",
+  "zh": "{0}，{1}，{2}",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/widget/chatContentParts/chatThinkingContentPart",
+  "key": "chat.thinking.titleWithDuration",
+  "en": "{0} - {1}",
+  "zh": "{0} - {1}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/widget/chatContentParts/chatTodoListWidget",
+  "key": "chat.todoList.currentTask",
+  "en": "{0} ({1}/{2})",
+  "zh": "{0} ({1}/{2})"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/widget/chatContentParts/chatTodoListWidget",
+  "key": "chat.todoList.item",
+  "en": "{0}, {1}",
+  "zh": "{0}、{1}",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/widget/chatContentParts/chatTurnPillsPart",
+  "key": "chat.turnChanges.accessibleSummary",
+  "en": "{0}, {1} lines added, {2} lines deleted",
+  "zh": "{0}, {1} lines added, {2} lines deleted"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/widget/chatContentParts/chatTurnPillsPart",
+  "key": "chat.turnChanges.manyFiles",
+  "en": "{0} files changed",
+  "zh": "{0} files changed"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/widget/chatContentParts/chatTurnPillsPart",
+  "key": "chat.turnChanges.oneFile",
+  "en": "1 file changed",
+  "zh": "1 file changed"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/widget/chatContentParts/chatTurnPillsPart",
+  "key": "chat.viewTurnFileChangesSummary",
+  "en": "View Turn Changes",
+  "zh": "View All File Changes",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/widget/chatContentParts/toolInvocationParts/chatModifiedFilesConfirmationSubPart",
+  "key": "manyFilesCreated",
+  "en": "{0} files created",
+  "zh": "{0} files created"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/widget/chatContentParts/toolInvocationParts/chatModifiedFilesConfirmationSubPart",
+  "key": "oneFileCreated",
+  "en": "1 file created",
+  "zh": "1 file created"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/widget/chatContentParts/toolInvocationParts/chatTerminalToolProgressPart",
+  "key": "terminalToolCommand",
+  "en": "{0}",
+  "zh": "{0}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/widget/chatDragAndDrop",
+  "key": "url",
+  "en": "URL",
+  "zh": "URL"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/widget/chatTurnPills",
+  "key": "chatTurnPills.ariaLabel",
+  "en": "Turn status",
+  "zh": "Turn status"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/widget/chatTurnPills",
+  "key": "chatTurnPills.changes.tooltip",
+  "en": "View Current Turn Changes",
+  "zh": "View Changes",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/widget/input/chatInputPart",
+  "key": "chatInput.mode.custom",
+  "en": "({0}), {1}",
+  "zh": "（{0}），{1}",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/widget/input/chatInputPart",
+  "key": "chatInput.model",
+  "en": ", {0}. ",
+  "zh": "，{0}。",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/widget/input/editor/chatInputCompletions",
+  "key": "fileEntryDescription",
+  "en": "{0} ({1})",
+  "zh": "{0}({1})",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/widget/input/editor/chatInputCompletions",
+  "key": "tool_source_completion",
+  "en": "{0}: {1}",
+  "zh": "{0}: {1}"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/browser/widgetHosts/viewPane/chatContextUsageDetails",
+  "key": "quotaDisplay",
+  "en": "{0}%",
+  "zh": "{0}%"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/common/actions/chatContextKeys",
+  "key": "chatIsReadonly",
+  "en": "True when the chat shown in the widget is read-only (non-interactive).",
+  "zh": "True when the chat shown in the widget is read-only (non-interactive)."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/common/actions/chatContextKeys",
+  "key": "inAutomationsDialog",
+  "en": "True when the chat input is within the automations dialog.",
+  "zh": "True when the chat input is within the automations dialog."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/common/automations/schedule",
+  "key": "automation.day.fri",
+  "en": "Friday",
+  "zh": "Friday"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/common/automations/schedule",
+  "key": "automation.day.mon",
+  "en": "Monday",
+  "zh": "Monday"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/common/automations/schedule",
+  "key": "automation.day.sat",
+  "en": "Saturday",
+  "zh": "Saturday"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/common/automations/schedule",
+  "key": "automation.day.sun",
+  "en": "Sunday",
+  "zh": "Sunday"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/common/automations/schedule",
+  "key": "automation.day.thu",
+  "en": "Thursday",
+  "zh": "Thursday"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/common/automations/schedule",
+  "key": "automation.day.tue",
+  "en": "Tuesday",
+  "zh": "Tuesday"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/common/automations/schedule",
+  "key": "automation.day.wed",
+  "en": "Wednesday",
+  "zh": "Wednesday"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/common/languageModels",
+  "key": "autoModel.description",
+  "en": "Auto routes based on your task and real-time system health and model performance.",
+  "zh": "Auto routes based on your task and real-time system health and model performance."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/common/languageModels",
+  "key": "autoModel.discount",
+  "en": "Models routed via auto receive a {0}% discount.",
+  "zh": "Models routed via auto receive a {0}% discount."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/common/languageModels",
+  "key": "autoModel.learnMore",
+  "en": "[Learn More]({0})",
+  "zh": "[Learn More]({0})"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/common/languageModelStats",
+  "key": "Language Models",
+  "en": "Copilot",
+  "zh": "Copilot"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/common/promptSyntax/languageProviders/promptCodeActions",
+  "key": "enableGithubMcpServerSetting",
+  "en": "Enable Built-in GitHub MCP Server",
+  "zh": "Enable Built-in GitHub MCP Server"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/common/promptSyntax/languageProviders/promptCodeActions",
+  "key": "installGithubMcpServer",
+  "en": "Install GitHub MCP Server from Marketplace",
+  "zh": "Install GitHub MCP Server from Marketplace"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/common/promptSyntax/languageProviders/promptCodeActions",
+  "key": "installPlaywrightMcpServer",
+  "en": "Install Playwright MCP Server from Marketplace",
+  "zh": "Install Playwright MCP Server from Marketplace"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/common/promptSyntax/languageProviders/promptCodeActions",
+  "key": "searchExtensionMarketplace",
+  "en": "Search Marketplace for Extension '{0}'",
+  "zh": "Search Marketplace for Extension '{0}'"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/common/promptSyntax/languageProviders/promptCodeActions",
+  "key": "searchExtensionMarketplaceGeneric",
+  "en": "Search Marketplace for Extension '{0}'",
+  "zh": "Search Marketplace for Extension '{0}'"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/common/promptSyntax/languageProviders/promptCodeActions",
+  "key": "searchMcpServerMarketplace",
+  "en": "Search Marketplace for MCP Server '{0}'",
+  "zh": "Search Marketplace for MCP Server '{0}'"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/common/promptSyntax/languageProviders/promptCodeActions",
+  "key": "searchMcpServerMarketplaceGeneric",
+  "en": "Search Marketplace for MCP Server '{0}'",
+  "zh": "Search Marketplace for MCP Server '{0}'"
+ },
+ {
+  "module": "vs/workbench/contrib/chat/common/promptSyntax/languageProviders/promptValidator",
+  "key": "promptValidator.missingGithubMcpServer",
+  "en": "Tool alias '{0}' requires the GitHub MCP server. Enable the built-in server with setting 'github.copilot.chat.githubMcpServer.enabled' or install extension 'io.github.github/github-mcp-server' from Extensions (`@mcp github`).",
+  "zh": "Tool alias '{0}' requires the GitHub MCP server. Enable the built-in server with setting 'github.copilot.chat.githubMcpServer.enabled' or install extension 'io.github.github/github-mcp-server' from Extensions (`@mcp github`)."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/common/promptSyntax/languageProviders/promptValidator",
+  "key": "promptValidator.missingPlaywrightMcpServer",
+  "en": "Tool alias '{0}' requires the Playwright MCP server. Install it from Extensions (`@mcp playwright`).",
+  "zh": "Tool alias '{0}' requires the Playwright MCP server. Install it from Extensions (`@mcp playwright`)."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/common/promptSyntax/languageProviders/promptValidator",
+  "key": "promptValidator.unknownExtensionReference",
+  "en": "Unknown extension tool '{0}'. It is likely to be a missing extension, please ensure it is installed and enabled.",
+  "zh": "Unknown extension tool '{0}'. It is likely to be a missing extension, please ensure it is installed and enabled."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/common/promptSyntax/languageProviders/promptValidator",
+  "key": "promptValidator.unknownMcpServerReference",
+  "en": "Unknown tool '{0}'. It is likely to be a missing MCP server, please ensure it is installed and enabled.",
+  "zh": "Unknown tool '{0}'. It is likely to be a missing MCP server, please ensure it is installed and enabled."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/common/promptSyntax/languageProviders/promptValidator",
+  "key": "promptValidator.unknownToolReference",
+  "en": "Unknown tool '{0}' will be ignored.",
+  "zh": "Unknown tool '{0}' will be ignored."
+ },
+ {
+  "module": "vs/workbench/contrib/chat/common/promptSyntax/service/promptsServiceImpl",
+  "key": "builtin.capitalized",
+  "en": "Built-in",
+  "zh": "Built-in"
+ },
+ {
+  "module": "vs/workbench/contrib/codeEditor/browser/outline/documentSymbolsTree",
+  "key": "title.template",
+  "en": "{0} ({1})",
+  "zh": "{0} ({1})"
+ },
+ {
+  "module": "vs/workbench/contrib/comments/browser/commentsTreeViewer",
+  "key": "commentLine",
+  "en": "[Ln {0}]",
+  "zh": "[Ln {0}]"
+ },
+ {
+  "module": "vs/workbench/contrib/comments/browser/commentsTreeViewer",
+  "key": "commentRange",
+  "en": "[Ln {0}-{1}]",
+  "zh": "[Ln {0}-{1}]"
+ },
+ {
+  "module": "vs/workbench/contrib/comments/browser/commentsView",
+  "key": "resourceWithCommentLabel",
+  "en": "{0}: {1}\n{2}\n{3}\n{4}",
+  "zh": "{0}: {1}\r\n{2}\r\n{3}\r\n{4}",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/comments/browser/commentsView",
+  "key": "resourceWithRepliesLabel",
+  "en": "{0} {1}",
+  "zh": "{0} {1}"
+ },
+ {
+  "module": "vs/workbench/contrib/customEditor/browser/customEditorDiffInput",
+  "key": "customEditorDiffLabel",
+  "en": "{0} - {1}",
+  "zh": "{0} - {1}"
+ },
+ {
+  "module": "vs/workbench/contrib/customEditor/browser/customEditorDiffInput",
+  "key": "customEditorDiffTitle",
+  "en": "{0} ({1})",
+  "zh": "{0} ({1})"
+ },
+ {
+  "module": "vs/workbench/contrib/customEditor/browser/customEditorDiffInput",
+  "key": "customEditorSideBySideDiffTitle",
+  "en": "{0} ({1})",
+  "zh": "{0} ({1})"
+ },
+ {
+  "module": "vs/workbench/contrib/customEditor/common/extensionPoint",
+  "key": "contributes.priority",
+  "en": "Controls if the custom editor is enabled automatically when the user opens a file or diff editor. This may be overridden by users using the `workbench.editorAssociations` or `workbench.diffEditorAssociations` setting. When omitted, the custom editor defaults to `default` for the normal editor and `explicit` for diff editors, so it is not used for diffs unless it opts in.",
+  "zh": "Controls if the custom editor is enabled automatically when the user opens a file, diff, or merge editor. This may be overridden by users using the `workbench.editorAssociations` or `workbench.diffEditorAssociations` setting. When omitted, the custom editor defaults to `default` for the normal editor and `never` for diff and merge editors, so it is not used for diffs or merges unless it opts in.",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/customEditor/common/extensionPoint",
+  "key": "contributes.priority.diffEditor",
+  "en": "Controls if the custom editor is enabled automatically when the user opens a diff. When not specified this defaults to `explicit`, so the custom editor is not used for diffs unless it opts in.",
+  "zh": "Controls if the custom editor is enabled automatically when the user opens a diff. When not specified this defaults to `never`, so the custom editor is not used for diffs unless it opts in.",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/customEditor/common/extensionPoint",
+  "key": "contributes.priority.textEditor",
+  "en": "Controls if the custom editor is enabled automatically when the user opens a file. `diffEditor` does not inherit this value; when it is not specified it defaults to `explicit`.",
+  "zh": "Controls if the custom editor is enabled automatically when the user opens a file. `diffEditor` and `mergeEditor` do not inherit this value; when they are not specified they default to `never`.",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/debug/browser/breakpointEditorContribution",
+  "key": "disableLogPoint",
+  "en": "{0} {1}",
+  "zh": "{0} {1}"
+ },
+ {
+  "module": "vs/workbench/contrib/debug/browser/debugEditorActions",
+  "key": "mitogglesource",
+  "en": "&&ToggleSource",
+  "zh": "&&ToggleSource"
+ },
+ {
+  "module": "vs/workbench/contrib/debug/browser/exceptionWidget",
+  "key": "copy",
+  "en": "Copy",
+  "zh": "Copy"
+ },
+ {
+  "module": "vs/workbench/contrib/debug/common/loadedScriptsPicker",
+  "key": "moveFocusedView.selectView",
+  "en": "Search loaded scripts by name",
+  "zh": "Search loaded scripts by name"
+ },
+ {
+  "module": "vs/workbench/contrib/extensions/browser/extensionEditor",
+  "key": "vsix",
+  "en": "VSIX",
+  "zh": "VSIX"
+ },
+ {
+  "module": "vs/workbench/contrib/extensions/browser/extensions.contribution",
+  "key": "extensionInfoId",
+  "en": "Id: {0}",
+  "zh": "ID: {0}",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/extensions/browser/extensionsWorkbenchService",
+  "key": "disallowed extensions",
+  "en": "Some extensions are disabled because they are configured not to be allowed.",
+  "zh": "Some extensions are disabled because they are configured not to be allowed."
+ },
+ {
+  "module": "vs/workbench/contrib/extensions/browser/extensionsWorkbenchService",
+  "key": "disallowed extensions by policy",
+  "en": "Some extensions are disabled because they are not allowed by your system administrator.",
+  "zh": "Some extensions are disabled because they are not allowed by your system administrator."
+ },
+ {
+  "module": "vs/workbench/contrib/files/browser/files.contribution",
+  "key": "eol.CRLF",
+  "en": "CRLF",
+  "zh": "CRLF"
+ },
+ {
+  "module": "vs/workbench/contrib/files/browser/files.contribution",
+  "key": "eol.LF",
+  "en": "LF",
+  "zh": "LF"
+ },
+ {
+  "module": "vs/workbench/contrib/imageCarousel/browser/imageCarouselEditor",
+  "key": "imageCarousel.counter",
+  "en": "{0} / {1}",
+  "zh": "{0} / {1}"
+ },
+ {
+  "module": "vs/workbench/contrib/imageCarousel/browser/imageCarouselEditor",
+  "key": "imageCarousel.statusWithCaption",
+  "en": "{0} {1} of {2}: {3}",
+  "zh": "{0} {1}/{2}: {3}",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/imageCarousel/browser/imageCarouselEditor",
+  "key": "imageCarousel.statusWithName",
+  "en": "{0} {1} of {2}: {3}",
+  "zh": "{0} {1}/{2}: {3}",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/issue/browser/issueReporterOverlay",
+  "key": "bug",
+  "en": "Bug",
+  "zh": "Bug"
+ },
+ {
+  "module": "vs/workbench/contrib/issue/browser/issueReporterOverlay",
+  "key": "vscode",
+  "en": "Visual Studio Code",
+  "zh": "Visual Studio Code"
+ },
+ {
+  "module": "vs/workbench/contrib/issue/browser/screenshotAnnotation",
+  "key": "colorValue",
+  "en": "{0}: {1}",
+  "zh": "{0}: {1}"
+ },
+ {
+  "module": "vs/workbench/contrib/keybindings/browser/keybindings.contribution",
+  "key": "toggleKeybindingsLog",
+  "en": "Toggle Keyboard Shortcuts Troubleshooting",
+  "zh": "Toggle Keyboard Shortcuts Troubleshooting"
+ },
+ {
+  "module": "vs/workbench/contrib/keybindings/electron-browser/systemWideKeybindings.contribution",
+  "key": "systemWideKeybindings.registrationFailed",
+  "en": "Some system-wide keybindings could not be registered ({0}); the key combination may already be taken by the operating system or another application.",
+  "zh": "Some system-wide keybindings could not be registered ({0}); the key combination may already be taken by the operating system or another application."
+ },
+ {
+  "module": "vs/workbench/contrib/keybindings/electron-browser/systemWideKeybindings.contribution",
+  "key": "systemWideKeybindings.whenIgnored",
+  "en": "The \"when\" clause is ignored for system-wide keybindings ({0}); they are always active while {1} is running.",
+  "zh": "The \"when\" clause is ignored for system-wide keybindings ({0}); they are always active while {1} is running."
+ },
+ {
+  "module": "vs/workbench/contrib/languageStatus/browser/languageStatus",
+  "key": "aria.1",
+  "en": "{0}, {1}",
+  "zh": "{0}，{1}",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/languageStatus/browser/languageStatus",
+  "key": "aria.2",
+  "en": "{0}",
+  "zh": "{0}"
+ },
+ {
+  "module": "vs/workbench/contrib/localHistory/browser/localHistoryCommands",
+  "key": "localHistoryCompareToFileEditorLabel",
+  "en": "{0} ({1} • {2}) ↔ {3}",
+  "zh": "{0} ({1} • {2}) ↔ {3}"
+ },
+ {
+  "module": "vs/workbench/contrib/localHistory/browser/localHistoryCommands",
+  "key": "localHistoryCompareToPreviousEditorLabel",
+  "en": "{0} ({1} • {2}) ↔ {3} ({4} • {5})",
+  "zh": "{0} ({1} • {2}) ↔ {3} ({4} • {5})"
+ },
+ {
+  "module": "vs/workbench/contrib/localHistory/browser/localHistoryCommands",
+  "key": "localHistoryEditorLabel",
+  "en": "{0} ({1} • {2})",
+  "zh": "{0} ({1} • {2})"
+ },
+ {
+  "module": "vs/workbench/contrib/mcp/browser/mcpCommands",
+  "key": "mcp.agentHost.authenticate",
+  "en": "Authenticate",
+  "zh": "Authenticate"
+ },
+ {
+  "module": "vs/workbench/contrib/mcp/browser/mcpCommands",
+  "key": "mcp.agentHost.restartUnsupported",
+  "en": "Restarting MCP server '{0}' is not supported for agent-host servers. Stop and start the server instead.",
+  "zh": "Restarting MCP server '{0}' is not supported for agent-host servers. Stop and start the server instead."
+ },
+ {
+  "module": "vs/workbench/contrib/mcp/browser/mcpCommands",
+  "key": "mcp.agentHost.startError",
+  "en": "Failed to start MCP server '{0}': {1}",
+  "zh": "Failed to start MCP server '{0}': {1}"
+ },
+ {
+  "module": "vs/workbench/contrib/mcp/browser/mcpCommands",
+  "key": "mcp.agentHost.stopError",
+  "en": "Failed to stop MCP server '{0}': {1}",
+  "zh": "Failed to stop MCP server '{0}': {1}"
+ },
+ {
+  "module": "vs/workbench/contrib/mcp/browser/mcpElicitationService",
+  "key": "mcp.elicit.false",
+  "en": "False",
+  "zh": "False"
+ },
+ {
+  "module": "vs/workbench/contrib/mcp/browser/mcpElicitationService",
+  "key": "mcp.elicit.true",
+  "en": "True",
+  "zh": "True"
+ },
+ {
+  "module": "vs/workbench/contrib/mcp/browser/mcpLanguageFeatures",
+  "key": "server.authRequired",
+  "en": "Authentication Required",
+  "zh": "Authentication Required"
+ },
+ {
+  "module": "vs/workbench/contrib/mcp/browser/mcpLanguageFeatures",
+  "key": "server.runningInOneOtherSession",
+  "en": "(Running in 1 session)",
+  "zh": "(Running in 1 session)"
+ },
+ {
+  "module": "vs/workbench/contrib/mcp/browser/mcpLanguageFeatures",
+  "key": "server.runningInOtherSessions",
+  "en": "(Running in {0} sessions)",
+  "zh": "(Running in {0} sessions)"
+ },
+ {
+  "module": "vs/workbench/contrib/mcp/browser/mcpResourceQuickAccess",
+  "key": "mcp.resource.template.empty",
+  "en": "<Empty>",
+  "zh": "<Empty>"
+ },
+ {
+  "module": "vs/workbench/contrib/mcp/browser/mcpServerEditor",
+  "key": "url",
+  "en": "URL:",
+  "zh": "URL:"
+ },
+ {
+  "module": "vs/workbench/contrib/mcp/common/mcpConfiguration",
+  "key": "id",
+  "en": "ID",
+  "zh": "ID"
+ },
+ {
+  "module": "vs/workbench/contrib/mcp/common/mcpConfiguration",
+  "key": "mcp.discovery.source.windsurf",
+  "en": "Devin",
+  "zh": "Windsurf",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/notebook/browser/controller/editActions",
+  "key": "languageDescriptionConfigured",
+  "en": "({0})",
+  "zh": "({0})"
+ },
+ {
+  "module": "vs/workbench/contrib/notebook/browser/controller/insertCellActions",
+  "key": "notebookActions.menu.insertMarkdown",
+  "en": "Markdown",
+  "zh": "Markdown"
+ },
+ {
+  "module": "vs/workbench/contrib/notebook/browser/controller/insertCellActions",
+  "key": "notebookActions.menu.insertMarkdown.ontoolbar",
+  "en": "Markdown",
+  "zh": "Markdown"
+ },
+ {
+  "module": "vs/workbench/contrib/notebook/browser/notebookExtensionPoint",
+  "key": "Notebook id",
+  "en": "ID",
+  "zh": "ID"
+ },
+ {
+  "module": "vs/workbench/contrib/notebook/browser/notebookExtensionPoint",
+  "key": "Notebook mimetypes",
+  "en": "Mimetypes",
+  "zh": "Mimetypes"
+ },
+ {
+  "module": "vs/workbench/contrib/onboarding/browser/onboarding.contribution",
+  "key": "onboarding.developerMode",
+  "en": "Map of onboarding scenario/tour id to whether developer mode is enabled for it. When enabled for a scenario, that onboarding tour ignores usage-based eligibility checks (such as how many sessions you have started), previously persisted shown state, and any linked experiment (so it is shown even if the experiment is not running or you are in the control group). It does not override the {0} setting. The tour is still shown at most once per window session, so reload the window to show it again.",
+  "zh": "Map of onboarding scenario/tour id to whether developer mode is enabled for it. When enabled for a scenario, that onboarding tour ignores usage-based eligibility checks (such as how many sessions you have started), previously persisted shown state, and any linked experiment (so it is shown even if the experiment is not running or you are in the control group). It does not override the {0} setting. The tour is still shown at most once per window session, so reload the window to show it again."
+ },
+ {
+  "module": "vs/workbench/contrib/onboarding/browser/spotlight/spotlightOverlay",
+  "key": "spotlight.counter",
+  "en": "{0} of {1}",
+  "zh": "{0}/{1}",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/preferences/browser/keybindingsEditor",
+  "key": "title",
+  "en": "{0} ({1})",
+  "zh": "{0} ({1})"
+ },
+ {
+  "module": "vs/workbench/contrib/preferences/browser/preferencesActions",
+  "key": "languageDescriptionConfigured",
+  "en": "({0})",
+  "zh": "({0})"
+ },
+ {
+  "module": "vs/workbench/contrib/preferences/browser/settingsLayout",
+  "key": "chatMcp",
+  "en": "MCP",
+  "zh": "MCP"
+ },
+ {
+  "module": "vs/workbench/contrib/processExplorer/browser/processExplorerControl",
+  "key": "processCpu",
+  "en": "CPU (%)",
+  "zh": "CPU (%)"
+ },
+ {
+  "module": "vs/workbench/contrib/processExplorer/browser/processExplorerControl",
+  "key": "processPid",
+  "en": "PID",
+  "zh": "PID"
+ },
+ {
+  "module": "vs/workbench/contrib/quickaccess/browser/commandsQuickAccess",
+  "key": "commandWithCategory",
+  "en": "{0}: {1}",
+  "zh": "{0}: {1}"
+ },
+ {
+  "module": "vs/workbench/contrib/quickaccess/browser/viewQuickAccess",
+  "key": "terminalTitle",
+  "en": "{0}: {1}",
+  "zh": "{0}: {1}"
+ },
+ {
+  "module": "vs/workbench/contrib/remote/browser/tunnelView",
+  "key": "remote.tunnel.protocolHttp",
+  "en": "HTTP",
+  "zh": "HTTP"
+ },
+ {
+  "module": "vs/workbench/contrib/remote/browser/tunnelView",
+  "key": "remote.tunnel.protocolHttps",
+  "en": "HTTPS",
+  "zh": "HTTPS"
+ },
+ {
+  "module": "vs/workbench/contrib/search/browser/anythingQuickAccess",
+  "key": "helpPickAriaLabel",
+  "en": "{0}, {1}",
+  "zh": "{0}，{1}",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/search/browser/replaceService",
+  "key": "fileReplaceChanges",
+  "en": "{0} ↔ {1} (Replace Preview)",
+  "zh": "{0} ↔ {1} (Replace Preview)"
+ },
+ {
+  "module": "vs/workbench/contrib/snippets/browser/commands/configureSnippets",
+  "key": "detail.label",
+  "en": "({0}) {1}",
+  "zh": "({0}) {1}"
+ },
+ {
+  "module": "vs/workbench/contrib/snippets/browser/commands/configureSnippets",
+  "key": "global.1",
+  "en": "({0})",
+  "zh": "({0})"
+ },
+ {
+  "module": "vs/workbench/contrib/snippets/browser/snippetCodeActionProvider",
+  "key": "codeAction",
+  "en": "{0}",
+  "zh": "{0}"
+ },
+ {
+  "module": "vs/workbench/contrib/snippets/browser/snippetCompletionProvider",
+  "key": "detail.snippet",
+  "en": "{0} ({1})",
+  "zh": "{0} ({1})"
+ },
+ {
+  "module": "vs/workbench/contrib/snippets/browser/snippetCompletionProvider",
+  "key": "snippetSuggest.longLabel",
+  "en": "{0}, {1}",
+  "zh": "{0}, {1}"
+ },
+ {
+  "module": "vs/workbench/contrib/terminalContrib/chatAgentTools/browser/tools/runInTerminalTool",
+  "key": "runInTerminal.allowNetwork.autoRetry.confirmationMessage",
+  "en": "`{0}`",
+  "zh": "`{0}`"
+ },
+ {
+  "module": "vs/workbench/contrib/terminalContrib/chatAgentTools/browser/tools/runInTerminalTool",
+  "key": "runInTerminal.unsandboxed.autoRetry.confirmationMessage",
+  "en": "`{0}`",
+  "zh": "`{0}`"
+ },
+ {
+  "module": "vs/workbench/contrib/terminalContrib/stickyScroll/browser/terminalStickyScrollOverlay",
+  "key": "labelWithKeybinding",
+  "en": "{0} ({1})",
+  "zh": "{0} ({1})"
+ },
+ {
+  "module": "vs/workbench/contrib/testing/common/constants",
+  "key": "testing.treeElementLabel",
+  "en": "{0} ({1})",
+  "zh": "{0} ({1})"
+ },
+ {
+  "module": "vs/workbench/contrib/timeline/browser/timelinePane",
+  "key": "timeline.aria.item",
+  "en": "{0}: {1}",
+  "zh": "{0}: {1}"
+ },
+ {
+  "module": "vs/workbench/contrib/update/browser/update",
+  "key": "cancellingUpdate",
+  "en": "Cancelling {0} update...",
+  "zh": "Cancelling {0} update..."
+ },
+ {
+  "module": "vs/workbench/contrib/update/browser/update",
+  "key": "cancellingUpdateMenuEntry",
+  "en": "Cancelling Update...",
+  "zh": "Cancelling Update..."
+ },
+ {
+  "module": "vs/workbench/contrib/update/browser/update",
+  "key": "use insiders",
+  "en": "&&Insiders",
+  "zh": "Insiders(&&I)",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/update/browser/updateTitleBarEntry",
+  "key": "updateIndicator.cancelling",
+  "en": "Cancelling...",
+  "zh": "Cancelling..."
+ },
+ {
+  "module": "vs/workbench/contrib/update/browser/updateTooltip",
+  "key": "updateTooltip.cancellingPleaseWait",
+  "en": "Cancelling update, please wait...",
+  "zh": "Cancelling update, please wait..."
+ },
+ {
+  "module": "vs/workbench/contrib/update/browser/updateTooltip",
+  "key": "updateTooltip.cancellingTitle",
+  "en": "Cancelling Update",
+  "zh": "Cancelling Update"
+ },
+ {
+  "module": "vs/workbench/contrib/update/common/updateUtils",
+  "key": "update.gigabytes",
+  "en": "{0} GB",
+  "zh": "{0} GB"
+ },
+ {
+  "module": "vs/workbench/contrib/update/common/updateUtils",
+  "key": "update.kilobytes",
+  "en": "{0} KB",
+  "zh": "{0} KB"
+ },
+ {
+  "module": "vs/workbench/contrib/update/common/updateUtils",
+  "key": "update.megabytes",
+  "en": "{0} MB",
+  "zh": "{0} MB"
+ },
+ {
+  "module": "vs/workbench/contrib/userDataProfile/browser/userDataProfile",
+  "key": "openShort",
+  "en": "{0}",
+  "zh": "{0}"
+ },
+ {
+  "module": "vs/workbench/contrib/userDataSync/browser/userDataSync",
+  "key": "insiders",
+  "en": "Insiders",
+  "zh": "Insiders"
+ },
+ {
+  "module": "vs/workbench/contrib/userDataSync/browser/userDataSyncViews",
+  "key": "remoteToLocalDiff",
+  "en": "{0} ↔ {1}",
+  "zh": "{0} ↔ {1}"
+ },
+ {
+  "module": "vs/workbench/contrib/userDataSync/browser/userDataSyncViews",
+  "key": "sideBySideLabels",
+  "en": "{0} ↔ {1}",
+  "zh": "{0} ↔ {1}"
+ },
+ {
+  "module": "vs/workbench/contrib/welcomeGettingStarted/browser/gettingStartedAccessibleView",
+  "key": "gettingStarted.step",
+  "en": "{0}\n{1}",
+  "zh": "{0}\r\n{1}",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/contrib/welcomeGettingStarted/common/media/notebookProfile",
+  "key": "colab",
+  "en": "Colab",
+  "zh": "Colab"
+ },
+ {
+  "module": "vs/workbench/contrib/welcomeGettingStarted/common/media/notebookProfile",
+  "key": "jupyter",
+  "en": "Jupyter",
+  "zh": "Jupyter"
+ },
+ {
+  "module": "vs/workbench/contrib/windsurfCascade/browser/windsurfCascade.contribution",
+  "key": "openCascade",
+  "en": "Agents",
+  "zh": "Agent",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/electron-browser/actions/windowActions",
+  "key": "focusWindow",
+  "en": "Focus Window",
+  "zh": "Focus Window"
+ },
+ {
+  "module": "vs/workbench/services/actions/common/menusExtensionPoint",
+  "key": "command name",
+  "en": "ID",
+  "zh": "ID"
+ },
+ {
+  "module": "vs/workbench/services/chat/common/chatEntitlementService",
+  "key": "plan.businessName",
+  "en": "Copilot Business",
+  "zh": "Copilot Business"
+ },
+ {
+  "module": "vs/workbench/services/chat/common/chatEntitlementService",
+  "key": "plan.eduName",
+  "en": "Copilot Student",
+  "zh": "Copilot Student"
+ },
+ {
+  "module": "vs/workbench/services/chat/common/chatEntitlementService",
+  "key": "plan.enterpriseName",
+  "en": "Copilot Enterprise",
+  "zh": "Copilot Enterprise"
+ },
+ {
+  "module": "vs/workbench/services/chat/common/chatEntitlementService",
+  "key": "plan.freeName",
+  "en": "Copilot Free",
+  "zh": "Copilot Free"
+ },
+ {
+  "module": "vs/workbench/services/chat/common/chatEntitlementService",
+  "key": "plan.maxName",
+  "en": "Copilot Max",
+  "zh": "Copilot Max"
+ },
+ {
+  "module": "vs/workbench/services/chat/common/chatEntitlementService",
+  "key": "plan.proName",
+  "en": "Copilot Pro",
+  "zh": "Copilot Pro"
+ },
+ {
+  "module": "vs/workbench/services/chat/common/chatEntitlementService",
+  "key": "plan.proPlusName",
+  "en": "Copilot Pro+",
+  "zh": "Copilot Pro+"
+ },
+ {
+  "module": "vs/workbench/services/editor/browser/editorResolverService",
+  "key": "promptOpenWith.configureDefaultDiff",
+  "en": "Configure default editor (diff only) for '{0}'...",
+  "zh": "Configure default editor (diff only) for '{0}'..."
+ },
+ {
+  "module": "vs/workbench/services/editor/browser/editorResolverService",
+  "key": "promptOpenWith.updateDefaultDiffPlaceHolder",
+  "en": "Select new default editor (diff only) for '{0}'",
+  "zh": "Select new default editor (diff only) for '{0}'"
+ },
+ {
+  "module": "vs/workbench/services/keybinding/browser/keybindingService",
+  "key": "keybindings.json.systemWide",
+  "en": "When `true`, registers this keybinding as a system-wide (OS global) shortcut that fires even when the application is not focused. Desktop only. Only single key combinations are supported (no chords), and any `when` clause is ignored for the global trigger.",
+  "zh": "When `true`, registers this keybinding as a system-wide (OS global) shortcut that fires even when the application is not focused. Desktop only. Only single key combinations are supported (no chords), and any `when` clause is ignored for the global trigger."
+ },
+ {
+  "module": "vs/workbench/services/language/common/languageService",
+  "key": "language id",
+  "en": "ID",
+  "zh": "ID"
+ },
+ {
+  "module": "vs/workbench/services/preferences/browser/keybindingsEditorModel",
+  "key": "cat.title",
+  "en": "{0}: {1}",
+  "zh": "{0}: {1}"
+ },
+ {
+  "module": "vs/workbench/services/progress/browser/progressService",
+  "key": "progress.text2",
+  "en": "{0}: {1}",
+  "zh": "{0}: {1}"
+ },
+ {
+  "module": "vs/workbench/services/progress/browser/progressService",
+  "key": "progress.title2",
+  "en": "[{0}]: {1}",
+  "zh": "[{0}]: {1}"
+ },
+ {
+  "module": "vs/workbench/services/progress/browser/progressService",
+  "key": "progress.title3",
+  "en": "[{0}] {1}: {2}",
+  "zh": "[{0}] {1}: {2}"
+ },
+ {
+  "module": "vs/workbench/services/suggest/browser/simpleSuggestWidget",
+  "key": "label",
+  "en": "{0}, {1}",
+  "zh": "{0}，{1}",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/services/suggest/browser/simpleSuggestWidget",
+  "key": "label.desc",
+  "en": "{0}, {1} {2}",
+  "zh": "{0}，{1} {2}",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/services/suggest/browser/simpleSuggestWidget",
+  "key": "label.detail",
+  "en": "{0}{1} {2}",
+  "zh": "{0}{1} {2}"
+ },
+ {
+  "module": "vs/workbench/services/suggest/browser/simpleSuggestWidget",
+  "key": "label.full",
+  "en": "{0}{1}, {2} {3}",
+  "zh": "{0}{1}，{2} {3}",
+  "reason": "no-cjk"
+ },
+ {
+  "module": "vs/workbench/services/themes/common/colorExtensionPoint",
+  "key": "id",
+  "en": "ID",
+  "zh": "ID"
+ }
+]

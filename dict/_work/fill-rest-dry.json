@@ -1,0 +1,23 @@
+{
+ "dry": true,
+ "todo": 40,
+ "batches": 3,
+ "firstBatch": [
+  {
+   "class": "i18next",
+   "module": "previewBackend",
+   "key": "confirmDescription",
+   "en": "Your authenticated requests, including your session token, will go to this PR-built staging backend. Only use a backend you trust. The app will reload.",
+   "srcHash": "4ae86832ccb53d6e69f9bec6a206ef5a91041e36fa988a83ae29ea9dc070a60d",
+   "scope": "rest"
+  },
+  {
+   "class": "i18next",
+   "module": "previewBackend",
+   "key": "confirmTitle",
+   "en": "Use preview backend {{sha}}?",
+   "srcHash": "79eabb2f70cc30bfbdea6074690458b25b10c7a6ef0640cf7579a724c1b29d3c",
+   "scope": "rest"
+  }
+ ]
+}

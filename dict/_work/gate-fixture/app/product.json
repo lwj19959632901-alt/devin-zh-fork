@@ -1,0 +1,11 @@
+{
+	"nameShort": "DevinFake",
+	"version": "1.141.2",
+	"windsurfVersion": "3.12.59",
+	"commit": "fixturecommit",
+	"date": "2026-11-13T00:00:00Z",
+	"checksums": {
+		"vs/sessions/sessions.desktop.main.js": "Arh//hOZpNsUJp0vUDk3DrSw4Fqv4/1ztDGATzpxNqY",
+		"vs/workbench/windsurf-chat-client/index.js": "uwXcO3fHd2YQ7V6qm9wuGrzIfTcLJ4VSNA8cbdZcJQA"
+	}
+}

@@ -1,0 +1,10 @@
+! 未找到 C:\Devin\App\resources\app\out\vs\sessions\sessions.desktop.main.js.en-backup，退回 C:\Devin\App\resources\app\out\vs\sessions\sessions.desktop.main.js
+bundle: C:\Devin\App\resources\app\out\vs\sessions\sessions.desktop.main.js  (50.4 MB)  live bundle（缺 .en-backup；若已注入中文，literal 顺序可能含译文目录）
+translation: ns=350 strings=15539 @13077189
+review     : ns=48 strings=1147 @14388824
+pack: c:\Users\<user>\.devin\extensions\ms-ceintl.vscode-language-pack-zh-hans-1.131.0-universal\translations\main.i18n.json  (1.7 MB, from extensions.json)
+gaps: translation=4796 review=319 packA=2286 packB=3848 total=11249  (scope devin=3982 rest=7267)
+-> {{LOCAL_PATH}} (3.34 MB)
+-> {{LOCAL_PATH}} (9914 keys / 183 ns)
+-> {{LOCAL_PATH}} (families=467/39, halfPairs=9/0)
+-> {{LOCAL_PATH}}

@@ -1,0 +1,38 @@
+{
+  "checks": 30,
+  "failures": 0,
+  "ok": true,
+  "bundle": "{{LOCAL_PATH}}",
+  "marker": {
+    "i18n": true,
+    "dom": true
+  },
+  "namespaces": {
+    "expected": 2,
+    "covered": 2,
+    "missing": 0
+  },
+  "samples": {
+    "cjk": {
+      "requested": 10,
+      "sampled": 10,
+      "failed": 0,
+      "candidates": 10
+    },
+    "placeholder": {
+      "requested": 5,
+      "sampled": 5,
+      "failed": 0,
+      "candidates": 6
+    },
+    "dom": {
+      "requested": 3,
+      "sampled": 3,
+      "hit": 3,
+      "exact": 4,
+      "templates": 1
+    }
+  },
+  "failureList": [],
+  "generatedAt": "2026-11-13T11:24:19.376Z"
+}

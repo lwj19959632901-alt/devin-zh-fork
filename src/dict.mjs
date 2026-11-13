@@ -1,0 +1,208 @@
+// 词典加载：正式词典、机翻 fill（容忍缺文件 → 降级为不补全）、资产读取、合并优先级。
+// 优先级（DESIGN §4.2 / §4.7.4）：
+//   i18next  klarkxy > upstream > goodway-MT > spark-MT（只补空）
+//   语言包   pack 官方 > klarkxy 全模块 > spark-MT（只补空）
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { exists, readJsonIfExists, sha256FileSync } from './fsx.mjs';
+import { FILL_ALIASES } from './consts.mjs';
+
+/* ------------------------------ fill 读取 ------------------------------ */
+
+/**
+ * 把任意深度的 fill 文档扁平化成 { ns: { key: zh } }，并抽取元数据。
+ * 支持三种形态：
+ *   1) { ns: { key: "中文" } }
+ *   2) { ns: { key: { zh, provenance, batch, srcHash } } }
+ *   3) 更深嵌套（剩余路径用 '.' 连接）
+ */
+export function flattenFillDoc(doc) {
+  const values = {};
+  const meta = {};
+  const walk = (node, nsPath, keyPath) => {
+    if (!node || typeof node !== 'object') return;
+    for (const [k, v] of Object.entries(node)) {
+      const ns = nsPath === null ? k : nsPath;
+      const key = nsPath === null ? null : keyPath === null ? k : `${keyPath}.${k}`;
+      if (typeof v === 'string') {
+        if (ns === null) continue;
+        (values[ns] ||= {})[key] = v;
+      } else if (v && typeof v === 'object') {
+        if (typeof v.zh === 'string') {
+          if (ns === null) continue;
+          (values[ns] ||= {})[key] = v.zh;
+          (meta[ns] ||= {})[key] = {
+            provenance: v.provenance || null,
+            batch: v.batch ?? null,
+            class: v.class ?? null,
+            srcHash: v.srcHash || null,
+          };
+        } else {
+          walk(v, ns, key);
+        }
+      }
+    }
+  };
+  walk(doc, null, null);
+  return { values, meta };
+}
+
+function firstExisting(dir, names) {
+  for (const n of names) {
+    const f = path.join(dir, n);
+    if (exists(f)) return f;
+  }
+  return null;
+}
+
+/**
+ * 读取某一类 fill；缺文件时返回 {present:false}，调用方降级为“不补全”。
+ * 显式路径（--fill-*）优先。
+ */
+export function loadFill(paths, kind, { explicit } = {}) {
+  const names = FILL_ALIASES[kind] || [];
+  let file = null;
+  if (explicit && exists(explicit)) file = explicit;
+  else if (paths.fills?.[kind] && exists(paths.fills[kind])) file = paths.fills[kind];
+  else file = firstExisting(paths.dictDir, names);
+
+  if (!file) return { present: false, file: null, values: {}, meta: {}, sha256: null, entries: 0 };
+  const doc = readJsonIfExists(file);
+  const { values, meta } = flattenFillDoc(doc);
+  let entries = 0;
+  for (const ns of Object.keys(values)) entries += Object.keys(values[ns]).length;
+  return { present: true, file, values, meta, sha256: sha256FileSync(file), entries };
+}
+
+/** dict-manifest.json：核对 fill 文件是否被手改（DESIGN §4.7.3） */
+export function loadDictManifest(paths) {
+  const f = path.join(paths.dictDir, 'dict-manifest.json');
+  if (!exists(f)) return null;
+  try {
+    return readJsonIfExists(f);
+  } catch {
+    return { __corrupt: true };
+  }
+}
+
+export function verifyFillAgainstManifest(paths, manifest, fill) {
+  if (!fill?.present || !manifest || manifest.__corrupt) return { checked: false, ok: true };
+  const fileBase = path.basename(fill.file);
+  const rec =
+    manifest.files?.[fileBase] ||
+    manifest[fileBase] ||
+    (Array.isArray(manifest.files) ? manifest.files.find((x) => x?.name === fileBase) : null);
+  if (!rec) return { checked: false, ok: true, reason: 'not-recorded' };
+  const expected = rec.sha256 || rec.hash || null;
+  if (!expected) return { checked: false, ok: true, reason: 'no-hash' };
+  return { checked: true, ok: expected === fill.sha256, expected, actual: fill.sha256, file: fileBase };
+}
+
+/* ------------------------------ 资产读取 ------------------------------ */
+
+export function assetPaths(paths) {
+  const root = paths.repoRoot;
+  return {
+    klarkxyWebapp: path.join(root, 'staging/klarkxy/assets/webapp-i18n.json'),
+    klarkxyMainI18n: path.join(root, 'staging/klarkxy/translations/main.i18n.json'),
+    klarkxyUiDict: path.join(root, 'staging/klarkxy/assets/ui-dict.json'),
+    upstreamTranslation: path.join(root, 'staging/upstream/translations/catalogs/zh.translation.json'),
+    upstreamReview: path.join(root, 'staging/upstream/translations/catalogs/zh.review.json'),
+    upstreamDomDict: path.join(root, 'staging/upstream/translations/catalogs/dom-dict.json'),
+    upstreamCorrections: path.join(root, 'staging/upstream/translations/corrections.json'),
+    goodwayMt: path.join(root, 'staging/goodway/data/i18n.mt.json'),
+    goodwayMenubar: path.join(root, 'staging/goodway/data/nls/z-desktop-shell-menu-reviewed.json'),
+    goodwayNlsDir: path.join(root, 'staging/goodway/data/nls'),
+    goodwayWebReviewed: path.join(root, 'staging/goodway/data/web-reviewed.zh.json'),
+    goodwayWebSettings: path.join(root, 'staging/goodway/data/web-settings.zh.json'),
+    goodwayWebShortcuts: path.join(root, 'staging/goodway/data/web-shortcuts.zh.json'),
+    goodwayGlossary: path.join(root, 'staging/goodway/data/glossary.json'),
+  };
+}
+
+export function readAssetMap(file) {
+  if (!exists(file)) return null;
+  return readJsonIfExists(file);
+}
+
+/* --------------------------- 合并与只补空 --------------------------- */
+
+/**
+ * 逐层浅合并：低优先级层不得覆盖高优先级层；同层同名 ns 内也按 key 合并。
+ * @param {Array<{name:string, values:object}>} layers 从高到低
+ */
+export function mergeLayers(layers, { stats } = {}) {
+  const out = {};
+  const origin = {};
+  for (const layer of layers) {
+    if (!layer?.values) continue;
+    for (const ns of Object.keys(layer.values)) {
+      const src = layer.values[ns];
+      if (!src || typeof src !== 'object') continue;
+      out[ns] ||= {};
+      for (const key of Object.keys(src)) {
+        if (Object.hasOwn(out[ns], key)) {
+          if (stats) stats.conflicts = (stats.conflicts || 0) + 1;
+          continue;
+        }
+        out[ns][key] = src[key];
+        if (origin) (origin[ns] ||= {})[key] = layer.name;
+      }
+    }
+  }
+  return stats ? { values: out, origin } : out;
+}
+
+/** 只补空：目标已有非空中文时跳过并计数（机翻层永远不能覆盖） */
+export function fillOnlyEmpty(target, fillValues, { stats } = {}) {
+  let added = 0;
+  let skipped = 0;
+  for (const ns of Object.keys(fillValues || {})) {
+    const src = fillValues[ns];
+    if (!src || typeof src !== 'object') continue;
+    for (const key of Object.keys(src)) {
+      const cur = target?.[ns]?.[key];
+      if (typeof cur === 'string' && cur.trim() !== '') {
+        skipped++;
+        if (stats) stats.skippedNonempty = (stats.skippedNonempty || 0) + 1;
+        continue;
+      }
+      (target[ns] ||= {})[key] = src[key];
+      added++;
+    }
+  }
+  if (stats) stats.added = (stats.added || 0) + added;
+  return { added, skipped };
+}
+
+export function countEntries(dict) {
+  let n = 0;
+  for (const v of Object.values(dict || {})) {
+    if (typeof v === 'string') n++;
+    else if (v && typeof v === 'object') n += Object.keys(v).length;
+  }
+  return n;
+}
+
+/** 统计“字符串叶子”数（i18next 目录 15,539 的口径） */
+export function countStringLeaves(catalog) {
+  let n = 0;
+  for (const node of Object.values(catalog || {})) {
+    if (!node || typeof node !== 'object') continue;
+    for (const v of Object.values(node)) if (typeof v === 'string') n++;
+  }
+  return n;
+}
+
+export function stableDictHash(dict) {
+  const sort = (v) => {
+    if (Array.isArray(v)) return v.map(sort);
+    if (v && typeof v === 'object') {
+      const o = {};
+      for (const k of Object.keys(v).sort()) o[k] = sort(v[k]);
+      return o;
+    }
+    return v;
+  };
+  return createHash('sha256').update(JSON.stringify(sort(dict))).digest('hex');
+}

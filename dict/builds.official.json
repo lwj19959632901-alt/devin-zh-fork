@@ -1,0 +1,22 @@
+{
+  "schema": "devin-zh-builds-official/v1",
+  "builds": {
+    "0122b42e158c7ca62960222fb9725f087cd9544f": {
+      "version": "1.141.2",
+      "windsurfVersion": "3.12.59",
+      "date": "2026-11-12T13:30:23-08:00",
+      "official": {
+        "out/vs/sessions/sessions.desktop.main.js": "51eb5985eafa7c4c56171d2fdfd8c109f5327d28249344d0fe9369d32a1f57e0",
+        "out/vs/workbench/windsurf-chat-client/index.js": "71155dcb6054fc69f80e142e9fbe5d585c59605a4af3d091293d00ae00c69832",
+        "language-pack/main.i18n.json": "aad85b5853d1958198b9d19739f716652100ed1d003083049bed7c5971bd7067",
+        "out/vs/workbench/devin-webapp-host/assets/entry-host-editor-mode-menu-DkFgenhN.js": "8be0496b300957ca1f6a2f507f326a4bfc81123a180d9f4519ad7816bc3490e8",
+        "out/nls.messages.json": "3d56eff9424d777f4a6c3c0a71f7ef791e4ffa6f5ec3cde44a3c4b5524955507"
+      },
+      "basis": "checksums+markers",
+      "recordedAt": "2026-11-13T10:38:10.680Z",
+      "recordedFrom": "C:\\Devin\\App\\resources\\app"
+    }
+  },
+  "recordedAt": "2026-11-13T10:38:10.680Z",
+  "recordedFrom": "C:\\Devin\\App\\resources\\app"
+}

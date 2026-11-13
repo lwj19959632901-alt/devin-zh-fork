@@ -1,0 +1,24 @@
+{
+  "checks": 0,
+  "failures": 1,
+  "ok": false,
+  "bundle": "C:\\Devin\\App\\resources\\app\\out\\vs\\sessions\\sessions.desktop.main.js",
+  "marker": {
+    "i18n": false,
+    "dom": false
+  },
+  "namespaces": null,
+  "samples": {
+    "cjk": null,
+    "placeholder": null,
+    "dom": null
+  },
+  "failureList": [
+    {
+      "name": "bundle-patched:i18n-marker",
+      "bundle": "C:\\Devin\\App\\resources\\app\\out\\vs\\sessions\\sessions.desktop.main.js",
+      "marker": "/*devin-zh-desktop:v1*/"
+    }
+  ],
+  "generatedAt": "2026-11-13T11:18:07.374Z"
+}

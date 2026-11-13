@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "note": "版本门禁表。files/extraFiles 为本机实测指纹（8 个 host 文件来自 goodway data/host-builds.json commit 1a5e960，8/8 已复验；extraFiles 为 nls 与 product 指纹）。official 的 5 条是 DESIGN v3 §1.7 记录的实测值，但来源仍为本机 .en-backup 自证，故 officialSource=UNVERIFIED：patch/--restore 默认拒绝，必须先 --record-official --from-install-dir <干净安装>。",
+  "builds": {
+    "0122b42e158c7ca62960222fb9725f087cd9544f": {
+      "version": "1.141.2",
+      "windsurfVersion": "3.12.59",
+      "codeiumVersion": "3.12.59",
+      "targets": [
+        "out/vs/workbench/devin-webapp-host/assets/app-initial-BrcQkoLb.js",
+        "out/vs/workbench/devin-webapp-host/assets/app-initial-DY7u3YFK.js",
+        "out/vs/workbench/devin-webapp-host/assets/app-initial-ZdCSgxRT.js",
+        "out/vs/workbench/devin-webapp-host/assets/entry-host-editor-mode-menu-DkFgenhN.js"
+      ],
+      "files": {
+        "out/vs/workbench/devin-webapp-host/assets/app-initial-BrcQkoLb.js": "b8ab9a76d7e34b0886938b6bc8b315f7e4ae2f19df89a736ccf8fc2e87cfa23e",
+        "out/vs/workbench/devin-webapp-host/assets/app-initial-DY7u3YFK.js": "1c4cc456a089ad723721ee3faa98ba7ede4442627f3e75e91abbe1195cf2ceee",
+        "out/vs/workbench/devin-webapp-host/assets/app-initial-Dn20KNgQ.js": "2b52462ae3a22a09e6fb549ee71a13f338bb0bd112de1d75909c6c78cf8418f5",
+        "out/vs/workbench/devin-webapp-host/assets/app-initial-ZdCSgxRT.js": "73d5995d57a805c5ed2f93cdf558630694caab529ff76951e44709dbffd02225",
+        "out/vs/workbench/devin-webapp-host/assets/entry-host-editor-mode-menu-DkFgenhN.js": "8be0496b300957ca1f6a2f507f326a4bfc81123a180d9f4519ad7816bc3490e8",
+        "out/vs/workbench/devin-webapp-host/assets/rolldown-runtime-C0FnF6B9.js": "e0a79ad36c6ca1ffbc796c80aa5661803a9d1bc684e29d1587f48b4ba9a82714",
+        "out/vs/workbench/devin-webapp-host/editor-mode-menu.js": "ce2e83daf84d7971df0a8b6ddca4df18244ef0ae449e942354a627c3c608d235",
+        "out/vs/workbench/devin-webapp-host/index.js": "fc8c101fc5296b055b574f1c067318ed531c4eecd6d905b0c5effce4cf2a9308"
+      },
+      "extraFiles": {
+        "product.json": "c9ffa3912442b99a03f6a643f3f217721b55bc9724499ccb072fa121dccd86e6",
+        "out/nls.messages.json": "3d56eff9424d777f4a6c3c0a71f7ef791e4ffa6f5ec3cde44a3c4b5524955507",
+        "out/nls.messages.js": "81b7d6c7ea17fa6b01d2f4d6064a12b921b00c90f5fb7bd756c1ed6471d1fc66",
+        "out/nls.keys.json": "b8fb621295ed67e3a6ce89ba07225dfa1d8fe092b2eb83e01965a56a30290626",
+        "out/nls.metadata.json": "547fa36cf11aa9d3301b72046e73b2665e3d6bd473ef2bec576c0d3062b94788"
+      },
+      "official": {
+        "out/vs/sessions/sessions.desktop.main.js": "51eb5985eafa7c4c56171d2fdfd8c109f5327d28249344d0fe9369d32a1f57e0",
+        "out/vs/workbench/windsurf-chat-client/index.js": "71155dcb6054fc69f80e142e9fbe5d585c59605a4af3d091293d00ae00c69832",
+        "out/vs/workbench/devin-webapp-host/assets/entry-host-editor-mode-menu-DkFgenhN.js": "8be0496b300957ca1f6a2f507f326a4bfc81123a180d9f4519ad7816bc3490e8",
+        "out/nls.messages.json": "3d56eff9424d777f4a6c3c0a71f7ef791e4ffa6f5ec3cde44a3c4b5524955507",
+        "language-pack/main.i18n.json": "dd07fd811a728567b1360c4d48f55f5717bf4145df1e7245412bd846c6e14517"
+      },
+      "officialSource": "UNVERIFIED",
+      "officialRecordedAt": null,
+      "officialRecordedFrom": null,
+      "pack": {
+        "version": "1.131.0",
+        "engines": "^1.131.0",
+        "officialContentHash": "dd07fd811a728567b1360c4d48f55f5717bf4145df1e7245412bd846c6e14517",
+        "modules": 1877
+      },
+      "nls": {
+        "messageCount": 27543,
+        "moduleCount": 2190,
+        "devinModules": 53,
+        "devinKeys": 361
+      }
+    }
+  }
+}

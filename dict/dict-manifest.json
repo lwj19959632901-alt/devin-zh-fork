@@ -1,0 +1,449 @@
+{
+ "schema": "devin-zh-dict-manifest/v1",
+ "generatedAt": "2026-11-13T12:09:34.026Z",
+ "model": "spark-x2.6",
+ "provenance": "mt-spark-x2.6",
+ "tools": {
+  "lane": "node C:/Users/<user>/.zcode/skills/local-ai/llm.mjs chat --cloud spark \"<prompt>\"",
+  "gaps": "tools/derive-gaps.mjs",
+  "filler": "tools/fill-missing.mjs",
+  "gate": "tools/gate-check.mjs"
+ },
+ "gapsSource": {
+  "file": "{{LOCAL_PATH}}",
+  "entries": 11249
+ },
+ "evidence": {
+  "gaps.json": {
+   "sha256": "f240521efb8a24b922846209f4cbb12ea6e19647fb708de6da826307f76e863c",
+   "bytes": 3501278,
+   "totals": {
+    "translation": 4796,
+    "review": 319,
+    "langpackA": 2286,
+    "langpackB": 3848,
+    "total": 11249
+   }
+  },
+  "report.json": {
+   "sha256": "9df2b9d7984c9a78a0765bd4d22e29cf3a114b6d6c3846ff0d132667b884732e",
+   "bytes": 10763,
+   "totals": {
+    "translation": 4796,
+    "review": 319,
+    "langpackA": 2286,
+    "langpackB": 3848,
+    "total": 11249
+   },
+   "pluralHalfPairs": 9,
+   "droppedTotal": 9914
+  },
+  "plural-report.json": {
+   "sha256": "1dc5cb6d1230b54790e489680e786c880d9e148f80f718cc6474e4e4e1e700c2",
+   "bytes": 2152
+  }
+ },
+ "counts": {
+  "filled": 3841,
+  "byClass": {
+   "i18next": 1385,
+   "review": 310,
+   "pack-A": 857,
+   "pack-B": 1289
+  },
+  "rejected": 140,
+  "rejectedByClass": {
+   "i18next": 98,
+   "pack-A": 21,
+   "pack-B": 12,
+   "review": 9
+  },
+  "rejectedByReason": {
+   "identity": 140
+  },
+  "brandRejected": 0,
+  "termFixes": 0,
+  "punctNormalized": 18,
+  "remaining": 140,
+  "thisRun": {
+   "batch": "devin",
+   "runTag": "1794569686496",
+   "ok": 1450,
+   "rejected": 142,
+   "batchFailed": 0
+  }
+ },
+ "droppedKeys": {
+  "present": true,
+  "file": "{{LOCAL_PATH}}",
+  "sha256": "16e15127f5a7c83d86aa020a9391a6b07f08388fe4a6e79072be3c62f227c909",
+  "total": 9914,
+  "uniqueTotal": 7764,
+  "bySource": {
+   "klarkxy": 3852,
+   "upstream": 1723,
+   "goodway-mt": 4125,
+   "upstream-review": 214
+  },
+  "namespaces": 203,
+  "samples": [
+   {
+    "source": "klarkxy",
+    "module": "accountTerms",
+    "key": "admin.accepted"
+   },
+   {
+    "source": "klarkxy",
+    "module": "accountTerms",
+    "key": "admin.blockNonAdmins"
+   },
+   {
+    "source": "klarkxy",
+    "module": "accountTerms",
+    "key": "admin.confirmNotRequired"
+   },
+   {
+    "source": "klarkxy",
+    "module": "accountTerms",
+    "key": "admin.confirmRequired"
+   },
+   {
+    "source": "klarkxy",
+    "module": "accountTerms",
+    "key": "admin.confirmSave"
+   },
+   {
+    "source": "klarkxy",
+    "module": "accountTerms",
+    "key": "admin.confirmTitle"
+   },
+   {
+    "source": "klarkxy",
+    "module": "accountTerms",
+    "key": "admin.description"
+   },
+   {
+    "source": "klarkxy",
+    "module": "accountTerms",
+    "key": "admin.export"
+   },
+   {
+    "source": "klarkxy",
+    "module": "accountTerms",
+    "key": "admin.exportFailed"
+   },
+   {
+    "source": "klarkxy",
+    "module": "accountTerms",
+    "key": "admin.linkLabel"
+   }
+  ]
+ },
+ "punctNormalization": {
+  "entries": 18,
+  "samples": [
+   {
+    "class": "i18next",
+    "module": "budgets",
+    "key": "childRange",
+    "en": {
+     "from": "{{from}}–{{to}} of {{total}}",
+     "to": "{{from}}-{{to}} of {{total}}"
+    },
+    "zh": {
+     "from": "{{from}}–{{to}} 共 {{total}}",
+     "to": "{{from}}-{{to}} 共 {{total}}"
+    }
+   },
+   {
+    "class": "i18next",
+    "module": "workspace",
+    "key": "selectedRangeTimes",
+    "en": {
+     "from": "{{start}} – {{end}}",
+     "to": "{{start}} - {{end}}"
+    },
+    "zh": {
+     "from": "{{start}} – {{end}}",
+     "to": "{{start}} - {{end}}"
+    }
+   },
+   {
+    "class": "pack-B",
+    "module": "vs/sessions/contrib/changes/browser/createPullRequestWidget",
+    "key": "createPR.autoMergeDisabled",
+    "en": null,
+    "zh": {
+     "from": "此仓库的 GitHub 自动合并已禁用。请要求仓库管理员在仓库的设置 > 通用 > 拉取请求中启用“允许自动合并”。",
+     "to": "此仓库的 GitHub 自动合并已禁用。请要求仓库管理员在仓库的设置 > 通用 > 拉取请求中启用\"允许自动合并\"。"
+    }
+   },
+   {
+    "class": "pack-B",
+    "module": "vs/sessions/contrib/chat/browser/sessionComparisonResult",
+    "key": "sessionComparisonResult.attemptMetricsDescription",
+    "en": null,
+    "zh": {
+     "from": "时间为提供商报告的终端首轮时长。标记为“至少”的 Token 计数不完整，不计入 Token 用量胜出者。",
+     "to": "时间为提供商报告的终端首轮时长。标记为\"至少\"的 Token 计数不完整，不计入 Token 用量胜出者。"
+    }
+   },
+   {
+    "class": "pack-B",
+    "module": "vs/sessions/contrib/chat/common/welcomePhrases",
+    "key": "newSession.welcome.cook",
+    "en": {
+     "from": "Let’s cook",
+     "to": "Let's cook"
+    },
+    "zh": null
+   },
+   {
+    "class": "pack-B",
+    "module": "vs/sessions/contrib/chat/common/welcomePhrases",
+    "key": "newSession.welcome.move",
+    "en": {
+     "from": "What’s the move?",
+     "to": "What's the move?"
+    },
+    "zh": null
+   },
+   {
+    "class": "pack-B",
+    "module": "vs/sessions/contrib/chat/common/welcomePhrases",
+    "key": "newSession.welcome.named.cook",
+    "en": {
+     "from": "Let’s cook, {0}",
+     "to": "Let's cook, {0}"
+    },
+    "zh": null
+   },
+   {
+    "class": "pack-B",
+    "module": "vs/sessions/contrib/chat/common/welcomePhrases",
+    "key": "newSession.welcome.named.move",
+    "en": {
+     "from": "What’s the move, {0}?",
+     "to": "What's the move, {0}?"
+    },
+    "zh": null
+   },
+   {
+    "class": "pack-B",
+    "module": "vs/sessions/contrib/chat/common/welcomePhrases",
+    "key": "newSession.welcome.named.ship",
+    "en": {
+     "from": "Let’s ship something, {0}",
+     "to": "Let's ship something, {0}"
+    },
+    "zh": null
+   },
+   {
+    "class": "pack-B",
+    "module": "vs/sessions/contrib/chat/common/welcomePhrases",
+    "key": "newSession.welcome.ship",
+    "en": {
+     "from": "Let’s ship something",
+     "to": "Let's ship something"
+    },
+    "zh": null
+   },
+   {
+    "class": "pack-B",
+    "module": "vs/sessions/contrib/providers/agentHost/browser/devContainerAgentHostSessionsProvider",
+    "key": "devContainerAgentHost.providerUnavailable",
+    "en": null,
+    "zh": {
+     "from": "Dev Container 会话提供程序“{0}”不可用。",
+     "to": "Dev Container 会话提供程序\"{0}\"不可用。"
+    }
+   },
+   {
+    "class": "pack-B",
+    "module": "vs/sessions/contrib/sessions/browser/views/automationsView",
+    "key": "automationsDisabledDetail",
+    "en": {
+     "from": "Enable “{0}” to make changes.",
+     "to": "Enable \"{0}\" to make changes."
+    },
+    "zh": {
+     "from": "启用“{0}”以进行更改。",
+     "to": "启用\"{0}\"以进行更改。"
+    }
+   },
+   {
+    "class": "pack-B",
+    "module": "vs/sessions/contrib/sessions/browser/views/automationsView",
+    "key": "confirmDeleteAutomation",
+    "en": null,
+    "zh": {
+     "from": "删除自动化“{0}”？",
+     "to": "删除自动化\"{0}\"？"
+    }
+   },
+   {
+    "class": "pack-B",
+    "module": "vs/sessions/contrib/sessions/browser/views/sessionsListNotification",
+    "key": "notificationHelp",
+    "en": null,
+    "zh": {
+     "from": "{0}\n将会话标记为完成或归档后，会显示此通知。使用 Tab 和 Shift+Tab 可定位到“撤销”和“关闭”。按 Enter 或 Space 激活它们，或按 Escape 关闭通知。\n如果之前的自定义分组仍然存在，撤销将恢复会话及其先前的自定义分组。它不会重新启动已停止的请求。\n通知将在 10 秒后消失。当通知被悬停、聚焦或此帮助打开时，倒计时将暂停。底部的条显示剩余时间。",
+     "to": "{0}\n将会话标记为完成或归档后，会显示此通知。使用 Tab 和 Shift+Tab 可定位到\"撤销\"和\"关闭\"。按 Enter 或 Space 激活它们，或按 Escape 关闭通知。\n如果之前的自定义分组仍然存在，撤销将恢复会话及其先前的自定义分组。它不会重新启动已停止的请求。\n通知将在 10 秒后消失。当通知被悬停、聚焦或此帮助打开时，倒计时将暂停。底部的条显示剩余时间。"
+    }
+   },
+   {
+    "class": "review",
+    "module": "agent",
+    "key": "maxIterationsReached",
+    "en": {
+     "from": "Reached max tool calls — send another message to continue",
+     "to": "Reached max tool calls - send another message to continue"
+    },
+    "zh": {
+     "from": "已达到工具调用上限 — 发送另一条消息以继续",
+     "to": "已达到工具调用上限 - 发送另一条消息以继续"
+    }
+   },
+   {
+    "class": "review",
+    "module": "comments",
+    "key": "resolveThreadsFailed",
+    "en": {
+     "from": "Couldn't load review threads — click to retry",
+     "to": "Couldn't load review threads - click to retry"
+    },
+    "zh": {
+     "from": "无法加载审查线程 — 点击重试",
+     "to": "无法加载审查线程 - 点击重试"
+    }
+   },
+   {
+    "class": "review",
+    "module": "consumption",
+    "key": "limitReachedNextSkipped",
+    "en": {
+     "from": "Limit reached — the next auto-review on this PR will be skipped.",
+     "to": "Limit reached - the next auto-review on this PR will be skipped."
+    },
+    "zh": {
+     "from": "已达到限制 — 此 PR 的下一次自动审查将被跳过。",
+     "to": "已达到限制 - 此 PR 的下一次自动审查将被跳过。"
+    }
+   },
+   {
+    "class": "review",
+    "module": "consumption",
+    "key": "limitReachedPaused",
+    "en": {
+     "from": "Limit reached — auto-reviews are paused for this PR until auto-review is re-enabled.",
+     "to": "Limit reached - auto-reviews are paused for this PR until auto-review is re-enabled."
+    },
+    "zh": {
+     "from": "已达到限制 — 此 PR 的自动审查已暂停，直至重新启用自动审查。",
+     "to": "已达到限制 - 此 PR 的自动审查已暂停，直至重新启用自动审查。"
+    }
+   }
+  ],
+  "note": "U+2018/2019/201C/201D/2013/2014 仅用于匹配归一；译文原样落盘"
+ },
+ "files": {
+  "zh.fill.translation.json": {
+   "sha256": "a76c1dd4403aec979444412d59c83b5d191d008ccce12f5f7079115ecc03c21c",
+   "bytes": 401419,
+   "role": "mt-fill"
+  },
+  "zh.fill.review.json": {
+   "sha256": "c334685428ccc41a5a72a830235dd2667dfc8c9aa406dc894c0482f851c9e89e",
+   "bytes": 81867,
+   "role": "mt-fill"
+  },
+  "langpack.fill.json": {
+   "sha256": "967cadd9e5180abfccc1594bfa02caaa1a0ea624a8cf40b4c80c302d69e68632",
+   "bytes": 663805,
+   "role": "mt-fill"
+  },
+  "webapp.translation.json": {
+   "sha256": "82b40bb47ecdf38611f9b045f3d68767517da50d685ac52ec89f218e75f7711d",
+   "bytes": 541422,
+   "role": "dict"
+  },
+  "webapp.review.json": {
+   "sha256": "1dc026b8151b84d7dbe90f4255166d3dd0d57fd1dcc85aeb985c845b4f68ab99",
+   "bytes": 35751,
+   "role": "dict"
+  },
+  "nls.devin.json": {
+   "sha256": "bd848553011043d3494c55de2c677e2996ad136791a8339db8d4c7982934d123",
+   "bytes": 25668,
+   "role": "dict"
+  },
+  "nls.pack-fill.json": {
+   "sha256": "0bd4872927a9517ab8490a3095887b257abfe66672a06e4845eeec23f034a0c1",
+   "bytes": 44056,
+   "role": "dict"
+  },
+  "dom.json": {
+   "sha256": "f0e110a84f54c35f9a053dbb2bb9fd20d3477936c57c2b45e450175510a64ab4",
+   "bytes": 15,
+   "role": "dict"
+  },
+  "mt-queue.json": {
+   "sha256": "a944e7c0f1fd0b3dee60aa50edf55a54e424d60c0b9ed0a59a086a4c72230a38",
+   "bytes": 2483028,
+   "role": "dict"
+  },
+  "gaps.json": {
+   "sha256": "f240521efb8a24b922846209f4cbb12ea6e19647fb708de6da826307f76e863c",
+   "bytes": 3501278,
+   "role": "dict"
+  },
+  "report.json": {
+   "sha256": "9df2b9d7984c9a78a0765bd4d22e29cf3a114b6d6c3846ff0d132667b884732e",
+   "bytes": 10763,
+   "role": "dict"
+  },
+  "plural-report.json": {
+   "sha256": "1dc5cb6d1230b54790e489680e786c880d9e148f80f718cc6474e4e4e1e700c2",
+   "bytes": 2152,
+   "role": "dict"
+  },
+  "dropped-keys.json": {
+   "sha256": "16e15127f5a7c83d86aa020a9391a6b07f08388fe4a6e79072be3c62f227c909",
+   "bytes": 553999,
+   "role": "dict"
+  }
+ },
+ "fills": {
+  "translation": {
+   "name": "zh.fill.translation.json",
+   "entries": 1385
+  },
+  "review": {
+   "name": "zh.fill.review.json",
+   "entries": 310
+  },
+  "langpack": {
+   "name": "langpack.fill.json",
+   "entries": 2146
+  }
+ },
+ "validation": {
+  "rules": [
+   "placeholder-multiset: {{x}} 与 {0}/{name} 多重集逐条相等",
+   "tag-count: <tag> 名称×次数相等",
+   "mnemonic-equal: &&F 与 (&F) 均计 1，总数严格相等",
+   "percent: %s / %% 计数相等",
+   "identifier: URL/反引号代码/快捷键/CLI 参数/路径 逐字保留",
+   "no-explanation / no-code-fence / no-wrapped-quotes / single-paragraph",
+   "no-cjk-or-brand / control-char / length<=max(12,2n+10)",
+   "brand-lint: 英文含 Devin 而译文含 VS Code/Windsurf/Cursor → brand-swapped",
+   "punct-normalize: 引号/破折号归一后匹配并留痕"
+  ],
+  "rejectedFile": "{{LOCAL_PATH}}",
+  "watchdog": {
+   "timeoutMs": "--timeout",
+   "idleMs": "--idle-timeout",
+   "action": "kill child + batch-failed"
+  }
+ }
+}

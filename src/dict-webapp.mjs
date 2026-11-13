@@ -1,0 +1,196 @@
+// T04：L2/L3 词库构建（klarkxy > upstream > goodway-MT > spark-MT 只补空）。
+// 产出：dict/webapp.translation.json、dict/webapp.review.json、dict/report.json（webapp 段）。
+import path from 'node:path';
+import { exists, readJsonIfExists, writeFileAtomicSync } from './fsx.mjs';
+import { assetPaths, loadFill, mergeLayers, fillOnlyEmpty, countEntries, countStringLeaves, stableDictHash, readAssetMap } from './dict.mjs';
+import { validateI18nDict, checkPluralPairs, coverage } from './validate.mjs';
+import { validateError } from './errors.mjs';
+
+/** goodway i18n.mt.json：{ "ns.key": { "English": "中文" } }，按 (路径, 英文) 二级定位 */
+export function convertGoodwayMt(doc, canonical) {
+  const values = {};
+  const stats = { total: 0, singlePair: 0, multiPair: 0, aligned: 0, misaligned: 0, unknownNs: 0, unknownKey: 0 };
+  for (const [compound, pair] of Object.entries(doc || {})) {
+    stats.total++;
+    if (!pair || typeof pair !== 'object') continue;
+    const dot = compound.indexOf('.');
+    if (dot < 0) continue;
+    const ns = compound.slice(0, dot);
+    const key = compound.slice(dot + 1);
+    const keys = Object.keys(pair);
+    if (keys.length > 1) stats.multiPair++;
+    else stats.singlePair++;
+    const canonNs = canonical[ns];
+    if (!canonNs) {
+      stats.unknownNs++;
+      continue;
+    }
+    const en = canonNs[key];
+    if (typeof en !== 'string') {
+      stats.unknownKey++;
+      continue;
+    }
+    if (typeof pair[en] === 'string') {
+      (values[ns] ||= {})[key] = pair[en];
+      stats.aligned++;
+    } else {
+      stats.misaligned++;
+    }
+  }
+  return { values, stats };
+}
+
+/** klarkxy webapp-i18n.json：{ns:{key:zh}}（用通用 fill 展平以兼容深层结构） */
+function asLayered(values, name) {
+  return { name, values: values || {} };
+}
+
+/**
+ * @param {object} p
+ * @param {object} p.canonical {translation:{ns:{key:en}}, review:{ns:{key:en}}}
+ */
+export function buildWebappDict({ paths, canonical, log, opts = {} }) {
+  const assets = assetPaths(paths);
+  const stats = { layers: {}, rejected: 0, termChanges: 0, goodway: null, fills: {} };
+
+  // ---- translation 层 ----
+  const kl = readAssetMap(assets.klarkxyWebapp);
+  if (!kl) throw validateError(`缺少 klarkxy webapp 词库：${assets.klarkxyWebapp}`);
+  const klFlat = flattenKlarkxy(kl);
+  const up = readAssetMap(assets.upstreamTranslation);
+  const upFlat = up ? flattenKlarkxy(up) : {};
+  const gwDoc = readAssetMap(assets.goodwayMt);
+  const gw = gwDoc ? convertGoodwayMt(gwDoc, canonical.translation) : { values: {}, stats: {} };
+  stats.goodway = gw.stats;
+
+  const merged = mergeLayers([
+    asLayered(klFlat, 'klarkxy'),
+    asLayered(upFlat, 'upstream'),
+    asLayered(gw.values, 'goodway-mt'),
+  ]);
+
+  // 机翻只补空（缺文件则降级）
+  const fillT = loadFill(paths, 'translation');
+  const fillStats = { present: fillT.present, file: fillT.file, entries: fillT.entries, sha256: fillT.sha256 };
+  if (fillT.present) {
+    const r = fillOnlyEmpty(merged, fillT.values);
+    fillStats.added = r.added;
+    fillStats.skippedNonempty = r.skipped;
+  }
+  stats.fills.translation = fillStats;
+
+  const vT = validateI18nDict(merged, canonical.translation, {
+    termNormalize: opts.termNormalize !== false,
+    label: 'translation',
+  });
+  stats.rejected += vT.rejected.length;
+  stats.termChanges += vT.stats.termChanges.length;
+  stats.layers.translation = {
+    klarkxy: countEntries(klFlat),
+    upstream: countEntries(upFlat),
+    goodway: countEntries(gw.values),
+    merged: countEntries(merged),
+    validated: countEntries(vT.values),
+    rejected: vT.stats.droppedInvalid,
+    droppedUnknownKey: vT.stats.droppedUnknownKey,
+    byReason: vT.stats.byReason,
+  };
+
+  // 复数成对
+  const pluralT = checkPluralPairs(vT.values);
+
+  // ---- review 层 ----
+  const upRev = readAssetMap(assets.upstreamReview);
+  const revFlat = upRev ? flattenKlarkxy(upRev) : {};
+  const mergedRev = mergeLayers([asLayered(revFlat, 'upstream-review')]);
+  const fillR = loadFill(paths, 'review');
+  const fillRStats = { present: fillR.present, file: fillR.file, entries: fillR.entries, sha256: fillR.sha256 };
+  if (fillR.present) {
+    const r = fillOnlyEmpty(mergedRev, fillR.values);
+    fillRStats.added = r.added;
+    fillRStats.skippedNonempty = r.skipped;
+  }
+  stats.fills.review = fillRStats;
+  const vR = validateI18nDict(mergedRev, canonical.review, { termNormalize: opts.termNormalize !== false, label: 'review' });
+  stats.rejected += vR.rejected.length;
+  stats.layers.review = {
+    upstream: countEntries(revFlat),
+    merged: countEntries(mergedRev),
+    validated: countEntries(vR.values),
+    rejected: vR.stats.droppedInvalid,
+    droppedUnknownKey: vR.stats.droppedUnknownKey,
+    byReason: vR.stats.byReason,
+  };
+  const pluralR = checkPluralPairs(vR.values);
+
+  // 覆盖率分母：字符串叶子（DESIGN §4.6 的 15,539 / 1,147 口径）
+  const totalT = countStringLeaves(canonical.translation);
+  const totalR = countStringLeaves(canonical.review);
+  const covT = coverage(countEntries(vT.values), totalT);
+  const covR = coverage(countEntries(vR.values), totalR);
+
+  const report = {
+    webapp: {
+      coverage: { translation: covT, review: covR },
+      layers: stats.layers,
+      goodway: gw.stats,
+      fills: stats.fills,
+      rejected: stats.rejected,
+      termChanges: stats.termChanges,
+      plural: { translation: pluralT.report, review: pluralR.report },
+    },
+  };
+
+  log?.info?.('L2/L3 词库构建完成', {
+    translation: `${covT.translated}/${covT.total} (${(covT.ratio * 100).toFixed(1)}%)`,
+    review: `${covR.translated}/${covR.total}`,
+    fills: { translation: fillT.present ? fillT.entries : 'absent', review: fillR.present ? fillR.entries : 'absent' },
+  });
+
+  return {
+    translation: pluralT.fixed,
+    review: pluralR.fixed,
+    report,
+    rejected: [...vT.rejected, ...vR.rejected],
+    dictHash: stableDictHash({ translation: pluralT.fixed, review: pluralR.fixed }),
+    pluralHalfPairs: [...pluralT.halfPairs.map((h) => ({ ...h, ns: h.ns, kind: 'translation' })), ...pluralR.halfPairs],
+  };
+}
+
+/** 两层结构归一：{ns:{key:zh}} 或更深嵌套 → {ns:{key:zh}} */
+export function flattenKlarkxy(doc) {
+  const out = {};
+  for (const [ns, node] of Object.entries(doc || {})) {
+    if (!node || typeof node !== 'object') continue;
+    for (const [k, v] of Object.entries(node)) {
+      if (typeof v === 'string') (out[ns] ||= {})[k] = v;
+      else if (v && typeof v === 'object') {
+        for (const [k2, v2] of Object.entries(v)) {
+          if (typeof v2 === 'string') (out[ns] ||= {})[`${k}.${k2}`] = v2;
+        }
+      }
+    }
+  }
+  return out;
+}
+
+/** 把构建产物落盘（确定性：键排序） */
+export function writeDictProducts(paths, { translation, review, report, reportName = 'report.json' }) {
+  const w = (name, data) => {
+    const f = path.join(paths.dictDir, name);
+    writeFileAtomicSync(f, JSON.stringify(data, null, 0) + '\n');
+    return f;
+  };
+  const files = {
+    translation: w('webapp.translation.json', translation),
+    review: w('webapp.review.json', review),
+  };
+  if (report) files.report = w(reportName, report);
+  return files;
+}
+
+export function loadBuiltDict(paths, name) {
+  const f = path.join(paths.dictDir, name);
+  if (!exists(f)) return null;
+  return readJsonIfExists(f);
+}

@@ -1,0 +1,7 @@
+{
+  "checks": 0,
+  "failures": 1,
+  "ok": false,
+  "bundle": "{{LOCAL_PATH}}",
+  "error": "bundle 不存在：{{LOCAL_PATH}}"
+}
