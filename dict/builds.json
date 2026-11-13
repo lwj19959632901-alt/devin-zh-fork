@@ -37,7 +37,7 @@
         "language-pack/main.i18n.json": "dd07fd811a728567b1360c4d48f55f5717bf4145df1e7245412bd846c6e14517"
       },
       "officialSource": "recorded-from-install-dir",
-      "officialRecordedAt": "2026-11-13T17:51:36.980Z",
+      "officialRecordedAt": "2026-11-13T19:50:01.340Z",
       "officialRecordedFrom": "C:\\Devin\\App\\resources\\app",
       "pack": {
         "version": "1.131.0",
@@ -72,7 +72,24 @@
           "semantic": "version+windsurfVersion+commit 与 build 一致 且 product.json.checksums 逐条实算 12/12",
           "hashRole": "reference-only: 实测字节哈希只记在 officialFilesHash，不参与门禁（B1）"
         }
-      }
+      },
+      "officialFilesHash": {
+        "product.json": "cd90b49e10dc143c486d606f06b0d924dd09a2effc6b52723f9ee31f1dd114ed"
+      },
+      "packSource": {
+        "kind": "openvsx-vsix",
+        "packHash": "dd07fd811a728567b1360c4d48f55f5717bf4145df1e7245412bd846c6e14517",
+        "version": "1.131.0",
+        "engines": "^1.131.0",
+        "vsixSha256": "7ffc9dbe980f95942ed56752c1d6ca5f40855013aedd34cf40257929be4d1895",
+        "fileInVsix": "extension/translations/main.i18n.json",
+        "sourceFile": "C:\\Users\\<user>\\AppData\\Local\\Temp\\packcheck\\pack.vsix",
+        "verifiedAt": "2026-11-13T19:50:01.340Z",
+        "livePackHash": "dd07fd811a728567b1360c4d48f55f5717bf4145df1e7245412bd846c6e14517",
+        "liveMatches": true,
+        "note": "语言包哈希来自独立来源（VSIX 原件或与 builds.official.json 交叉核对）"
+      },
+      "packUnverified": false
     }
   }
 }

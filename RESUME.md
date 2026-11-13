@@ -2,11 +2,12 @@
 
 > 写于 2026-11-13 22:5x，供会话压缩后接续。读完这一页即可继续，无需回溯对话。
 
-## 一句话状态
-Devin Desktop 3.12.59 汉化补丁正在**动态工作流**里执行：翻译阶段接近完成（约 90%），之后自动进「补丁器自测 → 活体打补丁 → 独立复核 → 报告」。
+## 一句话状态（2026-11-14 03:4x 更新）
+**补丁已在活体上线并验证通过**：`patch` changed=6（dictHash `df5d1ff4`，layers i18n/dom/nls 全 ok）、`--verify` RC=0（34 PASS / 0 FAIL）、实机四屏截图全中文。工作流 run `dwfrun-ecf01167` 已结束（结论见报告卡片）；后续加固走独立子代理，`node --test` 103/103。
 
-## 当前 run
-- **run id：`dwfrun-ecf01167-4b09-4177-9057-90cf080f4749`**（子代理模型 `account:bigmodel-start-plan/GLM-5.3-Flash$max`；sensenova/glm-5.3 额度 00:20 前后耗尽 → 连续 `rate_limited` 31 分钟、进入 backoff，用户 2026-11-14 00:51 指示换）
+## 当前 run（历史）
+- `dwfrun-ecf01167-4b09-4177-9057-90cf080f4749`（子代理 `account:bigmodel-start-plan/GLM-5.3-Flash$max`）已 completed
+- amend 链：`8eaa90db`→`00434036`→`c50c66a1`→`d549c5da`→`ed30c7f2`→`ee119ef0`→`271ca79b`→`e25f94f2`→`ecf01167`
 - 脚本：`{{LOCAL_PATH}}`（改脚本用 `Edit` 后 `AmendWorkflow` 传 `path`；**只换模型用 settings-only amend，不动脚本**）
 - 被取代的旧 run（不要复活）：`dwfrun-8eaa90db`→`00434036`→`c50c66a1`→`d549c5da`→`ed30c7f2`→`ee119ef0`→`271ca79b`→`e25f94f2`→`ecf01167`
 - 换车历史：`ee119ef0`(scnet flash 25m) → `271ca79b`(Start Plan flash 3m) → `e25f94f2`(sensenova glm-5.3 38m，末 31m 空转 rate_limited) → `ecf01167`(Start Plan flash 顶班)
