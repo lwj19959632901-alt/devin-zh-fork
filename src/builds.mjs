@@ -272,9 +272,11 @@ export function resolvePackOfficialHash({ paths, commit, packVsix, packSha, live
  *
  * B2：语言包官方哈希**不得**依赖活体状态 —— 用 `--pack-vsix`（最独立）或 `--pack-sha`
  * （与 builds.official.json 交叉核对）得到；活体哈希只记 `livePackHash/liveMatches` 供 gate 判断。
- * 两参数都缺时写 `packUnverified:true` 且 officialSource 不置可信值（保持拒绝 patch 的语义）。
+ * 两参数都缺时 `resolved.verified=false`；P1-6 起默认**不落盘**（throw，保留原基线），只有显式
+ * `forceRecordUnverified`（CLI `--force-record-unverified`）才写 `packUnverified:true` + UNVERIFIED。
+ * `--pack <dir>` 只提供活体哈希，永远不算独立来源。
  */
-export async function recordOfficial({ paths, fromDir, packMain, packVsix, packSha, log }) {
+export async function recordOfficial({ paths, fromDir, packMain, packVsix, packSha, forceRecordUnverified = false, log }) {
   const srcApp = path.resolve(fromDir);
   const productPath = path.join(srcApp, 'product.json');
   if (!exists(productPath)) throw gateError(`干净安装目录缺少 product.json：${productPath}`);
@@ -369,11 +371,47 @@ export async function recordOfficial({ paths, fromDir, packMain, packVsix, packS
     livePackHash,
   };
   if (!preconditionsOk) {
-    log?.warn?.('干净安装自检未通过，officialSource 记为 UNVERIFIED', {
+    log?.warn?.('干净安装自检未通过', {
       bad: bad.map((b) => b.rel),
       badTrace: badTrace.map((t) => t.rel),
       checksums: `${csMatch}/${csTotal}`,
     });
+  }
+
+  // P1-6：先判后写。旧实现无论自检是否通过都 writeFileAtomicSync，把原本可用的 5 条
+  // 官方哈希覆盖成 UNVERIFIED；CLI 事后才 warn + exit 3（老用户按旧帮助跑就自锁）。
+  // 现在：preconditionsOk && resolved.verified 任一不满足 → 不落盘（字节不变），除非显式
+  // --force-record-unverified。`--pack <dir>` 只提供活体哈希，永远不算独立来源（resolved.verified=false）。
+  const trusted = preconditionsOk && resolved.verified;
+  if (!trusted && !forceRecordUnverified) {
+    const why = [];
+    if (!preconditionsOk) {
+      why.push(
+        `干净安装自检未通过：checksums ${csMatch}/${csTotal}，指纹不符 ${bad.length}，补丁痕迹 ${badTrace.length}`,
+      );
+    }
+    if (!resolved.verified) {
+      why.push(`语言包哈希来源 ${resolved.kind} 不是独立来源（--pack 只定位活体语言包；需 --pack-vsix 或 --pack-sha）`);
+    }
+    throw gateError(
+      '拒绝写入 builds.json：record 的前置条件未满足，原基线保持不变（P1-6 先判后写）。\n' +
+        why.map((s) => `  - ${s}`).join('\n') +
+        '\n处置 A（推荐）：--record-official --from-install-dir <干净安装目录> --pack-vsix <官方 VSIX>\n' +
+        '处置 B（显式确认）：--force-record-unverified —— 写入 officialSource=UNVERIFIED 的基线，patch/--restore 继续拒绝。',
+      {
+        preconditionsOk,
+        packKind: resolved.kind,
+        checksums: `${csMatch}/${csTotal}`,
+        bad: bad.map((b) => b.rel),
+        badTrace: badTrace.map((t) => t.rel),
+      },
+    );
+  }
+  if (!trusted) {
+    log?.warn?.(
+      '--force-record-unverified：前置条件未满足仍录制，officialSource=UNVERIFIED（patch/--restore 会继续拒绝）',
+      { packKind: resolved.kind, checksums: `${csMatch}/${csTotal}` },
+    );
   }
 
   const webappRel = pathsTargetWebappInitial(build);
@@ -391,7 +429,7 @@ export async function recordOfficial({ paths, fromDir, packMain, packVsix, packS
   const now = new Date().toISOString();
   const liveMatches = !!(livePackHash && resolved.packHash && livePackHash === resolved.packHash);
   build.official = official;
-  build.officialSource = preconditionsOk && resolved.verified ? 'recorded-from-install-dir' : 'UNVERIFIED';
+  build.officialSource = trusted ? 'recorded-from-install-dir' : 'UNVERIFIED';
   build.officialRecordedAt = now;
   build.officialRecordedFrom = srcApp;
   build.officialFilesHash = {

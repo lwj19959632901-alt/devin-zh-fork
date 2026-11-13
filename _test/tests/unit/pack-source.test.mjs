@@ -112,10 +112,18 @@ test('B2：--pack-sha 但基线没有语言包记录 → 拒绝并提示改用 -
   await assert.rejects(() => record(ws, { packSha: sha256FileSync(ws.packMain) }), /没有语言包记录/);
 });
 
-test('B2：两个参数都缺 → packUnverified=true 且 officialSource=UNVERIFIED（保持拒绝 patch）', async (t) => {
+test('B2/P1-6：两个参数都缺 → 拒绝落盘，原 builds.json 字节不变', async (t) => {
   const ws = makeWorkspace('b2-unverified');
   t.after(() => rmWorkspace(ws));
-  const r = await record(ws, {});
+  const before = fs.readFileSync(ws.builds);
+  await assert.rejects(() => record(ws, {}), /拒绝写入 builds\.json|前置条件未满足/);
+  assert.deepEqual(fs.readFileSync(ws.builds), before, 'P1-6：条件不满足时不得覆盖原基线');
+});
+
+test('B2/P1-6：--force-record-unverified 显式确认才写 UNVERIFIED（packUnverified=true）', async (t) => {
+  const ws = makeWorkspace('b2-unverified-force');
+  t.after(() => rmWorkspace(ws));
+  const r = await record(ws, { forceRecordUnverified: true });
   assert.equal(r.packUnverified, true);
   assert.equal(r.officialSource, 'UNVERIFIED');
   const doc = JSON.parse(fs.readFileSync(ws.builds, 'utf8'));

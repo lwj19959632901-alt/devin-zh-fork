@@ -17,11 +17,13 @@ const HELP = `Devin Desktop 汉化补丁器（devin-zh-desktop）
   node src/cli.mjs patch [options]                 应用补丁（幂等）
   node src/cli.mjs --restore [--dry-run]           还原官方原版（要求官方哈希已核验）
   node src/cli.mjs --verify                       全量对账（manifest/marker/12 checksums/pack/机翻层）
-  node src/cli.mjs patch --record-official --from-install-dir <干净安装目录> [--pack <语言包目录>]
-                                                  从干净安装记录 5 条官方哈希
+  node src/cli.mjs patch --record-official --from-install-dir <干净安装目录> [--pack-vsix <file>]
+                                                  从干净安装记录 5 条官方哈希（先判后写：条件不满足则不动基线）
       --record-official --pack-vsix <file>        语言包哈希取自官方 VSIX 原件（最独立，推荐）
       --record-official --pack-sha <sha256>       语言包哈希与 builds.official.json 交叉核对后才接受
-                                                  两者都缺 → packUnverified=true，patch 继续拒绝（B2）
+                                                  两者都缺（含旧形态 --pack <语言包目录>）→ 拒绝落盘
+      --force-record-unverified                   显式确认：条件不满足也写入 UNVERIFIED 基线
+                                                  （patch/--restore 会继续拒绝）
   node src/cli.mjs dict-dom [--dry-run]           只重建 dict/dom.json + report.json 的 dom 节 + manifest 指纹
                                                   不动 webapp/nls 等其它产物（B4）
   node src/cli.mjs --rollback-dict --layer mt-batch1|mt-batch2
@@ -35,7 +37,7 @@ const HELP = `Devin Desktop 汉化补丁器（devin-zh-desktop）
   --exe <path>                Devin.exe（默认 C:\\Devin\\App\\Devin.exe）
   --updater <path>            inno_updater.exe
   --userdata <dir>            用户数据目录（默认 %APPDATA%\\Devin）
-  --pack <dir>                语言包扩展目录（默认自动发现）
+  --pack <dir>                语言包扩展目录（默认自动发现；仅定位活体语言包，不构成官方来源）
   --dict <dir>                词库目录（默认 <repo>/dict）
   --builds <file>             门禁表（默认 <dict>/builds.json）
   --dry-run                   只解析/暂存/acorn 校验，不写目标
@@ -112,6 +114,7 @@ function parseArgs(argv) {
     '--force-from-backup',
     '--force-unlock',
     '--record-official',
+    '--force-record-unverified',
     '--restore',
     '--verify',
     '--rollback-dict',
@@ -172,6 +175,7 @@ function normalizeOpts(raw) {
     forceFromBackup: !!raw.forceFromBackup,
     forceUnlock: !!raw.forceUnlock,
     recordOfficial: !!raw.recordOfficial,
+    forceRecordUnverified: !!raw.forceRecordUnverified,
     fromInstallDir: raw.fromInstallDir,
     packVsix: raw.packVsix,
     packSha: raw.packSha,
@@ -274,6 +278,7 @@ async function main(argv) {
         packMain: paths.packMain,
         packVsix: opts.packVsix,
         packSha: opts.packSha,
+        forceRecordUnverified: opts.forceRecordUnverified,
         log,
       });
       log?.out?.(`已记录官方哈希（officialSource=${r.officialSource}，packSource=${r.packSource?.kind || '?'}${r.packUnverified ? '，packUnverified=true' : ''}）`);

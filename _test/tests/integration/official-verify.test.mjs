@@ -47,3 +47,28 @@ serialTest('P1-1：officialSource 可信但 packUnverified=true → patch / --re
   const j = JSON.parse(ok.stdout.trim().split('\n').pop());
   assert.equal(j.ok, true);
 });
+
+serialTest('P1-6：--record-official 条件不满足时先判后写（旧 --pack 形态不落盘，force 才写 UNVERIFIED）', { timeout: 900000 }, async (t) => {
+  const ws = makeWorkspace('p1-6-record');
+  t.after(() => rmWorkspace(ws));
+  const before = fs.readFileSync(ws.builds);
+
+  // 老用户按旧帮助第一行跑：只用 --pack <语言包目录>（活体哈希不算独立来源）
+  const r = tryCli(
+    [...wsArgs(ws), 'patch', '--record-official', '--from-install-dir', ws.appDir],
+    { ws },
+  );
+  assert.equal(r.code, 3, `应退出 3（GATE），实际 ${r.code}\n${r.stderr}`);
+  assert.match(r.stderr, /拒绝写入 builds\.json/, '错误信息必须说明“先判后写、原基线不变”');
+  assert.deepEqual(fs.readFileSync(ws.builds), before, '条件不满足时 builds.json 必须逐字节不变');
+
+  // 显式确认才允许写入（写入后 CLI 仍返回 GATE，因为 UNVERIFIED 不能用于 patch）
+  const r2 = tryCli(
+    [...wsArgs(ws), 'patch', '--record-official', '--from-install-dir', ws.appDir, '--force-record-unverified'],
+    { ws },
+  );
+  assert.equal(r2.code, 3, '强制录制 UNVERIFIED 后 CLI 仍返回 GATE');
+  const doc = JSON.parse(fs.readFileSync(ws.builds, 'utf8'));
+  assert.equal(doc.builds[COMMIT].officialSource, 'UNVERIFIED');
+  assert.equal(doc.builds[COMMIT].packUnverified, true);
+});

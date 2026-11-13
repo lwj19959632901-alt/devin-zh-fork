@@ -40,13 +40,14 @@ function prepExtraFiles(ws, { mutate } = {}) {
   return { builds, packHash };
 }
 
-function record(ws, packSha) {
+function record(ws, packSha, extra = {}) {
   return recordOfficial({
     paths: { buildsPath: ws.builds, packMain: ws.packMain },
     fromDir: ws.appDir,
     packMain: ws.packMain,
     packSha,
     log: { info() {}, warn() {}, debug() {} },
+    ...extra,
   });
 }
 
@@ -77,7 +78,7 @@ test('B1：product.json 的 checksums 有一条不符 → officialSource=UNVERIF
   const pj = JSON.parse(fs.readFileSync(pjPath, 'utf8'));
   pj.checksums['vs/sessions/sessions.desktop.main.js'] = 'A'.repeat(43);
   fs.writeFileSync(pjPath, JSON.stringify(pj, null, '\t') + '\n');
-  const r = await record(ws, packHash);
+  const r = await record(ws, packHash, { forceRecordUnverified: true });
   assert.equal(r.officialSource, 'UNVERIFIED');
   const doc = JSON.parse(fs.readFileSync(ws.builds, 'utf8'));
   assert.equal(doc.builds[COMMIT].officialSource, 'UNVERIFIED');
