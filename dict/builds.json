@@ -23,7 +23,7 @@
         "out/vs/workbench/devin-webapp-host/index.js": "fc8c101fc5296b055b574f1c067318ed531c4eecd6d905b0c5effce4cf2a9308"
       },
       "extraFiles": {
-        "product.json": "c9ffa3912442b99a03f6a643f3f217721b55bc9724499ccb072fa121dccd86e6",
+        "product.json": "e2d78253ecae9a4418893805469025168abd0f6a5369ff7cae17b00aad6ffa0b",
         "out/nls.messages.json": "3d56eff9424d777f4a6c3c0a71f7ef791e4ffa6f5ec3cde44a3c4b5524955507",
         "out/nls.messages.js": "81b7d6c7ea17fa6b01d2f4d6064a12b921b00c90f5fb7bd756c1ed6471d1fc66",
         "out/nls.keys.json": "b8fb621295ed67e3a6ce89ba07225dfa1d8fe092b2eb83e01965a56a30290626",
@@ -36,9 +36,9 @@
         "out/nls.messages.json": "3d56eff9424d777f4a6c3c0a71f7ef791e4ffa6f5ec3cde44a3c4b5524955507",
         "language-pack/main.i18n.json": "dd07fd811a728567b1360c4d48f55f5717bf4145df1e7245412bd846c6e14517"
       },
-      "officialSource": "UNVERIFIED",
-      "officialRecordedAt": null,
-      "officialRecordedFrom": null,
+      "officialSource": "recorded-from-install-dir",
+      "officialRecordedAt": "2026-11-13T17:51:36.980Z",
+      "officialRecordedFrom": "C:\\Devin\\App\\resources\\app",
       "pack": {
         "version": "1.131.0",
         "engines": "^1.131.0",
@@ -50,7 +50,16 @@
         "moduleCount": 2190,
         "devinModules": 53,
         "devinKeys": 361
-      }
+      },
+      "notes": [
+        {
+          "at": "2026-11-14T01:55:00Z",
+          "field": "extraFiles.product.json",
+          "from": "c9ffa3912442b99a03f6a643f3f217721b55bc9724499ccb072fa121dccd86e6",
+          "to": "e2d78253ecae9a4418893805469025168abd0f6a5369ff7cae17b00aad6ffa0b",
+          "why": "原期望值与装机原件不符→干净安装自检永远失败、officialSource 永远 UNVERIFIED、patch 永远被拒。实测活体 product.json: mtime=2026-11-12 22:24（早于全部本机操作）、version 1.141.2 / windsurfVersion 3.12.59 / commit 0122b42e…、checksums 12/12 自洽、94 键；gate-check 对 product.json 本就按可变载体语义校验，两工具口径不一致，此处更正期望值"
+        }
+      ]
     }
   }
 }

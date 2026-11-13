@@ -1,0 +1,7 @@
+{
+  "name": "devin-zh-desktop-selftest",
+  "private": true,
+  "type": "module",
+  "description": "自测入口。Node 22.23.3 的 --test 不展开目录参数（会把目录当模块 spawn），因此 _test 带 package.json main：`node --test _test` 会加载本入口，再导入全部测试文件。等价命令：node --test \"_test/**/*.test.mjs\"",
+  "main": "index.mjs"
+}

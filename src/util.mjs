@@ -115,6 +115,85 @@ export function isAcceptableValue(zh) {
   return false;
 }
 
+/* --------------------- DOM 模板护栏（P0「个」误插） --------------------- */
+
+/**
+ * 占位符/通配形态（模板条目判定用）：
+ *   i18next `{{count}}`、NLS `{0}`、命名 `{name}`、printf `%s`/`%1$s`/`%d`/`%(name)s`、
+ *   已编译正则的捕获组 `(.+?)`/`(.*?)`/`(.+)`/`(.*)`。
+ * 只保存源码字符串，每次 new RegExp —— 禁止共享 /g 正则（DESIGN §3.1 原则 5）。
+ */
+export const RE_TEMPLATE_SLOT_SRC =
+  '\\{\\{\\s*[A-Za-z0-9_.-]+\\s*\\}\\}' +
+  '|\\{\\d+\\}' +
+  '|\\{[A-Za-z_][A-Za-z0-9_.]*\\}' +
+  '|%\\(\\s*[A-Za-z0-9_.-]+\\s*\\)[sd@]' +
+  '|%(?:\\d+\\$)?[sd@]' +
+  '|\\(\\.\\+\\?\\)|\\(\\.\\*\\?\\)|\\(\\.\\+\\)|\\(\\.\\*\\)';
+
+/** 骨架最少字符数（`{0}s` / `{0} h` 的骨架只有 1 字符 → 丢） */
+export const TEMPLATE_SKELETON_MIN_LEN = 2;
+/** 骨架里至少一处连续 N 个字母/数字（纯标点骨架如 `()` 一律丢） */
+export const TEMPLATE_SKELETON_MIN_RUN = 2;
+/** 骨架覆盖率下限：骨架字符数 / (骨架 + 通配) ≥ 1/3 */
+export const TEMPLATE_MIN_COVERAGE = 1 / 3;
+/** 单个占位符折算的通配宽度：与 `(.+?)` 等宽，令 `{0}` 与 `(.+?)` 两种写法同判 */
+export const TEMPLATE_SLOT_WIDTH = 5;
+
+/** 是否含占位符（即"模板条目"） */
+export function isTemplateEntry(en) {
+  if (typeof en !== 'string' || en.length === 0) return false;
+  return new RegExp(RE_TEMPLATE_SLOT_SRC).test(en);
+}
+
+/**
+ * 模板字面骨架：删掉全部占位符与正则锚点 `^`/`$`，再去首尾空白。
+ * `"{0} {1}"` → `""`；`"{0}s"` → `"s"`；`"^(.+?) repos$"` → `"repos"`；`"{0} Devin"` → `"Devin"`。
+ * @returns {{skeleton:string, slots:number, coverage:number}}
+ */
+export function templateSkeleton(en) {
+  if (typeof en !== 'string') return { skeleton: '', slots: 0, coverage: 0 };
+  const slots = [...en.matchAll(new RegExp(RE_TEMPLATE_SLOT_SRC, 'g'))].length;
+  const skeleton = en
+    .replace(new RegExp(RE_TEMPLATE_SLOT_SRC, 'g'), '')
+    .replace(/^\^+/, '')
+    .replace(/\$+$/, '')
+    .trim();
+  const coverage = slots === 0 && skeleton.length === 0 ? 0 : skeleton.length / (skeleton.length + TEMPLATE_SLOT_WIDTH * slots);
+  return { skeleton, slots, coverage };
+}
+
+/**
+ * DOM 模板白名单判定（dict 构建层与 inject 编译层共用同一纯函数）。
+ *
+ * 背景（实机 P0）：上游词库存在**只含占位符、没有实词**的条目，编译成
+ * `^(.+?) (.+?)$` 后劫持任意双词文本，把「john lin」改写成「john 个lin」。
+ *
+ * 规则：
+ *  1. 非模板条目（无占位符）恒通过 —— 本函数只管模板。
+ *  2. 骨架 ≥ TEMPLATE_SKELETON_MIN_LEN 个字符；
+ *  3. 骨架里至少一处连续 ≥ TEMPLATE_SKELETON_MIN_RUN 个字母/数字（纯标点骨架丢）；
+ *  4. 骨架覆盖率 ≥ TEMPLATE_MIN_COVERAGE（`(.+?) of (.+?)` 这种两字骨架丢）。
+ *
+ * @returns {{ok:boolean, isTemplate:boolean, reason:string|null, skeleton:string, slots:number, coverage:number}}
+ */
+export function domTemplateGuard(en) {
+  if (!isTemplateEntry(en)) {
+    return { ok: true, isTemplate: false, reason: null, skeleton: null, slots: 0, coverage: 1 };
+  }
+  const { skeleton, slots, coverage } = templateSkeleton(en);
+  const facts = { isTemplate: true, skeleton, slots, coverage };
+  if (skeleton.length < TEMPLATE_SKELETON_MIN_LEN) return { ok: false, reason: 'skeleton-too-short', ...facts };
+  if (!new RegExp(`[A-Za-z0-9]{${TEMPLATE_SKELETON_MIN_RUN},}`).test(skeleton)) return { ok: false, reason: 'skeleton-no-word', ...facts };
+  if (coverage < TEMPLATE_MIN_COVERAGE) return { ok: false, reason: 'low-skeleton-coverage', ...facts };
+  return { ok: true, reason: null, ...facts };
+}
+
+/** 编译后的模板正则必须整串锚定（`^...$`）；非锚定正则可在文本中段命中，禁入 DOM 层 */
+export function isAnchoredRegexSource(src) {
+  return typeof src === 'string' && src.length >= 2 && src.startsWith('^') && src.endsWith('$');
+}
+
 /* ------------------------- 占位符 / 标签 / 助记符 ------------------------- */
 
 /** i18next `{{name}}` 与 NLS `{0}`；返回排序后的多重集数组 */

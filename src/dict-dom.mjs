@@ -4,6 +4,46 @@ import { writeFileAtomicSync } from './fsx.mjs';
 import { assetPaths, mergeFlatLayers, countEntries, readAssetMap } from './dict.mjs';
 import { validateDomDict } from './validate.mjs';
 import { validateError } from './errors.mjs';
+import { domTemplateGuard } from './util.mjs';
+
+/**
+ * 模板白名单过滤（P0：`{0} {1}` → `{0} 个{1}` 劫持任意双词文本）。
+ *
+ * 只对**含占位符**的条目生效（判定规则见 util.domTemplateGuard）：
+ * 「骨架太短 / 骨架无实字母 / 骨架覆盖率过低」的模板一律从 DOM 层摘除，
+ * 避免编译成 `^(.+?) (.+?)$` 这类全通配正则。
+ *
+ * 导出为纯函数，便于单测与 inject 编译层共用同一判定。
+ * @param {Record<string,string>} values flat en→zh
+ * @returns {{values:Record<string,string>, dropped:Array<object>, stats:object}}
+ */
+export function filterDomTemplates(values, { sampleLimit = 8 } = {}) {
+  const kept = {};
+  const dropped = [];
+  const byReason = {};
+  let input = 0;
+  for (const [en, zh] of Object.entries(values || {})) {
+    input++;
+    const g = domTemplateGuard(en);
+    if (g.ok) {
+      kept[en] = zh;
+      continue;
+    }
+    byReason[g.reason] = (byReason[g.reason] || 0) + 1;
+    dropped.push({ en, zh, reason: g.reason, skeleton: g.skeleton, slots: g.slots, coverage: Number(g.coverage.toFixed(3)) });
+  }
+  return {
+    values: kept,
+    dropped,
+    stats: {
+      input,
+      kept: Object.keys(kept).length,
+      dropped: dropped.length,
+      byReason,
+      samples: dropped.slice(0, sampleLimit),
+    },
+  };
+}
 
 export function buildDomDict({ paths, log }) {
   const assets = assetPaths(paths);
@@ -29,12 +69,16 @@ export function buildDomDict({ paths, log }) {
   const { values: merged, origin } = mergeFlatLayers(layers);
   const v = validateDomDict(merged, { minKeyLength: 2 });
   const union = countEntries(merged);
-  const kept = Object.keys(v.values).length;
+
+  // 模板护栏：把「只含占位符」的脏条目挡在 DOM 层之外（P0 根因）
+  const guarded = filterDomTemplates(v.values);
+  const templateGuard = guarded.stats;
+  const kept = Object.keys(guarded.values).length;
 
   // 模板：含 {n} 的键单独计数（运行时用 slot 防护）
   let templates = 0;
   let exact = 0;
-  for (const k of Object.keys(v.values)) {
+  for (const k of Object.keys(guarded.values)) {
     if (/\{\d+\}|\{\{[^}]+\}\}/.test(k)) templates++;
     else exact++;
   }
@@ -55,7 +99,13 @@ export function buildDomDict({ paths, log }) {
       },
       rejected: v.rejected.length,
       byReason: v.stats.byReason,
-      cjkRatio: cjkRatio(v.values),
+      cjkRatio: cjkRatio(guarded.values),
+      // P0 模板护栏留痕：计数 + 按原因分布 + 抽样（不打印整本词典）
+      templateGuard: {
+        dropped: templateGuard.dropped,
+        byReason: templateGuard.byReason,
+        samples: templateGuard.samples,
+      },
       // H9 品牌lint 留痕（DOM 层源是界面片段；同样拒收换牌译文）
       brandRejected: v.rejected.filter((r) => r.reason === 'brand-mismatch').length,
       // H8 标点归一审计留痕（DOM 层 value 不套术语归一，但标点匹配口径一致）
@@ -64,8 +114,22 @@ export function buildDomDict({ paths, log }) {
   };
 
   log?.info?.('L4 DOM 词库构建完成', { union, kept, exact, templates, cjk: report.dom.cjkRatio });
+  if (templateGuard.dropped > 0) {
+    log?.info?.('L4 模板护栏：摘除危险模板条目', {
+      dropped: templateGuard.dropped,
+      byReason: templateGuard.byReason,
+      samples: templateGuard.samples.map((s) => s.en),
+    });
+  }
 
-  return { values: v.values, report, rejected: v.rejected, origin };
+  return {
+    values: guarded.values,
+    report,
+    // 只含 validateDomDict 的拒收；模板护栏的摘除单独记在 report.dom.templateGuard（语义不混用）
+    rejected: v.rejected,
+    origin,
+    templateGuard,
+  };
 }
 
 function cjkRatio(dict) {

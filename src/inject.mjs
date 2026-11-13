@@ -8,7 +8,7 @@ import { ensureDir, exists, countOccurrences, sha256FileSync, readBuffer } from 
 import { anchorError, validateError } from './errors.mjs';
 import { MARKER, MARKER_COMMENT, DOM_MARKER, DOM_MARKER_COMMENT, LANG_KEY, LANG_BACKUP_KEY, LANG_RESET_FLAG } from './consts.mjs';
 import { INJECT_RE_SRC, newInjectRe } from './targets.mjs';
-import { jsonForJs } from './util.mjs';
+import { jsonForJs, domTemplateGuard, isAnchoredRegexSource } from './util.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
@@ -213,13 +213,21 @@ function escapeRegExp(s) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-/** 模板键 → [正则源码, 输出模板]；只处理 {n} 型 slot（{{name}} 跳过，避免错配） */
+/**
+ * 模板键 → [正则源码, 输出模板]；只处理 {n} 型 slot（{{name}} 跳过，避免错配）。
+ *
+ * P0 防线（与 dict-dom 的 filterDomTemplates 共用 util.domTemplateGuard）：
+ * 上游若仍喂来「只含占位符」的条目（`{0} {1}`），编译结果 `^(.+?) (.+?)$` 会劫持任意文本，
+ * 因此这里再判一次；另加锚定校验（非 `^...$` 的正则可在文本中段命中）。
+ */
 export function compileTemplates(entries) {
   const out = [];
   for (const [en, zh] of entries) {
     if (/\{\{[^}]+\}\}/.test(en)) continue;
     const slots = [...en.matchAll(/\{(\d+)\}/g)];
     if (!slots.length) continue;
+    // 模板护栏：骨架过短/无实词/覆盖率过低 → 不编译（防御性复制，不复制判定逻辑）
+    if (!domTemplateGuard(en).ok) continue;
     // slot 必须含数字、不得是整句（DESIGN §2.5 上游防护）
     const literals = en.split(/\{\d+\}/);
     if (literals.some((p) => p.length > 80)) continue;
@@ -227,10 +235,21 @@ export function compileTemplates(entries) {
     const src = '^' + escapeRegExp(en).replace(/\\\{(\d+)\\\}/g, () => '(.+?)') + '$';
     const outTpl = zh.replace(/\{(\d+)\}/g, () => `$${++n}`);
     if (!src.includes('(.+?)')) continue;
+    if (!isAnchoredRegexSource(src)) continue; // 必须整串锚定，否则不进 DOM 层
     out.push([src, outTpl]);
   }
   return out;
 }
+
+/**
+ * 模板 slot 的取值形态护栏（P0 第二道，运行时）：slot 捕获到**句读**说明命中的是整句、
+ * 不是一个"值"，放弃这次替换。
+ * 例：`^(.+?) Devin$` 命中「你的免费额度已用完。请订阅以继续使用 Devin」时，slot 含「。」→ 不改写；
+ * 命中「3 Devin」时 slot 不含句读 → 正常输出「3 个 Devin」。
+ * 说明：`{0} Devin` 按构建层规则（骨架 Devin，5 字符）合法保留；本护栏只约束它的运行时命中范围。
+ * 形态：CJK 句读（。！？；）或「.!? + 空白」（「1.2.3」不含空白，不受影响）。
+ */
+export const DOM_SLOT_SENTENCE_RE_SRC = '[。！？；]|[.!?]\\s';
 
 /** 生成 DOM 运行时 IIFE（白名单 MutationObserver，异常整层自禁用） */
 export function buildDomRuntime(domEntries) {
@@ -241,7 +260,8 @@ export function buildDomRuntime(domEntries) {
     if (typeof en !== 'string' || typeof zh !== 'string') continue;
     if (en.length < 2) continue; // 长度 ≤1 的键默认禁用
     exact[en] = zh;
-    if (/\{\d+\}/.test(en)) pairs.push([en, zh]);
+    // 防御性复制：上游再喂脏数据（`{0} {1}`）也不进模板层（判定同 dict-dom，共用纯函数）
+    if (/\{\d+\}/.test(en) && domTemplateGuard(en).ok) pairs.push([en, zh]);
   }
   const tpl = compileTemplates(pairs);
   templates = tpl.length;
@@ -252,12 +272,22 @@ if(typeof document==='undefined')return;
 try{
 var P=${payload};
 var EX=P.exact||{}, TPL=(P.tpl||[]).map(function(p){return [new RegExp(p[0]),p[1]];});
+var CAPBAD=new RegExp(${JSON.stringify(DOM_SLOT_SENTENCE_RE_SRC)});
 var SKIP=${JSON.stringify(DOM_SKIP_SELECTOR)};
 var SEL=${JSON.stringify(DOM_TARGET_SELECTOR)};
 function tr(s){
   if(typeof s!=='string'||!s)return null;
   if(Object.prototype.hasOwnProperty.call(EX,s))return EX[s];
-  for(var i=0;i<TPL.length;i++){var m=s.match(TPL[i][0]);if(m){var o=TPL[i][1];for(var j=1;j<m.length;j++){o=o.split('$'+j).join(m[j]);}return o;}}
+  for(var i=0;i<TPL.length;i++){
+    var m=s.match(TPL[i][0]);
+    if(!m)continue;
+    var bad=false;
+    for(var k=1;k<m.length;k++){if(CAPBAD.test(m[k])){bad=true;break;}}
+    if(bad)continue;
+    var o=TPL[i][1];
+    for(var j=1;j<m.length;j++){o=o.split('$'+j).join(m[j]);}
+    return o;
+  }
   return null;
 }
 function visit(root){

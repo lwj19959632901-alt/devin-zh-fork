@@ -1,6 +1,9 @@
 # 第三方克隆与可重建物，不入库
 recon/
-_test/
+# 自测代码要进库（防丢），只忽略跑测试时生成的副本与临时物
+_test/app-fixture/
+_test/**/tmp/
+_test/**/*.log
 node_modules/
 *.tmp
 *.log

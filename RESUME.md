@@ -6,10 +6,14 @@
 Devin Desktop 3.12.59 汉化补丁正在**动态工作流**里执行：翻译阶段接近完成（约 90%），之后自动进「补丁器自测 → 活体打补丁 → 独立复核 → 报告」。
 
 ## 当前 run
-- **run id：`dwfrun-ee119ef0-b051-4479-9f05-b7ef7d1c5b6c`**（子代理模型 `scnet/GLM-5.3-Flash$max`；因 `sensenova/glm-5.3` 的 5 小时额度将尽、00:10 才刷新，用户指定临时改用 flash 的 5 亿额度）
-- 脚本：`{{LOCAL_PATH}}`（改脚本用 `Edit` 后 `AmendWorkflow` 传 `path`）
-- 被取代的旧 run（不要复活）：`dwfrun-8eaa90db`→`00434036`→`c50c66a1`→`d549c5da`→`ed30c7f2`→`ee119ef0`
-- 阶段状态：1 工装✅、2 官方基线✅（pristine, officialRecorded）、3 缺口✅（11,249）、4 第一批✅（1,450）、5 rest 全量✅、**6 补丁器实现+副本自测🔄（实现员正在改写 src/ 下 20 个文件）**、7 活体 patch、8 复核、9 报告
+- **run id：`dwfrun-ecf01167-4b09-4177-9057-90cf080f4749`**（子代理模型 `account:bigmodel-start-plan/GLM-5.3-Flash$max`；sensenova/glm-5.3 额度 00:20 前后耗尽 → 连续 `rate_limited` 31 分钟、进入 backoff，用户 2026-11-14 00:51 指示换）
+- 脚本：`{{LOCAL_PATH}}`（改脚本用 `Edit` 后 `AmendWorkflow` 传 `path`；**只换模型用 settings-only amend，不动脚本**）
+- 被取代的旧 run（不要复活）：`dwfrun-8eaa90db`→`00434036`→`c50c66a1`→`d549c5da`→`ed30c7f2`→`ee119ef0`→`271ca79b`→`e25f94f2`→`ecf01167`
+- 换车历史：`ee119ef0`(scnet flash 25m) → `271ca79b`(Start Plan flash 3m) → `e25f94f2`(sensenova glm-5.3 38m，末 31m 空转 rate_limited) → `ecf01167`(Start Plan flash 顶班)
+- 每次换车都会重派阶段 6 实现员（agent 步骤未 settle 不进缓存），但**磁盘上已写的 src/bin/_test 全部保留**，新实现员读着继续；四次重派后必须查重复/半截文件
+- 阶段状态：1–6 ✅（阶段 6 用时 22m29s，实现员自报 60/60；**主会话复跑 `node --test _test` = 60/60**）、**7 被跳过❌（自测瞬时 59/1，原因是主会话正在重生成词库/manifest，非补丁器缺陷）**、8 独立复核 🔄、9 报告待
+- 已推 GitHub：`7bd4a2a`(首次 dict) → `fcb7d1f`(词库修正 P0+297 条) → `8f07ab3`(src/bin/docs 实现完成)
+- **下一步**：等 8/9 收尾 → settings-only amend 重跑 7–9（1–6 走缓存），活体 patch 才会真正执行
 - **翻译最终数（dict/dict-manifest.json 23:00）**：缺口 11,249 → 已填 **10,951（97.35%）**；rejected 297（identity 287 / no-cjk 4 / brand 1 / placeholder 2 / identifier 3），按设计**不硬填、留英文**；分类：i18next 4,583、review 310、pack-A 2,251、pack-B 3,807；provenance `mt-spark-x2.6`
   - 覆盖率换算：i18next 10,726+4,583=15,309/15,539（98.5%）；review 828+310=1,138/1,147（99.2%）；语言包补译 6,058/6,134（98.8%）
 - 不要轮询：完成会通知；`GetWorkflowRun` 里的 `last_progress` 只统计 log() 文本，长 world.run 期间显示很久不动=正常，看 `dict/_work/*.jsonl` 的 mtime 才是真活动

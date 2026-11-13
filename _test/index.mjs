@@ -1,0 +1,12 @@
+// _test/index.mjs —— 自测入口（node --test _test 加载本文件；见 ../_test/package.json 说明）。
+// 导入顺序：单元 → 集成（fixture 主流程 → 门禁/逃生阀 → 词库产物 H6/H7）。
+import './tests/unit/util.test.mjs';
+import './tests/unit/validate.test.mjs';
+import './tests/unit/inject.test.mjs';
+import './tests/unit/dom-templates.test.mjs';
+import './tests/unit/lock.test.mjs';
+import './tests/unit/watchdog.test.mjs';
+import './tests/unit/layers.test.mjs';
+import './tests/integration/dict-artifacts.test.mjs';
+import './tests/integration/fixture-flow.test.mjs';
+import './tests/integration/gates.test.mjs';
