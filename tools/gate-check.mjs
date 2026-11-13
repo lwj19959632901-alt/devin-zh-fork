@@ -126,8 +126,8 @@ verdict：
   pristine   5 个受管文件全部等于已录基线；无基线时 = 12/12 checksums 自洽且无引擎 marker
   patched    至少一个文件带引擎 marker（即我们的补丁在场）
   divergent  有文件与已知良好状态不符且无 marker（上游更新 / 第三方改动 / 基线过期）
-  unverified 语言包无独立溯源（基线无 packSource、也不在 checksums 内）——以前会误判为
-             divergent；现在单列，避免把“没证据”当成“有反证”（B3）
+  unverified 语言包无独立溯源（基线无 packSource，或有 packSource 但缺 packHash）——以前会误判为
+             divergent；现在单列，避免把“没证据”当成“有反证”（B3/P1-3）
   baseline-drift：dict/builds.json 与 dict/builds.official.json 同 commit 的 official 值不一致
              → 视作 divergent（有正面矛盾）
 
@@ -371,11 +371,10 @@ export async function gateCheck(opts = {}) {
           oldState = null;
         }
       }
-      const provHash = baselinePackSource?.packHash
-        ? String(baselinePackSource.packHash).toLowerCase()
-        : baselinePackSource
-          ? (want ? String(want).toLowerCase() : null)
-          : null;
+      // P1-3：只有 packSource.packHash 才是“独立溯源”。老格式（kind/vsixSha256 但无
+      // packHash）不能靠 official 里的同值哈希自证 —— 那是同一份基线的另一个字段，
+      // 不是独立来源。read 侧据此降为 baseline-hash-only（不得算 official）。
+      const provHash = baselinePackSource?.packHash ? String(baselinePackSource.packHash).toLowerCase() : null;
       const expectedHash = (packExpected?.packHash || provHash || want || '').toLowerCase() || null;
       rec.expected = expectedHash;
       rec.ok = !!expectedHash && expectedHash === scan.sha256;
@@ -389,14 +388,14 @@ export async function gateCheck(opts = {}) {
       };
       rec.packProvenance = packExpected
         ? packExpected.kind
-        : baselinePackSource
+        : provHash
           ? 'baseline-packSource'
-          : want
+          : baselinePackSource || want
             ? 'baseline-hash-only'
             : null;
       rec.oldExtensionPatched = !!(oldState?.patchedHash && String(oldState.patchedHash).toLowerCase() === scan.sha256);
       // 判定顺序（任务书 B3）：① 旧扩展 state 命中 → patched-old-extension；
-      // ② 基线无 packSource 且不在 checksums 内 → unverified；③ 其余 want && ok → official。
+      // ② 基线无独立溯源（无 packHash）且不在 checksums 内 → unverified；③ 其余 want && ok → official。
       if (rec.oldExtensionPatched) {
         rec.state = 'patched-old-extension';
         rec.ok = false;
@@ -409,7 +408,9 @@ export async function gateCheck(opts = {}) {
         // 哈希等于基线，但基线没有独立溯源 → 不能叫 official（可能录制时就把补丁态当官方）
         rec.state = 'unverified';
         rec.ok = false;
-        rec.reason = '哈希等于基线，但基线无 packSource 独立溯源';
+        rec.reason = baselinePackSource
+          ? '哈希等于基线，但基线 packSource 缺 packHash（无独立溯源；疑似录制时用活体哈希补写）'
+          : '哈希等于基线，但基线无 packSource 独立溯源';
       } else if (expectedHash) {
         rec.state = 'divergent';
       } else {
@@ -672,12 +673,18 @@ export function recordOfficial(result, baselinePath) {
       verifiedAt: now,
     };
   } else if (result.baselinePackSource) {
+    // P1-3：老基线可能只有 kind/vsixSha256 而没有 packHash。**绝不能**拿本次实测的活体哈希
+    // 回填 —— 那会把“没有独立来源”洗成“看起来独立溯源”，下次读侧就再也发现不了。
+    const inherited = result.baselinePackSource;
+    const independent = !!inherited.packHash;
     packSource = {
-      ...result.baselinePackSource,
-      // 老基线可能只有 kind/vsixSha256 而没有 packHash；record 时把实际哈希补上（不是手改成品）
-      packHash: result.baselinePackSource.packHash || official['language-pack/main.i18n.json'],
+      ...inherited,
+      packHash: independent ? String(inherited.packHash).toLowerCase() : null,
+      ...(independent ? {} : { provenance: 'unknown' }),
       verifiedAt: now,
-      note: '沿用既有基线 packSource（本次未提供 --pack-vsix/--pack-sha）',
+      note: independent
+        ? '沿用既有基线 packSource（本次未提供 --pack-vsix/--pack-sha）'
+        : '既有基线 packSource 缺 packHash；本次无独立来源，拒绝用活体哈希补写（packHash=null，provenance=unknown）',
     };
   }
   doc.builds[result.commit] = {

@@ -97,7 +97,7 @@ test('B3：--pack-vsix 让首次录制成为可能，并把 packSource 写进基
   assert.equal(r2.verdict, 'pristine');
 });
 
-test('B3：基线 packSource 存在但老格式没有 packHash → 仍算有溯源（兼容现有 builds.official.json）', async (t) => {
+test('P1-3：基线 packSource 存在但老格式没有 packHash → 只算 baseline-hash-only（unverified/exit 5）', async (t) => {
   const ws = makeWorkspace('b3-oldshape');
   t.after(() => rmWorkspace(ws));
   const baseline = baselineFromFixture(ws, {
@@ -105,9 +105,42 @@ test('B3：基线 packSource 存在但老格式没有 packHash → 仍算有溯�
   });
   const r = await gateCheck({ app: ws.appDir, baseline, srcBuilds: baseline });
   const pack = r.checks.find((c) => c.id === 'pack');
-  assert.equal(pack.state, 'official');
-  assert.equal(pack.packProvenance, 'baseline-packSource');
-  assert.equal(r.verdict, 'pristine');
+  assert.equal(pack.state, 'unverified');
+  assert.equal(pack.ok, false);
+  assert.equal(pack.packProvenance, 'baseline-hash-only', '没有 packHash 就不算独立溯源');
+  assert.match(String(pack.reason), /packHash/);
+  assert.equal(r.verdict, 'unverified');
+  assert.equal(EXIT.UNVERIFIED, 5);
+});
+
+test('P1-3：老格式基线跑 record 不得被洗白——packHash 不伪造，回读仍 unverified', async (t) => {
+  const ws = makeWorkspace('p1-3-nowash');
+  t.after(() => rmWorkspace(ws));
+  const oldSource = { kind: 'openvsx', version: '1.131.0', vsixSha256: 'd'.repeat(64) };
+  const baseline = baselineFromFixture(ws, { packSource: oldSource });
+  const before = fs.readFileSync(baseline, 'utf8');
+
+  const r1 = await gateCheck({ app: ws.appDir, baseline, srcBuilds: baseline });
+  assert.equal(r1.verdict, 'unverified', '前提：老格式基线读侧已是 unverified');
+
+  // 真实 record 入口：verdict 非 pristine 必须拒绝，且基线字节不变
+  assert.throws(() => recordOfficial(r1, baseline), /仅 pristine 可录制/);
+  assert.equal(fs.readFileSync(baseline, 'utf8'), before, '被拒时基线必须原样保留');
+
+  // 即便走到写入分支（模拟旧代码能拿到 pristine 结果的路径），也不得回填活体哈希
+  const legacy = { ...r1, verdict: 'pristine', resolvedPack: null, baselinePackSource: oldSource };
+  recordOfficial(legacy, baseline);
+  const doc = JSON.parse(fs.readFileSync(baseline, 'utf8'));
+  const ps = doc.builds[COMMIT].packSource;
+  assert.equal(ps.packHash, null, '不得用活体哈希补写 packHash（那就是洗白）');
+  assert.equal(ps.provenance, 'unknown');
+  assert.match(String(ps.note), /拒绝用活体哈希/);
+
+  // 洗白后的基线再读仍是 unverified（exit 5）
+  const r2 = await gateCheck({ app: ws.appDir, baseline, srcBuilds: baseline });
+  assert.equal(r2.verdict, 'unverified');
+  assert.equal(r2.checks.find((c) => c.id === 'pack').state, 'unverified');
+  assert.equal(EXIT.UNVERIFIED, 5);
 });
 
 test('B3：--pack-sha 与基线不一致 → UsageError', async (t) => {

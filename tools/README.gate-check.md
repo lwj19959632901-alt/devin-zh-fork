@@ -36,12 +36,12 @@ node tools/gate-check.mjs --record-official --pack-vsix MS-CEINTL...vsix
 
 `product.json.checksums` 是 **base64 无填充 43 字符**（SHA-256）；`checks[].checksumExpected` 可直接对账。打补丁方会回写 checksums，所以「checksums 全绿」不等于未改过——本工具同时看基线与引擎 marker。
 
-## 语言包判定顺序（B3 治“失明”）
+## 语言包判定顺序（B3 治“失明”；P1-3 收紧“老格式”）
 
 1. 同目录 `main.i18n.json.zh-state.json` 的 `patchedHash` == 当前 SHA-256 → `patched-old-extension`（`ok:false`，verdict=patched）。
 2. 带引擎 marker → `patched`。
-3. 基线有 `packSource`（任何形态，老格式没有 `packHash` 也算）且哈希命中 → `official`。
-4. 基线只有哈希、没有 `packSource`（且语言包不在 `product.json.checksums` 内）→ `unverified`（`ok:false`）——**没有证据不等于有反证**，所以不再归入 `divergent`。
+3. 基线 `packSource` **带 `packHash`**（或命令行给了 `--pack-vsix`/`--pack-sha`）且哈希命中 → `official`。
+4. 基线只有哈希、没有 `packHash`（含老格式 `packSource`：有 kind/vsixSha256 但无 packHash）→ `unverified`（`ok:false`）——**没有独立来源不等于有反证**，所以不归入 `divergent`。record 也不会再用活体哈希回填 `packHash`（只写 `packHash:null` + `provenance:'unknown'`），否则老基线跑一次 record 就会被“洗白”。
 5. 有期望值但不符 → `divergent`。
 
 字段语义：`livePackSource` 是“活体发现位置”（file/root/from/stateFile），`baselinePackSource` 是“基线溯源”（kind/packHash/vsixSha256/…），两者不混用。
@@ -53,7 +53,7 @@ node tools/gate-check.mjs --record-official --pack-vsix MS-CEINTL...vsix
 | `pristine` | 5 个文件全部等于已录基线（无基线时 = 12/12 checksums 自洽且无 marker，且语言包有溯源） | 0 |
 | `patched` | 至少一个文件带引擎 marker，或语言包命中旧扩展 `zh-state.patchedHash` | 3 |
 | `divergent` | 有正面反证（checksums 不符 / 基线不符且无 marker / acorn 失败 / baseline-drift） | 4 |
-| `unverified` | 语言包无独立溯源（基线无 `packSource`） | 5 |
+| `unverified` | 语言包无独立溯源（基线无 `packSource`，或有 `packSource` 但无 `packHash`） | 5 |
 | 用法错误 | 参数或路径问题 | 2 |
 | 环境错误 | 缺 product.json 等 | 6 |
 | 记录失败 | `--record-official` 被拒（非 pristine） | 7 |
