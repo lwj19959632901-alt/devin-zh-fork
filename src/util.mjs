@@ -13,6 +13,23 @@ export function sha256b64(data) {
   return crypto.createHash('sha256').update(data).digest('base64').replace(/=+$/, '');
 }
 
+/**
+ * DOM 词典 key 归一化（P2-8）。运行时按 `tr(t.trim())` 精确查找，源文件里带尾随空格的
+ * 键（`"Continue "`、`"Open playground "` 等）永远匹配不到。**build 期与运行时必须用同一
+ * 规则**，否则归一化反而会制造新的不匹配：
+ *   - trim：去掉首尾空白（运行时本来就会 trim 文本节点）；
+ *   - 弯引号 → 直引号（U+2018/2019/201A/201B、U+201C/201D/201E/201F）；
+ *   - 省略号 U+2026 → '...'（DOM 文本两种写法都有）。
+ * 只归一查找键；value（中文译文）不改写。
+ */
+export function normalizeDomKey(key) {
+  return String(key)
+    .trim()
+    .replace(/[\u2018\u2019\u201A\u201B]/g, "'")
+    .replace(/[\u201C\u201D\u201E\u201F]/g, '"')
+    .replace(/\u2026/g, '...');
+}
+
 /** product.json 风格校验和；参数为 hex 时无法互转，故只接受 Buffer/string */
 export function checksumOf(buf) {
   const v = sha256b64(buf);

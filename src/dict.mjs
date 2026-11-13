@@ -6,6 +6,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { exists, readJsonIfExists, sha256FileSync } from './fsx.mjs';
 import { FILL_ALIASES } from './consts.mjs';
+import { normalizeDomKey } from './util.mjs';
 
 /* ------------------------------ fill 读取 ------------------------------ */
 
@@ -158,6 +159,9 @@ export function mergeFlatLayers(layers) {
  * - 嵌套文件（`display.zh.json`：`{nav:{en:zh}, mode:{…}, menu:{…}}`）递归取字符串叶子，
  *   键仍是英文原文（DOM 层按文本节点精确/模板匹配）；
  * - 数组（`model-descriptions` 的 names/descriptions）跳过 —— 那不是 en→zh 映射。
+ * - **key 归一化（P2-8）**：`"Continue "` 这类带尾随空格的键在运行时 `tr(t.trim())`
+ *   永远匹配不到；这里用 normalizeDomKey（trim + 弯引号/省略号统一），与注入的运行时
+ *   同一规则。归一后撞键按“先到先得”处理，冲突计入 duplicates。
  * 同名键先到先得（调用方按优先级顺序传入，不能反转）。
  * @param {Array<object|null|undefined>} docs
  * @returns {{values:Record<string,string>, duplicates:number}}
@@ -169,11 +173,12 @@ export function flattenFlatSources(docs) {
     if (!node || typeof node !== 'object' || Array.isArray(node)) return;
     for (const [k, v] of Object.entries(node)) {
       if (typeof v === 'string') {
-        if (Object.hasOwn(out, k)) {
-          if (out[k] !== v) duplicates++;
+        const key = normalizeDomKey(k);
+        if (Object.hasOwn(out, key)) {
+          if (out[key] !== v) duplicates++;
           continue;
         }
-        out[k] = v;
+        out[key] = v;
       } else if (v && typeof v === 'object' && !Array.isArray(v)) {
         walk(v);
       }

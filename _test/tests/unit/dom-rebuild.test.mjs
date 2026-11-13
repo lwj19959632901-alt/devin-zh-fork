@@ -60,6 +60,13 @@ test('B4：只重建 dom.json 与 report.json 的 dom 节，manifest 三处指�
   const report = JSON.parse(fs.readFileSync(path.join(dictDir, 'report.json'), 'utf8'));
   assert.ok(report.dom.union > 19000);
   assert.equal(report.dom.union, report.dom.kept + report.dom.rejected + report.dom.templateGuard.dropped, 'union = kept + 校验拒收 + 模板护栏摘除');
+  assert.match(report.dom.generatedAt, /^\d{4}-\d\d-\d\dT/, 'P2-6：dom 节必须带自己的生成时间');
+  assert.equal(report.dom.sha256, sha256FileSync(path.join(dictDir, 'dom.json')), 'P2-6：dom.sha256 必须等于 dom.json 指纹');
+  assert.equal(
+    JSON.parse(fs.readFileSync(path.join(dictDir, 'dict-manifest.json'), 'utf8')).files['dom.json'].sha256,
+    report.dom.sha256,
+    'P2-6：report.dom.sha256 与 manifest 指纹一致',
+  );
 
   // 其它 report 字段逐字节等价（只替换 dom）
   const { dom: _d1, ...restBefore } = beforeReport;
@@ -179,4 +186,26 @@ test('P1-5：重建结果的 kept 低于 19000 → 拒绝写入 dom.json（dry-r
     msgs.some((m) => m.data && m.data.minKept === MIN_DOM_KEPT && m.data.kept === r.report.kept),
     'dry-run 日志必须打印 kept 与下限',
   );
+});
+
+test('P2-8：新源 key 归一化后真正生效（尾随空格/省略号），shortKeys 只留痕不删', (t) => {
+  const dictDir = tempDict();
+  t.after(() => fs.rmSync(dictDir, { recursive: true, force: true }));
+  const r = rebuildDomArtifacts({ repoRoot: REPO_ROOT, dictDir, log: quiet });
+  const dom = JSON.parse(fs.readFileSync(path.join(dictDir, 'dom.json'), 'utf8'));
+
+  // 带尾随空格的源键：归一化后才能被运行时 tr(t.trim()) 命中
+  assert.equal(dom.entries['Implement this plan'], '执行此计划');
+  assert.equal(Object.hasOwn(dom.entries, 'Implement this plan '), false, '尾随空格键不得留在产物里');
+  // 弯省略号 → '...'（与 ui-dict 既有键撞键时先到先得，但键本身必须已归一）
+  assert.equal(Object.hasOwn(dom.entries, 'Reconnecting…'), false);
+  assert.equal(Object.hasOwn(dom.entries, 'Reconnecting...'), true);
+
+  // shortKeys：≤10 字符的新源键单独列清单（不删除）
+  const shorts = r.report.shortKeys;
+  assert.ok(Array.isArray(shorts) && shorts.length > 50, `shortKeys 应列出短词（实际 ${shorts.length}）`);
+  assert.ok(shorts.every((s) => s.en.length <= 10 && s.en === s.en.trim()));
+  assert.ok(shorts.some((s) => s.en === 'Set'), 'Set 等短通用词必须在清单里留痕');
+  assert.ok(shorts.every((s) => s.layer === 'goodway-dom-parts' || s.layer === 'goodway-dom-extra'));
+  assert.equal(dom.entries.Set, '设置', '留痕不等于删除：短词仍保留在 dom 层');
 });

@@ -15,6 +15,7 @@ import {
   tagsMatch,
   normalizeTerms,
   placeholders,
+  normalizeDomKey,
 } from '../../../src/util.mjs';
 
 test('H8: PUNCT_MAP 覆盖 U+2018/2019/201C/201D/2013/2014 六个字符', () => {
@@ -98,4 +99,12 @@ test('术语归一：源感知（英文源含对应词才替换）', () => {
   assert.equal(r2.zh, '\u4EE3\u7406\u8BBE\u7F6E'); // 源无 agent → 不动（proxy 的“代理”保留）
   const r3 = normalizeTerms('Review your code', '\u8BC4\u5BA1\u4EE3\u7801');
   assert.equal(r3.zh, '\u5BA1\u67E5\u4EE3\u7801');
+});
+
+test('P2-8: normalizeDomKey 归一化 trim + 弯引号/省略号（build 期与运行时同一规则）', () => {
+  assert.equal(normalizeDomKey('Continue '), 'Continue');
+  assert.equal(normalizeDomKey('  Set  '), 'Set');
+  assert.equal(normalizeDomKey('Don’t show again'), "Don't show again");
+  assert.equal(normalizeDomKey('“Quoted”'), '"Quoted"');
+  assert.equal(normalizeDomKey('Reconnecting…'), 'Reconnecting...');
 });

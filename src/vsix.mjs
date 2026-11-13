@@ -1,6 +1,7 @@
 // VSIX（ZIP）最小读取器：只为 B2 的 `--pack-vsix` 服务。
 //
-// 为何自己写：本仓零依赖（package.json 无 deps），而 Node 自带 zlib 已足够解 deflate。
+// 为何自己写：本仓无运行时依赖（仓库根没有 package.json，只用 Node 内置模块），
+// 而 Node 自带 zlib 已足够解 deflate。
 // 只支持 ZIP 的“stored / deflate”两种压缩方法（VSIX 实际只用这两种）；ZIP64 直接拒绝
 // （语言包 VSIX 约 2 MB，不会触发）。
 import fs from 'node:fs';

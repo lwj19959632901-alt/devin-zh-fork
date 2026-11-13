@@ -230,6 +230,24 @@ test('DOM 运行时：白名单命中、pre/code/textarea/monaco/contenteditable
   assert.equal(hit('div', { class: 'chat-transcript' }, 'User: how do I refactor this function?'), 'User: how do I refactor this function?');
 });
 
+test('P2-8：DOM 运行时 key/文本同口径归一化（trim + 省略号 → 尾随空格键也能命中）', () => {
+  const { body, mo } = runDom({
+    'Continue ': '\u7EE7\u7EED',
+    'Reconnecting\u2026': '\u6B63\u5728\u91CD\u65B0\u8FDE\u63A5\u2026',
+  });
+  const hit = (text) => {
+    const host = new FakeElement('div');
+    const el = new FakeElement('span');
+    el.append(new FakeText(text));
+    host.append(el);
+    body.append(host);
+    mo.cb([{ addedNodes: [host] }]);
+    return el.firstChild.nodeValue;
+  };
+  assert.equal(hit('Continue'), '\u7EE7\u7EED', '源键带尾随空格时，归一化后仍必须命中');
+  assert.equal(hit('Reconnecting...'), '\u6B63\u5728\u91CD\u65B0\u8FDE\u63A5\u2026', 'U+2026 与 ... 必须互通');
+});
+
 test('DOM 运行时：异常时整层自禁用（A12：__devinZhDom 不置位、不崩）', () => {
   const { code } = buildDomRuntime({ Settings: '\u8BBE\u7F6E' });
   const sandbox = {

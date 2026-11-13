@@ -134,12 +134,23 @@ export function assertOfficialVerified(doc, commit, { hint = '' } = {}) {
  * 依据：product.json 是 checksums 的载体，打补丁必然改写它；对它做字节硬比对会与
  * checkGate 的“可变载体跳过”自相矛盾，导致 officialSource 永远 UNVERIFIED（B1）。
  * 结构：build.extraFileSemantics = { "<rel>": { kind: 'mutable-carrier', semantic: '...' } }
+ *
+ * P2-2：语义校验目前**只实现 product.json**（版本三要素 + checksums 逐条实算）。
+ * 别的文件若被标成 mutable-carrier，hashGate 会跳过它却没有替代校验（等于免检），
+ * 所以这里直接抛错，而不是静默返回 true 放行。
  */
 export function isMutableExtra(build, rel) {
   const sem = build?.extraFileSemantics?.[rel];
   if (!sem) return false;
-  if (sem === 'mutable-carrier') return true;
-  return typeof sem === 'object' && sem.kind === 'mutable-carrier';
+  const kind = typeof sem === 'object' ? sem.kind : sem;
+  if (kind !== 'mutable-carrier') return false;
+  if (rel !== 'product.json') {
+    throw gateError(
+      `extraFileSemantics 声明了不受支持的可变载体：${rel}（kind=mutable-carrier；目前只实现 product.json 的语义校验）`,
+      { rel, supported: ['product.json'] },
+    );
+  }
+  return true;
 }
 
 /**

@@ -66,6 +66,13 @@ export function rebuildDomArtifacts({ repoRoot, dictDir, log, dryRun = false }) 
   const domBytes = JSON.stringify({ entries: built.values }, null, 0) + '\n';
   writeFileAtomicSync(domFile, domBytes, { fallback: 'copy' });
 
+  // P2-6：只替换 report.dom 时顶层 generatedAt 仍是旧值，单看它无法判断这份 dom 是何时
+  // 生成的。把 dom 自身的生成时间与产物 sha256 写进 dom 节（sha256 对应刚写下的 dom.json，
+  // 可直接用 manifest.files['dom.json'].sha256 对账）。顶层 generatedAt 保持原样，避免
+  // 把“只重建 dom”伪装成“全量重建”。
+  report.generatedAt = new Date().toISOString();
+  report.sha256 = sha256FileSync(domFile);
+
   // 2) report.json：只替换 dom 节，其它字段（tools 管线的 schema/inputs/translation/…）原样保留
   if (!exists(reportFile)) throw validateError(`report.json 不存在，无法只重建 dom 节：${reportFile}`);
   const reportRaw = readFileSyncText(reportFile);

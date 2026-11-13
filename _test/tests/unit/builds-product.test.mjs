@@ -110,3 +110,27 @@ test('B1：isMutableExtra 认 extraFileSemantics；checkGate 用 product.checksu
   assert.equal(cs.ok, true);
   assert.equal(res.pass, true, `门禁应全绿：${res.rows.filter((r) => !r.ok).map((r) => r.name).join(',')}`);
 });
+
+test('P2-2：非 product.json 的 mutable-carrier 不再静默免检 —— isMutableExtra/record 直接抛错', async (t) => {
+  assert.equal(
+    isMutableExtra({ extraFileSemantics: { 'product.json': { kind: 'mutable-carrier' } } }, 'product.json'),
+    true,
+  );
+  assert.equal(isMutableExtra({ extraFileSemantics: { 'x.json': { kind: 'other' } } }, 'x.json'), false);
+  assert.throws(
+    () =>
+      isMutableExtra(
+        { extraFileSemantics: { 'out/nls.messages.json': { kind: 'mutable-carrier' } } },
+        'out/nls.messages.json',
+      ),
+    /不受支持的可变载体/,
+  );
+
+  // 走 recordOfficial 同样拒绝（不是只在谓词里抛）
+  const ws = makeWorkspace('p2-2-mutable');
+  t.after(() => rmWorkspace(ws));
+  const builds = JSON.parse(fs.readFileSync(ws.builds, 'utf8'));
+  builds.builds[COMMIT].extraFileSemantics = { 'out/nls.messages.json': { kind: 'mutable-carrier' } };
+  fs.writeFileSync(ws.builds, JSON.stringify(builds, null, 2) + '\n');
+  await assert.rejects(() => record(ws, undefined), /不受支持的可变载体/);
+});

@@ -8,7 +8,7 @@ import { ensureDir, exists, countOccurrences, sha256FileSync, readBuffer } from 
 import { anchorError, validateError } from './errors.mjs';
 import { MARKER, MARKER_COMMENT, DOM_MARKER, DOM_MARKER_COMMENT, LANG_KEY, LANG_BACKUP_KEY, LANG_RESET_FLAG } from './consts.mjs';
 import { INJECT_RE_SRC, newInjectRe } from './targets.mjs';
-import { jsonForJs, domTemplateGuard, isAnchoredRegexSource } from './util.mjs';
+import { jsonForJs, domTemplateGuard, isAnchoredRegexSource, normalizeDomKey } from './util.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
@@ -258,10 +258,14 @@ export function buildDomRuntime(domEntries) {
   let templates = 0;
   for (const [en, zh] of Object.entries(domEntries)) {
     if (typeof en !== 'string' || typeof zh !== 'string') continue;
-    if (en.length < 2) continue; // 长度 ≤1 的键默认禁用
-    exact[en] = zh;
+    // P2-8：查找键与运行时输入必须同一归一化口径（trim + 弯引号/省略号统一），
+    // 否则 `"Continue "` 这类源键永远匹配不到（运行时先 t.trim() 再查）。
+    const key = normalizeDomKey(en);
+    if (key.length < 2) continue; // 长度 ≤1 的键默认禁用
+    if (Object.hasOwn(exact, key)) continue; // 归一后撞键：先到先得
+    exact[key] = zh;
     // 防御性复制：上游再喂脏数据（`{0} {1}`）也不进模板层（判定同 dict-dom，共用纯函数）
-    if (/\{\d+\}/.test(en) && domTemplateGuard(en).ok) pairs.push([en, zh]);
+    if (/\{\d+\}/.test(key) && domTemplateGuard(key).ok) pairs.push([key, zh]);
   }
   const tpl = compileTemplates(pairs);
   templates = tpl.length;
@@ -275,8 +279,15 @@ var EX=P.exact||{}, TPL=(P.tpl||[]).map(function(p){return [new RegExp(p[0]),p[1
 var CAPBAD=new RegExp(${JSON.stringify(DOM_SLOT_SENTENCE_RE_SRC)});
 var SKIP=${JSON.stringify(DOM_SKIP_SELECTOR)};
 var SEL=${JSON.stringify(DOM_TARGET_SELECTOR)};
+function nk(s){
+  return String(s).trim()
+    .replace(/[\\u2018\\u2019\\u201A\\u201B]/g,"'")
+    .replace(/[\\u201C\\u201D\\u201E\\u201F]/g,'"')
+    .replace(/\\u2026/g,'...');
+}
 function tr(s){
   if(typeof s!=='string'||!s)return null;
+  s=nk(s);
   if(Object.prototype.hasOwnProperty.call(EX,s))return EX[s];
   for(var i=0;i<TPL.length;i++){
     var m=s.match(TPL[i][0]);
@@ -299,8 +310,8 @@ function visit(root){
     var c=el.firstChild;
     while(c){var nx=c.nextSibling;
       if(c.nodeType===3){var t=c.nodeValue;
-        if(t&&t.length<=200){var v=tr(t.trim());
-          if(v&&v!==t.trim()){var pad=t.match(/^\\s+/);c.nodeValue=(pad?pad[0]:'')+v;}}}
+        if(t&&t.length<=200){var tt=nk(t);var v=tr(t);
+          if(v&&v!==tt){var pad=t.match(/^\\s+/);c.nodeValue=(pad?pad[0]:'')+v;}}}
       c=nx;}
     if(el.setAttribute)el.setAttribute('data-devin-zh','1');
   }

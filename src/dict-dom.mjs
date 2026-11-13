@@ -111,6 +111,17 @@ export function buildDomDict({ paths, log }) {
     (k) => origin[k] === 'goodway-dom-parts' || origin[k] === 'goodway-dom-extra',
   );
 
+  // P2-8：≤10 字符的短通用词（Set/Less/Question/Response/Diff…）在 DOM 精确匹配里风险最高
+  // （按钮/菜单里到处出现，误译影响面大）。**不删**，只在 report 里单独列清单供人工复核。
+  const SHORT_KEY_MAX = 10;
+  const shortKeys = Object.entries(guarded.values)
+    .filter(
+      ([en]) =>
+        (origin[en] === 'goodway-dom-parts' || origin[en] === 'goodway-dom-extra') && en.length <= SHORT_KEY_MAX,
+    )
+    .map(([en, zh]) => ({ en, zh, layer: origin[en] }))
+    .sort((a, b) => a.en.length - b.en.length || a.en.localeCompare(b.en, 'en'));
+
   const report = {
     dom: {
       union,
@@ -141,6 +152,8 @@ export function buildDomDict({ paths, log }) {
         addedTemplates: addedByNewSources.filter((k) => /\{\d+\}|\{\{[^}]+\}\}/.test(k)).length,
         samples: addedByNewSources.slice(0, 8).map((en) => ({ en, zh: guarded.values[en] })),
       },
+      // P2-8：短通用词留痕（只列新增源里生效的键，不删）
+      shortKeys,
       rejected: v.rejected.length,
       byReason: v.stats.byReason,
       cjkRatio: cjkRatio(guarded.values),

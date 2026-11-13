@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "note": "版本门禁表。files/extraFiles 为本机实测指纹（8 个 host 文件来自 goodway data/host-builds.json commit 1a5e960，8/8 已复验；extraFiles 为 nls 与 product 指纹）。official 的 5 条是 DESIGN v3 §1.7 记录的实测值，但来源仍为本机 .en-backup 自证，故 officialSource=UNVERIFIED：patch/--restore 默认拒绝，必须先 --record-official --from-install-dir <干净安装>。",
+  "note": "版本门禁表。files/extraFiles 为本机实测指纹（8 个 host 文件来自 goodway data/host-builds.json commit 1a5e960，8/8 已复验；extraFiles 为 nls 与 product 指纹）。official 的 5 条已于 2026-11-13 用 --record-official --from-install-dir 记录（本条目 officialSource=recorded-from-install-dir，patch/--restore 以此为准）。本条目早于 packSource/packUnverified 字段引入，未带 packSource：重新录制时请用 --pack-vsix 补齐独立溯源；gate-check 的预检基线要求 packSource.packHash 才算 official，本条目在那边会显示 unverified（P1-3）。",
   "builds": {
     "0122b42e158c7ca62960222fb9725f087cd9544f": {
       "version": "1.141.2",
