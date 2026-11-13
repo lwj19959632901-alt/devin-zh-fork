@@ -579,13 +579,28 @@ function main() {
     },
     rejectedSamples: rejected.slice(0, 10).map((r) => ({ class: r.class, module: r.module, key: r.key, reason: r.reason, machine: r.machine })),
     droppedKeys: droppedKeysOf(dictDir),
-    punctNormalization: {
-      entries: merged.filter((e) => {
+    punctNormalization: (() => {
+      const hits = merged.filter((e) => {
         const row = groups.get(`${e.class}|${e.module}|${e.key}`)?.find((r) => r.rec.zh && String(r.rec.zh).trim() === e.zh);
         return row?.rec.punctNormalized === true;
-      }).length,
-      note: 'shard-fill/fill-missing 在采集阶段做标点归一匹配；译文原样落盘',
-    },
+      });
+      // 留痕要求：samples 必须是数组（占位/审计双读），空集也写 []，不能省略字段
+      const samples = hits.slice(0, 10).map((e) => {
+        const src = source.get(`${e.class}|${e.module}|${e.key}`);
+        return {
+          class: e.class,
+          module: e.module,
+          key: e.key,
+          en: src ? { from: src.en, to: normalizePunct(src.en) } : null,
+          zh: { from: e.zh, to: normalizePunct(e.zh) },
+        };
+      });
+      return {
+        entries: hits.length,
+        samples,
+        note: 'shard-fill/fill-missing 在采集阶段做标点归一匹配；译文原样落盘',
+      };
+    })(),
     files,
     fills,
     validation: {
