@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { createLogger } from './log.mjs';
 import { EXIT } from './consts.mjs';
 import { PatchError, usageError } from './errors.mjs';
-import { resolvePaths } from './paths.mjs';
+import { resolvePaths, REPO_ROOT } from './paths.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
@@ -19,6 +19,11 @@ const HELP = `Devin Desktop 汉化补丁器（devin-zh-desktop）
   node src/cli.mjs --verify                       全量对账（manifest/marker/12 checksums/pack/机翻层）
   node src/cli.mjs patch --record-official --from-install-dir <干净安装目录> [--pack <语言包目录>]
                                                   从干净安装记录 5 条官方哈希
+      --record-official --pack-vsix <file>        语言包哈希取自官方 VSIX 原件（最独立，推荐）
+      --record-official --pack-sha <sha256>       语言包哈希与 builds.official.json 交叉核对后才接受
+                                                  两者都缺 → packUnverified=true，patch 继续拒绝（B2）
+  node src/cli.mjs dict-dom [--dry-run]           只重建 dict/dom.json + report.json 的 dom 节 + manifest 指纹
+                                                  不动 webapp/nls 等其它产物（B4）
   node src/cli.mjs --rollback-dict --layer mt-batch1|mt-batch2
                                                   禁用某机翻层 → 还原 → 重打（其它层不受影响）
   node src/cli.mjs dict [--mt-batch2]             离线构建词库（L2/L3/L1/L4 + 校验报告）
@@ -59,7 +64,8 @@ const HELP = `Devin Desktop 汉化补丁器（devin-zh-desktop）
                               （写操作留痕到 manifestDir/legacy-policy.json，H3）
 
 单实例锁（H1）：patch / --restore / --rollback-dict 持有 <app>/out/.devin-zh.lock
-（O_EXCL 创建，含 pid+时间戳）；锁属主进程已死才回收，存活则拒绝（退出码 6）。
+（O_EXCL 创建，含 pid+时间戳）；锁属主进程**存活即拒绝**（退出码 6），只有 pid 已死才回收。
+--force-unlock：显式删除“存活 pid”的锁——先打印 pid/命令/启动时间，并写 ack 留痕后才删。
 
 语言偏好（H10）：注入层会把 localStorage['devin-language'] 的非 en 值归一为 en，
 原值持久化到 localStorage['devin-language.devin-zh-backup']（仅首次）；--restore 输出恢复步骤。
@@ -84,6 +90,8 @@ function parseArgs(argv) {
     '--fill-review',
     '--fill-langpack',
     '--fill-langpack-batch2',
+    '--pack-vsix',
+    '--pack-sha',
   ]);
   const booleans = new Set([
     '--dry-run',
@@ -102,6 +110,7 @@ function parseArgs(argv) {
     '--force-partial',
     '--force-with-old-extension',
     '--force-from-backup',
+    '--force-unlock',
     '--record-official',
     '--restore',
     '--verify',
@@ -161,8 +170,11 @@ function normalizeOpts(raw) {
     forcePartial: !!raw.forcePartial,
     forceWithOldExtension: !!raw.forceWithOldExtension,
     forceFromBackup: !!raw.forceFromBackup,
+    forceUnlock: !!raw.forceUnlock,
     recordOfficial: !!raw.recordOfficial,
     fromInstallDir: raw.fromInstallDir,
+    packVsix: raw.packVsix,
+    packSha: raw.packSha,
     launch: !!raw.launch,
     noLaunch: !!raw.noLaunch,
     layer: raw.layer,
@@ -182,12 +194,30 @@ async function main(argv) {
   const opts = normalizeOpts(rawOpts);
   const log = createLogger({ level: opts.level, json: opts.json, logFile: opts.logFile });
 
+  // B4：B4 的 dom 重建只碰 dict 产物，不需要安装目录（也不读 C:\Devin），因此在 resolvePaths 之前路由
+  if (_.includes('dict-dom') || _.includes('build-dom')) {
+    const { rebuildDomArtifacts } = await import('./dict-dom-rebuild.mjs');
+    const r = await rebuildDomArtifacts({ repoRoot: REPO_ROOT, dictDir: opts.dict || path.join(REPO_ROOT, 'dict'), log, dryRun: opts.dryRun });
+    log?.out?.(
+      r.dryRun
+        ? `dom 重建计划（dry-run，未写入）：union=${r.report.union} kept=${r.report.kept} templates=${r.report.templates}`
+        : `dom 重建完成：union=${r.report.union} kept=${r.report.kept} templates=${r.report.templates}（${r.files.join(', ')}）`,
+    );
+    return EXIT.OK;
+  }
+
   const paths = resolvePaths(opts);
 
   /** H1：patch / --restore / --rollback-dict 三个写入口统一持单实例锁（O_EXCL，pid+时间戳） */
   const withLock = async (command, fn) => {
     const { acquireLock, lockPathOf } = await import('./lock.mjs');
-    const lock = acquireLock({ lockPath: lockPathOf(paths), command, log });
+    const lock = acquireLock({
+      lockPath: lockPathOf(paths),
+      command,
+      log,
+      forceUnlock: !!opts.forceUnlock,
+      manifestDir: paths.manifestDir,
+    });
     try {
       return await fn();
     } finally {
@@ -242,9 +272,11 @@ async function main(argv) {
         paths,
         fromDir: opts.fromInstallDir,
         packMain: paths.packMain,
+        packVsix: opts.packVsix,
+        packSha: opts.packSha,
         log,
       });
-      log?.out?.(`已记录官方哈希（officialSource=${r.officialSource}）`);
+      log?.out?.(`已记录官方哈希（officialSource=${r.officialSource}，packSource=${r.packSource?.kind || '?'}${r.packUnverified ? '，packUnverified=true' : ''}）`);
       if (r.officialSource === 'UNVERIFIED') {
         log?.warn?.('干净安装自检未全绿，officialSource 仍为 UNVERIFIED；patch/--restore 会继续拒绝');
         return EXIT.GATE;
