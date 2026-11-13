@@ -70,6 +70,32 @@ export const LEGACY_STATE_SUFFIX = '.zh-state.json';
 export const STAGE_PREFIX = '.devin-zh-stage-';
 export const JOURNAL_NAME = '.devin-zh-journal.json';
 
+/** H1 单实例锁：<app>/out/.devin-zh.lock（O_EXCL 创建，内容含 pid+时间戳） */
+export const LOCK_NAME = '.devin-zh.lock';
+/** H1 过期锁回收上限：超过该时长且 pid 已死 → 回收 */
+export const LOCK_STALE_MS = 6 * 60 * 60 * 1000;
+
+/** H5 --force-unknown 的 ack 文件名（写入 <userdata>/Devin/devin-zh-desktop/） */
+export const FORCE_ACK_NAME = 'force-unknown.ack.json';
+/** H5 --restore --force-from-backup 的 ack 记录名 */
+export const FORCE_RESTORE_ACK_NAME = 'force-restore.ack.json';
+/** H3 旧扩展策略写入的留痕记录名（<manifestDir>/legacy-policy.json） */
+export const LEGACY_POLICY_RECORD_NAME = 'legacy-policy.json';
+/** H3 快捷方式改指状态文件名（install-shortcuts.ps1 写，uninstall 读） */
+export const SHORTCUTS_STATE_NAME = 'shortcuts.json';
+
+/** H10 语言偏好：运行时把非 en 归一为 en；原值持久化到独立 key（可恢复） */
+export const LANG_KEY = 'devin-language';
+export const LANG_BACKUP_KEY = 'devin-language.devin-zh-backup';
+export const LANG_RESET_FLAG = '__devinZhLangReset';
+
+/** H4 层状态三态 */
+export const LAYER_STATE = Object.freeze({ OK: 'ok', DEGRADED: 'degraded', SKIPPED: 'skipped' });
+
+/** H7 丢弃键清单文件（tools 管线拥有 devin-zh-dropped-keys/v1 时 src 不覆盖） */
+export const DROPPED_KEYS_NAME = 'dropped-keys.json';
+export const DROPPED_KEYS_SCHEMA = 'devin-zh-dropped-keys/src-v1';
+
 /** 词典层名（可独立回滚） */
 export const LAYERS = Object.freeze({
   I18N: 'i18n',

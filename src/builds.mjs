@@ -21,6 +21,20 @@ export const OFFICIAL_KEYS = Object.freeze([
   'language-pack/main.i18n.json',
 ]);
 
+/**
+ * 官方哈希 5 条的键集合。webapp chunk 的文件名随构建变（DESIGN §3.1：禁止硬编码
+ * 带哈希的 chunk 文件名），因此第 5 条按构建表 targets 解析；无表时退化为静态 5 键。
+ */
+export function officialKeysFor(build) {
+  const staticKeys = OFFICIAL_KEYS.filter((k) => !k.includes('/assets/entry-host-editor-mode-menu-'));
+  const targets = (build?.targets || []).filter((p) => /assets\/entry-host-editor-mode-menu-/.test(p));
+  if (targets.length === 1) return [...staticKeys, targets[0]];
+  // 兜底：targets 里任一 assets/*.js（排除 app-initial / rolldown 等非受管 chunk）
+  const fallback = (build?.targets || []).filter((p) => /\/assets\/[^/]+\.js$/.test(p) && !/app-initial|rolldown/.test(p));
+  if (fallback.length === 1) return [...staticKeys, fallback[0]];
+  return OFFICIAL_KEYS;
+}
+
 export function loadBuilds(file) {
   const doc = readJsonIfExists(file);
   if (!doc || !doc.builds) throw gateError(`版本门禁表缺失或损坏：${file}`, { file });
@@ -43,7 +57,8 @@ export function officialFor(doc, commit) {
 /** 断言官方哈希可用；返回 map。不可用时抛 GateError（退出码 3） */
 export function assertOfficialVerified(doc, commit) {
   const { official, source } = officialFor(doc, commit);
-  const missing = OFFICIAL_KEYS.filter((k) => !official[k]);
+  const keys = officialKeysFor(getBuild(doc, commit));
+  const missing = keys.filter((k) => !official[k]);
   if (source === 'UNVERIFIED' || source === 'MISSING' || !source) {
     throw gateError(
       '官方哈希未核验（builds.json.officialSource=UNVERIFIED）：拒绝 patch / --restore。\n' +
@@ -192,31 +207,46 @@ export async function checkGate({ paths, buildsDoc, log, opts = {} }) {
     return { pass: false, rows: rows.concat([{ name: 'builds.json[commit]', expected: 'known', actual: 'missing', ok: false }]), build: null, official: null };
   }
 
-  // 8/8 host 文件 + extraFiles（product/nls 指纹）
-  for (const [rel, exp] of Object.entries(build.files || {})) {
+  // 8/8 host 文件 + extraFiles（product/nls 指纹）。
+  // 判定（DESIGN §7.1 判据 3）：当前哈希 == 期望（原版态）；
+  // 或 .en-backup 哈希 == 期望（补丁态：受管文件已改，但备份能证明官方原件）。
+  // product.json 例外：它是 checksum 的载体（打补丁必然改写），指纹由 version/commit/
+  // windsurfVersion 三项 + §6.2 校验和自洽覆盖，不做整文件哈希门禁。
+  const hashGate = async (prefix, rel, exp) => {
     const f = path.join(paths.appDir, rel);
+    const name = `${prefix}:${path.basename(rel)}`;
+    if (rel === 'product.json') {
+      add(name, '(版本三要素+checksums)', '(可变载体)', true);
+      return;
+    }
     if (!exists(f)) {
-      add(`host:${path.basename(rel)}`, exp.slice(0, 12), 'MISSING', false);
-      continue;
+      add(name, exp.slice(0, 12), 'MISSING', false);
+      return;
     }
     const got = await streamSha256(f);
-    add(`host:${path.basename(rel)}`, exp.slice(0, 12), got.slice(0, 12), got === exp);
-  }
-  for (const [rel, exp] of Object.entries(build.extraFiles || {})) {
-    const f = path.join(paths.appDir, rel);
-    if (!exists(f)) {
-      add(`file:${path.basename(rel)}`, exp.slice(0, 12), 'MISSING', false);
-      continue;
+    if (got === exp) {
+      add(name, exp.slice(0, 12), got.slice(0, 12), true);
+      return;
     }
-    const got = await streamSha256(f);
-    add(`file:${path.basename(rel)}`, exp.slice(0, 12), got.slice(0, 12), got === exp);
-  }
+    const bak = f + '.en-backup';
+    if (exists(bak)) {
+      const bh = await streamSha256(bak);
+      add(name, exp.slice(0, 12), `${got.slice(0, 12)}(backup ${bh.slice(0, 8)})`, bh === exp, { via: 'backup' });
+      return;
+    }
+    add(name, exp.slice(0, 12), got.slice(0, 12), false);
+  };
+  for (const [rel, exp] of Object.entries(build.files || {})) await hashGate('host', rel, exp);
+  for (const [rel, exp] of Object.entries(build.extraFiles || {})) await hashGate('file', rel, exp);
 
-  // webapp index.js 必检（P2-16）
-  const idxHash = exists(path.join(paths.appDir, 'out/vs/workbench/devin-webapp-host/index.js'))
-    ? await streamSha256(path.join(paths.appDir, 'out/vs/workbench/devin-webapp-host/index.js'))
+  // webapp index.js 必检（P2-16）：锁定 import 名；期望值取构建表（缺表时退化为存在性检查）
+  const idxRel = 'out/vs/workbench/devin-webapp-host/index.js';
+  const idxHash = exists(path.join(paths.appDir, idxRel))
+    ? await streamSha256(path.join(paths.appDir, idxRel))
     : null;
-  add('webapp index.js', 'fc8c101f', idxHash ? idxHash.slice(0, 8) : 'MISSING', !!idxHash);
+  const idxExpected = build.files?.[idxRel] || build.extraFiles?.[idxRel] || null;
+  const idxOk = idxHash ? (idxExpected ? idxHash === idxExpected : true) : false;
+  add('webapp index.js', idxExpected ? idxExpected.slice(0, 8) : '(存在性)', idxHash ? idxHash.slice(0, 8) : 'MISSING', idxOk);
 
   // 语言包版本（P0-1：读 package.json.version，不读 main.i18n.json.version）
   let packVersion = null;
@@ -244,9 +274,10 @@ export async function checkGate({ paths, buildsDoc, log, opts = {} }) {
   }
   add('nls 长度一致', `${TARGET_BUILD.nlsMessageCount}`, `${nlsCount}/${keysCount}`, nlsOk);
 
-  // 官方哈希可用性（5 条 + officialSource）
+  // 官方哈希可用性（5 条 + officialSource；chunk 键按构建表解析）
   const { official, source } = officialFor(buildsDoc, product.commit);
-  const officialMissing = OFFICIAL_KEYS.filter((k) => !official[k]);
+  const officialKeys = officialKeysFor(build);
+  const officialMissing = officialKeys.filter((k) => !official[k]);
   const officialOk = source !== 'UNVERIFIED' && officialMissing.length === 0;
   add('builds.official(5)', 'verified', officialOk ? source : `${source}/${officialMissing.length} missing`, officialOk);
 

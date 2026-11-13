@@ -1,7 +1,7 @@
 // T06：L4 DOM 词典（corrections > dom-dict > ui-dict；含 goodway 人工补充，禁 91 条正则）。
 import path from 'node:path';
 import { writeFileAtomicSync } from './fsx.mjs';
-import { assetPaths, mergeLayers, countEntries, readAssetMap } from './dict.mjs';
+import { assetPaths, mergeFlatLayers, countEntries, readAssetMap } from './dict.mjs';
 import { validateDomDict } from './validate.mjs';
 import { validateError } from './errors.mjs';
 
@@ -25,7 +25,8 @@ export function buildDomDict({ paths, log }) {
     { name: 'dom-dict', values: dom },
     { name: 'ui-dict', values: ui },
   ];
-  const merged = mergeLayers(layers);
+  // DOM 词典是扁平 {en: zh}：必须用 mergeFlatLayers（mergeLayers 是 ns 感知的，会把扁平键全跳过）
+  const { values: merged, origin } = mergeFlatLayers(layers);
   const v = validateDomDict(merged, { minKeyLength: 2 });
   const union = countEntries(merged);
   const kept = Object.keys(v.values).length;
@@ -55,12 +56,16 @@ export function buildDomDict({ paths, log }) {
       rejected: v.rejected.length,
       byReason: v.stats.byReason,
       cjkRatio: cjkRatio(v.values),
+      // H9 品牌lint 留痕（DOM 层源是界面片段；同样拒收换牌译文）
+      brandRejected: v.rejected.filter((r) => r.reason === 'brand-mismatch').length,
+      // H8 标点归一审计留痕（DOM 层 value 不套术语归一，但标点匹配口径一致）
+      punctSamples: (v.stats.punctSamples || []).slice(0, 8),
     },
   };
 
   log?.info?.('L4 DOM 词库构建完成', { union, kept, exact, templates, cjk: report.dom.cjkRatio });
 
-  return { values: v.values, report, rejected: v.rejected };
+  return { values: v.values, report, rejected: v.rejected, origin };
 }
 
 function cjkRatio(dict) {

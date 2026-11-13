@@ -48,9 +48,15 @@ function asLayered(values, name) {
 /**
  * @param {object} p
  * @param {object} p.canonical {translation:{ns:{key:en}}, review:{ns:{key:en}}}
+ * @param {object} p.opts.mtDisabled 被 --rollback-dict 禁用的机翻层（mt-batch1/mt-batch2）；
+ *                    禁用后 fill 不加载（缺文件降级不补全 + 回滚层彻底退出构建，A18）
  */
 export function buildWebappDict({ paths, canonical, log, opts = {} }) {
   const assets = assetPaths(paths);
+  const mtDisabled = new Set(opts.mtDisabled || []);
+  const mtBatch1Off = mtDisabled.has('mt-batch1');
+  const loadFillIfEnabled = (kind) =>
+    mtBatch1Off ? { present: false, file: null, values: {}, meta: {}, sha256: null, entries: 0 } : loadFill(paths, kind);
   const stats = { layers: {}, rejected: 0, termChanges: 0, goodway: null, fills: {} };
 
   // ---- translation 层 ----
@@ -69,8 +75,8 @@ export function buildWebappDict({ paths, canonical, log, opts = {} }) {
     asLayered(gw.values, 'goodway-mt'),
   ]);
 
-  // 机翻只补空（缺文件则降级）
-  const fillT = loadFill(paths, 'translation');
+  // 机翻只补空（缺文件则降级；被 --rollback-dict 禁用的层同样不加载）
+  const fillT = loadFillIfEnabled('translation');
   const fillStats = { present: fillT.present, file: fillT.file, entries: fillT.entries, sha256: fillT.sha256 };
   if (fillT.present) {
     const r = fillOnlyEmpty(merged, fillT.values);
@@ -103,7 +109,7 @@ export function buildWebappDict({ paths, canonical, log, opts = {} }) {
   const upRev = readAssetMap(assets.upstreamReview);
   const revFlat = upRev ? flattenKlarkxy(upRev) : {};
   const mergedRev = mergeLayers([asLayered(revFlat, 'upstream-review')]);
-  const fillR = loadFill(paths, 'review');
+  const fillR = loadFillIfEnabled('review');
   const fillRStats = { present: fillR.present, file: fillR.file, entries: fillR.entries, sha256: fillR.sha256 };
   if (fillR.present) {
     const r = fillOnlyEmpty(mergedRev, fillR.values);
@@ -138,6 +144,16 @@ export function buildWebappDict({ paths, canonical, log, opts = {} }) {
       rejected: stats.rejected,
       termChanges: stats.termChanges,
       plural: { translation: pluralT.report, review: pluralR.report },
+      // H8 标点归一审计留痕（计数 + 样例）；H7 丢弃键计数（明细进 dropped-keys.json）
+      punct: {
+        translation: { normalized: vT.stats.punctNormalized, samples: vT.stats.punctSamples },
+        review: { normalized: vR.stats.punctNormalized, samples: vR.stats.punctSamples },
+      },
+      droppedKeys: {
+        translation: vT.stats.droppedUnknownKey,
+        review: vR.stats.droppedUnknownKey,
+        byReasonSamples: [...(vT.stats.droppedSamples || []), ...(vR.stats.droppedSamples || [])].slice(0, 8),
+      },
     },
   };
 
@@ -154,6 +170,16 @@ export function buildWebappDict({ paths, canonical, log, opts = {} }) {
     rejected: [...vT.rejected, ...vR.rejected],
     dictHash: stableDictHash({ translation: pluralT.fixed, review: pluralR.fixed }),
     pluralHalfPairs: [...pluralT.halfPairs.map((h) => ({ ...h, ns: h.ns, kind: 'translation' })), ...pluralR.halfPairs],
+    // H7：unknown-key 丢弃按命名空间的完整清单（写 dict/dropped-keys.json 用）
+    dropped: {
+      translation: vT.stats.droppedByNs || {},
+      review: vR.stats.droppedByNs || {},
+      samples: {
+        translation: vT.stats.droppedSamples || [],
+        review: vR.stats.droppedSamples || [],
+      },
+      counts: { translation: vT.stats.droppedUnknownKey, review: vR.stats.droppedUnknownKey },
+    },
   };
 }
 

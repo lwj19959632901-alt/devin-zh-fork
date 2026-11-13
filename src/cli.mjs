@@ -39,6 +39,7 @@ const HELP = `Devin Desktop 汉化补丁器（devin-zh-desktop）
   --quiet / --verbose         日志级别
   --verify-after              打完后自动跑 --verify
   --skip-process-check        跳过 Devin/inno_updater 进程检查（仅测试用）
+  --skip-mem-check            跳过 2 GB 内存门限（仅测试用；真实 54MB bundle 场景保持生效）
   --no-acorn                  跳过 acorn 语法门禁（不建议）
   --no-dom                    关闭 L4 DOM 层
   --no-nls                    关闭 L1 NLS 层（只打 i18next）
@@ -46,9 +47,22 @@ const HELP = `Devin Desktop 汉化补丁器（devin-zh-desktop）
   --mt-batch2                 构建/注入第二批机翻（可选）
 
 门禁绕过（谨慎）：
-  --force-unknown             允许“构建未适配/官方哈希未核验”继续（必须同时 --dry-run）
-  --force-partial             允许某 bundle 锚点 0 命中时跳过（报告里列出未汉化文件）
+  --force-unknown             允许“构建未适配/官方哈希未核验”继续。H5 可逆：实跑前必须
+                              先落全部受管文件的 .en-backup 并写 ack（force-unknown.ack.json），
+                              否则拒绝；建议先 --dry-run 跑通锚点
+  --restore --force-from-backup
+                              H5 显式确认分支：官方哈希未核验时，从 .en-backup 还原
+                              （自洽校验仍全量执行，但不保证为官方原件），写 ack 并输出恢复步骤
+  --force-partial             允许某 bundle 锚点 0 命中时跳过（报告与 manifest 列出未汉化文件，
+                              layers.i18n 记为 degraded）
   --force-with-old-extension  保留旧扩展：强制写 autoApply=false/paused=true 并读回验证
+                              （写操作留痕到 manifestDir/legacy-policy.json，H3）
+
+单实例锁（H1）：patch / --restore / --rollback-dict 持有 <app>/out/.devin-zh.lock
+（O_EXCL 创建，含 pid+时间戳）；锁属主进程已死才回收，存活则拒绝（退出码 6）。
+
+语言偏好（H10）：注入层会把 localStorage['devin-language'] 的非 en 值归一为 en，
+原值持久化到 localStorage['devin-language.devin-zh-backup']（仅首次）；--restore 输出恢复步骤。
 
 退出码：0 成功 / 2 用法 / 3 版本或官方哈希 / 4 锚点或旧补丁态 / 5 校验 / 6 环境
 `;
@@ -78,6 +92,7 @@ function parseArgs(argv) {
     '--verbose',
     '--verify-after',
     '--skip-process-check',
+    '--skip-mem-check',
     '--no-acorn',
     '--no-dom',
     '--no-nls',
@@ -86,6 +101,7 @@ function parseArgs(argv) {
     '--force-unknown',
     '--force-partial',
     '--force-with-old-extension',
+    '--force-from-backup',
     '--record-official',
     '--restore',
     '--verify',
@@ -135,6 +151,7 @@ function normalizeOpts(raw) {
     level: raw.verbose ? 'debug' : raw.quiet ? 'warn' : 'info',
     verifyAfter: !!raw.verifyAfter,
     skipProcessCheck: !!raw.skipProcessCheck,
+    skipMemCheck: !!raw.skipMemCheck,
     acorn: !raw.noAcorn,
     domLayer: !raw.noDom,
     nlsLayer: !raw.noNls,
@@ -143,6 +160,7 @@ function normalizeOpts(raw) {
     forceUnknown: !!raw.forceUnknown,
     forcePartial: !!raw.forcePartial,
     forceWithOldExtension: !!raw.forceWithOldExtension,
+    forceFromBackup: !!raw.forceFromBackup,
     recordOfficial: !!raw.recordOfficial,
     fromInstallDir: raw.fromInstallDir,
     launch: !!raw.launch,
@@ -166,6 +184,21 @@ async function main(argv) {
 
   const paths = resolvePaths(opts);
 
+  /** H1：patch / --restore / --rollback-dict 三个写入口统一持单实例锁（O_EXCL，pid+时间戳） */
+  const withLock = async (command, fn) => {
+    const { acquireLock, lockPathOf } = await import('./lock.mjs');
+    const lock = acquireLock({ lockPath: lockPathOf(paths), command, log });
+    try {
+      return await fn();
+    } finally {
+      try {
+        lock.release();
+      } catch {
+        /* 释放失败不掩盖主结果 */
+      }
+    }
+  };
+
   // ---- 模式路由 ----
   if (rawOpts.verify || _.includes('verify')) {
     const { verifyAll } = await import('./verify.mjs');
@@ -174,15 +207,15 @@ async function main(argv) {
   }
 
   if (rawOpts.restore || _.includes('restore')) {
-    const { restore } = await import('./restore.mjs');
-    const r = await restore({ paths, log, opts });
-    log?.out?.(`还原${r.dryRun ? '计划' : '完成'}：${r.restored.length} 个文件`);
+    const { restore, languagePrefRecoverySteps } = await import('./restore.mjs');
+    const r = await withLock('restore', () => restore({ paths, log, opts }));
+    log?.out?.(`还原${r.dryRun ? '计划' : '完成'}：${r.restored.length} 个文件${r.from === 'en-backup-unverified' ? '（来源：.en-backup，官方哈希未核验——H5 显式确认分支）' : ''}`);
     return EXIT.OK;
   }
 
   if (rawOpts.rollbackDict || _.includes('rollback-dict')) {
     const { rollbackDictLayer } = await import('./patch.mjs');
-    const r = await rollbackDictLayer({ paths, log, opts });
+    const r = await withLock('rollback-dict', () => rollbackDictLayer({ paths, log, opts }));
     log?.out?.(`已回滚机翻层 ${r.layer} 并重打：changed=${r.changed}`);
     return EXIT.OK;
   }
@@ -222,13 +255,23 @@ async function main(argv) {
     const { runPatch } = await import('./patch.mjs');
     if (opts.launch && !opts.noLaunch) {
       const { launchFlow } = await import('./launch.mjs');
-      const r = await launchFlow({ paths, log, opts, runPatchFn: runPatch });
-      if (r.patchError) return r.patchError.code || EXIT.VALIDATE;
+      const r = await withLock('patch', () => launchFlow({ paths, log, opts, runPatchFn: runPatch }));
+      if (r.patchError) {
+        if (r.patchError.code === EXIT.ENV) log?.out?.('补丁被拒绝（环境/占用）：已按原样启动 Devin，不阻塞用户');
+        return EXIT.OK;
+      }
       return EXIT.OK;
     }
-    const r = await runPatch({ paths, log, opts });
-    if (opts.json) process.stdout.write(JSON.stringify({ ok: true, changed: r.changed, dictHash: r.dictHash || null, dryRun: !!r.dryRun }) + '\n');
-    else log?.out?.(r.dryRun ? 'dry-run 完成（未写入目标）' : r.idempotent ? '无变化（changed=0）' : `补丁完成：changed=${r.changed}`);
+    const r = await withLock('patch', () => runPatch({ paths, log, opts }));
+    if (opts.json) {
+      process.stdout.write(
+        JSON.stringify({ ok: true, changed: r.changed, dictHash: r.dictHash || null, dryRun: !!r.dryRun, degraded: r.degraded || [], skippedBundles: r.skippedBundles || [] }) + '\n',
+      );
+    } else {
+      log?.out?.(r.dryRun ? 'dry-run 完成（未写入目标）' : r.idempotent ? '无变化（changed=0）' : `补丁完成：changed=${r.changed}`);
+      if (r.degraded?.length) log?.out?.(`⚠ 层状态：${Object.entries(r.layerStates || {}).map(([k, v]) => `${k}=${v}`).join(' ')}；degraded=${JSON.stringify(r.degraded)}（详见 manifest）`);
+      if (r.skippedBundles?.length) log?.out?.(`⚠ 未汉化文件（--force-partial 跳过）：${r.skippedBundles.map((b) => b.rel).join(', ')}`);
+    }
     return EXIT.OK;
   }
 

@@ -1,10 +1,10 @@
 // T12：--verify 全量对账。输出 PASS/FAIL + 建议动作（三场景：pack 被替换 / OTA 覆盖 / 旧扩展干扰）。
 import path from 'node:path';
 import { exists, sha256FileSync, readJsonIfExists, countOccurrences } from './fsx.mjs';
-import { MARKER, DOM_MARKER, CHECKSUM_ALLOWED } from './consts.mjs';
+import { MARKER, DOM_MARKER, CHECKSUM_ALLOWED, TARGET_BUILD, SHORTCUTS_STATE_NAME, LAYER_STATE } from './consts.mjs';
 import { discoverTargets } from './targets.mjs';
-import { readState, readManifest } from './state.mjs';
-import { loadBuilds, getBuild, officialFor, OFFICIAL_KEYS } from './builds.mjs';
+import { readState, readManifest, languagePrefRecord } from './state.mjs';
+import { loadBuilds, getBuild, officialFor, officialKeysFor } from './builds.mjs';
 import { verifyChecksums } from './checksums.mjs';
 import { hasClpCache, listClpCache } from './cache.mjs';
 import { findOldExtension } from './migrate.mjs';
@@ -37,7 +37,7 @@ export async function verifyAll({ paths, log }) {
 
   // 官方哈希
   const { official, source } = officialFor(doc, paths.product.commit);
-  const missingOfficial = OFFICIAL_KEYS.filter((k) => !official[k]);
+  const missingOfficial = officialKeysFor(build).filter((k) => !official[k]);
   add('官方哈希已核验（5 条）', source !== 'UNVERIFIED' && missingOfficial.length === 0, {
     source,
     missing: missingOfficial,
@@ -87,7 +87,7 @@ export async function verifyAll({ paths, log }) {
 
   // pack 版本与内容哈希
   const packPkg = paths.packJson && exists(paths.packJson) ? readJsonIfExists(paths.packJson) : null;
-  add('pack 版本 1.131.0', packPkg?.version === '1.131.0', { actual: packPkg?.version });
+  add(`pack 版本 ${TARGET_BUILD.packVersion}`, packPkg?.version === TARGET_BUILD.packVersion, { actual: packPkg?.version });
   const packHash = paths.packMain && exists(paths.packMain) ? sha256FileSync(paths.packMain) : null;
   if (manifest?.pack?.contentHash) {
     add('pack 内容哈希未被替换', manifest.pack.contentHash === packHash, {
@@ -95,6 +95,40 @@ export async function verifyAll({ paths, log }) {
       current: packHash?.slice(0, 12),
     });
   }
+
+  // H4 层状态三态：ok/degraded/skipped + 文件清单 + degraded[]（--verify 读它并逐层判分）
+  const layerStates = manifest?.layers || null;
+  if (layerStates && typeof layerStates === 'object' && !Array.isArray(layerStates)) {
+    const known = new Set([LAYER_STATE.OK, LAYER_STATE.DEGRADED, LAYER_STATE.SKIPPED]);
+    for (const [layer, state] of Object.entries(layerStates)) {
+      add(`layer ${layer} 状态 = ${state}`, known.has(state) && state === LAYER_STATE.OK, {
+        layer,
+        state,
+        files: manifest?.layerFiles?.[layer] || [],
+        degraded: (manifest?.degraded || []).filter((d) => d.layer === layer),
+      });
+    }
+  } else {
+    add('layer 状态已记录（三态）', false, { reason: 'manifest.layers 缺失或非对象（旧版布尔 manifest？请重跑 patch）', layers: layerStates });
+  }
+
+  // H3 快捷方式状态：shortcuts.json 存在时核对每条 .lnk 是否仍指向 wrapper
+  const shortcutsState = path.join(paths.manifestDir, SHORTCUTS_STATE_NAME);
+  if (exists(shortcutsState)) {
+    const sc = readJsonIfExists(shortcutsState);
+    const entries = sc?.entries || [];
+    let ok = entries.length > 0;
+    for (const e of entries) {
+      if (!exists(e.lnk) || (e.afterTarget && !exists(e.afterTarget))) ok = false;
+    }
+    add('快捷方式改指状态有效', ok, { stateFile: shortcutsState, entries: entries.length });
+  }
+
+  // H10 语言偏好记录
+  add('语言偏好可逆记录存在', !!manifest?.languagePref?.backupKey, {
+    languagePref: manifest?.languagePref || null,
+    expected: languagePrefRecord().backupKey,
+  });
 
   // 机翻层溯源 + 文件哈希
   const dictManifest = loadDictManifest(paths);
@@ -109,13 +143,17 @@ export async function verifyAll({ paths, log }) {
       add(`fill(${kind}) 存在（可缺省）`, true, { present: false });
     }
   }
+  // 机翻层逐文件哈希（rec.files[kind].sha256 vs 实际 fill 文件 sha256；聚合层哈希只作参考）
   const mtLayers = manifest?.mt?.layers || {};
   for (const [layer, rec] of Object.entries(mtLayers)) {
-    const f = layer.startsWith('langpack') ? fills.langpack : layer.startsWith('review') ? fills.review : fills.translation;
-    add(`${layer}: fill 哈希一致`, !rec.sha256 || !f.present || rec.sha256 === f.sha256, {
-      recorded: rec.sha256?.slice(0, 12),
-      actual: f.sha256?.slice(0, 12),
-    });
+    const filesRec = rec?.files || {};
+    for (const [kind, fileRec] of Object.entries(filesRec)) {
+      const f = fills[kind];
+      add(`${layer}: fill(${kind}) 哈希一致`, !fileRec?.sha256 || !f?.present || fileRec.sha256 === f.sha256, {
+        recorded: fileRec.sha256?.slice(0, 12),
+        actual: f?.sha256?.slice(0, 12),
+      });
+    }
   }
 
   // clp 缓存
@@ -154,6 +192,9 @@ function buildSuggestions({ failed, manifest, paths, packPkg, oldExt, source }) 
   if (/无旧扩展互动|无旧扩展干扰/.test(names) || oldExt.length) out.push('检测到旧汉化扩展：卸载它，否则手动 apply/restore 会覆盖新补丁的状态与语言包。');
   if (source === 'UNVERIFIED') out.push('官方哈希未核验：patch/--restore 会被拒绝；重装到官方 3.12.59 后运行 --record-official。');
   if (/journal/.test(names)) out.push('存在未完成 journal：直接重跑任意命令即可对账（会自动回滚或完成提交）。');
+  if (/layer .+ 状态/.test(names)) out.push('存在 degraded/skipped 层（见 manifest.degraded 与 layerFiles）：按需补装语言包、去掉 --force-partial/--no-dom/--no-nls 后重跑 patch。');
+  if (/快捷方式/.test(names)) out.push('快捷方式改指状态异常：重跑 bin/install-shortcuts.ps1（PS7），或用 bin/uninstall-shortcuts.ps1 还原后再装。');
+  if (/语言偏好/.test(names)) out.push('manifest 缺少 languagePref 记录（旧版补丁产物）：重跑 patch 以补齐 H10 可逆记录。');
   if (!out.length) out.push('全部检查通过，无需操作。');
   return out;
 }

@@ -2,12 +2,24 @@
 // 语义：OTA 后只提示“未应用补丁”，绝不静默修改运行中的文件。
 // 退出码：0=一致/无 manifest（无需提示）；7=检测到构建变化（提示重打）；8=marker/哈希缺失（提示重跑 patch）。
 import { exists, sha256FileSync, readBuffer } from './fsx.mjs';
-import { MARKER } from './consts.mjs';
+import { MARKER, LAYER_STATE } from './consts.mjs';
 import { readManifest, writeManifest } from './state.mjs';
 import { discoverTargets } from './targets.mjs';
 
 export const DETECT_OTA = 7;
 export const DETECT_BROKEN = 8;
+
+/** H4：读三态层状态 → 摘要行（ok 层不提；degraded/skipped 层点名） */
+export function layerSummary(manifest) {
+  const layers = manifest?.layers;
+  if (!layers || typeof layers !== 'object' || Array.isArray(layers)) return null;
+  const issues = Object.entries(layers)
+    .filter(([, s]) => s !== LAYER_STATE.OK)
+    .map(([name, s]) => `${name}=${s}`);
+  if (!issues.length) return { ok: true, text: '各层 ok（i18n/dom/nls）', issues: [] };
+  const degraded = (manifest?.degraded || []).map((d) => `${d.layer}:${d.reason}${d.rel ? `(${d.rel})` : ''}`);
+  return { ok: false, text: `层状态：${issues.join(', ')}${degraded.length ? `；${degraded.join('; ')}` : ''}`, issues };
+}
 
 /** 流式无关的轻量 marker 检测：只搜索 ASCII 串 */
 function hasMarker(file, marker) {
@@ -63,6 +75,18 @@ export function detect({ paths, log }) {
     writeManifest(paths, manifest);
     log?.warn?.(out.message);
     return { code: DETECT_BROKEN, ...out, missing };
+  }
+
+  // H4：层状态三态（degraded/skipped 不能静默）
+  const layers = layerSummary(manifest);
+  out.layers = layers;
+  if (layers && !layers.ok) {
+    out.status = 'degraded';
+    out.message = `补丁已应用，但存在降级层：${layers.text}。详见 %APPDATA%\\Devin\\devin-zh-desktop\\manifest.json 的 layerFiles/degraded。`;
+    manifest.warnings = [...(manifest.warnings || []), { at: new Date().toISOString(), kind: 'layer-degraded', issues: layers.issues }];
+    writeManifest(paths, manifest);
+    log?.warn?.(out.message);
+    return { code: 0, ...out };
   }
 
   out.status = 'ok';

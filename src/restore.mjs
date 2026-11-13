@@ -7,25 +7,41 @@ import {
   readJsonIfExists,
   writeFileAtomicSync,
   copyFileStream,
+  ensureDir,
 } from './fsx.mjs';
 import { gateError, validateError } from './errors.mjs';
-import { loadBuilds, getBuild, assertOfficialVerified } from './builds.mjs';
+import { loadBuilds, getBuild, assertOfficialVerified, officialFor, officialKeysFor } from './builds.mjs';
 import { discoverTargets } from './targets.mjs';
-import { readState, removeState, writeManifest, readManifest, emptyManifest } from './state.mjs';
+import { readState, removeState, writeManifest, readManifest, emptyManifest, languagePrefRecord } from './state.mjs';
 import { createStageDir, snapshotBefore, commitStaged, cleanupStage } from './commit.mjs';
 import { clearCaches } from './cache.mjs';
 import { stageProductJson } from './checksums.mjs';
-import { CHECKSUM_ALLOWED } from './consts.mjs';
+import { CHECKSUM_ALLOWED, LANG_KEY, LANG_BACKUP_KEY, FORCE_RESTORE_ACK_NAME } from './consts.mjs';
+import { recordWrite } from './lock.mjs';
 
 export function officialKeyFor(rel) {
   return rel === 'language-pack/main.i18n.json' ? 'language-pack/main.i18n.json' : `out/${rel}`;
 }
 
+/** H10：--restore 输出的语言偏好恢复步骤（原值在运行时被归一时已持久化到独立 key） */
+export function languagePrefRecoverySteps() {
+  return [
+    `本补丁会在启动时把 localStorage["${LANG_KEY}"] 的非 en 值归一为 en（保证中文兜底加载）。`,
+    `原值保存在独立 key localStorage["${LANG_BACKUP_KEY}"]（仅首次归一时写入，不会被覆盖）。`,
+    `恢复原语言：在 Devin 中打开开发者工具（Help → Toggle Developer Tools → Console），执行：`,
+    `  const v = localStorage.getItem('${LANG_BACKUP_KEY}'); if (v) localStorage.setItem('${LANG_KEY}', v);`,
+    `清除痕迹（可选）：localStorage.removeItem('${LANG_BACKUP_KEY}');`,
+    `详见 docs/known-limitations.md。`,
+  ];
+}
+
 /**
- * 计算还原计划，不写盘。
+ * 计算还原计划，不写盘（H2：全量预校验，任一缺失即中止，不允许半还原）。
+ * forceFromBackup（H5 显式确认分支）：跳过“备份 == 官方哈希”比对，仅做自洽校验
+ * （backup==state.sourceHash、current ∈ {patchedHash, sourceHash}）；计划条目标记 unverified。
  * @returns {{plan:Array, skipped:Array, errors:Array}}
  */
-export function planRestore({ paths, targets, official }) {
+export function planRestore({ paths, targets, official, forceFromBackup = false }) {
   const plan = [];
   const skipped = [];
   const errors = [];
@@ -54,6 +70,25 @@ export function planRestore({ paths, targets, official }) {
       errors.push({ rel: t.rel, reason: 'backup-mismatch', expected: state.sourceHash, actual: backupHash });
       return;
     }
+    if (forceFromBackup) {
+      const currentHash = exists(file) ? sha256FileSync(file) : null;
+      if (currentHash !== state.patchedHash && currentHash !== state.sourceHash) {
+        errors.push({ rel: t.rel, reason: 'current-modified', expected: state.patchedHash, actual: currentHash });
+        return;
+      }
+      plan.push({
+        rel: t.rel,
+        file,
+        backup,
+        backupHash,
+        currentHash,
+        officialHash: officialHash || null,
+        statePatchedHash: state.patchedHash,
+        alreadyOfficial: currentHash === state.sourceHash,
+        unverified: true,
+      });
+      return;
+    }
     if (!officialHash) {
       errors.push({ rel: t.rel, reason: 'official-missing' });
       return;
@@ -80,7 +115,7 @@ export function planRestore({ paths, targets, official }) {
   };
 
   for (const t of targets.all) {
-    if (t.id === 'pack' && !t.file) continue;
+    if (!t.file) continue; // pack 缺失 / webapp 被 --force-partial 跳过：无可还原的 state
     push(t);
   }
   return { plan, skipped, errors };
@@ -88,15 +123,32 @@ export function planRestore({ paths, targets, official }) {
 
 /**
  * 执行还原（单事务：暂存 → journal → rename → checksums 最后）。
+ * H5：官方哈希未核验时默认拒绝；--force-from-backup 显式确认后允许“从 .en-backup 还原”
+ * （自洽校验仍全量执行），并写 ack 记录。
  */
 export async function restore({ paths, log, opts = {} }) {
   const doc = loadBuilds(paths.buildsPath);
   const build = getBuild(doc, paths.product.commit);
   if (!build) throw gateError(`builds.json 未登记该 commit：${paths.product.commit}`);
-  const official = assertOfficialVerified(doc, paths.product.commit);
 
-  const targets = discoverTargets(paths, { log });
-  const { plan, skipped, errors } = planRestore({ paths, targets, official });
+  const { official: officialAll, source } = officialFor(doc, paths.product.commit);
+  const missing = officialKeysFor(build).filter((k) => !officialAll[k]);
+  const officialVerified = source !== 'UNVERIFIED' && source !== 'MISSING' && !!source && missing.length === 0;
+  const forceFromBackup = !!opts.forceFromBackup;
+  if (!officialVerified && !forceFromBackup) {
+    throw gateError(
+      '官方哈希未核验（builds.json.officialSource=UNVERIFIED）：拒绝 --restore（P1-2）。\n' +
+        '处置 A（推荐）：重装/修复安装到官方 3.12.59，运行 patch --record-official --from-install-dir <干净安装目录> 后再 --restore。\n' +
+        '处置 B（显式确认，H5）：--restore --force-from-backup —— 从 .en-backup 还原（备份自洽校验仍然全量执行，但不保证为官方原件）。',
+      { missing, officialSource: source },
+    );
+  }
+  if (!officialVerified && forceFromBackup) {
+    log?.warn?.('--force-from-backup：官方哈希未核验，按显式确认从 .en-backup 还原（自洽校验仍全量执行）', { missing, officialSource: source });
+  }
+
+  const targets = discoverTargets(paths, { log, allowZero: !!opts.forcePartial });
+  const { plan, skipped, errors } = planRestore({ paths, targets, official: officialAll, forceFromBackup });
 
   if (errors.length) {
     const detail = errors
@@ -129,8 +181,12 @@ export async function restore({ paths, log, opts = {} }) {
       const stagedFile = path.join(stageDir, p.rel.replace(/[\\/]/g, '_') + '.new');
       await copyFileStream(p.backup, stagedFile);
       const afterHash = sha256FileSync(stagedFile);
-      if (afterHash !== p.officialHash) {
-        throw validateError(`暂存还原内容哈希不等于官方值：${p.rel}`, { expected: p.officialHash, actual: afterHash });
+      const expected = p.unverified ? p.backupHash : p.officialHash;
+      if (afterHash !== expected) {
+        throw validateError(
+          `暂存还原内容哈希不等于期望值${p.unverified ? '（.en-backup 自洽值）' : '（官方值）'}：${p.rel}`,
+          { expected, actual: afterHash },
+        );
       }
       entries.push({
         id: p.rel,
@@ -179,17 +235,49 @@ export async function restore({ paths, log, opts = {} }) {
 
     const manifest = readManifest(paths) || emptyManifest(paths);
     manifest.layers = {};
+    manifest.layerFiles = {};
+    manifest.degraded = [];
     manifest.dictHash = null;
     manifest.mt = { provenance: null, layers: {}, entries: {}, disabled: manifest.mt?.disabled || [] };
     manifest.restoredAt = new Date().toISOString();
+    manifest.restoredFrom = forceFromBackup && !officialVerified ? 'en-backup-unverified' : 'official';
     manifest.files = {};
     for (const p of plan) {
-      manifest.files[p.rel] = { kind: 'restored', rel: p.rel, file: p.file, officialHash: p.officialHash, currentHash: sha256FileSync(p.file) };
+      manifest.files[p.rel] = { kind: 'restored', rel: p.rel, file: p.file, officialHash: p.officialHash || null, currentHash: sha256FileSync(p.file) };
     }
+    manifest.writes = { ...(manifest.writes || {}), restore: { at: new Date().toISOString(), from: manifest.restoredFrom, files: plan.map((p) => p.rel) } };
+    manifest.languagePref = languagePrefRecord();
     writeManifest(paths, manifest);
 
-    log?.info?.('还原完成', { restored: plan.map((p) => p.rel), cacheDirs: cache.removed.length });
-    return { restored: plan.map((p) => p.rel), skipped, committed: committed.committed, cache };
+    // H5：显式确认分支的 ack 记录（谁、何时、从哪些未核验备份还原）
+    if (forceFromBackup && !officialVerified) {
+      ensureDir(paths.manifestDir);
+      recordWrite({
+        manifestDir: paths.manifestDir,
+        name: FORCE_RESTORE_ACK_NAME,
+        payload: {
+          at: new Date().toISOString(),
+          pid: process.pid,
+          officialSource: source,
+          restored: plan.map((p) => ({ rel: p.rel, backupHash: p.backupHash, unverified: !!p.unverified })),
+          note: '用户显式 --force-from-backup：从 .en-backup 还原，官方哈希未核验（P1-2 降级分支）。',
+        },
+      });
+      log?.warn?.('已从 .en-backup 还原（官方哈希未核验，已写 ack）', { ack: path.join(paths.manifestDir, FORCE_RESTORE_ACK_NAME) });
+    }
+
+    // H10：输出语言偏好恢复步骤（原值在运行时归一时已持久化到独立 key）
+    for (const line of languagePrefRecoverySteps()) log?.out?.(line);
+
+    log?.info?.('还原完成', { restored: plan.map((p) => p.rel), cacheDirs: cache.removed.length, from: manifest.restoredFrom });
+    return {
+      restored: plan.map((p) => p.rel),
+      skipped,
+      committed: committed.committed,
+      cache,
+      from: manifest.restoredFrom,
+      langPrefSteps: languagePrefRecoverySteps(),
+    };
   } finally {
     cleanupStage(stageDir);
   }

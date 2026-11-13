@@ -16,7 +16,7 @@ import {
   streamChecksum,
   ensureDir,
 } from './fsx.mjs';
-import { EXIT, MARKER, DOM_MARKER, CHECKSUM_ALLOWED, LAYERS } from './consts.mjs';
+import { EXIT, MARKER, DOM_MARKER, CHECKSUM_ALLOWED, LAYERS, LAYER_STATE, FORCE_ACK_NAME, DROPPED_KEYS_NAME, DROPPED_KEYS_SCHEMA, LEGACY_POLICY_RECORD_NAME, SHORTCUTS_STATE_NAME } from './consts.mjs';
 import { PatchError, gateError, anchorError, envError, validateError, usageError } from './errors.mjs';
 import { runGate } from './gate.mjs';
 import { loadBuilds, getBuild, officialFor, OFFICIAL_KEYS } from './builds.mjs';
@@ -24,18 +24,19 @@ import { discoverTargets, detectLegacyState } from './targets.mjs';
 import { runMigrateGate } from './migrate.mjs';
 import { reconcileJournal } from './journal.mjs';
 import { createStageDir, cleanupStage, commitStaged, snapshotBefore } from './commit.mjs';
-import { readState, writeState, removeState, buildState, readManifest, writeManifest, emptyManifest } from './state.mjs';
+import { readState, writeState, removeState, buildState, readManifest, writeManifest, emptyManifest, normalizeLayers, languagePrefRecord } from './state.mjs';
 import { extractCatalogs, loadNlsKeys, loadNlsMetadata } from './catalog.mjs';
 import { buildWebappDict } from './dict-webapp.mjs';
 import { buildNlsDict, loadPackContents, buildEnIndex } from './dict-nls.mjs';
 import { buildDomDict } from './dict-dom.mjs';
-import { injectBundle, appendDomRuntime, parseWithAcorn } from './inject.mjs';
+import { injectBundle, appendDomRuntime, parseWithAcorn, findAnchor } from './inject.mjs';
 import { stageNlsMessages, stageLanguagePack } from './nls.mjs';
 import { stageProductJsonFromFiles } from './restore.mjs';
 import { clearCaches } from './cache.mjs';
 import { loadFill, stableDictHash, countEntries } from './dict.mjs';
 import { findRunning } from './launch.mjs';
 import { packHashFromLanguagePacks } from './restore.mjs';
+import { recordWrite } from './lock.mjs';
 
 const MIN_DISK_BYTES = 3 * 1024 * 1024 * 1024;
 const MIN_MEM_BYTES = 2 * 1024 * 1024 * 1024;
@@ -56,8 +57,10 @@ export async function checkEnvironment({ paths, log, opts = {} }) {
   if (free !== null && free < MIN_DISK_BYTES) {
     throw envError(`磁盘剩余 ${(free / 1073741824).toFixed(2)} GB < 3 GB 门限：中止，0 写入`, { free });
   }
+  // 内存门限是真实打补丁的硬要求（DESIGN §5.6）；测试副本可用 --skip-mem-check 跳过
+  // （fixture bundle 只有几 MB，不构成内存风险；真实 54 MB bundle 场景下该门限始终生效）
   const mem = freeMemBytes();
-  if (mem !== null && mem < MIN_MEM_BYTES) {
+  if (!opts.skipMemCheck && mem !== null && mem < MIN_MEM_BYTES) {
     throw envError(`可用内存 ${(mem / 1073741824).toFixed(2)} GB < 2 GB 门限：中止，0 写入`, { mem });
   }
   log?.debug?.('环境检查通过', {
@@ -86,11 +89,60 @@ export function pristineSource(target, officialHash) {
   return null;
 }
 
+/**
+ * --force-unknown 且官方哈希不可用时：退化为“备份优先、其次当前文件”（来源标记 unverified）。
+ * 只有显式 --force-unknown 才允许走这条；正常路径仍 fail-closed（pristineSource 返回 null 即中止）。
+ */
+export function unverifiedPristineSource(target) {
+  const bak = target.file + '.en-backup';
+  if (exists(bak)) return { file: bak, hash: sha256FileSync(bak), kind: 'backup-unverified' };
+  if (exists(target.file)) return { file: target.file, hash: sha256FileSync(target.file), kind: 'current-unverified' };
+  return null;
+}
+
+/**
+ * H5 逃生阀可逆：--force-unknown 实跑（非 dry-run）在任何目标写入之前：
+ * 1) 为每个受管文件落 .en-backup（已存在则校验可读并记录哈希）；
+ * 2) 写 ack 文件（manifestDir/force-unknown.ack.json，记录门禁失败行、备份清单、pid/时间）。
+ * 任一备份落不了 → gateError 拒绝（绝不进入注入阶段）。
+ */
+async function ensureForceUnknownSafety({ paths, targets, pristine, gate, log }) {
+  const backups = [];
+  for (const t of targets.all) {
+    if (t.id === 'pack' && !t.file) continue;
+    const bak = t.file + '.en-backup';
+    if (!exists(bak)) {
+      const src = pristine[t.id]?.file || t.file;
+      if (!src || !exists(src)) {
+        throw gateError(`--force-unknown 需要先为 ${t.rel} 落完整备份，但源文件不存在：${src || '(null)'}`, { rel: t.rel });
+      }
+      await copyFileStream(src, bak);
+      log?.warn?.('--force-unknown：已创建备份', { rel: t.rel, backup: bak });
+    }
+    const h = sha256FileSync(bak);
+    backups.push({ rel: t.rel, backup: bak, sha256: h });
+  }
+  const ack = {
+    engine: 'devin-zh-desktop',
+    kind: 'force-unknown-ack',
+    at: new Date().toISOString(),
+    pid: process.pid,
+    failingGateRows: (gate.rows || []).filter((r) => !r.ok).map((r) => ({ name: r.name, expected: r.expected, actual: r.actual })),
+    officialSource: 'UNVERIFIED',
+    backups,
+    note: '用户显式 --force-unknown：官方哈希未核验，以下备份为还原依据；--restore 默认仍拒绝，需 --restore --force-from-backup 显式确认。',
+  };
+  ensureDir(paths.manifestDir);
+  const ackFile = recordWrite({ manifestDir: paths.manifestDir, name: FORCE_ACK_NAME, payload: ack });
+  log?.warn?.('--force-unknown：完整备份已落盘，ack 已写（H5）', { ackFile, backups: backups.length });
+  return { ackFile, backups };
+}
+
 /** 前置还原（旧扩展补丁态 / 上一版本补丁态）：只允许用“官方哈希已核验”的备份 */
 async function preRestoreToOfficial({ paths, targets, official, log, opts }) {
   const todo = [];
   for (const t of targets.all) {
-    if (t.id === 'pack' && !t.file) continue;
+    if (!t.file) continue;
     const key = officialKeyFor(t.rel);
     const off = official[key];
     if (!exists(t.file)) continue;
@@ -193,9 +245,13 @@ export function checkIdempotent({ paths, targets, build, official, dictHash, mtH
   const reasons = [];
   for (const t of targets.all) {
     if (t.id === 'pack' && !t.file) {
-      reasons.push('pack-missing');
+      // 语言包持续缺失且上次补丁也是在无包状态下打的（manifest.pack===null）→ 状态一致；
+      // 上一轮有包、这一轮没有 → 视为变化（pack 被卸载），必须重打。
+      if (manifest?.pack?.contentHash) reasons.push('pack-missing');
+      else if (manifest?.pack && manifest.pack !== null) reasons.push('pack-missing');
       continue;
     }
+    if (!t.file) continue; // webapp 被 --force-partial 跳过（发现 0 候选）：与上轮状态一致
     const st = readState(t.file);
     if (!st) {
       reasons.push(`${t.rel}:no-state`);
@@ -256,19 +312,19 @@ export async function runPatch({ paths, log, opts = {} }) {
 
   // 2) 环境 + 迁移门禁
   await checkEnvironment({ paths, log, opts });
-  const targets = discoverTargets(paths, { log });
+  const targets = discoverTargets(paths, { log, allowZero: !!opts.forcePartial });
   const migrate = runMigrateGate({ paths, targets, log, opts });
 
-  // 3) 非官方态先还原（不在补丁态上叠加）
-  const pre = await preRestoreToOfficial({ paths, targets, official, log, opts });
-  result.restoredFirst = pre.restored;
-
-  // 4) 词库构建（读 pristine 源）
+  // 3) pristine 源解析（官方哈希优先；--force-unknown 且官方哈希不可用时退化为备份/当前文件）
   const pristine = {};
   for (const t of targets.all) {
-    if (t.id === 'pack' && !t.file) continue;
+    if (!t.file) continue; // pack 缺失 / webapp 被 --force-partial 跳过
     const key = officialKeyFor(t.rel);
-    const src = pristineSource(t, official[key]);
+    let src = pristineSource(t, official[key]);
+    if (!src && opts.forceUnknown) {
+      src = unverifiedPristineSource(t);
+      if (src) log?.warn?.('--force-unknown：官方哈希不可用，按未核验源继续（已记录）', { rel: t.rel, kind: src.kind });
+    }
     if (!src) {
       throw gateError(
         `无法证明 ${t.rel} 是官方原版（备份与当前文件都不等于官方哈希）。\n` +
@@ -276,8 +332,29 @@ export async function runPatch({ paths, log, opts = {} }) {
         { rel: t.rel },
       );
     }
+    // 源文件上残留旧扩展 marker（/*devin-zh*/ 等）→ 拒绝（DESIGN §3.6：不在补丁态上叠加）
+    const det = detectLegacyState(src.file);
+    if (det.legacy.length) {
+      throw anchorError(
+        `源文件含旧扩展补丁痕迹（${det.legacy.join(', ')}）：${t.rel}。请先重装到官方 3.12.59（或先卸载旧扩展并 --restore）。`,
+        { rel: t.rel, legacy: det.legacy },
+      );
+    }
     pristine[t.id] = src;
   }
+
+  // 3b) H5 逃生阀可逆：--force-unknown 实跑必须先落完整备份 + ack，否则在此拒绝（任何写入之前）
+  let forceAck = null;
+  if (gate.forced && !opts.dryRun) {
+    forceAck = await ensureForceUnknownSafety({ paths, targets, pristine, gate, log });
+    result.forceUnknownAck = forceAck.ackFile;
+  }
+
+  // 4) 词库构建（读 pristine 源）。
+  //    manifest 里被 --rollback-dict 禁用的机翻层不参与构建（builders 也读不到 fill —— A18）
+  const manifestPrev = readManifest(paths);
+  const mtDisabled = new Set(manifestPrev?.mt?.disabled || []);
+  const builderOpts = { ...opts, mtDisabled: [...mtDisabled] };
 
   const catalogs = extractCatalogs(pristine.sessions.file, { log });
   const canonical = {
@@ -292,20 +369,18 @@ export async function runPatch({ paths, log, opts = {} }) {
     result.warnings.push('chat/sessions 目录键差：已按各自目录过滤');
   }
 
-  const webappDict = buildWebappDict({ paths, canonical, log, opts });
+  const webappDict = buildWebappDict({ paths, canonical, log, opts: builderOpts });
   const packDoc = loadPackContents(pristine.pack.file);
   const nlsKeys = loadNlsKeys(paths);
   const metadata = loadNlsMetadata(paths);
   const canonicalEn = buildEnIndex(metadata, nlsKeys.modules.map(([m]) => m));
-  const nlsBuilt = buildNlsDict({ paths, canonicalEn, packDoc, log, opts });
+  const nlsBuilt = buildNlsDict({ paths, canonicalEn, packDoc, log, opts: builderOpts });
   const domBuilt = buildDomDict({ paths, log });
 
   const dictPayload = { translation: webappDict.translation, review: webappDict.review };
   const dictHash = stableDictHash({ ...dictPayload, dom: domBuilt.values });
 
-  // 机翻层哈希（A18 溯源 / 幂等）；被 --rollback-dict 禁用的层不参与构建
-  const manifestPrev = readManifest(paths);
-  const mtDisabled = new Set(manifestPrev?.mt?.disabled || []);
+  // 机翻层哈希（A18 溯源 / 幂等）；被 --rollback-dict 禁用的层不参与构建（builders 已收到 mtDisabled）
   const mtLayersOn = !mtDisabled.has(LAYERS.MT_BATCH1);
   const mtHashes = {};
   const mtEntries = {};
@@ -328,7 +403,8 @@ export async function runPatch({ paths, log, opts = {} }) {
   }
   const mtLayerHash = stableDictHash(mtHashes);
 
-  // 5) 幂等判定（全部满足 → changed=0，0 写入、不清缓存）
+  // 5) 幂等判定（全部满足 → changed=0，0 写入、不清缓存）。
+  //    必须发生在预还原之前：一致补丁态直接 early-return，绝不先还原再重打（A6/P2-19）。
   const idem = checkIdempotent({
     paths,
     targets,
@@ -338,12 +414,16 @@ export async function runPatch({ paths, log, opts = {} }) {
     mtHashes: mtLayerHash,
     manifest: manifestPrev,
   });
-  if (idem.idempotent && !pre.restored?.length && !opts.force) {
+  if (idem.idempotent && !opts.force) {
     log?.info?.('补丁已是最新（changed=0）', { dictHash: dictHash.slice(0, 12) });
     if (opts.verifyAfter) await maybeVerify({ paths, log });
     return { ...result, changed: 0, idempotent: true, dictHash };
   }
   log?.debug?.('需要重打', { reasons: idem.reasons.slice(0, 10) });
+
+  // 5b) 非官方态先还原（只在需要重打时执行；不在补丁态上叠加）
+  const pre = await preRestoreToOfficial({ paths, targets, official, log, opts });
+  result.restoredFirst = pre.restored;
 
   // 6) 暂存全部输出
   const stageDir = createStageDir(paths, `patch-${Date.now().toString(36)}`);
@@ -352,7 +432,7 @@ export async function runPatch({ paths, log, opts = {} }) {
     // 6a) 备份（首次）：把 pristine 源复制为 .en-backup
     const backupEntries = [];
     for (const t of targets.all) {
-      if (t.id === 'pack' && !t.file) continue;
+      if (!t.file) continue; // pack 缺失 / webapp 被 --force-partial 跳过
       const bak = t.file + '.en-backup';
       if (exists(bak)) continue;
       const staged = path.join(stageDir, `${t.id}.en-backup`);
@@ -374,10 +454,21 @@ export async function runPatch({ paths, log, opts = {} }) {
       log?.info?.('已创建官方备份', { count: backupEntries.length });
     }
 
-    // 6b) 三个 bundle：注入 + DOM 追加
+    // 6b) 三个 bundle：注入 + DOM 追加。
+    //     --force-partial：锚点 0 命中（含发现阶段 0 候选）的 bundle 允许跳过
+    //     （记入 skippedBundles/degraded，报告列出“未汉化文件”）；>1 命中（歧义）永远中止。
     const bundleTargets = [targets.sessions, targets.chat, targets.webapp];
+    const skippedBundles = [...(targets.webapp.file ? [] : [{ rel: 'webapp-chunk(未发现, --force-partial)', reason: 'discover-zero (forced skip)' }])];
     for (const t of bundleTargets) {
+      if (!t.file) continue;
       const src = pristine[t.id].file;
+      const probe = findAnchor(src);
+      if (probe.length === 0 && opts.forcePartial) {
+        skippedBundles.push({ rel: t.rel, reason: 'anchor-zero (forced skip)' });
+        log?.warn?.('--force-partial：跳过未汉化文件（锚点 0 命中）', { rel: t.rel });
+        result.warnings.push(`force-partial 跳过未汉化文件：${t.rel}`);
+        continue;
+      }
       const i18nOut = path.join(stageDir, `${t.id}.i18n.js`);
       const inj = await injectBundle({ srcFile: src, stagedFile: i18nOut, payload: dictPayload, log });
       let finalStaged = i18nOut;
@@ -509,17 +600,46 @@ export async function runPatch({ paths, log, opts = {} }) {
     }
     const committed = await commitStaged({ paths, entries, log, stageDir, dictHash });
 
-    // 6h) state + manifest
+    // 6h) state + manifest（H4 三态 + H3 writes 清单 + H10 语言偏好记录）
     const packPkg = paths.packJson && exists(paths.packJson) ? readJsonIfExists(paths.packJson) : null;
     const packContentHash = targets.pack.file && exists(targets.pack.file) ? sha256FileSync(targets.pack.file) : null;
+    const packMissing = !targets.pack.file;
+    // H4 层状态：ok / degraded / skipped + 文件清单 + degraded[]
+    const bundleRels = stagePlan.filter((e) => e.id !== 'nls' && e.id !== 'pack' && e.id !== 'product.json').map((e) => e.rel);
+    const domRels = stagePlan.filter((e) => e.domStats).map((e) => e.rel);
+    const nlsRels = stagePlan.filter((e) => e.id === 'nls' || e.id === 'pack').map((e) => e.rel);
+    const degraded = [
+      ...skippedBundles.map((b) => ({ layer: 'i18n', reason: b.reason, rel: b.rel })),
+      ...(packMissing && opts.nlsLayer !== false ? [{ layer: 'nls', reason: 'pack-missing', rel: 'language-pack/main.i18n.json' }] : []),
+    ];
+    const layerAggregate = {
+      i18n: skippedBundles.length ? LAYER_STATE.DEGRADED : LAYER_STATE.OK,
+      dom: opts.domLayer === false ? LAYER_STATE.SKIPPED : skippedBundles.length ? LAYER_STATE.DEGRADED : LAYER_STATE.OK,
+      nls: opts.nlsLayer === false ? LAYER_STATE.SKIPPED : packMissing ? LAYER_STATE.DEGRADED : LAYER_STATE.OK,
+    };
+    if (packMissing && opts.nlsLayer !== false) {
+      log?.warn?.('⚠ 语言包缺失：L1 只写 nls.messages.json（默认消息），语言包覆盖层缺失——已记为 layers.nls=degraded，--verify 将报告该项');
+      result.warnings.push('语言包缺失：layers.nls=degraded（pack-missing）');
+    }
+    result.layerStates = layerAggregate;
+    result.skippedBundles = skippedBundles;
+    result.degraded = degraded;
+
     for (const e of stagePlan) {
       if (e.id === 'product.json') continue;
+      const isBundle = e.id !== 'nls' && e.id !== 'pack';
       const st = buildState({
         sourceHash: exists(e.target + '.en-backup') ? sha256FileSync(e.target + '.en-backup') : e.beforeHash,
         officialHash: e.id === 'pack' ? official['language-pack/main.i18n.json'] : official[`out/${e.rel}`],
         patchedHash: sha256FileSync(e.target),
         dictHash,
-        layers: { i18n: e.id !== 'nls' && e.id !== 'pack', dom: !!e.domStats, nls: e.id === 'nls' || e.id === 'pack' },
+        layers: isBundle
+          ? { i18n: LAYER_STATE.OK, dom: e.domStats ? LAYER_STATE.OK : LAYER_STATE.SKIPPED, nls: LAYER_STATE.SKIPPED }
+          : { i18n: LAYER_STATE.SKIPPED, dom: LAYER_STATE.SKIPPED, nls: LAYER_STATE.OK },
+        layerFiles: isBundle
+          ? { i18n: [e.rel], dom: e.domStats ? [e.rel] : [], nls: [] }
+          : { i18n: [], dom: [], nls: [e.rel] },
+        degraded: isBundle ? [] : [{ layer: 'nls', reason: 'nls-or-pack-file' }].filter(() => false),
         injectedBytes: e.injectedBytes,
         dom: e.domStats || undefined,
         pack: e.id === 'pack' ? { version: packPkg?.version || null, contentHash: packContentHash } : undefined,
@@ -532,10 +652,36 @@ export async function runPatch({ paths, log, opts = {} }) {
     const manifest = manifestPrev || emptyManifest(paths);
     manifest.build = { version: paths.product.version, windsurfVersion: paths.product.windsurfVersion, commit: paths.product.commit };
     manifest.dictHash = dictHash;
-    manifest.layers = { i18n: true, dom: opts.domLayer !== false, nls: opts.nlsLayer !== false };
+    manifest.layers = { i18n: layerAggregate.i18n, dom: layerAggregate.dom, nls: layerAggregate.nls };
+    manifest.layerFiles = { i18n: bundleRels, dom: domRels, nls: nlsRels };
+    manifest.degraded = degraded;
+    if (skippedBundles.length) manifest.skippedBundles = skippedBundles; // “未汉化文件”清单（--force-partial）
+    // H3 写操作全覆盖：本补丁在安装/用户目录创建或改写的每一类东西都登记在 manifest.writes
+    manifest.writes = {
+      managedFiles: stagePlan
+        .filter((e) => e.id !== 'product.json')
+        .map((e) => ({ rel: e.rel, file: e.target, backup: `${e.target}.en-backup`, state: `${e.target}.zh-desktop-state.json` })),
+      productJson: { file: paths.productJson, checksumsRewritten: prod.changed > 0, note: 'journal 提交顺序中永远最后' },
+      backups: { pattern: '<target>.en-backup', createdThisRun: backupEntries.length, officialHashVerified: !gate.forced },
+      legacyPolicy: migrate.policy
+        ? { file: paths.legacyPolicyPath, record: path.join(paths.manifestDir, LEGACY_POLICY_RECORD_NAME), revert: '删除 autoApply/paused 字段或整个文件' }
+        : null,
+      shortcuts: {
+        stateFile: path.join(paths.manifestDir, SHORTCUTS_STATE_NAME),
+        installer: 'bin/install-shortcuts.ps1',
+        uninstaller: 'bin/uninstall-shortcuts.ps1',
+        installed: exists(path.join(paths.manifestDir, SHORTCUTS_STATE_NAME)),
+      },
+      detector: { mode: 'script', entry: 'src/startup-detector.mjs', invokedBy: 'bin/devin-zh.cmd', writes: 'manifest.warnings' },
+      languagePref: languagePrefRecord(),
+      caches: { cleared: ['<userdata>/clp/<packHash>.<lang>/', '<userdata>/CachedData/<commit>/chrome/{js,wasm}', '(可选) <userdata>/Code Cache/js'] },
+      manifestDir: paths.manifestDir,
+      uninstall: 'bin/uninstall-shortcuts.ps1（还原快捷方式）+ node bin/devin-zh.mjs --restore（还原应用文件）',
+    };
     manifest.pack = targets.pack.file
       ? { version: packPkg?.version || null, contentHash: packContentHash, officialContentHash: official['language-pack/main.i18n.json'] }
       : null;
+    manifest.languagePref = languagePrefRecord(); // H10
     manifest.files = {};
     for (const e of stagePlan) {
       if (e.id === 'product.json') continue;
@@ -562,7 +708,11 @@ export async function runPatch({ paths, log, opts = {} }) {
     manifest.lastPatchAt = new Date().toISOString();
     writeManifest(paths, manifest);
 
-    // 6i) 缓存清理
+    // 6i) H7 丢弃键留痕：unknown-key 按（命名空间/模块）出清单落 dict/dropped-keys.json。
+    //     tools 管线拥有该文件（schema devin-zh-dropped-keys/v1）时不覆盖，只读沿用。
+    writeDroppedKeys({ paths, webappDict, nlsBuilt, log });
+
+    // 6j) 缓存清理
     const packHash = packHashFromLanguagePacks(paths.userDataDir);
     const cache = clearCaches({ paths, packHash, log });
 
@@ -619,12 +769,19 @@ function buildMtLayerRecord(fills, layerHash, disabled) {
   return rec;
 }
 
-/** 预演 12/12：用暂存文件哈希替换 product.json 的对应项后，逐条比对 */
+/**
+ * 预演 12/12：模拟“提交之后”的状态 —— checksums 用**暂存后的 product.json**
+ * （受管 bundle 已按暂存内容回写），逐条与暂存文件/当前文件比对。
+ * 不能拿打前 product.json 的旧值和补丁后的暂存文件比（那必然不等）。
+ */
 async function assertChecksumsWouldMatch({ paths, stagePlan }) {
   const staged = new Map(stagePlan.map((e) => [e.rel, e.stagedFile]));
-  const pj = readJsonIfExists(paths.productJson);
+  const stagedProductEntry = stagePlan.find((e) => e.id === 'product.json');
+  const pjAfter = stagedProductEntry
+    ? JSON.parse(fs.readFileSync(stagedProductEntry.stagedFile, 'utf8'))
+    : readJsonIfExists(paths.productJson);
   const rows = [];
-  for (const [rel, expected] of Object.entries(pj.checksums || {})) {
+  for (const [rel, expected] of Object.entries(pjAfter.checksums || {})) {
     let actual;
     if (staged.has(rel)) actual = await streamChecksum(staged.get(rel));
     else if (exists(path.join(paths.appDir, 'out', rel))) actual = await streamChecksum(path.join(paths.appDir, 'out', rel));
@@ -646,6 +803,55 @@ function simplifyPlan(e) {
 
 function collectReports(webappDict, nlsBuilt, domBuilt) {
   return { webapp: webappDict.report, nls: nlsBuilt.report, dom: domBuilt.report };
+}
+
+/**
+ * H7 丢弃键留痕：unknown-key 丢弃按（命名空间/模块）出清单 → dict/dropped-keys.json，报告里留抽样。
+ * tools 管线是该文件的属主（schema devin-zh-dropped-keys/v1，dict-manifest 记录其 sha256）：
+ * 属主文件存在时不覆盖（避免破坏 dict-manifest 的指纹核对），只读沿用并在日志里说明。
+ */
+export function writeDroppedKeys({ paths, webappDict, nlsBuilt, log }) {
+  const file = path.join(paths.dictDir, DROPPED_KEYS_NAME);
+  if (exists(file)) {
+    try {
+      const cur = readJsonIfExists(file);
+      if (cur?.schema && String(cur.schema).startsWith('devin-zh-dropped-keys/') && cur.schema !== DROPPED_KEYS_SCHEMA) {
+        log?.info?.('dropped-keys.json 由 tools 管线持有（不覆盖）', { file, schema: cur.schema });
+        return { file, written: false, owner: cur.schema };
+      }
+    } catch {
+      /* 损坏则按缺失处理，重写 */
+    }
+  }
+  const webapp = webappDict?.dropped || {};
+  const nls = nlsBuilt?.dropped || {};
+  const countLeaves = (m) => {
+    let n = 0;
+    for (const v of Object.values(m || {})) n += Array.isArray(v) ? v.length : 0;
+    return n;
+  };
+  const doc = {
+    schema: DROPPED_KEYS_SCHEMA,
+    generatedAt: new Date().toISOString(),
+    build: { version: paths.product?.version, commit: paths.product?.commit },
+    note: 'unknown-key（词典里有、目标 en 目录里没有）按命名空间/模块丢弃的完整清单；抽样见 report.json / manifest。',
+    counts: {
+      webapp: { ...(webapp.counts || {}) },
+      nls: { ...(nls.counts || {}) },
+    },
+    namespaces: {
+      webapp: { translation: webapp.translation || {}, review: webapp.review || {} },
+      nls: { devin: nls.devin || {}, pack: nls.pack || {}, mt: nls.mt || {} },
+    },
+    samples: {
+      webapp: webapp.samples || {},
+      nls: nls.samples || {},
+    },
+    totalKeys: countLeaves(webapp.translation) + countLeaves(webapp.review) + countLeaves(nls.devin) + countLeaves(nls.pack) + countLeaves(nls.mt),
+  };
+  writeFileAtomicSync(file, JSON.stringify(doc) + '\n', { fallback: 'copy' });
+  log?.info?.('丢弃键清单已写出（H7）', { file, totalKeys: doc.totalKeys });
+  return { file, written: true, totalKeys: doc.totalKeys };
 }
 
 function diffCatalogs(a, b) {

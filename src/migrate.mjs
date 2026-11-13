@@ -7,6 +7,8 @@ import { exists, isDir, readJsonIfExists, writeFileAtomicSync, sha256FileSync } 
 import { anchorError, envError } from './errors.mjs';
 import { readLegacyState } from './state.mjs';
 import { detectLegacyState } from './targets.mjs';
+import { recordWrite } from './lock.mjs';
+import { LEGACY_POLICY_RECORD_NAME } from './consts.mjs';
 
 const OLD_EXT_RE = /n1n3vasthr33h\.devin-zh/i;
 
@@ -46,12 +48,14 @@ export function findOldExtension(paths) {
   return found;
 }
 
-/** 旧扩展策略文件写入 + 读回验证（--force-with-old-extension 的硬要求） */
+/** 旧扩展策略文件写入 + 读回验证（--force-with-old-extension 的硬要求）+ H3 留痕（sidecar 记录） */
 export function enforceLegacyPolicy(paths, { log } = {}) {
   const file = paths.legacyPolicyPath;
   let cur = {};
+  let before = null;
   try {
     cur = readJsonIfExists(file) || {};
+    before = cur;
   } catch {
     cur = {};
   }
@@ -61,7 +65,24 @@ export function enforceLegacyPolicy(paths, { log } = {}) {
   if (readBack?.autoApply !== false || readBack?.paused !== true) {
     throw envError('旧扩展策略写入后读回校验失败（autoApply/paused 不符）', { file, readBack });
   }
-  log?.warn?.('已强制旧扩展策略 autoApply=false / paused=true（读回已验证）', { file });
+  // H3 写操作全覆盖：本次写策略文件留痕到 manifestDir（卸载脚本按记录清理）
+  try {
+    recordWrite({
+      manifestDir: paths.manifestDir,
+      name: LEGACY_POLICY_RECORD_NAME,
+      payload: {
+        file,
+        wroteAt: new Date().toISOString(),
+        before: before ?? null,
+        after: { autoApply: false, paused: true },
+        reason: '--force-with-old-extension：旧扩展保留时强制关闭 autoApply/paused（读回已验证）',
+        revert: '删除 autoApply/paused 字段或整个 devin-zh.json',
+      },
+    });
+  } catch (e) {
+    throw envError(`旧扩展策略留痕失败（${e.code || e.message}）：${path.join(paths.manifestDir, LEGACY_POLICY_RECORD_NAME)}`);
+  }
+  log?.warn?.('已强制旧扩展策略 autoApply=false / paused=true（读回已验证，已留痕）', { file });
   return readBack;
 }
 

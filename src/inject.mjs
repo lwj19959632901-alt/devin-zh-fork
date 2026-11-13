@@ -6,7 +6,7 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { ensureDir, exists, countOccurrences, sha256FileSync, readBuffer } from './fsx.mjs';
 import { anchorError, validateError } from './errors.mjs';
-import { MARKER, MARKER_COMMENT, DOM_MARKER, DOM_MARKER_COMMENT } from './consts.mjs';
+import { MARKER, MARKER_COMMENT, DOM_MARKER, DOM_MARKER_COMMENT, LANG_KEY, LANG_BACKUP_KEY, LANG_RESET_FLAG } from './consts.mjs';
 import { INJECT_RE_SRC, newInjectRe } from './targets.mjs';
 import { jsonForJs } from './util.mjs';
 
@@ -90,11 +90,14 @@ export function requireUniqueAnchor(file, { log } = {}) {
  */
 export function buildScaffold({ resVar, payload }) {
   const P = jsonForJs(payload);
+  // H10 语言偏好可逆：原值先写独立备份 key（仅首次，避免二次归一覆盖最早的原始值），再归一为 en。
   return (
     `resources:${MARKER_COMMENT}(r=>{` +
-    `try{const k='devin-language',v=localStorage.getItem(k);` +
-    `if(v&&v!=='en'){localStorage.setItem(k,'en');` +
-    `if(typeof window!=='undefined')window.__devinZhLangReset=v;}}catch(e){}` +
+    `try{const k='${LANG_KEY}',bk='${LANG_BACKUP_KEY}',v=localStorage.getItem(k);` +
+    `if(v&&v!=='en'){` +
+    `if(localStorage.getItem(bk)===null||localStorage.getItem(bk)===undefined)localStorage.setItem(bk,v);` +
+    `localStorage.setItem(k,'en');` +
+    `if(typeof window!=='undefined')window.${LANG_RESET_FLAG}=v;}}catch(e){}` +
     `const P=${P};` +
     `for(const L in P){const d=P[L];if(!d||typeof d!=='object')continue;` +
     `r.en=r.en||{};const b=r.en[L]=r.en[L]||{};` +
@@ -199,7 +202,10 @@ export async function injectBundle({ srcFile, stagedFile, payload, log, expectMa
 
 /* ------------------------------ DOM 追加 ------------------------------ */
 
-const DOM_SKIP_SELECTOR = 'pre,code,textarea,input,select,option,script,style,.monaco-editor,[contenteditable]';
+// DESIGN §2.5：跳过 pre/code/textarea/input/.monaco-editor/[contenteditable] 与聊天/转录容器
+const DOM_SKIP_SELECTOR =
+  'pre,code,textarea,input,select,option,script,style,.monaco-editor,[contenteditable],' +
+  '.chat-transcript,.transcript,.chat-message,.chat-body,[data-chat-transcript],[data-is-chat]';
 const DOM_TARGET_SELECTOR =
   'button,a,label,span,p,div,li,td,th,h1,h2,h3,h4,h5,h6,summary,figcaption,legend,strong,em,small';
 
@@ -325,8 +331,9 @@ export async function appendDomRuntime({ srcFile, stagedFile, domEntries, log })
 
 /* --------------------------- acorn 子进程门禁 --------------------------- */
 
-export function parseWithAcorn(file, { log, timeoutMs = 600000, memoryMb = 4096 } = {}) {
-  const worker = path.join(HERE, 'acorn-worker.mjs');
+export function parseWithAcorn(file, { log, timeoutMs = 600000, memoryMb = 4096, worker: workerOverride } = {}) {
+  // H11 看门狗：子进程超时即 SIGKILL 并报错，绝不把 wrapper 卡死。
+  const worker = workerOverride || path.join(HERE, 'acorn-worker.mjs');
   return new Promise((resolve, reject) => {
     const child = spawn(process.execPath, [`--max-old-space-size=${memoryMb}`, worker, file, '--module'], {
       stdio: ['ignore', 'pipe', 'pipe'],
@@ -334,17 +341,28 @@ export function parseWithAcorn(file, { log, timeoutMs = 600000, memoryMb = 4096 
     });
     let out = '';
     let err = '';
+    let settled = false;
     const timer = setTimeout(() => {
-      child.kill('SIGKILL');
+      if (settled) return;
+      settled = true;
+      try {
+        child.kill('SIGKILL');
+      } catch {
+        /* 已退出 */
+      }
       reject(validateError(`acorn 子进程超时（${timeoutMs} ms）：${path.basename(file)}`));
     }, timeoutMs);
     child.stdout.on('data', (d) => (out += d.toString()));
     child.stderr.on('data', (d) => (err += d.toString()));
     child.on('error', (e) => {
+      if (settled) return;
+      settled = true;
       clearTimeout(timer);
       reject(validateError(`acorn 子进程启动失败：${e.message}`));
     });
     child.on('close', (code) => {
+      if (settled) return;
+      settled = true;
       clearTimeout(timer);
       const line = out.trim().split('\n').filter(Boolean).pop();
       let res = null;

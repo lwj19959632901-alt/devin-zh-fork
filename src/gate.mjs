@@ -1,7 +1,7 @@
 // 版本门禁：fail-closed。未知构建/未核验官方哈希 → 退出码 3，0 写入。
 // --force-unknown 仅允许在“锚点 dry-run 全部命中 + acorn 通过”时使用（DESIGN §7.4）。
 import { gateError } from './errors.mjs';
-import { loadBuilds, checkGate, officialFor, OFFICIAL_KEYS } from './builds.mjs';
+import { loadBuilds, checkGate, officialFor, officialKeysFor } from './builds.mjs';
 import { TARGET_BUILD } from './consts.mjs';
 
 export function formatGateTable(rows) {
@@ -31,9 +31,6 @@ export async function runGate({ paths, log, opts = {}, requireOfficial = true })
     if (!opts.forceUnknown) {
       throw gateError(`Devin 构建未适配（fail-closed，未做任何修改）\n${table}${hint}`, { rows: res.rows });
     }
-    if (!opts.dryRun) {
-      throw gateError('--force-unknown 必须先配 --dry-run 跑通锚点 dry-run（DESIGN §7.4）');
-    }
     const product = paths.product;
     if (product.version !== TARGET_BUILD.version || product.windsurfVersion !== TARGET_BUILD.windsurfVersion) {
       throw gateError(
@@ -42,15 +39,22 @@ export async function runGate({ paths, log, opts = {}, requireOfficial = true })
         { rows: res.rows },
       );
     }
-    log?.warn?.('--force-unknown：门禁未全绿，已按显式要求继续（dry-run）', {
-      failing: failing.map((f) => f.name),
-    });
+    // H5 逃生阀可逆：非 dry-run 的 --force-unknown 不再直接拒绝，但 runPatch 必须先落完整备份
+    // 并写 ack 文件，否则在任何写入前拒绝（ensureForceUnknownSafety）。
+    // 锚点唯一性 + acorn 仍在暂存期强制（失败不会提交），DESIGN §7.4 的“强制先 --dry-run”
+    // 语义由 ack 文件承载（建议先 --dry-run 再实跑）。
+    log?.warn?.(
+      opts.dryRun
+        ? '--force-unknown：门禁未全绿，已按显式要求继续（dry-run）'
+        : '--force-unknown：门禁未全绿，继续实跑；将先落完整备份并写 ack 文件（H5，失败即拒绝）',
+      { failing: failing.map((f) => f.name) },
+    );
     return { pass: false, forced: true, rows: res.rows, build: res.build, official: res.official || {}, doc };
   }
 
   if (requireOfficial) {
     const { official, source } = officialFor(doc, paths.product.commit);
-    const missing = OFFICIAL_KEYS.filter((k) => !official[k]);
+    const missing = officialKeysFor(res.build).filter((k) => !official[k]);
     if (source === 'UNVERIFIED' || missing.length) {
       if (!opts.forceUnknown) {
         throw gateError(

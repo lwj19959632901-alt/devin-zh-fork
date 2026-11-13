@@ -65,11 +65,40 @@ export function detectLegacyState(file) {
 }
 
 /**
+ * 单个 webapp 候选是否“可确认为唯一 init 站点”：
+ * - 锚点恰好 1 次（原版态），或
+ * - 已含我们的注入 marker 恰好 1 次（补丁态：注入后正则不再命中，marker 是证据）。
+ */
+function countMarkerSync(file) {
+  const buf = readBuffer(file);
+  const nb = Buffer.from(`/*${MARKER}*/`);
+  let n = 0;
+  let i = 0;
+  for (;;) {
+    const hit = buf.indexOf(nb, i);
+    if (hit < 0) break;
+    n++;
+    i = hit + nb.length;
+  }
+  return n;
+}
+
+function verifyCandidate(file) {
+  const probe = probeAnchor(file);
+  if (probe.matches === 1) return true;
+  if (probe.matches === 0 && countMarkerSync(file) === 1) return true;
+  return false;
+}
+
+/**
  * 发现受管文件集合。
+ * @param {object} p
+ * @param {boolean} p.allowZero --force-partial：0 个已验证候选时不中止，返回 webapp=null
+ *                                 （DESIGN §3.6：只有显式 --force-partial 才允许跳过某 bundle）
  * @returns {{sessions, chat, webapp, nls, pack, warnings:[]}}
  * 每个条目：{ id, file, rel, isPack }
  */
-export function discoverTargets(paths, { log } = {}) {
+export function discoverTargets(paths, { log, allowZero = false } = {}) {
   const warnings = [];
   const assetsDir = path.join(paths.outDir, ASSETS_REL);
 
@@ -81,13 +110,13 @@ export function discoverTargets(paths, { log } = {}) {
   for (const name of pool) {
     const file = path.join(assetsDir, name);
     if (!exists(file)) continue;
-    let matches = 0;
+    let ok = false;
     try {
-      matches = probeAnchor(file).matches;
+      ok = verifyCandidate(file);
     } catch {
       continue;
     }
-    if (matches === 1) verified.push({ name, file, rel: `${ASSETS_REL}/${name}` });
+    if (ok) verified.push({ name, file, rel: `${ASSETS_REL}/${name}` });
   }
 
   if (verified.length === 0) {
@@ -95,11 +124,43 @@ export function discoverTargets(paths, { log } = {}) {
     for (const name of candidatesFromDir(assetsDir)) {
       const file = path.join(assetsDir, name);
       if (!exists(file)) continue;
-      if (probeAnchor(file).matches === 1) verified.push({ name, file, rel: `${ASSETS_REL}/${name}` });
+      if (verifyCandidate(file)) verified.push({ name, file, rel: `${ASSETS_REL}/${name}` });
     }
   }
 
   if (verified.length === 0) {
+    if (allowZero) {
+      warnings.push('--force-partial：webapp chunk 的 init 站点未找到（0 命中），该 bundle 将被跳过并列出');
+      log?.warn?.('--force-partial：webapp chunk 未发现，跳过', { assetsDir, candidates: pool });
+      const targets0 = {
+        sessions: {
+          id: 'sessions',
+          file: path.join(paths.outDir, 'vs/sessions/sessions.desktop.main.js'),
+          rel: 'vs/sessions/sessions.desktop.main.js',
+        },
+        chat: {
+          id: 'chat',
+          file: path.join(paths.outDir, 'vs/workbench/windsurf-chat-client/index.js'),
+          rel: 'vs/workbench/windsurf-chat-client/index.js',
+        },
+        webapp: { id: 'webapp', file: null, rel: null },
+        nls: { id: 'nls', file: path.join(paths.outDir, 'nls.messages.json'), rel: 'nls.messages.json' },
+        pack: {
+          id: 'pack',
+          file: paths.packMain,
+          rel: 'language-pack/main.i18n.json',
+          isPack: true,
+        },
+      };
+      for (const t of Object.values(targets0)) {
+        if (t.id === 'pack' && !paths.packMain) {
+          warnings.push('语言包不存在：L1 只写 nls.messages.json，顶栏将仅靠默认消息');
+          continue;
+        }
+        if (t.file && !exists(t.file)) warnings.push(`受管文件不存在：${t.rel}`);
+      }
+      return { ...targets0, warnings, all: Object.values(targets0) };
+    }
     throw anchorError('未找到 webapp i18next 初始化站点（init({resources: 命中 0 次）：构建未适配或锚点漂移', {
       assetsDir,
       candidates: pool,

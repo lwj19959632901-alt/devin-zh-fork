@@ -40,9 +40,13 @@ export function buildEnIndex(metadata, modules) {
  * @param {object} p
  * @param {object} p.canonicalEn {module:{key:en}}（全部 2,190 模块）
  * @param {object} p.packDoc 官方语言包（还原后的 .en-backup 或当前）
+ * @param {object} p.opts.mtDisabled 被 --rollback-dict 禁用的机翻层；禁用后 langpack fill 不加载（A18）
  */
 export function buildNlsDict({ paths, canonicalEn, packDoc, log, opts = {} }) {
   const assets = assetPaths(paths);
+  const mtDisabled = new Set(opts.mtDisabled || []);
+  const mtOff = mtDisabled.has('mt-batch1') || mtDisabled.has('mt-batch2');
+  const ABSENT_FILL = { present: false, file: null, values: {}, meta: {}, sha256: null, entries: 0 };
   const contents = packDoc.contents;
   const overrides = readAssetMap(path.join(paths.dictDir, 'nls.overrides.json')) || {};
   const kl = readAssetMap(assets.klarkxyMainI18n);
@@ -90,8 +94,8 @@ export function buildNlsDict({ paths, canonicalEn, packDoc, log, opts = {} }) {
   }
 
   // 助记符自动归一（在 validate 中做）；先做语言包机翻补空（只对 Devin 模块）
-  const fillPack = loadFill(paths, 'langpack');
-  const fillPackB2 = opts.mtBatch2 ? loadFill(paths, 'langpackBatch2') : { present: false, values: {}, entries: 0, sha256: null };
+  const fillPack = mtOff ? ABSENT_FILL : loadFill(paths, 'langpack');
+  const fillPackB2 = opts.mtBatch2 && !mtDisabled.has('mt-batch2') ? loadFill(paths, 'langpackBatch2') : { present: false, values: {}, entries: 0, sha256: null };
   const fillValues = {};
   for (const src of [fillPack, fillPackB2]) {
     if (!src.present) continue;
@@ -207,6 +211,22 @@ export function buildNlsDict({ paths, canonicalEn, packDoc, log, opts = {} }) {
       rejected: status.rejected,
       normalizedMnemonics: status.normalizedMnemonics,
       expectedPackZhAfterMerge: packZh + countEntries(vPack.values),
+      // H8 标点归一审计留痕（计数 + 样例）；H7 丢弃键计数（明细进 dropped-keys.json）
+      punct: {
+        devin: { normalized: vDevin.stats.punctNormalized, samples: vDevin.stats.punctSamples },
+        pack: { normalized: vPack.stats.punctNormalized, samples: vPack.stats.punctSamples },
+        mt: { normalized: vMt.stats.punctNormalized, samples: vMt.stats.punctSamples },
+      },
+      droppedKeys: {
+        devin: vDevin.stats.droppedUnknownKey,
+        pack: vPack.stats.droppedUnknownKey,
+        mt: vMt.stats.droppedUnknownKey,
+        byReasonSamples: [
+          ...(vDevin.stats.droppedSamples || []),
+          ...(vPack.stats.droppedSamples || []),
+          ...(vMt.stats.droppedSamples || []),
+        ].slice(0, 8),
+      },
     },
   };
 
@@ -226,6 +246,18 @@ export function buildNlsDict({ paths, canonicalEn, packDoc, log, opts = {} }) {
     rejected: [...vDevin.rejected, ...vPack.rejected, ...vMt.rejected],
     keysIndex,
     canonicalEn,
+    // H7：unknown-key 丢弃按模块的完整清单（写 dict/dropped-keys.json 用）
+    dropped: {
+      devin: vDevin.stats.droppedByModule || {},
+      pack: vPack.stats.droppedByModule || {},
+      mt: vMt.stats.droppedByModule || {},
+      samples: {
+        devin: vDevin.stats.droppedSamples || [],
+        pack: vPack.stats.droppedSamples || [],
+        mt: vMt.stats.droppedSamples || [],
+      },
+      counts: { devin: vDevin.stats.droppedUnknownKey, pack: vPack.stats.droppedUnknownKey, mt: vMt.stats.droppedUnknownKey },
+    },
   };
 }
 

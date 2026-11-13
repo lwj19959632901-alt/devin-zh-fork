@@ -53,6 +53,54 @@ export function isAsciiSourceKey(key) {
   return { ok: true, reason: null };
 }
 
+/* --------------------------- H8 标点归一 --------------------------- */
+
+/** U+2018/2019/201C/201D/2013/2014 → ASCII 对应物。只用于匹配与审计，不改写最终译文。 */
+export const PUNCT_MAP = Object.freeze({
+  '\u2018': "'",
+  '\u2019': "'",
+  '\u201c': '"',
+  '\u201d': '"',
+  '\u2013': '-',
+  '\u2014': '-',
+});
+
+const PUNCT_RE = /[\u2018\u2019\u201c\u201d\u2013\u2014]/;
+
+/** 含排版标点（弯引号/破折号）即真 */
+export function hasTypographicPunct(str) {
+  return typeof str === 'string' && PUNCT_RE.test(str);
+}
+
+/** 归一化后的字符串（U+2018/2019/201C/201D/2013/2014 → ' " -）；无变化时原样返回 */
+export function normalizePunctuation(str) {
+  if (typeof str !== 'string' || !PUNCT_RE.test(str)) return str;
+  return str.replace(new RegExp(PUNCT_RE.source, 'g'), (ch) => PUNCT_MAP[ch] ?? ch);
+}
+
+/** 标点归一差异清单（审计用）：en 与 zh 各自被替换的字符计数 */
+export function punctChanges(en, zh) {
+  const count = (s) => {
+    const m = {};
+    if (typeof s !== 'string') return m;
+    for (const ch of s) if (PUNCT_MAP[ch] !== undefined) m[ch] = (m[ch] || 0) + 1;
+    return m;
+  };
+  return { en: count(en), zh: count(zh) };
+}
+
+/** H9 品牌 lint：英文含 Devin 而译文把它换成 VS Code / Windsurf / Cursor → 拒收 */
+const RE_BRAND_SRC = /devin/i;
+const RE_BRAND_SWAPPED = /(vs ?code|windsurf|cursor)/i;
+
+export function brandMismatch(en, zh) {
+  if (typeof en !== 'string' || typeof zh !== 'string') return false;
+  if (!RE_BRAND_SRC.test(en)) return false;
+  // 译文仍含 Devin（含 Devin 汉字化写法之外的原文）则不算换牌
+  if (/devin/i.test(zh)) return false;
+  return RE_BRAND_SWAPPED.test(zh);
+}
+
 /** 品牌/纯符号白名单：允许 value 不含 CJK 但仍算有效译文（DESIGN §4.3） */
 const BRAND_WHITELIST = /^(Devin|Slack|MCP|ACU|URL|CLI|API|SDK|JSON|YAML|Git|GitHub|Windows|macOS|Linux|JavaScript|TypeScript|Python|SQL|HTML|CSS|HTTP|HTTPS|SSE|gRPC|OAuth|SAML|SSO|ID|OK|VS ?Code|Electron|Node(?:\.js)?|npm|pnpm|yarn|pip|Docker|Kubernetes|K8s|OpenAI|Anthropic|Claude|GPT-?[0-9.]*|Gemini|Llama|Mistral|DeepSeek|Windsurf|Cascade|Codeium)$/i;
 const PUNCT_ONLY = /^[\s\d\p{P}\p{S}]+$/u;
@@ -106,16 +154,17 @@ export function tagsMatch(en, zh) {
   return a.every((x, i) => x === b[i]);
 }
 
-/** 助记符个数：`&&X` 与 `(&X)` 各算 1（DESIGN §4.3） */
+/**
+ * 助记符个数（DESIGN §4.3）：只数规范形式 `&&X`（含 `(&&X)`，其内含 `&&X`）。
+ * 单 `&` 括号形式 `(&X)` 是**待归一**写法（klarkxy 实测 3 条），不计数 ——
+ * 由 normalizeMnemonics 归一为 `(&&X)` 后再比。
+ */
 export function mnemonicCount(str) {
   if (typeof str !== 'string') return 0;
-  let n = 0;
-  n += (str.match(/&&[A-Za-z0-9]/g) || []).length;
-  n += (str.match(/\(&[A-Za-z0-9]\)/g) || []).length;
-  return n;
+  return (str.match(/&&[A-Za-z0-9]/g) || []).length;
 }
 
-/** 源有助记符而译文写成单 `&` 时归一为 `(&&X)`；返回 null 表示无需改 */
+/** 源有助记符而译文写成单 `&` 括号形式时，归一为 `(&&X)`；返回 null 表示无需改 */
 export function normalizeMnemonics(en, zh) {
   if (typeof zh !== 'string') return null;
   const srcN = mnemonicCount(en);

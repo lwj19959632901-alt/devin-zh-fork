@@ -12,6 +12,10 @@ import {
   exceedsLengthLimit,
   looksLikeModelNoise,
   isAsciiSourceKey,
+  hasTypographicPunct,
+  normalizePunctuation,
+  punctChanges,
+  brandMismatch,
 } from './util.mjs';
 
 /**
@@ -29,24 +33,30 @@ export function validateEntry({ en, zh, kind = 'i18next', termNormalize = true, 
   if (raw.trim() === '') return { ok: false, reason: 'empty' };
   if (!isAcceptableValue(raw)) return { ok: false, reason: 'not-translated' };
   if (isIdentity(en, raw)) return { ok: false, reason: 'identity' };
+  // H9 品牌 lint：英文含 Devin 而译文换成 VS Code/Windsurf/Cursor → 拒收（进 rejected.jsonl）
+  if (brandMismatch(en, raw)) return { ok: false, reason: 'brand-mismatch' };
   const forb = hasForbiddenTargets(raw);
   if (forb.bad) return { ok: false, reason: forb.reason };
 
   let value = raw;
   let normalized = null;
+  // H8 标点归一：U+2018/2019/201C/201D/2013/2014 归一化后匹配；归一动作留痕（不改写译文）
+  const punctAudit = hasTypographicPunct(en) || hasTypographicPunct(value) ? punctChanges(en, value) : null;
+  const enN2 = punctAudit ? normalizePunctuation(en) : en;
+  const zhN2 = punctAudit ? normalizePunctuation(value) : value;
   if (kind === 'nls') {
-    const fixed = normalizeMnemonics(en, value);
+    const fixed = normalizeMnemonics(enN2, zhN2);
     if (fixed) {
       value = fixed;
       normalized = 'mnemonic';
     }
-    const enN = mnemonicCount(en);
+    const enN = mnemonicCount(enN2);
     const zhN = mnemonicCount(value);
     if (enN !== zhN) return { ok: false, reason: `mnemonic(${enN}/${zhN})` };
   }
 
-  if (!placeholdersMatch(en, value)) return { ok: false, reason: 'placeholder' };
-  if (!tagsMatch(en, value)) return { ok: false, reason: 'tag' };
+  if (!placeholdersMatch(enN2, value)) return { ok: false, reason: 'placeholder' };
+  if (!tagsMatch(enN2, value)) return { ok: false, reason: 'tag' };
 
   let termChanges = [];
   if (termNormalize) {
@@ -61,7 +71,7 @@ export function validateEntry({ en, zh, kind = 'i18next', termNormalize = true, 
     if (hasUntranslatedIdentifier(en, value)) return { ok: false, reason: 'identifier-touched' };
   }
 
-  return { ok: true, zh: value, reason: null, normalized, termChanges };
+  return { ok: true, zh: value, reason: null, normalized, termChanges, punctAudit };
 }
 
 /** 代码标识符/URL/快捷键/路径/环境变量不得被翻译（DESIGN §4.7.5-4） */
@@ -89,13 +99,26 @@ export function hasUntranslatedIdentifier(en, zh) {
 
 /**
  * 对整份 i18next 词典做校验：只保留 canonical 中存在的键；丢弃非法条目。
+ * H7：unknown-key 丢弃按命名空间出清单（droppedByNs）并抽样（droppedSamples）。
+ * H8：标点归一留痕（punctNormalized 计数 + punctSamples）。
  * @param {object} dict {ns:{key:zh}}
  * @param {object} canonical {ns:{key:en}}
  */
 export function validateI18nDict(dict, canonical, { termNormalize = true, isMt = false, label = 'i18next' } = {}) {
   const out = {};
   const rejected = [];
-  const stats = { input: 0, kept: 0, droppedUnknownKey: 0, droppedInvalid: 0, byReason: {}, termChanges: [] };
+  const stats = {
+    input: 0,
+    kept: 0,
+    droppedUnknownKey: 0,
+    droppedInvalid: 0,
+    byReason: {},
+    termChanges: [],
+    droppedByNs: {},
+    droppedSamples: [],
+    punctNormalized: 0,
+    punctSamples: [],
+  };
   for (const ns of Object.keys(dict || {})) {
     const node = dict[ns];
     if (!node || typeof node !== 'object') continue;
@@ -105,6 +128,8 @@ export function validateI18nDict(dict, canonical, { termNormalize = true, isMt =
       const zh = node[key];
       if (!canonNs || typeof canonNs[key] !== 'string') {
         stats.droppedUnknownKey++;
+        (stats.droppedByNs[ns] ||= []).push(key);
+        if (stats.droppedSamples.length < 8) stats.droppedSamples.push({ ns, key, layer: label });
         continue;
       }
       const en = canonNs[key];
@@ -117,6 +142,10 @@ export function validateI18nDict(dict, canonical, { termNormalize = true, isMt =
       }
       (out[ns] ||= {})[key] = r.zh;
       stats.kept++;
+      if (r.punctAudit) {
+        stats.punctNormalized++;
+        if (stats.punctSamples.length < 8) stats.punctSamples.push({ ns, key, layer: label, ...r.punctAudit });
+      }
       if (r.termChanges?.length) {
         for (const c of r.termChanges) stats.termChanges.push({ layer: label, ns, key, ...c, before: zh, after: r.zh });
       }
@@ -171,7 +200,19 @@ export function checkPluralPairs(dict) {
 export function validateNlsDict(dict, enByModule, { termNormalize = true, isMt = false, label = 'nls' } = {}) {
   const out = {};
   const rejected = [];
-  const stats = { input: 0, kept: 0, droppedUnknownKey: 0, droppedInvalid: 0, byReason: {}, normalizedMnemonics: 0, termChanges: [] };
+  const stats = {
+    input: 0,
+    kept: 0,
+    droppedUnknownKey: 0,
+    droppedInvalid: 0,
+    byReason: {},
+    normalizedMnemonics: 0,
+    termChanges: [],
+    droppedByModule: {},
+    droppedSamples: [],
+    punctNormalized: 0,
+    punctSamples: [],
+  };
   for (const mod of Object.keys(dict || {})) {
     const node = dict[mod];
     const enNode = enByModule?.[mod];
@@ -179,6 +220,8 @@ export function validateNlsDict(dict, enByModule, { termNormalize = true, isMt =
       stats.input++;
       if (!enNode || typeof enNode[key] !== 'string') {
         stats.droppedUnknownKey++;
+        (stats.droppedByModule[mod] ||= []).push(key);
+        if (stats.droppedSamples.length < 8) stats.droppedSamples.push({ module: mod, key, layer: label });
         continue;
       }
       const en = enNode[key];
@@ -192,6 +235,10 @@ export function validateNlsDict(dict, enByModule, { termNormalize = true, isMt =
       (out[mod] ||= {})[key] = r.zh;
       stats.kept++;
       if (r.normalized === 'mnemonic') stats.normalizedMnemonics++;
+      if (r.punctAudit) {
+        stats.punctNormalized++;
+        if (stats.punctSamples.length < 8) stats.punctSamples.push({ module: mod, key, layer: label, ...r.punctAudit });
+      }
       if (r.termChanges?.length) {
         for (const c of r.termChanges) stats.termChanges.push({ layer: label, module: mod, key, ...c, before: node[key], after: r.zh });
       }
@@ -221,7 +268,7 @@ export function auditSourceKeys(flatDict) {
 export function validateDomDict(flat, { minKeyLength = 2 } = {}) {
   const kept = {};
   const rejected = [];
-  const stats = { input: 0, kept: 0, byReason: {} };
+  const stats = { input: 0, kept: 0, byReason: {}, punctNormalized: 0, punctSamples: [] };
   for (const [en, zh] of Object.entries(flat || {})) {
     stats.input++;
     if (typeof en !== 'string' || en.trim().length < minKeyLength) {
@@ -236,6 +283,10 @@ export function validateDomDict(flat, { minKeyLength = 2 } = {}) {
     }
     kept[en] = r.zh;
     stats.kept++;
+    if (r.punctAudit) {
+      stats.punctNormalized++;
+      if (stats.punctSamples.length < 8) stats.punctSamples.push({ en, layer: 'dom', ...r.punctAudit });
+    }
   }
   return { values: kept, rejected, stats };
 }

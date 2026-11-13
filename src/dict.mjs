@@ -128,6 +128,27 @@ export function readAssetMap(file) {
 /* --------------------------- 合并与只补空 --------------------------- */
 
 /**
+ * 扁平词典（{en: zh}）逐层合并：先到先得（layers 从高到低），只收字符串。
+ * mergeLayers 是 ns 感知的（{ns:{key:zh}}），不能用于 DOM 层的扁平词典 —— 那会把
+ * 每个 en 键当 ns、把字符串值当非对象全部跳过（union=0 的根因）。
+ * @param {Array<{name:string, values:object}>} layers 从高到低
+ */
+export function mergeFlatLayers(layers) {
+  const out = {};
+  const origin = {};
+  for (const layer of layers) {
+    if (!layer?.values) continue;
+    for (const [k, v] of Object.entries(layer.values)) {
+      if (typeof v !== 'string') continue;
+      if (Object.hasOwn(out, k)) continue;
+      out[k] = v;
+      origin[k] = layer.name;
+    }
+  }
+  return { values: out, origin };
+}
+
+/**
  * 逐层浅合并：低优先级层不得覆盖高优先级层；同层同名 ns 内也按 key 合并。
  * @param {Array<{name:string, values:object}>} layers 从高到低
  */

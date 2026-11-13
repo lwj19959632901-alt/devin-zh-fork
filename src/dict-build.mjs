@@ -9,7 +9,7 @@ import { extractCatalogs, loadNlsKeys, loadNlsMetadata } from './catalog.mjs';
 import { buildWebappDict, writeDictProducts } from './dict-webapp.mjs';
 import { buildNlsDict, loadPackContents, buildEnIndex } from './dict-nls.mjs';
 import { buildDomDict, writeDomProduct } from './dict-dom.mjs';
-import { pristineSource } from './patch.mjs';
+import { pristineSource, writeDroppedKeys } from './patch.mjs';
 import { countEntries, countStringLeaves, stableDictHash } from './dict.mjs';
 import { validateError, gateError } from './errors.mjs';
 import { loadFill as loadFillImpl } from './dict.mjs';
@@ -94,7 +94,18 @@ export async function buildAllDicts({ paths, log, opts = {} }) {
   files.push(w('term-lint.json', collectTermChanges({ webapp, nls })));
   files.push(w('mt-queue.json', queue.queue));
   files.push(w('rejected.jsonl', [...webapp.rejected, ...nls.rejected, ...dom.rejected].map((r) => JSON.stringify(r)).join('\n') + '\n'));
-  files.push(w('dict-manifest.json', buildDictManifest(paths, { webapp, nls, dom, queue })));
+
+  // H7 丢弃键留痕：src 侧 schema（devin-zh-dropped-keys/src-v1）；tools 属主文件存在时不覆盖
+  files.push(writeDroppedKeys({ paths, webappDict: webapp, nlsBuilt: nls, log }).file);
+
+  // dict-manifest.json：tools 管线（fill-missing）是属主（schema devin-zh-dict-manifest/v1，
+  // 且 dict-manifest 记录了 dropped-keys 等指纹）。属主文件存在时不覆盖，避免破坏 --verify 对账。
+  const existingManifest = exists(path.join(paths.dictDir, 'dict-manifest.json')) ? readJsonIfExists(path.join(paths.dictDir, 'dict-manifest.json')) : null;
+  if (existingManifest?.schema && String(existingManifest.schema).startsWith('devin-zh-')) {
+    log?.info?.('dict-manifest.json 由 tools 管线持有（不覆盖）', { schema: existingManifest.schema });
+  } else {
+    files.push(w('dict-manifest.json', buildDictManifest(paths, { webapp, nls, dom, queue })));
+  }
 
   log?.info?.('词库产物已写出', { count: files.length });
   return { files, report, queue: queue.stats, dictHash: report.dictHash };
