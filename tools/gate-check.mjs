@@ -22,13 +22,25 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { inspectPackVsix } from '../src/vsix.mjs';
+import { TARGET_BUILD } from '../src/consts.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(HERE, '..');
 export const DEFAULT_APP_DIR = 'C:\\Devin\\App\\resources\\app';
 export const DEFAULT_BASELINE = path.join(REPO_ROOT, 'dict', 'builds.official.json');
+/** src 补丁器的门禁表（patch 用它）；用于与上面的“预检基线”交叉核对（B3 baseline-drift） */
+export const DEFAULT_SRC_BUILDS = path.join(REPO_ROOT, 'dict', 'builds.json');
 
-export const EXIT = Object.freeze({ OK: 0, USAGE: 2, PATCHED: 3, DIVERGENT: 4, RECORD_FAILED: 5, ENV: 6 });
+export const EXIT = Object.freeze({
+  OK: 0,
+  USAGE: 2,
+  PATCHED: 3,
+  DIVERGENT: 4,
+  UNVERIFIED: 5, // 语言包无独立溯源（B3；不再混入 divergent）
+  ENV: 6,
+  RECORD_FAILED: 7,
+});
 
 /** 引擎 marker（用于判定「这个文件被我们改过」）。刻意不含 `["zh"]={translation` 这类噪声串。 */
 export const MARKERS = Object.freeze([
@@ -57,7 +69,17 @@ export const MANAGED = Object.freeze([
 /* ------------------------------ CLI ------------------------------ */
 
 function parseArgs(argv) {
-  const opts = { json: false, record: false, allChecksums: false, parse: false, app: null, baseline: null };
+  const opts = {
+    json: false,
+    record: false,
+    allChecksums: false,
+    parse: false,
+    app: null,
+    baseline: null,
+    srcBuilds: null,
+    packVsix: null,
+    packSha: null,
+  };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--json') opts.json = true;
@@ -69,6 +91,12 @@ function parseArgs(argv) {
     else if (a.startsWith('--app=')) opts.app = a.slice(6);
     else if (a === '--baseline') opts.baseline = argv[++i];
     else if (a.startsWith('--baseline=')) opts.baseline = a.slice(11);
+    else if (a === '--src-builds') opts.srcBuilds = argv[++i];
+    else if (a.startsWith('--src-builds=')) opts.srcBuilds = a.slice(13);
+    else if (a === '--pack-vsix') opts.packVsix = argv[++i];
+    else if (a.startsWith('--pack-vsix=')) opts.packVsix = a.slice(12);
+    else if (a === '--pack-sha') opts.packSha = argv[++i];
+    else if (a.startsWith('--pack-sha=')) opts.packSha = a.slice(11);
     else if (a.startsWith('--')) throw new UsageError(`未知参数：${a}`);
     else throw new UsageError(`无法识别的参数：${a}`);
   }
@@ -85,18 +113,25 @@ const USAGE = `gate-check.mjs —— 受管文件指纹门禁
 选项：
   --json                 输出机器可读 JSON：{commit,verdict,officialRecorded,checks}
   --app <dir>            安装目录（默认 ${DEFAULT_APP_DIR}）
-  --baseline <file>      官方基线（默认 dict/builds.official.json）
+  --baseline <file>      官方预检基线（默认 dict/builds.official.json）
+  --src-builds <file>    src 补丁器门禁表（默认 dict/builds.json；用于 baseline-drift 交叉核对）
   --record-official      把当前实测哈希写入基线；仅当 verdict=pristine 时允许
+  --pack-vsix <file>     语言包哈希取自官方 VSIX 原件（唯一能独立溯源的方式，推荐）
+  --pack-sha <sha256>    语言包哈希必须与基线 packSource.packHash／official 记录交叉一致才接受
   --all-checksums        额外核验 product.json 全部 12 条 checksums（默认只核验受管文件里被覆盖的）
   --parse                额外用 vendored acorn 解析 3 个 JS bundle（语法完整性，慢）
   -h, --help             本帮助
 
 verdict：
-  pristine   5 个受管文件全部等于已记录基线；无基线时 = 12/12 checksums 自洽且无引擎 marker
+  pristine   5 个受管文件全部等于已录基线；无基线时 = 12/12 checksums 自洽且无引擎 marker
   patched    至少一个文件带引擎 marker（即我们的补丁在场）
   divergent  有文件与已知良好状态不符且无 marker（上游更新 / 第三方改动 / 基线过期）
+  unverified 语言包无独立溯源（基线无 packSource、也不在 checksums 内）——以前会误判为
+             divergent；现在单列，避免把“没证据”当成“有反证”（B3）
+  baseline-drift：dict/builds.json 与 dict/builds.official.json 同 commit 的 official 值不一致
+             → 视作 divergent（有正面矛盾）
 
-退出码：0 pristine  2 用法错误  3 patched  4 divergent  5 记录失败  6 环境错误`;
+退出码：0 pristine  2 用法错误  3 patched  4 divergent  5 unverified  6 环境错误  7 记录失败`;
 
 /* --------------------------- 路径发现 --------------------------- */
 
@@ -285,9 +320,11 @@ export async function gateCheck(opts = {}) {
 
   const baseline = loadBaseline(baselinePath, commit);
   const official = baseline.entry?.official || {};
+  const baselinePackSource = baseline.entry?.packSource || null;
+  // B3：语言包的独立来源（命令行显式给出；没有就只能靠基线 packSource）
+  const packExpected = resolvePackExpectation(opts, baselinePackSource, official);
   const checksums = product.checksums || {};
   const specs = resolveManaged(appDir);
-  const packSpec = specs.find((s) => s.pack);
 
   const checks = [];
   for (const spec of specs) {
@@ -320,6 +357,69 @@ export async function gateCheck(opts = {}) {
     rec.bytes = scan.bytes;
     rec.sha256 = scan.sha256;
     rec.markers = Object.fromEntries(Object.entries(scan.markers).filter(([, v]) => v > 0));
+    const markerHits = Object.keys(rec.markers);
+
+    // ---------------- 语言包：独立判定（B3 治“语言包失明”） ----------------
+    if (spec.pack) {
+      const want = official[rec.rel] || official[spec.rel] || null;
+      const stateFile = path.join(path.dirname(spec.file), 'main.i18n.json.zh-state.json');
+      let oldState = null;
+      if (exists(stateFile)) {
+        try {
+          oldState = JSON.parse(fs.readFileSync(stateFile, 'utf8'));
+        } catch {
+          oldState = null;
+        }
+      }
+      const provHash = baselinePackSource?.packHash
+        ? String(baselinePackSource.packHash).toLowerCase()
+        : baselinePackSource
+          ? (want ? String(want).toLowerCase() : null)
+          : null;
+      const expectedHash = (packExpected?.packHash || provHash || want || '').toLowerCase() || null;
+      rec.expected = expectedHash;
+      rec.ok = !!expectedHash && expectedHash === scan.sha256;
+      rec.inChecksums = false; // 语言包永远不在 product.json.checksums 内（B3 判据之一）
+      rec.baselinePackSource = baselinePackSource;
+      rec.livePackSource = {
+        file: spec.file,
+        root: spec.packRoot || null,
+        from: spec.packFrom || null,
+        stateFile: exists(stateFile) ? stateFile : null,
+      };
+      rec.packProvenance = packExpected
+        ? packExpected.kind
+        : baselinePackSource
+          ? 'baseline-packSource'
+          : want
+            ? 'baseline-hash-only'
+            : null;
+      rec.oldExtensionPatched = !!(oldState?.patchedHash && String(oldState.patchedHash).toLowerCase() === scan.sha256);
+      // 判定顺序（任务书 B3）：① 旧扩展 state 命中 → patched-old-extension；
+      // ② 基线无 packSource 且不在 checksums 内 → unverified；③ 其余 want && ok → official。
+      if (rec.oldExtensionPatched) {
+        rec.state = 'patched-old-extension';
+        rec.ok = false;
+        rec.reason = '同目录 main.i18n.json.zh-state.json 的 patchedHash 等于当前文件（旧扩展补丁态）';
+      } else if (markerHits.length) {
+        rec.state = 'patched';
+      } else if (rec.ok && rec.packProvenance && rec.packProvenance !== 'baseline-hash-only') {
+        rec.state = 'official';
+      } else if (rec.ok) {
+        // 哈希等于基线，但基线没有独立溯源 → 不能叫 official（可能录制时就把补丁态当官方）
+        rec.state = 'unverified';
+        rec.ok = false;
+        rec.reason = '哈希等于基线，但基线无 packSource 独立溯源';
+      } else if (expectedHash) {
+        rec.state = 'divergent';
+      } else {
+        rec.state = 'unverified';
+        rec.ok = false;
+        rec.reason = '基线无 packSource，语言包不在 checksums 内（无正面反证，只是没有证据）';
+      }
+      checks.push(rec);
+      continue;
+    }
 
     // 基线比对
     const want = official[rec.rel] || official[spec.rel] || null;
@@ -340,7 +440,6 @@ export async function gateCheck(opts = {}) {
     //   checksum-only= 未录基线，但被 product.json checksums 覆盖且命中
     //   uncovered    = 未录基线、无 marker、又不在 checksums 覆盖范围 → 无法判定（原装包/未纳入清单）
     //   divergent    = 有反证：checksums 覆盖但不符，或基线在册但不符且无 marker
-    const markerHits = Object.keys(rec.markers);
     if (want && rec.ok) rec.state = 'official';
     else if (markerHits.length) rec.state = 'patched';
     else if (rec.inChecksums && !rec.checksumMatch) rec.state = 'divergent';
@@ -349,6 +448,9 @@ export async function gateCheck(opts = {}) {
     else rec.state = 'uncovered';
     checks.push(rec);
   }
+
+  // B3：两个基线交叉核对（src 补丁器用 dict/builds.json；本工具默认 dict/builds.official.json）
+  const baselineDrift = checkBaselineDrift(opts.srcBuilds || DEFAULT_SRC_BUILDS, baseline, commit);
 
   // 全量 checksums 自洽（pristine 在无基线时的主要依据）
   let checksumsSelf = null;
@@ -373,20 +475,31 @@ export async function gateCheck(opts = {}) {
 
   const allOfficial = checks.every((c) => c.state === 'official');
   const anyPatched = checks.some((c) => c.state === 'patched');
+  const anyOldExt = checks.some((c) => c.state === 'patched-old-extension');
+  const anyUnverified = checks.some((c) => c.state === 'unverified');
   const parseBroken = parse ? parse.filter((p) => p.ok === false) : [];
+  const packCheck = checks.find((c) => c.id === 'pack') || null;
 
   let verdict;
   let basis;
   const noMarker = checks.every((c) => !Object.keys(c.markers).length);
   const noContradiction = checks.every((c) => c.state !== 'divergent' && c.state !== 'missing');
-  if (baseline.recorded) {
+  if (baselineDrift?.rows?.length) {
+    // B3：两份基线的 official 有交集却不一致 —— 正面矛盾，优先于其它判定
+    basis = 'baseline+drift';
+    verdict = 'divergent';
+  } else if (baseline.recorded) {
     basis = 'baseline';
-    verdict = allOfficial ? 'pristine' : anyPatched ? 'patched' : 'divergent';
+    verdict = allOfficial ? 'pristine' : anyPatched || anyOldExt ? 'patched' : anyUnverified ? 'unverified' : 'divergent';
   } else {
-    // 无基线：只能靠「product.json 12/12 自洽 + 无 marker」推断原装（见文件头注释的局限说明）
+    // 无基线：只能靠「product.json 12/12 自洽 + 无 marker」推断原装（见文件头注释的局限说明）。
+    // 语言包无独立溯源 → unverified（B3；以前会静默算作 uncovered 并给 pristine）
     basis = 'checksums+markers';
     const csOk = !!checksumsSelf && checksumsSelf.total > 0 && checksumsSelf.match === checksumsSelf.total;
-    verdict = csOk && noMarker && noContradiction ? 'pristine' : anyPatched ? 'patched' : 'divergent';
+    if (csOk && noMarker && noContradiction && !anyUnverified) verdict = 'pristine';
+    else if (anyPatched || anyOldExt) verdict = 'patched';
+    else if (anyUnverified) verdict = 'unverified';
+    else verdict = 'divergent';
   }
   if (parseBroken.length) verdict = 'divergent';
 
@@ -401,11 +514,80 @@ export async function gateCheck(opts = {}) {
     app: appDir,
     baseline: baselinePath,
     basis,
-    packSource: packSpec ? { file: packSpec.file, root: packSpec.packRoot, from: packSpec.packFrom } : null,
+    // B3：字段改名 —— livePackSource 是“活体发现位置”，baselinePackSource 是“基线溯源”
+    livePackSource: packCheck?.livePackSource || null,
+    baselinePackSource,
+    resolvedPack: packExpected,
+    baselineDrift,
     checksumsSelf,
     parse,
     generatedAt: new Date().toISOString(),
   };
+}
+
+/* -------------------- B3：语言包独立来源与基线交叉核对 -------------------- */
+
+/** 解析 --pack-vsix / --pack-sha 为“期望的语言包哈希 + 来源类型”。只接受能独立证明的值。 */
+function resolvePackExpectation(opts, baselinePackSource, official) {
+  if (opts.packVsix) {
+    let info;
+    try {
+      info = inspectPackVsix(opts.packVsix, { version: TARGET_BUILD.packVersion, engines: TARGET_BUILD.packEngines });
+    } catch (e) {
+      throw new UsageError(`--pack-vsix 不可用：${e.message}`);
+    }
+    return { kind: 'openvsx-vsix', packHash: info.packHash.toLowerCase(), ...info, sourceFile: path.resolve(opts.packVsix) };
+  }
+  if (opts.packSha) {
+    const sha = String(opts.packSha).trim().toLowerCase();
+    if (!/^[0-9a-f]{64}$/.test(sha)) throw new UsageError(`--pack-sha 不是合法的 sha256（64 位十六进制）：${opts.packSha}`);
+    const cands = [
+      baselinePackSource?.packHash,
+      official['language-pack/main.i18n.json'],
+      official['language-pack\\main.i18n.json'],
+    ]
+      .filter(Boolean)
+      .map((v) => String(v).toLowerCase());
+    if (!cands.length) {
+      throw new UsageError(
+        '--pack-sha 需要与基线的 packSource.packHash 或 official["language-pack/main.i18n.json"] 交叉一致，' +
+          '但基线没有语言包记录。首次录制请用 --pack-vsix <官方 VSIX>。',
+      );
+    }
+    if (!cands.includes(sha)) {
+      throw new UsageError(
+        `--pack-sha 与基线记录不一致：拒绝接受（不能自证）。提供 ${sha.slice(0, 16)}…，基线 ${cands.map((c) => c.slice(0, 16)).join(' / ')}…`,
+      );
+    }
+    return { kind: 'cross-checked-sha', packHash: sha };
+  }
+  return null;
+}
+
+/**
+ * 交叉核对两份基线：src 补丁器用 dict/builds.json（patch 门禁），本工具默认
+ * dict/builds.official.json（预检）。同一 commit 的 official 键有交集时必须一致。
+ * @returns {null|{srcBuilds:string, baseline:string, rows?:Array, error?:string}}
+ */
+function checkBaselineDrift(srcBuildsFile, baseline, commit) {
+  const file = path.resolve(srcBuildsFile);
+  if (file === path.resolve(baseline.file)) return null;
+  if (!exists(file)) return null;
+  let doc;
+  try {
+    doc = JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch (e) {
+    return { srcBuilds: file, baseline: baseline.file, error: e.message };
+  }
+  const a = doc?.builds?.[commit]?.official || null;
+  const b = baseline.entry?.official || null;
+  if (!a || !b) return null;
+  const rows = [];
+  for (const k of Object.keys(a)) {
+    if (!Object.hasOwn(b, k)) continue;
+    if (String(a[k]).toLowerCase() !== String(b[k]).toLowerCase()) rows.push({ key: k, srcBuilds: a[k], baseline: b[k] });
+  }
+  return rows.length ? { srcBuilds: file, baseline: baseline.file, rows } : null;
 }
 
 /* --------------------------- acorn（可选） --------------------------- */
@@ -475,13 +657,37 @@ export function recordOfficial(result, baselinePath) {
     official[c.rel] = c.sha256;
   }
   const prev = doc.builds[result.commit] || {};
+  const now = new Date().toISOString();
+  // B3：语言包必须带可追溯来源（否则下次运行会被判 unverified → record 又只允许 pristine → 自锁）
+  let packSource = null;
+  if (result.resolvedPack) {
+    packSource = {
+      kind: result.resolvedPack.kind,
+      packHash: result.resolvedPack.packHash,
+      version: result.resolvedPack.version ?? null,
+      engines: result.resolvedPack.engines ?? null,
+      vsixSha256: result.resolvedPack.vsixSha256 ?? null,
+      fileInVsix: result.resolvedPack.fileInVsix ?? null,
+      sourceFile: result.resolvedPack.sourceFile ?? null,
+      verifiedAt: now,
+    };
+  } else if (result.baselinePackSource) {
+    packSource = {
+      ...result.baselinePackSource,
+      // 老基线可能只有 kind/vsixSha256 而没有 packHash；record 时把实际哈希补上（不是手改成品）
+      packHash: result.baselinePackSource.packHash || official['language-pack/main.i18n.json'],
+      verifiedAt: now,
+      note: '沿用既有基线 packSource（本次未提供 --pack-vsix/--pack-sha）',
+    };
+  }
   doc.builds[result.commit] = {
     version: result.version,
     windsurfVersion: result.windsurfVersion,
     date: result.date,
     official,
+    ...(packSource ? { packSource } : {}),
     basis: result.basis,
-    recordedAt: new Date().toISOString(),
+    recordedAt: now,
     recordedFrom: result.app,
     previousOfficial: prev.official || undefined,
   };
@@ -502,10 +708,22 @@ function short(h) {
 
 export function formatTable(r) {
   const lines = [];
+  const packCheck = (r.checks || []).find((c) => c.id === 'pack') || null;
   lines.push(`app        ${r.app}`);
   lines.push(`commit     ${r.commit}  version ${r.version ?? '?'}  windsurf ${r.windsurfVersion ?? '?'}`);
   lines.push(`baseline   ${r.baseline}${r.officialRecorded ? '' : '  (未记录)'}`);
+  const packLine = packCheck
+    ? `pack       ${packCheck.state}  provenance=${packCheck.packProvenance || '—'}  live=${short(packCheck.sha256)}  base=${short(packCheck.expected)}\n`
+    : '';
   lines.push(`verdict    ${r.verdict.toUpperCase()}   basis=${r.basis}`);
+  if (r.baselineDrift) {
+    lines.push(
+      `drift      ${r.baselineDrift.error ? `解析失败 ${r.baselineDrift.error}` : `${r.baselineDrift.rows.length} 条与 src 基线不一致`}`,
+    );
+    for (const row of r.baselineDrift.rows || []) {
+      lines.push(`           ! ${row.key}  src=${short(row.srcBuilds)}  baseline=${short(row.baseline)}`);
+    }
+  }
   lines.push('');
   lines.push('id         state          bytes      sha256(actual)  sha256(expected)  cs  markers');
   for (const c of r.checks) {
@@ -516,6 +734,7 @@ export function formatTable(r) {
     );
     if (c.reason) lines.push(`           ! ${c.reason}`);
   }
+  if (packLine) lines.push(`\n${packLine.trimEnd()}`);
   if (r.checksumsSelf) lines.push(`\nchecksums  ${r.checksumsSelf.match}/${r.checksumsSelf.total} 自洽（product.json）`);
   if (r.parse) {
     lines.push('');
@@ -559,7 +778,15 @@ async function main() {
   if (opts.json) console.log(JSON.stringify(pickResult(result), null, 2));
   else console.log(formatTable(result));
 
-  process.exit(result.verdict === 'pristine' ? EXIT.OK : result.verdict === 'patched' ? EXIT.PATCHED : EXIT.DIVERGENT);
+  process.exit(
+    result.verdict === 'pristine'
+      ? EXIT.OK
+      : result.verdict === 'patched'
+        ? EXIT.PATCHED
+        : result.verdict === 'unverified'
+          ? EXIT.UNVERIFIED
+          : EXIT.DIVERGENT,
+  );
 }
 
 /** --json 输出面（保持题面要求的 4 个键在最前） */
@@ -571,7 +798,10 @@ function pickResult(r) {
   out.app = r.app;
   out.baseline = r.baseline;
   out.basis = r.basis;
-  if (r.packSource) out.packSource = r.packSource;
+  if (r.livePackSource) out.livePackSource = r.livePackSource;
+  if (r.baselinePackSource) out.baselinePackSource = r.baselinePackSource;
+  if (r.resolvedPack) out.resolvedPack = r.resolvedPack;
+  if (r.baselineDrift) out.baselineDrift = r.baselineDrift;
   if (r.checksumsSelf) out.checksumsSelf = r.checksumsSelf;
   if (r.parse) out.parse = r.parse;
   if (r.recorded) out.recorded = r.recorded;

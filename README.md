@@ -39,6 +39,20 @@ node tools\behavior-check.mjs --json
 node bin\devin-zh.mjs --restore
 ```
 
+## 两份基线与门禁口径（2026-11-14，B1–B3）
+
+| 文件 | 角色 | 谁读写 |
+|---|---|---|
+| `dict/builds.json` | **patch 门禁**（bundle 真被写之前必须过） | `src/cli.mjs` / `src/gate.mjs`，`--record-official` 写 |
+| `dict/builds.official.json` | **预检基线**（只读核对“这台机器是不是官方原件”） | `tools/gate-check.mjs`，`--record-official` 写 |
+
+- 同一 commit 的 `official` 在两份文件里**有交集时必须一致**；不一致 → `baseline-drift`，gate-check 判 `divergent`。
+- `builds.json.extraFileSemantics` 里标 `kind:"mutable-carrier"` 的键（目前只有 `product.json`）**不做字节比对**：改为 `version/windsurfVersion/commit` 与构建表一致 + `product.json.checksums` 逐条实算。实测字节哈希只记 `officialFilesHash`（仅参考）。
+- 语言包官方哈希必须来自**独立来源**：`--pack-vsix <官方 VSIX>`（解 `extension/translations/main.i18n.json` 并校验 `package.json` 的 version/engines），或 `--pack-sha`（必须与 `builds.official.json` 的 `packSource.packHash`／`official['language-pack/main.i18n.json']` 交叉一致）。两者都缺 → `packUnverified:true`，`patch`/`--restore` 继续拒绝。
+- gate-check 退出码：`0` pristine / `2` 用法 / `3` patched / `4` divergent（含 baseline-drift）/ `5` **unverified**（语言包无独立溯源）/ `6` 环境 / `7` 记录失败。
+- 单实例锁：**pid 存活即拒绝**（退出 6），不再按锁龄抢锁；只有 pid 已死才回收。`--force-unlock` 会先打印 pid/命令/启动时间并写 `force-unlock.ack.json` 后才删。
+- journal：出现“既非 `afterHash` 也非 `beforeHash`”的第三方内容、或 journal 损坏时**保留 journal** 并报 `manual`，`patch` 据此拒绝继续（不会静默丢掉崩溃现场）。
+
 ## 升级语义
 Devin OTA 会覆盖 `resources/app`，注入随即消失。wrapper 按构建指纹（`product.json.commit` + 5 个受管文件 SHA-256）识别新版并重打；若新版改动了注入锚点，**fail-closed 中止并报错**，不产生半新半旧状态。词库与工具链在应用目录之外，升级不受影响。
 
