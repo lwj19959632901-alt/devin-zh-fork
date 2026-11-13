@@ -183,22 +183,41 @@ log("自测：" + JSON.stringify(testStats));
 
 phase("在活体上应用补丁并跑脚本化验收");
 
+// 阶段 6 的测试结果可能是缓存值（本轮曾被并发改词库干扰成 59/1），
+// 活体前置门禁必须在阶段 7 现场重跑一次，不能复用缓存。
+const preLive = await world.run("node", ["--test", FORK + "/_test"], { timeoutMs: 1800000 });
+const prePass = preLive.stdout.match(/^# pass (\d+)/m);
+const preFail = preLive.stdout.match(/^# fail (\d+)/m);
+const liveStats: TestStats = {
+  passed: prePass && prePass[1] ? Number(prePass[1]) : -1,
+  failed: preFail && preFail[1] ? Number(preFail[1]) : -1,
+  exitCode: preLive.exitCode,
+};
+log("活体前置复测：" + JSON.stringify(liveStats));
+
 let patchOutcome: PatchOutcome = { applied: false, verifyOk: false, restored: false, modified: [] };
 let behavior: BehaviorStats = { checks: 0, failures: 0, exitCode: 1 };
-if (testStats.exitCode === 0 && official) {
+if (liveStats.exitCode === 0 && official) {
   const apply = await agent("补丁应用员").ask<string>(
     "前提已满足（官方基线就绪、自测全绿）。请：" +
     "1) 确认无第二实例：检查 <app>/out/.devin-zh.lock，存在且 pid 存活则立即中止报告；" +
-    "2) 关闭 Devin 与 inno_updater；3) 卸载旧扩展目录 C:/Devin/extensions/n1n3vasthr33h.devin-zh-*（备份到 " + FORK + "/backup/old-extension/）；" +
+    "2) 关闭 Devin 与 inno_updater；3) 若旧扩展目录 C:/Devin/extensions/n1n3vasthr33h.devin-zh-* 仍存在，卸载它（备份到 " + FORK + "/backup/old-extension/）；不存在则跳过并在报告里写明；" +
     "4) 运行 node " + FORK + "/bin/devin-zh.mjs patch（入口名以 README 为准）；5) node " + FORK + "/bin/devin-zh.mjs --verify；" +
     "6) verify 失败立即 --restore 并如实报告；7) 成功输出 JSON {applied,verifyOk,restored,modified}。绝不吞错误。" +
+    "最后单独一行输出哨兵：PATCH_RESULT=<一行 JSON>（不要用代码块包裹，JSON 内不要换行）。" +
     HARDEN + "（应用时按 H1 持锁、H2 若回滚走全量预校验）。"
   );
   log("应用报告：" + apply.slice(0, 1200));
-  try {
-    patchOutcome = parseJson<PatchOutcome>(apply.slice(apply.indexOf("{"), apply.lastIndexOf("}") + 1));
-  } catch {
-    patchOutcome = { applied: false, verifyOk: false, restored: true, modified: [] };
+  const sentinel = apply.split(/\r?\n/).reverse().find((line) => line.trim().startsWith("PATCH_RESULT="));
+  if (sentinel) {
+    try {
+      patchOutcome = parseJson<PatchOutcome>(sentinel.slice(sentinel.indexOf("PATCH_RESULT=") + 13).trim());
+      log("解析补丁结果（哨兵行）：" + JSON.stringify(patchOutcome));
+    } catch (e) {
+      log("哨兵行 JSON 解析失败：" + String(e) + "；原文=" + sentinel.slice(0, 300));
+    }
+  } else {
+    log("未找到 PATCH_RESULT 哨兵行，按未应用处理（restored 保持 false，不伪造已回滚）");
   }
   if (patchOutcome.applied) {
     const behRun = await world.run("node", [FORK + "/tools/behavior-check.mjs", "--json"], { timeoutMs: 900000 });
