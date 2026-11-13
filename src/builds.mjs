@@ -1,7 +1,7 @@
 // builds.json：构建指纹 + 官方哈希（5 条）+ officialSource 门禁。
 // P1-2：official 缺失或 officialSource==="UNVERIFIED" 时，patch / --restore 一律拒绝。
 import path from 'node:path';
-import { gateError } from './errors.mjs';
+import { gateError, usageError } from './errors.mjs';
 import {
   exists,
   readJsonIfExists,
@@ -12,6 +12,7 @@ import {
   writeFileAtomicSync,
 } from './fsx.mjs';
 import { TARGET_BUILD } from './consts.mjs';
+import { inspectPackVsix } from './vsix.mjs';
 
 export const OFFICIAL_KEYS = Object.freeze([
   'out/vs/sessions/sessions.desktop.main.js',
@@ -57,15 +58,24 @@ export function officialFor(doc, commit) {
 /** 断言官方哈希可用；返回 map。不可用时抛 GateError（退出码 3） */
 export function assertOfficialVerified(doc, commit) {
   const { official, source } = officialFor(doc, commit);
-  const keys = officialKeysFor(getBuild(doc, commit));
+  const build = getBuild(doc, commit);
+  const keys = officialKeysFor(build);
   const missing = keys.filter((k) => !official[k]);
   if (source === 'UNVERIFIED' || source === 'MISSING' || !source) {
     throw gateError(
       '官方哈希未核验（builds.json.officialSource=UNVERIFIED）：拒绝 patch / --restore。\n' +
         '请先重装或修复安装到官方 3.12.59，再运行：\n' +
-        '  node src/cli.mjs patch --record-official --from-install-dir <干净安装目录> [--pack <语言包目录>]\n' +
+        '  node src/cli.mjs patch --record-official --from-install-dir <干净安装目录> [--pack-vsix <官方 VSIX>]\n' +
         '然后再执行 patch。',
-      { missing, officialSource: source },
+      { missing, officialSource: source, packUnverified: !!build?.packUnverified },
+    );
+  }
+  // B2：语言包哈希若是活体自证（无独立来源），即使 officialSource 被手工改过也一律拒绝
+  if (build?.packUnverified) {
+    throw gateError(
+      '语言包官方哈希未核验（builds.json.packUnverified=true）：拒绝 patch / --restore。\n' +
+        '请用 --pack-vsix <官方 VSIX> 或 --pack-sha <与 builds.official.json 一致的 sha256> 重新记录。',
+      { officialSource: source, packUnverified: true },
     );
   }
   if (missing.length) {
@@ -74,11 +84,154 @@ export function assertOfficialVerified(doc, commit) {
   return official;
 }
 
+/* -------------------- product.json 语义校验（B1） -------------------- */
+
+/**
+ * `extraFiles` 里哪些键是“可变载体”：其字节哈希只作参考，**不参与门禁**。
+ * 依据：product.json 是 checksums 的载体，打补丁必然改写它；对它做字节硬比对会与
+ * checkGate 的“可变载体跳过”自相矛盾，导致 officialSource 永远 UNVERIFIED（B1）。
+ * 结构：build.extraFileSemantics = { "<rel>": { kind: 'mutable-carrier', semantic: '...' } }
+ */
+export function isMutableExtra(build, rel) {
+  const sem = build?.extraFileSemantics?.[rel];
+  if (!sem) return false;
+  if (sem === 'mutable-carrier') return true;
+  return typeof sem === 'object' && sem.kind === 'mutable-carrier';
+}
+
+/**
+ * product.json 的语义校验：version / windsurfVersion / commit 与 build 一致
+ * + `product.json.checksums` 逐条实算一致（条数按 build.checksumsCount，缺省不强制条数）。
+ *
+ * @returns {{ok:boolean, rows:Array<{name,expected,actual,ok}>, checksums:{match:number,total:number,missing:string[]}}}
+ */
+export async function checkProductSemantics({ appDir, product, build, commit }) {
+  // 必须读**磁盘上的当前** product.json：paths.product 是 CLI 启动时的快照，
+  // 而 --rollback-dict 会先 restore（checksums 写回官方值）再 patch，快照里的 checksums 已过期。
+  const pj = readJsonIfExists(path.join(appDir, 'product.json')) || product || {};
+  const rows = [];
+  const add = (name, expected, actual, ok) => rows.push({ name, expected, actual, ok });
+  const wantVersion = build?.version ?? TARGET_BUILD.version;
+  const wantWindsurf = build?.windsurfVersion ?? TARGET_BUILD.windsurfVersion;
+  const wantCommit = commit ?? TARGET_BUILD.commit;
+  add('product.version', wantVersion, pj.version, pj.version === wantVersion);
+  add('product.windsurfVersion', wantWindsurf, pj.windsurfVersion, pj.windsurfVersion === wantWindsurf);
+  add('product.commit', wantCommit, pj.commit, pj.commit === wantCommit);
+
+  const checksums = pj.checksums || {};
+  const rels = Object.keys(checksums);
+  let match = 0;
+  const missing = [];
+  for (const rel of rels) {
+    const f = path.join(appDir, 'out', rel);
+    if (!exists(f)) {
+      missing.push(rel);
+      continue;
+    }
+    if ((await streamChecksum(f)) === checksums[rel]) match++;
+  }
+  const wantTotal = Number(build?.checksumsCount) || null;
+  const totalOk = rels.length > 0 && (wantTotal ? rels.length === wantTotal : true);
+  add(
+    'product.checksums',
+    wantTotal ? String(wantTotal) : '(self)',
+    `${match}/${rels.length}${missing.length ? ` missing=${missing.length}` : ''}`,
+    totalOk && match === rels.length,
+  );
+  return { ok: rows.every((r) => r.ok), rows, checksums: { match, total: rels.length, missing } };
+}
+
+/* ------------------- 语言包独立来源（B2） ------------------- */
+
+const SHA_RE = /^[0-9a-f]{64}$/i;
+
+function normSha(v, what) {
+  const s = String(v || '').trim().toLowerCase();
+  if (!SHA_RE.test(s)) throw usageError(`${what} 不是合法的 sha256（需要 64 位十六进制）：${v}`);
+  return s;
+}
+
+/**
+ * 解析“官方语言包哈希”的独立来源。**绝不**默认相信活体文件：
+ * - `--pack-vsix <file>`：从 VSIX 原件取（最独立），并校验 version/engines；
+ * - `--pack-sha <sha256>`：只接受与 builds.official.json 已记录值交叉一致者；
+ * - 二者都缺：退回活体哈希，但标记 unverified（调用方不得置可信 officialSource）。
+ *
+ * @returns {{packHash:string, kind:string, verified:boolean, detail:object}}
+ */
+export function resolvePackOfficialHash({ paths, commit, packVsix, packSha, livePackHash, log }) {
+  if (packVsix) {
+    const info = inspectPackVsix(packVsix, {
+      version: TARGET_BUILD.packVersion,
+      engines: TARGET_BUILD.packEngines,
+    });
+    log?.info?.('语言包官方哈希来源：VSIX 原件', {
+      vsix: packVsix,
+      packHash: info.packHash.slice(0, 12),
+      version: info.version,
+      engines: info.engines,
+    });
+    return {
+      packHash: info.packHash,
+      kind: 'openvsx-vsix',
+      verified: true,
+      detail: {
+        vsixSha256: info.vsixSha256,
+        fileInVsix: info.fileInVsix,
+        version: info.version,
+        engines: info.engines,
+        sourceFile: path.resolve(packVsix),
+      },
+    };
+  }
+  if (packSha) {
+    const sha = normSha(packSha, '--pack-sha');
+    const sibling = path.join(path.dirname(paths.buildsPath), 'builds.official.json');
+    const offDoc = readJsonIfExists(sibling);
+    const entry = offDoc?.builds?.[commit] || null;
+    const candidates = [
+      entry?.packSource?.packHash,
+      entry?.official?.['language-pack/main.i18n.json'],
+      entry?.official?.['language-pack\\main.i18n.json'],
+    ]
+      .filter(Boolean)
+      .map((v) => String(v).toLowerCase());
+    if (!candidates.length) {
+      throw gateError(
+        `--pack-sha 需要与 ${sibling} 的 packSource.packHash 或 official['language-pack/main.i18n.json'] 交叉一致，` +
+          '但该基线没有语言包记录。请改用 --pack-vsix <官方 VSIX> 作为独立来源。',
+        { file: sibling, commit },
+      );
+    }
+    if (!candidates.includes(sha)) {
+      throw gateError(
+        `--pack-sha 与基线记录不一致：拒绝接受（不能自证）。\n  提供 ${sha.slice(0, 16)}…\n  基线 ${candidates.map((c) => c.slice(0, 16)).join(' / ')}…`,
+        { file: sibling, commit, provided: sha, candidates },
+      );
+    }
+    if (livePackHash && livePackHash.toLowerCase() !== sha) {
+      log?.warn?.('--pack-sha 与活体语言包不一致（允许：活体可能是补丁态/旧扩展态）', {
+        provided: sha.slice(0, 12),
+        live: livePackHash.slice(0, 12),
+      });
+    }
+    return { packHash: sha, kind: 'cross-checked-sha', verified: true, detail: { sourceFile: sibling } };
+  }
+  log?.warn?.('未提供 --pack-vsix/--pack-sha：语言包官方哈希退回活体实测，packUnverified=true（patch 仍会被拒）', {
+    livePackHash: livePackHash ? livePackHash.slice(0, 12) : null,
+  });
+  return { packHash: livePackHash, kind: 'live-unverified', verified: false, detail: {} };
+}
+
 /**
  * --record-official：从干净安装目录计算 5 条官方哈希并写回 builds.json。
- * 同时校验：product 指纹、8/8 host 文件、12/12 checksums 自洽、三目标无补丁痕迹。
+ * 同时校验：product 指纹（语义，B1）、8/8 host 文件、12/12 checksums 自洽、受管文件无补丁痕迹。
+ *
+ * B2：语言包官方哈希**不得**依赖活体状态 —— 用 `--pack-vsix`（最独立）或 `--pack-sha`
+ * （与 builds.official.json 交叉核对）得到；活体哈希只记 `livePackHash/liveMatches` 供 gate 判断。
+ * 两参数都缺时写 `packUnverified:true` 且 officialSource 不置可信值（保持拒绝 patch 的语义）。
  */
-export async function recordOfficial({ paths, fromDir, packMain, log }) {
+export async function recordOfficial({ paths, fromDir, packMain, packVsix, packSha, log }) {
   const srcApp = path.resolve(fromDir);
   const productPath = path.join(srcApp, 'product.json');
   if (!exists(productPath)) throw gateError(`干净安装目录缺少 product.json：${productPath}`);
@@ -105,18 +258,29 @@ export async function recordOfficial({ paths, fromDir, packMain, log }) {
     return { rel, ok, actual, expected };
   };
 
-  for (const [rel, h] of Object.entries(build.extraFiles || {})) await compare(rel, h);
+  // B1：product.json 等可变载体走语义校验，字节哈希只记参考（officialFilesHash）
+  const semantic = {};
+  for (const [rel] of Object.entries(build.extraFiles || {})) {
+    if (!isMutableExtra(build, rel)) continue;
+    if (rel === 'product.json') {
+      const r = await checkProductSemantics({ appDir: srcApp, product, build, commit });
+      semantic[rel] = r;
+      checks.push({ rel, ok: r.ok, semantic: 'product-semantics', rows: r.rows });
+    }
+  }
+  for (const [rel, h] of Object.entries(build.extraFiles || {})) {
+    if (isMutableExtra(build, rel)) continue;
+    await compare(rel, h);
+  }
   for (const [rel, h] of Object.entries(build.files || {})) await compare(rel, h);
 
-  // 12/12 checksums 自洽
-  const pj = readJsonIfExists(productPath);
+  // 12/12 checksums 自洽（与 product.json 是否被标为可变载体无关：这是独立的安全判据）
+  const csTotal = Object.keys(product.checksums || {}).length;
   let csMatch = 0;
-  const csTotal = Object.keys(pj.checksums || {}).length;
-  for (const [rel, exp] of Object.entries(pj.checksums || {})) {
+  for (const [rel, exp] of Object.entries(product.checksums || {})) {
     const f = path.join(srcApp, 'out', rel);
     if (!exists(f)) continue;
-    const got = await streamChecksum(f);
-    if (got === exp) csMatch++;
+    if ((await streamChecksum(f)) === exp) csMatch++;
   }
 
   // 三个受管 bundle 不得含补丁痕迹
@@ -139,13 +303,28 @@ export async function recordOfficial({ paths, fromDir, packMain, log }) {
 
   const bad = checks.filter((c) => !c.ok);
   const badTrace = traces.filter((t) => !t.ok);
-  const packFile = packMain || paths.packMain;
-  if (!packFile || !exists(packFile)) throw gateError(`语言包 main.i18n.json 不存在：${packFile}`);
-  const packPkg = readJsonIfExists(path.join(path.dirname(path.dirname(packFile)), 'package.json')) || {};
-  const packHash = sha256FileSync(packFile);
+  const livePackFile = packMain || paths.packMain;
+  const livePackHash = livePackFile && exists(livePackFile) ? sha256FileSync(livePackFile) : null;
+  const livePackPkg =
+    livePackFile && exists(livePackFile)
+      ? readJsonIfExists(path.join(path.dirname(path.dirname(livePackFile)), 'package.json')) || {}
+      : null;
 
-  const preconditionsOk = bad.length === 0 && badTrace.length === 0 && csMatch === csTotal;
-  const detail = { checks, traces, checksums: { match: csMatch, total: csTotal }, packVersion: packPkg.version, packHash };
+  const resolved = resolvePackOfficialHash({ paths, commit, packVsix, packSha, livePackHash, log });
+  if (!resolved.packHash) {
+    throw gateError('语言包官方哈希无法确定：既没有 --pack-vsix/--pack-sha，活体语言包也不存在', { livePackFile });
+  }
+
+  const preconditionsOk = bad.length === 0 && badTrace.length === 0 && csMatch === csTotal && csTotal > 0;
+  const detail = {
+    checks,
+    traces,
+    checksums: { match: csMatch, total: csTotal },
+    packVersion: livePackPkg?.version ?? null,
+    packHash: resolved.packHash,
+    packKind: resolved.kind,
+    livePackHash,
+  };
   if (!preconditionsOk) {
     log?.warn?.('干净安装自检未通过，officialSource 记为 UNVERIFIED', {
       bad: bad.map((b) => b.rel),
@@ -164,16 +343,46 @@ export async function recordOfficial({ paths, fromDir, packMain, log }) {
   );
   official[webappRel] = await streamSha256(path.join(srcApp, webappRel));
   official['out/nls.messages.json'] = await streamSha256(path.join(srcApp, 'out/nls.messages.json'));
-  official['language-pack/main.i18n.json'] = packHash;
+  official['language-pack/main.i18n.json'] = resolved.packHash;
 
+  const now = new Date().toISOString();
+  const liveMatches = !!(livePackHash && resolved.packHash && livePackHash === resolved.packHash);
   build.official = official;
-  build.officialSource = preconditionsOk ? 'recorded-from-install-dir' : 'UNVERIFIED';
-  build.officialRecordedAt = new Date().toISOString();
+  build.officialSource = preconditionsOk && resolved.verified ? 'recorded-from-install-dir' : 'UNVERIFIED';
+  build.officialRecordedAt = now;
   build.officialRecordedFrom = srcApp;
-  build.pack = { ...(build.pack || {}), version: packPkg.version || null, officialContentHash: packHash };
+  build.officialFilesHash = {
+    ...(build.officialFilesHash || {}),
+    // 仅作参考：不参与门禁（可变载体）
+    'product.json': sha256FileSync(productPath),
+  };
+  build.packSource = {
+    kind: resolved.kind,
+    packHash: resolved.packHash,
+    version: resolved.detail.version ?? livePackPkg?.version ?? build.pack?.version ?? null,
+    engines: resolved.detail.engines ?? livePackPkg?.engines?.vscode ?? build.pack?.engines ?? null,
+    vsixSha256: resolved.detail.vsixSha256 ?? null,
+    fileInVsix: resolved.detail.fileInVsix ?? null,
+    sourceFile: resolved.detail.sourceFile ?? null,
+    verifiedAt: now,
+    livePackHash,
+    liveMatches,
+    note:
+      resolved.kind === 'live-unverified'
+        ? '语言包哈希来自活体实测（无独立来源）；packUnverified=true，patch 会继续拒绝'
+        : '语言包哈希来自独立来源（VSIX 原件或与 builds.official.json 交叉核对）',
+  };
+  build.packUnverified = !resolved.verified;
+  build.pack = { ...(build.pack || {}), version: livePackPkg?.version ?? build.pack?.version ?? null, officialContentHash: resolved.packHash };
 
   writeFileAtomicSync(paths.buildsPath, JSON.stringify(doc, null, 2) + '\n');
-  return { official, officialSource: build.officialSource, detail };
+  return {
+    official,
+    officialSource: build.officialSource,
+    packSource: build.packSource,
+    packUnverified: build.packUnverified,
+    detail,
+  };
 }
 
 function pathsTargetWebappInitial(build) {
@@ -210,15 +419,12 @@ export async function checkGate({ paths, buildsDoc, log, opts = {} }) {
   // 8/8 host 文件 + extraFiles（product/nls 指纹）。
   // 判定（DESIGN §7.1 判据 3）：当前哈希 == 期望（原版态）；
   // 或 .en-backup 哈希 == 期望（补丁态：受管文件已改，但备份能证明官方原件）。
-  // product.json 例外：它是 checksum 的载体（打补丁必然改写），指纹由 version/commit/
-  // windsurfVersion 三项 + §6.2 校验和自洽覆盖，不做整文件哈希门禁。
+  // B1：product.json 等 `extraFileSemantics=kind:mutable-carrier` 的键**不做字节门禁**——
+  // 它的语义校验（版本三要素 + checksums 逐条实算）单独成行，见下方 `product.checksums`。
   const hashGate = async (prefix, rel, exp) => {
     const f = path.join(paths.appDir, rel);
     const name = `${prefix}:${path.basename(rel)}`;
-    if (rel === 'product.json') {
-      add(name, '(版本三要素+checksums)', '(可变载体)', true);
-      return;
-    }
+    if (isMutableExtra(build, rel)) return;
     if (!exists(f)) {
       add(name, exp.slice(0, 12), 'MISSING', false);
       return;
@@ -238,6 +444,13 @@ export async function checkGate({ paths, buildsDoc, log, opts = {} }) {
   };
   for (const [rel, exp] of Object.entries(build.files || {})) await hashGate('host', rel, exp);
   for (const [rel, exp] of Object.entries(build.extraFiles || {})) await hashGate('file', rel, exp);
+
+  // B1：product.json 语义校验（可变载体的门禁口径，与 recordOfficial 完全一致）。
+  // 版本三要素在上方已有同名行，这里只补 checksums 逐条实算这一行，避免重复。
+  {
+    const sem = await checkProductSemantics({ appDir: paths.appDir, product, build, commit: product.commit });
+    for (const r of sem.rows.filter((x) => x.name === 'product.checksums')) add(r.name, r.expected, r.actual, r.ok);
+  }
 
   // webapp index.js 必检（P2-16）：锁定 import 名；期望值取构建表（缺表时退化为存在性检查）
   const idxRel = 'out/vs/workbench/devin-webapp-host/index.js';
