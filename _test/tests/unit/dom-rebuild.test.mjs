@@ -6,8 +6,36 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { REPO_ROOT } from '../helpers/fixture.mjs';
-import { rebuildDomArtifacts } from '../../../src/dict-dom-rebuild.mjs';
+import { rebuildDomArtifacts, MIN_DOM_KEPT } from '../../../src/dict-dom-rebuild.mjs';
+import { buildDomDict } from '../../../src/dict-dom.mjs';
 import { sha256FileSync } from '../../../src/fsx.mjs';
+
+const quiet = { info() {}, warn() {}, debug() {} };
+
+/** P1-5 用：最小 staging 骨架（故意只有几条词，必然低于 19000 下限） */
+function tinyRepoRoot({ omit } = {}) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'dvzh-repo-'));
+  const write = (rel, obj) => {
+    const f = path.join(root, rel);
+    fs.mkdirSync(path.dirname(f), { recursive: true });
+    fs.writeFileSync(f, JSON.stringify(obj));
+  };
+  write('staging/upstream/translations/corrections.json', {});
+  write('staging/upstream/translations/catalogs/dom-dict.json', { 'Open settings': '打开设置' });
+  write('staging/klarkxy/assets/ui-dict.json', { 'Save changes': '保存更改' });
+  write('staging/goodway/data/web-reviewed.zh.json', {});
+  write('staging/goodway/data/web-settings.zh.json', {});
+  write('staging/goodway/data/web-shortcuts.zh.json', {});
+  write('staging/goodway/data/settings-display.zh.json', { Allow: '允许', Deny: '拒绝' });
+  write('staging/goodway/data/display.zh.json', { Settings: '设置' });
+  for (const n of ['a', 'b', 'c', 'd', 'e']) {
+    if (omit === `${n}.json`) continue;
+    write(`staging/goodway/data/${n}.json`, { Continue: '继续' });
+  }
+  if (omit === 'settings-display.zh.json') fs.rmSync(path.join(root, 'staging/goodway/data/settings-display.zh.json'));
+  if (omit === 'display.zh.json') fs.rmSync(path.join(root, 'staging/goodway/data/display.zh.json'));
+  return root;
+}
 
 function tempDict() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dvzh-dom-'));
@@ -102,4 +130,53 @@ test('B5：新源优先级低于既有全部层（已有译法的键不被改写
     assert.equal(dom.entries[en], winner[en], `键 ${JSON.stringify(en)} 被新源覆盖了既有译法`);
   }
   assert.ok(overlap > 50, `前提：新源与既有层有大量重叠（实际 ${overlap}）`);
+});
+
+test('P1-5：新源缺失 → dict-dom 抛错（不再静默降级为 {} 产出小词典）', (t) => {
+  for (const [omit, re] of [
+    ['a.json', /a\.json/],
+    ['display.zh.json', /display\.zh\.json/],
+    ['settings-display.zh.json', /settings-display\.zh\.json/],
+  ]) {
+    const root = tinyRepoRoot({ omit });
+    t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+    assert.throws(
+      () => buildDomDict({ paths: { repoRoot: root, dictDir: path.join(root, 'dict') }, log: quiet }),
+      re,
+      `缺失 ${omit} 必须抛错`,
+    );
+  }
+});
+
+test('P1-5：重建结果的 kept 低于 19000 → 拒绝写入 dom.json（dry-run 同样失败并打印下限）', (t) => {
+  // 源齐备但词典缩水（tinyRepoRoot 只有几条）：必须失败，且 0 写入
+  const root = tinyRepoRoot();
+  const dictDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dvzh-dom-tiny-'));
+  t.after(() => {
+    fs.rmSync(root, { recursive: true, force: true });
+    fs.rmSync(dictDir, { recursive: true, force: true });
+  });
+  assert.throws(
+    () => rebuildDomArtifacts({ repoRoot: root, dictDir, log: quiet }),
+    new RegExp(`下限 ${MIN_DOM_KEPT}`),
+  );
+  assert.equal(fs.existsSync(path.join(dictDir, 'dom.json')), false, '下限不满足时不得写 dom.json');
+  assert.throws(
+    () => rebuildDomArtifacts({ repoRoot: root, dictDir, log: quiet, dryRun: true }),
+    new RegExp(`下限 ${MIN_DOM_KEPT}`),
+    'dry-run 也要做下限断言',
+  );
+
+  // 正控：真实仓库源齐备 → dry-run 成功，并在日志里打印 kept 与下限
+  const msgs = [];
+  const log = { info: (msg, data) => msgs.push({ msg, data }), warn() {}, debug() {} };
+  const realDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dvzh-dom-dry-'));
+  t.after(() => fs.rmSync(realDir, { recursive: true, force: true }));
+  const r = rebuildDomArtifacts({ repoRoot: REPO_ROOT, dictDir: realDir, log, dryRun: true });
+  assert.equal(r.dryRun, true);
+  assert.ok(r.report.kept >= MIN_DOM_KEPT);
+  assert.ok(
+    msgs.some((m) => m.data && m.data.minKept === MIN_DOM_KEPT && m.data.kept === r.report.kept),
+    'dry-run 日志必须打印 kept 与下限',
+  );
 });

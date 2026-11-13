@@ -196,12 +196,12 @@ async function main(argv) {
 
   // B4：B4 的 dom 重建只碰 dict 产物，不需要安装目录（也不读 C:\Devin），因此在 resolvePaths 之前路由
   if (_.includes('dict-dom') || _.includes('build-dom')) {
-    const { rebuildDomArtifacts } = await import('./dict-dom-rebuild.mjs');
+    const { rebuildDomArtifacts, MIN_DOM_KEPT } = await import('./dict-dom-rebuild.mjs');
     const r = await rebuildDomArtifacts({ repoRoot: REPO_ROOT, dictDir: opts.dict || path.join(REPO_ROOT, 'dict'), log, dryRun: opts.dryRun });
     log?.out?.(
       r.dryRun
-        ? `dom 重建计划（dry-run，未写入）：union=${r.report.union} kept=${r.report.kept} templates=${r.report.templates}`
-        : `dom 重建完成：union=${r.report.union} kept=${r.report.kept} templates=${r.report.templates}（${r.files.join(', ')}）`,
+        ? `dom 重建计划（dry-run，未写入）：union=${r.report.union} kept=${r.report.kept}（下限 ${MIN_DOM_KEPT}） templates=${r.report.templates}`
+        : `dom 重建完成：union=${r.report.union} kept=${r.report.kept}（下限 ${MIN_DOM_KEPT}） templates=${r.report.templates}（${r.files.join(', ')}）`,
     );
     return EXIT.OK;
   }

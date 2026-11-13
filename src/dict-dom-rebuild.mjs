@@ -13,6 +13,13 @@ function readFileSyncText(file) {
   return fs.readFileSync(file, 'utf8');
 }
 
+/**
+ * P1-5：dom 层重建的最低条数下限。低于它说明某个源缺失/解析失败（词典缩水），
+ * 必须让命令失败 —— 否则 dict-manifest 会把缩水结果登记成“已对账”。
+ * 2026-11-14 实测：五源齐备时 kept=19919；19000 留出约 900 条余量。
+ */
+export const MIN_DOM_KEPT = 19000;
+
 /** 保持原文件的缩进风格（tools 管线用 1 空格；src 管线用紧凑），避免整文件格式化噪声 */
 function detectIndent(text) {
   const m = /\n([ \t]+)"/.exec(text);
@@ -37,8 +44,21 @@ export function rebuildDomArtifacts({ repoRoot, dictDir, log, dryRun = false }) 
   const built = buildDomDict({ paths: { repoRoot, dictDir }, log });
   const report = built.report.dom;
 
+  // P1-5：下限断言在 dry-run 之前 —— 只看计划也必须发现“源缺失导致缩水”。
+  if (!(report.kept >= MIN_DOM_KEPT)) {
+    throw validateError(
+      `dom 词库重建结果过小：kept=${report.kept} < 下限 ${MIN_DOM_KEPT}（疑似源缺失或解析失败，拒绝写 dom.json / 指纹）`,
+      { kept: report.kept, minKept: MIN_DOM_KEPT },
+    );
+  }
+
   if (dryRun) {
-    log?.info?.('dom 重建 dry-run：未写入', { union: report.union, kept: report.kept, templates: report.templates });
+    log?.info?.('dom 重建 dry-run：未写入', {
+      union: report.union,
+      kept: report.kept,
+      minKept: MIN_DOM_KEPT,
+      templates: report.templates,
+    });
     return { dryRun: true, report, files: [], manifestUpdated: false, before };
   }
 

@@ -60,11 +60,20 @@ export function buildDomDict({ paths, log }) {
   // B5：goodway 未接入的源（设置页静态文案的主要缺口）。
   // 实机证据：设置页 “General editor preferences open in a separate page” 仍是英文，
   // 而 settings-display.zh.json 里就有对应中文。
-  const gwSettingsDisplay = readAssetMap(assets.goodwaySettingsDisplay) || {};
-  const gwDisplay = readAssetMap(assets.goodwayDisplay) || {};
-  const gwPartsDocs = ['a.json', 'b.json', 'c.json', 'd.json', 'e.json'].map((n) =>
-    readAssetMap(path.join(assets.goodwayPartsDir, n)),
-  );
+  //
+  // P1-5：这三个新**不允许**静默降级。旧写法 `readAssetMap(...) || {}` 在文件缺失时
+  // 只产出缩水词典，dict-dom-rebuild 随后仍会改写 manifest 指纹，把“缩水的 dom 层”
+  // 登记成“已对账”。源缺失必须让重建失败，绝不能产出小词典。
+  const gwSettingsDisplay = readAssetMap(assets.goodwaySettingsDisplay);
+  if (!gwSettingsDisplay) throw validateError(`缺少 settings-display.zh.json：${assets.goodwaySettingsDisplay}`);
+  const gwDisplay = readAssetMap(assets.goodwayDisplay);
+  if (!gwDisplay) throw validateError(`缺少 display.zh.json：${assets.goodwayDisplay}`);
+  const gwPartsDocs = ['a.json', 'b.json', 'c.json', 'd.json', 'e.json'].map((n) => {
+    const f = path.join(assets.goodwayPartsDir, n);
+    const doc = readAssetMap(f);
+    if (!doc) throw validateError(`缺少 goodway 分片源 ${n}：${f}`);
+    return doc;
+  });
   const gwParts = flattenFlatSources(gwPartsDocs);
   const gwExtra = flattenFlatSources([gwSettingsDisplay, gwDisplay]);
 
