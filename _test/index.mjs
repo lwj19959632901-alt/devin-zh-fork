@@ -4,6 +4,8 @@ import './tests/unit/util.test.mjs';
 import './tests/unit/validate.test.mjs';
 import './tests/unit/inject.test.mjs';
 import './tests/unit/dom-templates.test.mjs';
+// P0 残留（08-final-home.png）：数值槽位规则（运行时不塞「个」+ 构建期专有名词量词模板摘除）
+import './tests/unit/dom-slot-numeric.test.mjs';
 import './tests/unit/lock.test.mjs';
 import './tests/unit/watchdog.test.mjs';
 import './tests/unit/layers.test.mjs';

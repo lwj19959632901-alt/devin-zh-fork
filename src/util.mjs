@@ -211,6 +211,99 @@ export function isAnchoredRegexSource(src) {
   return typeof src === 'string' && src.length >= 2 && src.startsWith('^') && src.endsWith('$');
 }
 
+/* --------------------- 数值槽位规则（P0 残留「个 Devin」） --------------------- */
+
+/**
+ * 中文量词清单：占位符后紧跟这些词，说明该槽位是**数量**（`3 Devin` → `3 个 Devin`）。
+ *
+ * 背景（08-final-home.png 实机残留）：`^(.+?) Devin$` 命中
+ * 「连接你的代码库以免费试用 Devin」（无句读，句读护栏失效），slot 吞掉整句前半段，
+ * 输出「…免费试用 个 Devin」。规则：量词槽位的捕获值必须是数字形态，否则跳过该模板。
+ */
+export const NUMERAL_CLASSIFIERS = Object.freeze([
+  '个', '次', '条', '项', '款', '名', '位', '秒', '分钟', '小时', '天', '页', '行', '张', '份',
+]);
+/** 量词判定源码（运行时 new RegExp 每次新建，禁止共享 /g 正则；顺序与清单一致：分钟/小时 在单字前） */
+export const NUMERAL_CLASSIFIER_RE_SRC = `^(?:${NUMERAL_CLASSIFIERS.join('|')})`;
+/** 数字形态：`3` / `1,234` / `12%` / `+5` / `-2.5` / `3 456`；捕获值前后空白允许 */
+export const NUMERIC_VALUE_RE_SRC = '^\\s*[+\\-]?\\d[\\d\\s.,]*%?\\s*$';
+/** 量词窗口：占位符之后最多看这么多字符（允许中间有空白） */
+export const NUMERAL_SLOT_WINDOW = 3;
+
+export function isNumericSlotValue(value) {
+  return typeof value === 'string' && new RegExp(NUMERIC_VALUE_RE_SRC).test(value);
+}
+
+/**
+ * 占位符**之后**的文本是否以中文量词开头（允许前导空白，最多看 window 个字符）。
+ *
+ * 为什么要求"量词是窗口内第一个非空白字符"，而不是"窗口内任意位置出现量词字符"：
+ * 量词紧跟在数字后面，而 行/份/项/条/位/名 等字也大量出现在普通词里——
+ * `$1”执行的操作`（行 ∈ 执行）、`已以 $1 身份连接`（份 ∈ 身份）、`加载 $1 选项`（项 ∈ 选项）
+ * 若按"任意位置"判，会把正常条目的槽位误判成数量槽而整条跳过。
+ *
+ * @param {string} tail 占位符之后的文本
+ * @param {{window?:number}} [opts]
+ * @returns {string|null} 命中的量词，未命中为 null
+ */
+export function classifierAtSlotSuffix(tail, { window = NUMERAL_SLOT_WINDOW } = {}) {
+  if (typeof tail !== 'string' || tail.length === 0) return null;
+  const core = tail.slice(0, window).replace(/^\s+/, '');
+  if (!core) return null;
+  const m = new RegExp(NUMERAL_CLASSIFIER_RE_SRC).exec(core);
+  return m ? m[0] : null;
+}
+
+const RE_ACRONYM_NOUN = /^[A-Z][A-Z0-9]+s?$/; // ACU / ACUs / CLI / CLIs（全大写缩写）
+const RE_INNER_CAP = /[a-z][A-Z]/; // GitHub / TypeScript / DevTalk（词内大写）
+/** 品牌/产品名（普通名词大写开头不代表专有名词，见 isProperNounSkeleton） */
+const BRAND_NOUNS = new Set(['devin', 'devins']);
+
+/**
+ * 骨架是否"专有名词"（单个大写开头的词）。
+ *
+ * 注意：**不能**把「单个大写开头词」直接等同于专有名词——`Attempt {0}` / `{0} Bug` /
+ * `{0} Vulnerability` 的骨架也是单个大写开头词，但它们是模板句首普通名词，属于合法的
+ * 计数模板（`Attempt 3` → `第 3 次尝试`）。本判定只认：
+ *   - 全大写缩写：ACU / ACUs / CLI；
+ *   - 词内大写：GitHub；
+ *   - 品牌白名单：Devin / Devins。
+ */
+export function isProperNounSkeleton(skeleton) {
+  const w = String(skeleton || '').trim();
+  if (!/^[A-Z]/.test(w)) return false;
+  if (!/^[A-Za-z][A-Za-z0-9.'\u2019-]*$/.test(w)) return false;
+  if (RE_ACRONYM_NOUN.test(w)) return true;
+  if (RE_INNER_CAP.test(w)) return true;
+  return BRAND_NOUNS.has(w.toLowerCase());
+}
+
+/**
+ * 构建期数值槽位护栏（P0 双保险，dict 层）：模板 en 只有一个 `{n}` 占位符、
+ * 骨架是专有名词、且 zh 里该占位符后紧跟量词 → 整条丢弃。
+ *
+ * 为什么构建期也要丢：`{0} Devin` 这类模板运行时靠数值槽位规则才不会被劫持，
+ * 但它能产出的合法译文只有「3 个 Devin」这种罕见形态；与其留一条随时可能劫持的
+ * 全匹配模板（`^(.+?) Devin$`），不如在词库层直接摘除。
+ *
+ * @returns {{ok:boolean, reason:string|null, classifier:string|null, skeleton:string|null}}
+ */
+export function domTemplateNumericalGuard(en, zh) {
+  const pass = { ok: true, reason: null, classifier: null, skeleton: null };
+  if (typeof en !== 'string' || typeof zh !== 'string') return pass;
+  if (!isTemplateEntry(en)) return pass;
+  const slots = [...en.matchAll(/\{(\d+)\}/g)];
+  if (slots.length !== 1) return pass; // 只约束单占位符模板（多占位符交给运行时逐槽判定）
+  const { skeleton } = templateSkeleton(en);
+  if (!isProperNounSkeleton(skeleton)) return pass;
+  const tag = `{${slots[0][1]}}`;
+  const at = zh.indexOf(tag);
+  if (at < 0) return pass;
+  const classifier = classifierAtSlotSuffix(zh.slice(at + tag.length));
+  if (!classifier) return pass;
+  return { ok: false, reason: 'numeral-slot-proper-noun', classifier, skeleton };
+}
+
 /* ------------------------- 占位符 / 标签 / 助记符 ------------------------- */
 
 /** i18next `{{name}}` 与 NLS `{0}`；返回排序后的多重集数组 */

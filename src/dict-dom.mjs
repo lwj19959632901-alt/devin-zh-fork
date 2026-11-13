@@ -4,7 +4,7 @@ import { writeFileAtomicSync } from './fsx.mjs';
 import { assetPaths, mergeFlatLayers, countEntries, readAssetMap, flattenFlatSources } from './dict.mjs';
 import { validateDomDict } from './validate.mjs';
 import { validateError } from './errors.mjs';
-import { domTemplateGuard } from './util.mjs';
+import { domTemplateGuard, domTemplateNumericalGuard } from './util.mjs';
 
 /**
  * 模板白名单过滤（P0：`{0} {1}` → `{0} 个{1}` 劫持任意双词文本）。
@@ -12,6 +12,10 @@ import { domTemplateGuard } from './util.mjs';
  * 只对**含占位符**的条目生效（判定规则见 util.domTemplateGuard）：
  * 「骨架太短 / 骨架无实字母 / 骨架覆盖率过低」的模板一律从 DOM 层摘除，
  * 避免编译成 `^(.+?) (.+?)$` 这类全通配正则。
+ *
+ * 第二道（数值槽位护栏，P0 残留「…免费试用 个 Devin」）：单占位符 + 专有名词骨架 +
+ * zh 占位符后紧跟量词（`{0} Devin` → `{0} 个 Devin`）的条目直接摘除，
+ * 判定见 util.domTemplateNumericalGuard。
  *
  * 导出为纯函数，便于单测与 inject 编译层共用同一判定。
  * @param {Record<string,string>} values flat en→zh
@@ -26,7 +30,21 @@ export function filterDomTemplates(values, { sampleLimit = 8 } = {}) {
     input++;
     const g = domTemplateGuard(en);
     if (g.ok) {
-      kept[en] = zh;
+      const n = domTemplateNumericalGuard(en, zh);
+      if (n.ok) {
+        kept[en] = zh;
+        continue;
+      }
+      byReason[n.reason] = (byReason[n.reason] || 0) + 1;
+      dropped.push({
+        en,
+        zh,
+        reason: n.reason,
+        skeleton: g.skeleton,
+        slots: g.slots,
+        coverage: Number(g.coverage.toFixed(3)),
+        classifier: n.classifier,
+      });
       continue;
     }
     byReason[g.reason] = (byReason[g.reason] || 0) + 1;

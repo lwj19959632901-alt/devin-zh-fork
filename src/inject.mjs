@@ -8,7 +8,7 @@ import { ensureDir, exists, countOccurrences, sha256FileSync, readBuffer } from 
 import { anchorError, validateError } from './errors.mjs';
 import { MARKER, MARKER_COMMENT, DOM_MARKER, DOM_MARKER_COMMENT, LANG_KEY, LANG_BACKUP_KEY, LANG_RESET_FLAG } from './consts.mjs';
 import { INJECT_RE_SRC, newInjectRe } from './targets.mjs';
-import { jsonForJs, domTemplateGuard, isAnchoredRegexSource, normalizeDomKey } from './util.mjs';
+import { jsonForJs, domTemplateGuard, isAnchoredRegexSource, normalizeDomKey, NUMERAL_CLASSIFIER_RE_SRC, NUMERIC_VALUE_RE_SRC, NUMERAL_SLOT_WINDOW } from './util.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
@@ -251,7 +251,15 @@ export function compileTemplates(entries) {
  */
 export const DOM_SLOT_SENTENCE_RE_SRC = '[。！？；]|[.!?]\\s';
 
-/** 生成 DOM 运行时 IIFE（白名单 MutationObserver，异常整层自禁用） */
+/**
+ * 生成 DOM 运行时 IIFE（白名单 MutationObserver，异常整层自禁用）。
+ *
+ * 数值槽位规则（P0 第三道，运行时）：模板译文中 `$n` 后紧跟中文量词时，
+ * 该槽位的捕获值必须是数字形态，否则跳过这条模板。
+ * 实机（08-final-home.png）：`^(.+?) Devin$` 命中「连接你的代码库以免费试用 Devin」，
+ * 该句没有句读，句读护栏失效，slot 捕获「连接你的代码库以免费试用」，输出「…免费试用 个 Devin」。
+ * 判定按量词位置（见 util.classifierAtSlotSuffix），`3 Devin` 仍 → `3 个 Devin`。
+ */
 export function buildDomRuntime(domEntries) {
   const exact = {};
   const pairs = [];
@@ -277,6 +285,9 @@ try{
 var P=${payload};
 var EX=P.exact||{}, TPL=(P.tpl||[]).map(function(p){return [new RegExp(p[0]),p[1]];});
 var CAPBAD=new RegExp(${JSON.stringify(DOM_SLOT_SENTENCE_RE_SRC)});
+var CLS=new RegExp(${JSON.stringify(NUMERAL_CLASSIFIER_RE_SRC)});
+var NUM=new RegExp(${JSON.stringify(NUMERIC_VALUE_RE_SRC)});
+var WIN=${NUMERAL_SLOT_WINDOW};
 var SKIP=${JSON.stringify(DOM_SKIP_SELECTOR)};
 var SEL=${JSON.stringify(DOM_TARGET_SELECTOR)};
 function nk(s){
@@ -284,6 +295,18 @@ function nk(s){
     .replace(/[\\u2018\\u2019\\u201A\\u201B]/g,"'")
     .replace(/[\\u201C\\u201D\\u201E\\u201F]/g,'"')
     .replace(/\\u2026/g,'...');
+}
+function numOk(o,m){
+  for(var k=1;k<m.length;k++){
+    var tag='$'+k;
+    var at=o.indexOf(tag);
+    while(at>=0){
+      var tail=o.slice(at+tag.length,at+tag.length+WIN).replace(/^\\s+/,'');
+      if(CLS.test(tail)&&!NUM.test(m[k]))return false;
+      at=o.indexOf(tag,at+tag.length+WIN);
+    }
+  }
+  return true;
 }
 function tr(s){
   if(typeof s!=='string'||!s)return null;
@@ -296,6 +319,7 @@ function tr(s){
     for(var k=1;k<m.length;k++){if(CAPBAD.test(m[k])){bad=true;break;}}
     if(bad)continue;
     var o=TPL[i][1];
+    if(!numOk(o,m))continue;
     for(var j=1;j<m.length;j++){o=o.split('$'+j).join(m[j]);}
     return o;
   }

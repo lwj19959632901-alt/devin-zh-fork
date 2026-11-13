@@ -121,12 +121,17 @@ test('filterDomTemplates：脏模板摘除、合法条目原样保留、按原�
     Settings: '设置',
   };
   const r = filterDomTemplates(dirty, { sampleLimit: 3 });
-  assert.deepEqual(Object.keys(r.values).sort(), ['{0} Devin', 'Closed {0} pull requests, {1} failed', 'Settings'].sort());
-  assert.equal(r.stats.dropped, 3);
+  // `{0} Devin` 另被数值槽位护栏摘除（单占位符 + 专有名词骨架 + 量词紧跟）
+  assert.deepEqual(Object.keys(r.values).sort(), ['Closed {0} pull requests, {1} failed', 'Settings'].sort());
+  assert.equal(r.stats.dropped, 4);
   assert.equal(r.stats.byReason['skeleton-too-short'], 3);
+  assert.equal(r.stats.byReason['numeral-slot-proper-noun'], 1);
   assert.equal(r.stats.samples.length, 3);
   assert.equal(r.stats.input, 6);
-  assert.equal(r.stats.kept, 3);
+  assert.equal(r.stats.kept, 2);
+  const droppedDevin = r.dropped.find((d) => d.en === '{0} Devin');
+  assert.equal(droppedDevin.reason, 'numeral-slot-proper-noun');
+  assert.equal(droppedDevin.classifier, '个');
 });
 
 /* ------------------------- 运行时回归：真实 tr 行为 ------------------------- */
