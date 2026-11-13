@@ -7,3 +7,5 @@ node_modules/
 backup/old-extension/
 dict/_work/test-dict/
 dict/_work/en-catalog.json
+# 翻译过程态（断点续跑日志）：不进 git，备份到 SCNet
+dict/_work/*.jsonl
