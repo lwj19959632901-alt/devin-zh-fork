@@ -66,6 +66,58 @@ export const MANAGED = Object.freeze([
   { id: 'nls', rel: 'out/nls.messages.json', text: false },
 ]);
 
+/* ------------------- 补丁态归因（P1-4；JSON 目标无 marker） ------------------- */
+
+const STATE_SUFFIX = '.zh-desktop-state.json';
+const BACKUP_SUFFIX = '.en-backup';
+const PATCH_ENGINE = 'devin-zh-desktop';
+
+function readJsonFile(file) {
+  try {
+    return JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * pack / nls 这类 JSON 目标被补丁改写后**不含引擎 marker**，也不在 product.checksums 内，
+ * 单看哈希只能判“变了”。这里采用与 src/builds.mjs checkGate 相同的判据：
+ *   当前哈希 == 官方期望  或  `<file>.en-backup` == 官方期望
+ * 再用 `<file>.zh-desktop-state.json` 归因，只有三者同时成立才认 patched-backup：
+ *   state.engine === 'devin-zh-desktop'
+ *   state.officialHash === 基线官方哈希
+ *   state.patchedHash  === 活体 sha256
+ * state 缺失 / engine 不符 / 任一哈希不一致 → 不认（调用方保持 divergent）。
+ * @returns {{ok:boolean, reason?:string, backupHash?:string}}
+ */
+export function patchedBackupProof(file, liveSha, expectedSha) {
+  if (!file || !liveSha || !expectedSha) return { ok: false };
+  const live = String(liveSha).toLowerCase();
+  const expected = String(expectedSha).toLowerCase();
+  if (live === expected) return { ok: false }; // 当前就是官方原版 → 归 official 分支
+  const backup = file + BACKUP_SUFFIX;
+  if (!exists(backup)) return { ok: false };
+  let backupHash;
+  try {
+    backupHash = crypto.createHash('sha256').update(fs.readFileSync(backup)).digest('hex');
+  } catch {
+    return { ok: false };
+  }
+  if (backupHash !== expected) return { ok: false };
+  const state = readJsonFile(file + STATE_SUFFIX);
+  if (!state || state.engine !== PATCH_ENGINE) return { ok: false };
+  if (String(state.officialHash || '').toLowerCase() !== expected) return { ok: false };
+  if (String(state.patchedHash || '').toLowerCase() !== live) return { ok: false };
+  return {
+    ok: true,
+    backupHash,
+    reason:
+      'JSON 目标无引擎 marker；.en-backup == 官方哈希且 .zh-desktop-state.json 归因一致' +
+      '（engine/officialHash/patchedHash）→ 判为我们的补丁态',
+  };
+}
+
 /* ------------------------------ CLI ------------------------------ */
 
 function parseArgs(argv) {
@@ -124,7 +176,8 @@ const USAGE = `gate-check.mjs —— 受管文件指纹门禁
 
 verdict：
   pristine   5 个受管文件全部等于已录基线；无基线时 = 12/12 checksums 自洽且无引擎 marker
-  patched    至少一个文件带引擎 marker（即我们的补丁在场）
+  patched    至少一个文件带引擎 marker，或 JSON 目标（pack/nls）由 .en-backup+state 证明为
+             我们的补丁态（patched-backup）
   divergent  有文件与已知良好状态不符且无 marker（上游更新 / 第三方改动 / 基线过期）
   unverified 语言包无独立溯源（基线无 packSource，或有 packSource 但缺 packHash）——以前会误判为
              divergent；现在单列，避免把“没证据”当成“有反证”（B3/P1-3）
@@ -394,8 +447,12 @@ export async function gateCheck(opts = {}) {
             ? 'baseline-hash-only'
             : null;
       rec.oldExtensionPatched = !!(oldState?.patchedHash && String(oldState.patchedHash).toLowerCase() === scan.sha256);
+      // P1-4：JSON 目标无 marker 时，用 .en-backup + state 归因证明“是我们的补丁态”。
+      // 官方期望值只认基线 official（state.officialHash 就是 patch 时写入的该值）。
+      const proof = patchedBackupProof(spec.file, scan.sha256, want);
       // 判定顺序（任务书 B3）：① 旧扩展 state 命中 → patched-old-extension；
-      // ② 基线无独立溯源（无 packHash）且不在 checksums 内 → unverified；③ 其余 want && ok → official。
+      // ② 基线无独立溯源（无 packHash）且不在 checksums 内 → unverified；③ 其余 want && ok → official；
+      // ④ 无 marker 但 .en-backup+state 证明 → patched-backup（P1-4）。
       if (rec.oldExtensionPatched) {
         rec.state = 'patched-old-extension';
         rec.ok = false;
@@ -404,6 +461,11 @@ export async function gateCheck(opts = {}) {
         rec.state = 'patched';
       } else if (rec.ok && rec.packProvenance && rec.packProvenance !== 'baseline-hash-only') {
         rec.state = 'official';
+      } else if (proof.ok) {
+        rec.state = 'patched-backup';
+        rec.ok = true;
+        rec.via = 'backup+state';
+        rec.reason = proof.reason;
       } else if (rec.ok) {
         // 哈希等于基线，但基线没有独立溯源 → 不能叫 official（可能录制时就把补丁态当官方）
         rec.state = 'unverified';
@@ -438,12 +500,19 @@ export async function gateCheck(opts = {}) {
     // state 语义（divergent 只留给「有正面矛盾证据」的情形，避免把未覆盖文件误判成被改过）：
     //   official     = 基线在册且命中
     //   patched      = 带引擎 marker
+    //   patched-backup = JSON 目标无 marker，但 .en-backup == 官方哈希且 state 归因一致（P1-4）
     //   checksum-only= 未录基线，但被 product.json checksums 覆盖且命中
     //   uncovered    = 未录基线、无 marker、又不在 checksums 覆盖范围 → 无法判定（原装包/未纳入清单）
-    //   divergent    = 有反证：checksums 覆盖但不符，或基线在册但不符且无 marker
+    //   divergent    = 有反证：checksums 覆盖但不符，或基线在册但不符且无 marker/state 证明
+    const proof = patchedBackupProof(spec.file, scan.sha256, want);
     if (want && rec.ok) rec.state = 'official';
     else if (markerHits.length) rec.state = 'patched';
-    else if (rec.inChecksums && !rec.checksumMatch) rec.state = 'divergent';
+    else if (proof.ok) {
+      rec.state = 'patched-backup';
+      rec.ok = true;
+      rec.via = 'backup+state';
+      rec.reason = proof.reason;
+    } else if (rec.inChecksums && !rec.checksumMatch) rec.state = 'divergent';
     else if (rec.inChecksums) rec.state = 'checksum-only';
     else if (want) rec.state = 'divergent';
     else rec.state = 'uncovered';
@@ -475,7 +544,7 @@ export async function gateCheck(opts = {}) {
   if (opts.parse) parse = await parseBundles(checks);
 
   const allOfficial = checks.every((c) => c.state === 'official');
-  const anyPatched = checks.some((c) => c.state === 'patched');
+  const anyPatched = checks.some((c) => c.state === 'patched' || c.state === 'patched-backup');
   const anyOldExt = checks.some((c) => c.state === 'patched-old-extension');
   const anyUnverified = checks.some((c) => c.state === 'unverified');
   const parseBroken = parse ? parse.filter((p) => p.ok === false) : [];

@@ -7,7 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { makeWorkspace, rmWorkspace } from '../helpers/fixture.mjs';
+import { makeWorkspace, rmWorkspace, runCli, wsArgs } from '../helpers/fixture.mjs';
 import { makePackVsix } from '../helpers/zip.mjs';
 import { gateCheck, recordOfficial, EXIT, formatTable } from '../../../tools/gate-check.mjs';
 import { sha256FileSync } from '../../../src/fsx.mjs';
@@ -167,4 +167,42 @@ test('B3：两份基线 official 有交集却不一致 → baseline-drift（verd
   assert.equal(r.verdict, 'divergent');
   assert.equal(r.baselineDrift.rows.length, 1);
   assert.equal(r.baselineDrift.rows[0].key, 'out/nls.messages.json');
+});
+
+test('P1-4：补丁态 pack/nls 归 patched-backup（3×patched + 2×patched-backup，不是 divergent）', async (t) => {
+  const ws = makeWorkspace('p1-4-patched');
+  t.after(() => rmWorkspace(ws));
+  const p = runCli([...wsArgs(ws), 'patch'], { ws });
+  assert.equal(p.code, 0, `前提：fixture patch 必须成功\n${p.stderr}`);
+
+  const baseline = ws.builds; // 与补丁器同一份门禁表（official 5 条齐全）
+  const check = () => gateCheck({ app: ws.appDir, baseline, srcBuilds: baseline });
+  const r = await check();
+  const byId = Object.fromEntries(r.checks.map((c) => [c.id, c]));
+  assert.equal(r.verdict, 'patched');
+  assert.equal(byId.sessions.state, 'patched');
+  assert.equal(byId.chat.state, 'patched');
+  assert.equal(byId.webapp.state, 'patched');
+  assert.equal(byId.pack.state, 'patched-backup', 'pack JSON 无 marker：必须由 .en-backup+state 归因');
+  assert.equal(byId.nls.state, 'patched-backup', 'nls JSON 无 marker：必须由 .en-backup+state 归因');
+  assert.equal(byId.pack.ok, true);
+  assert.equal(byId.nls.ok, true);
+  assert.equal(byId.pack.via, 'backup+state');
+  assert.match(String(byId.nls.reason), /\.en-backup/);
+
+  // 反例 1：state 缺失 → 归因失败，回 divergent（.en-backup 单独不足以放行）
+  fs.rmSync(byId.nls.file + '.zh-desktop-state.json');
+  const r2 = await check();
+  assert.equal(r2.checks.find((c) => c.id === 'nls').state, 'divergent');
+  // 顶层 verdict 仍 patched：sessions/chat/webapp 的 marker 仍在（判定优先级：patched > divergent）
+  assert.equal(r2.verdict, 'patched');
+
+  // 反例 2：state.engine 不符（第三方伪造）→ 仍 divergent
+  const packState = byId.pack.file + '.zh-desktop-state.json';
+  const st = JSON.parse(fs.readFileSync(packState, 'utf8'));
+  st.engine = 'someone-else';
+  fs.writeFileSync(packState, JSON.stringify(st, null, 2) + '\n');
+  const r3 = await check();
+  assert.equal(r3.checks.find((c) => c.id === 'pack').state, 'divergent');
+  assert.equal(r3.verdict, 'patched');
 });

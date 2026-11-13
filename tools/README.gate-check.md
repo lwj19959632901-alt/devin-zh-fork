@@ -62,8 +62,12 @@ node tools/gate-check.mjs --record-official --pack-vsix MS-CEINTL...vsix
 
 ```bash
 node tools/gate-check.mjs --json
-# 期望：5/5 state=official；语言包若基线有 packSource → pristine（exit 0）
-# 若基线只有哈希没有 packSource → unverified（exit 5），需 --record-official --pack-vsix 补溯源
+# 原装态：5/5 state=official；语言包若基线有 packSource.packHash → pristine（exit 0）
+# 补丁态（本仓 patch 之后）：sessions/chat/webapp = patched（带引擎 marker），
+#   pack/nls = patched-backup（JSON 目标无 marker：.en-backup == 官方哈希且
+#   .zh-desktop-state.json 的 engine/officialHash/patchedHash 三者一致）
+#   → 期望 3×patched + 2×patched-backup，verdict=patched（exit 3）；**不是** 5/5 official。
+# 若基线只有哈希没有 packSource.packHash → unverified（exit 5），需 --record-official --pack-vsix 补溯源
 ```
 
 离线回归见 `_test/tests/unit/gate-check-pack.test.mjs`（在 `_test/app-fixture` 副本上跑，不碰 `C:\Devin`）。
