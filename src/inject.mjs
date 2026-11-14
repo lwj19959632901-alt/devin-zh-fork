@@ -87,6 +87,9 @@ export function requireUniqueAnchor(file, { log } = {}) {
  * 会把整个 translation/review 目录换成中文键集，丢掉未翻译的英文键
  * （与 §2.3 “按命名空间的浅合并、保留 5,000+ 条未翻译英文键”冲突，也是 klarkxy 明确警告的坑）。
  * 这里做**两层**合并：locale → namespace → key，英文键完整保留。
+ * 命名空间内部的值现在可能是嵌套对象（schedules/botOverview/…），所以第三层改为**深合并**：
+ * 字符串覆盖、普通对象递归（上限 6 层）、数组当值覆盖；扁平 payload 的行为与原来的
+ * `Object.assign({},b[n],m)` 完全一致（同一批键顺序、同一个覆盖语义）。
  */
 export function buildScaffold({ resVar, payload }) {
   const P = jsonForJs(payload);
@@ -99,10 +102,16 @@ export function buildScaffold({ resVar, payload }) {
     `localStorage.setItem(k,'en');` +
     `if(typeof window!=='undefined')window.${LANG_RESET_FLAG}=v;}}catch(e){}` +
     `const P=${P};` +
+    // 深合并：返回新对象（不修改入参目录），普通对象递归、字符串/数组直接覆盖，最多 6 层。
+    `const mg=(t,s,d)=>{const o={};` +
+    `for(const k in t)if(k!=='__proto__')o[k]=t[k];` +
+    `for(const k in s){const v=s[k],c=o[k];` +
+    `o[k]=(d<6&&v&&typeof v==='object'&&!Array.isArray(v)&&c&&typeof c==='object'&&!Array.isArray(c))?mg(c,v,d+1):v;}` +
+    `return o;};` +
     `for(const L in P){const d=P[L];if(!d||typeof d!=='object')continue;` +
     `r.en=r.en||{};const b=r.en[L]=r.en[L]||{};` +
     `for(const n in d){const m=d[n];if(!m||typeof m!=='object')continue;` +
-    `b[n]=Object.assign({},b[n],m);}}` +
+    `b[n]=mg(b[n]||{},m,0);}}` +
     `return r;})(` +
     `${resVar}),`
   );
