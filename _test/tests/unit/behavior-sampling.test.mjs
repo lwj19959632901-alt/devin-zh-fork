@@ -1,7 +1,7 @@
 // behavior-check 抽样口径：嵌套命名空间的叶子必须进入 CJK/格式抽样（不再只覆盖 payload 顶层）。
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { collectTransEntries, sampleEvery } from '../../../tools/behavior-check.mjs';
+import { collectTransEntries, sampleEvery, leafExemptionReason, namespaceExemption, assessNamespaces } from '../../../tools/behavior-check.mjs';
 
 test('behavior-check：嵌套 payload 的叶子进入抽样候选（4 层路径 + ~> 键）', () => {
   const en = {
@@ -43,4 +43,46 @@ test('behavior-check：en 有而 payload 缺的嵌套叶子不产生候选（避
   assert.deepEqual(entries.map((e) => e.key), ['c']);
   assert.equal(nested.leaves, 0);
   assert.equal(nested.payloadLeaves, 1);
+});
+
+test('E7：纯标点/纯标识符叶子判为不可译（谓词，不是命名空间特例）', () => {
+  assert.equal(leafExemptionReason('\u201c'), 'no-letters');
+  assert.equal(leafExemptionReason('\u201d'), 'no-letters');
+  assert.equal(leafExemptionReason(''), 'empty');
+  assert.equal(leafExemptionReason('   '), 'empty');
+  assert.equal(leafExemptionReason('acme'), 'identifier');
+  assert.equal(leafExemptionReason('ACU'), 'identifier');
+  assert.equal(leafExemptionReason('PRs'), 'identifier');
+  assert.equal(leafExemptionReason('UTC'), 'identifier');
+  assert.equal(leafExemptionReason('Load failed'), null, '普通英文句子必须可译');
+  assert.equal(leafExemptionReason('Hello, {{name}}!'), null, '带占位符的句子必须可译');
+});
+
+test('E7：整组不可译的 ns 计入 covered 并进 exempt（quotePill / gateway）', () => {
+  const en = {
+    quotePill: { openQuote: '\u201c', closeQuote: '\u201d' },
+    gateway: { deploy: { tenantPlaceholder: 'acme' } },
+    normalNs: { msg: 'Something went wrong' },
+  };
+  const zh = { normalNs: { msg: '出错了' } };
+  const a = assessNamespaces(en, zh, 3);
+  assert.equal(a.expected, 3, '分母不减');
+  assert.equal(a.covered, 3);
+  assert.deepEqual(a.missing, []);
+  assert.equal(a.ok, true);
+  assert.deepEqual(a.exempt.map((e) => e.ns).sort(), ['gateway', 'quotePill']);
+  const gw = a.exempt.find((e) => e.ns === 'gateway');
+  assert.equal(gw.reason, 'identifier');
+  assert.equal(gw.leaves, 1);
+  const qp = a.exempt.find((e) => e.ns === 'quotePill');
+  assert.equal(qp.reason, 'no-letters');
+  assert.equal(qp.leaves, 2);
+});
+
+test('E7：含普通英文句子的 ns 不豁免、仍报缺失', () => {
+  const en = { mixedNs: { punctuation: '\u201c', sentence: 'Load failed' } };
+  const a = assessNamespaces(en, {}, 1);
+  assert.equal(a.ok, false);
+  assert.deepEqual(a.missing, ['mixedNs']);
+  assert.deepEqual(a.exempt, []);
 });

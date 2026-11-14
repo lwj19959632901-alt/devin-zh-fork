@@ -64,7 +64,8 @@ test('H6：plural-report.json 形状自洽；与 report.json 的 halfPairs 在�
 
 test('H6：dict-manifest.json 的每条 sha256 与实际文件一致（产物未被手改）', () => {
   const dm = read('dict-manifest.json');
-  assert.equal(dm.provenance, 'mt-spark-x2.6');
+  // provenance 反映真实车道（mt-<model>）或混车道 mixed(...)；不再是写死的 spark
+  assert.match(String(dm.provenance), /^(mt-[a-z0-9.+-]+|mixed\(.+\))$/i, `provenance 应反映真实车道：${dm.provenance}`);
   for (const [name, rec] of Object.entries(dm.files || {})) {
     const f = path.join(DICT, name);
     assert.equal(fs.existsSync(f), true, `${name} 应存在`);
