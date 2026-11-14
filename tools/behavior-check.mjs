@@ -22,9 +22,11 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { findLiteralStarts, readCatalogAt } from './derive-gaps.mjs';
 
+import { DEFAULT_APP_DIR } from '../src/consts.mjs';
+
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(HERE, '..');
-const DEFAULT_APP = 'C:\\Devin\\App\\resources\\app';
+const DEFAULT_APP = DEFAULT_APP_DIR;
 const DEFAULT_BUNDLE = path.join(DEFAULT_APP, 'out', 'vs', 'sessions', 'sessions.desktop.main.js');
 const I18N_MARKER = '/*devin-zh-desktop:v1*/';
 const DOM_MARKER = '/*devin-zh-desktop:dom:v1*/';

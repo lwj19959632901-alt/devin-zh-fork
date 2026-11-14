@@ -21,10 +21,11 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { discoverPack } from './gate-check.mjs';
+import { DEFAULT_APP_DIR } from '../src/consts.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(HERE, '..');
-const DEFAULT_APP = 'C:\\Devin\\App\\resources\\app';
+const DEFAULT_APP = DEFAULT_APP_DIR;
 const CHUNK = 4 * 1024 * 1024;
 const MARKER = 'JSON.parse(`';
 

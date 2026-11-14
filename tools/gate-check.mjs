@@ -23,11 +23,12 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { inspectPackVsix } from '../src/vsix.mjs';
-import { TARGET_BUILD } from '../src/consts.mjs';
+import { TARGET_BUILD, DEFAULT_APP_DIR as APP_DIR_DEFAULT } from '../src/consts.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(HERE, '..');
-export const DEFAULT_APP_DIR = 'C:\\Devin\\App\\resources\\app';
+// 安装位置单一事实源在 src/consts.mjs（先查 D:\Devin，回退 C:\Devin）
+export const DEFAULT_APP_DIR = APP_DIR_DEFAULT;
 export const DEFAULT_BASELINE = path.join(REPO_ROOT, 'dict', 'builds.official.json');
 /** src 补丁器的门禁表（patch 用它）；用于与上面的“预检基线”交叉核对（B3 baseline-drift） */
 export const DEFAULT_SRC_BUILDS = path.join(REPO_ROOT, 'dict', 'builds.json');
