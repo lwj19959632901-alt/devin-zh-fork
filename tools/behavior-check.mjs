@@ -21,6 +21,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { findLiteralStarts, readCatalogAt } from './derive-gaps.mjs';
+import { flattenStringLeaves, flattenCatalog, countStringLeaves, NESTED_SEP } from '../src/dict.mjs';
 
 import { DEFAULT_APP_DIR } from '../src/consts.mjs';
 
@@ -39,6 +40,48 @@ const BRAND_OK =
 const PLACE_RE = /\{\{[^{}]*\}\}|\{[A-Za-z0-9_.]+\}/g;
 const TAG_RE = /<\/?([A-Za-z][\w:.-]*)(\s[^>]*)?\/?>/g;
 const FORMAT_RE = /\{\{[^{}]*\}\}|\{[A-Za-z0-9_.]+\}|<\/?[A-Za-z][\w:.-]*(?:\s[^>]*)?\/?>|&&[A-Za-z0-9]|%s|%%/;
+
+/* --------------------------- 抽样口径（嵌套） --------------------------- */
+
+/**
+ * 把 en 目录与注入 payload 都按 `~>` 展平后配对，返回可用于 CJK/格式抽样的条目。
+ * 嵌套命名空间（schedules/botOverview/…）的叶子因此也会被抽到，而不是永远看不见。
+ *
+ * @param {object} enCatalog 原 en 目录 {ns:{key:en}}（可含嵌套对象）
+ * @param {object} zhPayload 注入载荷的 translation 段 {ns:{key:zh}}（可含嵌套对象）
+ * @returns {{entries:Array<{ns:string,key:string,en:string,zh:string}>,
+ *            nested:{leaves:number,payloadLeaves:number,namespaces:number}}}
+ *   nested.leaves = payload 里键含 `~>` 的字符串叶子数；payloadLeaves = payload 全部字符串叶子数
+ */
+export function collectTransEntries(enCatalog, zhPayload) {
+  const enFlat = flattenCatalog(enCatalog);
+  const zhFlat = flattenCatalog(zhPayload);
+  const entries = [];
+  for (const ns of Object.keys(enFlat)) {
+    const zhNode = zhFlat[ns];
+    if (!zhNode) continue;
+    for (const [key, en] of Object.entries(enFlat[ns])) {
+      const zh = zhNode[key];
+      if (typeof en !== 'string' || typeof zh !== 'string') continue;
+      if (!/[A-Za-z]/.test(en) || /\\u[0-9a-fA-F]{4}/.test(en)) continue;
+      entries.push({ ns, key, en, zh });
+    }
+  }
+  let payloadLeaves = 0;
+  let nestedLeaves = 0;
+  const nestedNs = new Set();
+  for (const [ns, node] of Object.entries(zhPayload || {})) {
+    if (!node || typeof node !== 'object' || Array.isArray(node)) continue;
+    for (const leaf of flattenStringLeaves(node)) {
+      payloadLeaves++;
+      if (leaf.key.includes(NESTED_SEP)) {
+        nestedLeaves++;
+        nestedNs.add(ns);
+      }
+    }
+  }
+  return { entries, nested: { leaves: nestedLeaves, payloadLeaves, namespaces: nestedNs.size } };
+}
 
 /* ------------------------------ CLI ------------------------------ */
 
@@ -237,7 +280,7 @@ function readFrom(file, offset, maxBytes = 32 * 1024 * 1024) {
 
 /* ---------------------------- 抽样工具 ---------------------------- */
 
-function sampleEvery(list, n) {
+export function sampleEvery(list, n) {
   if (list.length <= n) return [...list];
   // 固定种子洗牌：避免「等距取样」与 key 排序周期同相（例如每 ns 恰好 2 个
   // 占位符键时，step=14 会永远只取到同一类键）。确定性保证复跑结果一致。
@@ -399,6 +442,7 @@ async function main() {
     bundle,
     marker: { i18n: false, dom: false },
     namespaces: null,
+    nested: { leaves: 0, payloadLeaves: 0, namespaces: 0 },
     samples: { cjk: null, placeholder: null, dom: null },
   };
 
@@ -432,10 +476,8 @@ async function main() {
       try {
         const { cat } = readCatalogAt(bundle, start);
         if (!cat || typeof cat !== 'object' || Array.isArray(cat)) continue;
-        const strings = Object.values(cat).reduce(
-          (n, node) => n + (node && typeof node === 'object' ? Object.values(node).filter((v) => typeof v === 'string').length : 0),
-          0,
-        );
+        // 字符串叶子递归计数（嵌套 ns 计入；否则排序口径会比注入载荷少一成）
+        const strings = countStringLeaves(cat);
         if (strings) cats.push({ cat, strings, start });
       } catch {
         /* 非目录字面量 */
@@ -465,18 +507,10 @@ async function main() {
   });
 
   // 4) 抽样 200 key：译文含 CJK（或纯品牌/符号）
-  const transEntries = [];
-  for (const ns of enNs) {
-    const enNode = enTrans.cat[ns];
-    const zhNode = zhTrans[ns];
-    if (!zhNode || typeof zhNode !== 'object') continue;
-    for (const [key, zh] of Object.entries(zhNode)) {
-      const en = enNode && Object.hasOwn(enNode, key) ? enNode[key] : null;
-      if (typeof en === 'string' && typeof zh === 'string' && /[A-Za-z]/.test(en) && !/\\u[0-9a-fA-F]{4}/.test(en)) {
-        transEntries.push({ ns, key, en, zh });
-      }
-    }
-  }
+  // 两侧都按 `~>` 展平后再配对：嵌套命名空间的叶子也进入抽样，不再只覆盖 payload 顶层
+  const collected = collectTransEntries(enTrans.cat, zhTrans);
+  const transEntries = collected.entries;
+  summary.nested = collected.nested;
   transEntries.sort((a, b) => a.ns.localeCompare(b.ns) || a.key.localeCompare(b.key));
   const cjkSample = sampleEvery(transEntries, o.cjkSample);
   let cjkBad = 0;
@@ -646,6 +680,7 @@ function finish(o, summary, passed, failures) {
     bundle: summary.bundle,
     marker: summary.marker,
     namespaces: summary.namespaces,
+    nested: summary.nested,
     samples: summary.samples,
     failureList: failures.slice(0, 60),
     generatedAt: new Date().toISOString(),
@@ -657,6 +692,7 @@ function finish(o, summary, passed, failures) {
     lines.push(`bundle      ${out.bundle}`);
     lines.push(`markers     i18n=${out.marker.i18n} dom=${out.marker.dom}`);
     if (out.namespaces) lines.push(`namespaces  ${out.namespaces.covered}/${out.namespaces.expected} (missing ${out.namespaces.missing})`);
+    if (out.nested) lines.push(`nested      leaves=${out.nested.leaves} / payloadLeaves=${out.nested.payloadLeaves} (${out.nested.namespaces} ns)`);
     if (out.samples.cjk) lines.push(`cjk sample  ${out.samples.cjk.sampled - out.samples.cjk.failed}/${out.samples.cjk.sampled}`);
     if (out.samples.placeholder) lines.push(`fmt sample  ${out.samples.placeholder.sampled - out.samples.placeholder.failed}/${out.samples.placeholder.sampled}`);
     if (out.samples.dom) lines.push(`dom sample  hit=${out.samples.dom.hit}/${out.samples.dom.sampled} exact=${out.samples.dom.exact}`);
