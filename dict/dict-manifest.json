@@ -32,8 +32,8 @@
    }
   },
   "report.json": {
-   "sha256": "c8b33d10d4db8bcbf837ff9dfb1b7413770f087ba6b2df3091702041731387ea",
-   "bytes": 26822,
+   "sha256": "5735bbbf3d87faa99e41ee8af4f19f84d74367f49542abb356a8fdcd5f4c0b2a",
+   "bytes": 26996,
    "totals": {
     "translation": 11230,
     "review": 468,
@@ -45,7 +45,7 @@
    "droppedTotal": 8794
   },
   "plural-report.json": {
-   "sha256": "8d747e11c2ab8da23281dc5a6b512bae0cb552a71731ec37b687e86be8897e32",
+   "sha256": "fbd4746c3bfdba52b09bc6349ce884880009151837a65fa532031c8763046755",
    "bytes": 2233
   }
  },
@@ -920,8 +920,8 @@
    "role": "mt-fill"
   },
   "webapp.translation.json": {
-   "sha256": "542d1c206af6e853c9ec2f7c79e77aa3623032c73ff1c9d92602497bb01cfb36",
-   "bytes": 975504,
+   "sha256": "7c4a16faf18eac38d9d0719b05cfc449b47be8561727f8def8dbcb9bc090030f",
+   "bytes": 978910,
    "role": "dict"
   },
   "webapp.review.json": {
@@ -935,18 +935,18 @@
    "role": "dict"
   },
   "nls.pack-fill.json": {
-   "sha256": "8cb7f6a8712964bc5fb47ddf14816470fc7d69f4c893e8e2bec6b6ff237d8f04",
-   "bytes": 619212,
+   "sha256": "c215543a857d1d5cee3f0059646532c28de24ebd22f07d09a8e4ccfa72144c2f",
+   "bytes": 619267,
    "role": "dict"
   },
   "dom.json": {
-   "sha256": "43e42ce06e44fa85277789c3e414a42c9004bc89befcd9c0bbfb36f71b0219b8",
-   "bytes": 1319731,
+   "sha256": "7f6a3b646955db5c2763370c0315ff1b025d4b86c5b267f163c1dab80f1f99af",
+   "bytes": 1323322,
    "role": "dict"
   },
   "mt-queue.json": {
-   "sha256": "1d5ae032a7bb0fc7b8e9597d9f87e968e5aabb9bbd85e237d9b922e90d85add1",
-   "bytes": 3642163,
+   "sha256": "2f18507b4ca2b8d10b9c85b448304e4b79f9e400130d072fcb70614b3ee454ce",
+   "bytes": 3632179,
    "role": "dict"
   },
   "gaps.json": {
@@ -955,12 +955,12 @@
    "role": "dict"
   },
   "report.json": {
-   "sha256": "c8b33d10d4db8bcbf837ff9dfb1b7413770f087ba6b2df3091702041731387ea",
-   "bytes": 26822,
+   "sha256": "5735bbbf3d87faa99e41ee8af4f19f84d74367f49542abb356a8fdcd5f4c0b2a",
+   "bytes": 26996,
    "role": "dict"
   },
   "plural-report.json": {
-   "sha256": "8d747e11c2ab8da23281dc5a6b512bae0cb552a71731ec37b687e86be8897e32",
+   "sha256": "fbd4746c3bfdba52b09bc6349ce884880009151837a65fa532031c8763046755",
    "bytes": 2233,
    "role": "dict"
   },
