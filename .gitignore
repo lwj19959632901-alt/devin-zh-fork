@@ -9,6 +9,7 @@ node_modules/
 *.log
 backup/old-extension/
 dict/_work/test-dict/
-dict/_work/en-catalog.json
+# 自测 fixture 依赖的英文目录要进库（否则干净克隆跑不了 node --test）
 # 翻译过程态（断点续跑日志）：不进 git，备份到 SCNet
 dict/_work/*.jsonl
+dict/_work/nested-gaps.json
