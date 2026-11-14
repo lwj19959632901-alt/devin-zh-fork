@@ -96,6 +96,13 @@ export function buildWebappDict({ paths, canonical, log, opts = {} }) {
     asLayered(gw.values, 'goodway-mt'),
   ]);
 
+  // 缺口口径（供 mt-queue）：只算社区词典层，**不含 spark 机翻 fill**。
+  // 与 derive-gaps 的 gaps.json 同源；mt-queue 是「待翻清单」，不是「补完后剩余」。
+  const vDictT = validateI18nDict(merged, canonical.translation, {
+    termNormalize: opts.termNormalize !== false,
+    label: 'translation-dictionary',
+  });
+
   // 机翻只补空（缺文件则降级；被 --rollback-dict 禁用的层同样不加载）
   const fillT = loadFillIfEnabled('translation');
   const fillStats = { present: fillT.present, file: fillT.file, entries: fillT.entries, sha256: fillT.sha256 };
@@ -117,6 +124,7 @@ export function buildWebappDict({ paths, canonical, log, opts = {} }) {
     upstream: countEntries(upFlat),
     goodway: countEntries(gw.values),
     merged: countEntries(merged),
+    dictionary: countEntries(vDictT.values),
     validated: countEntries(vT.values),
     rejected: vT.stats.droppedInvalid,
     droppedUnknownKey: vT.stats.droppedUnknownKey,
@@ -130,6 +138,7 @@ export function buildWebappDict({ paths, canonical, log, opts = {} }) {
   const upRev = readAssetMap(assets.upstreamReview);
   const revFlat = upRev ? flattenKlarkxy(upRev) : {};
   const mergedRev = mergeLayers([asLayered(revFlat, 'upstream-review')]);
+  const vDictR = validateI18nDict(mergedRev, canonical.review, { termNormalize: opts.termNormalize !== false, label: 'review-dictionary' });
   const fillR = loadFillIfEnabled('review');
   const fillRStats = { present: fillR.present, file: fillR.file, entries: fillR.entries, sha256: fillR.sha256 };
   if (fillR.present) {
@@ -143,6 +152,7 @@ export function buildWebappDict({ paths, canonical, log, opts = {} }) {
   stats.layers.review = {
     upstream: countEntries(revFlat),
     merged: countEntries(mergedRev),
+    dictionary: countEntries(vDictR.values),
     validated: countEntries(vR.values),
     rejected: vR.stats.droppedInvalid,
     droppedUnknownKey: vR.stats.droppedUnknownKey,
@@ -187,6 +197,8 @@ export function buildWebappDict({ paths, canonical, log, opts = {} }) {
   return {
     translation: pluralT.fixed,
     review: pluralR.fixed,
+    // mt-queue 用的缺口口径：社区词典层（klarkxy > upstream > goodway），排除 fill
+    dictionary: { translation: vDictT.values, review: vDictR.values },
     report,
     rejected: [...vT.rejected, ...vR.rejected],
     dictHash: stableDictHash({ translation: pluralT.fixed, review: pluralR.fixed }),

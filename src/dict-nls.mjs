@@ -240,7 +240,10 @@ export function buildNlsDict({ paths, canonicalEn, packDoc, log, opts = {} }) {
 
   return {
     devin: vDevin.values,
+    // 语言包成品（klarkxy + 机翻 fill）：写 nls.pack-fill.json / stageLanguagePack 用
     packMerge: mergeWithFill,
+    // 缺口口径（只含 klarkxy 字典层，不含机翻）：mt-queue 用，与 gaps.json 同源
+    packDict: vPack.values,
     mtOnly: vMt.values,
     report,
     rejected: [...vDevin.rejected, ...vPack.rejected, ...vMt.rejected],

@@ -184,10 +184,10 @@ export function checkPluralPairs(dict) {
     // 中文可把 _other 复制到 _one（DESIGN §4.3 A3b），但必须成对
     if (hasOther && !hasOne) {
       fixed[ns][`${base}_one`] = fixed[ns][`${base}_other`];
-      halfPairs.push({ ns, base, action: 'copy_other_to_one' });
+      halfPairs.push({ ns, base, action: 'copy_other_to_one', suffixes: [...set].sort() });
     } else if (hasOne && !hasOther) {
       fixed[ns][`${base}_other`] = fixed[ns][`${base}_one`];
-      halfPairs.push({ ns, base, action: 'copy_one_to_other' });
+      halfPairs.push({ ns, base, action: 'copy_one_to_other', suffixes: [...set].sort() });
     }
   }
   const report = {
