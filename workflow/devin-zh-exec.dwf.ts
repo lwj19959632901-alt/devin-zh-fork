@@ -2,6 +2,11 @@
 // 依据：DESIGN.md v3 + 对照审（harness/cordis/book）结论
 // 原则：翻译全走 world.run 脚本 + llm.mjs --cloud spark（spark-x2.6 全量模型），
 //       子代理只做代码与校验，不逐条翻译。
+//
+// ⚠ 已归档（2026-11-14）：本脚本于 Devin 迁到 D:\Devin 之前编写，阶段 2「重装取官方原件」
+//   与若干提示词里的路径仍是 C:\Devin\App。若要重跑，必须先把这些路径改成 D 盘，
+//   并确认阶段 2 的重装不会冲掉用户数据；否则只会得到一次无意义的 C 盘重装。
+//   日常重打补丁不要跑工作流，直接 `node bin/devin-zh.mjs patch`（默认已指向 D）。
 
 interface GateCheck {
   /** 受管文件相对路径。 */
