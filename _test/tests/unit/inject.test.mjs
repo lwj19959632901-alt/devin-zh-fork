@@ -323,3 +323,43 @@ test('DOM 运行时：异常时整层自禁用（A12：__devinZhDom 不置位、
   new vm.Script(code, { filename: 'dom-runtime.js' }).runInContext(sandbox);
   assert.equal(sandbox.window.__devinZhDom, null);
 });
+
+test('E8：zh 侧覆盖——payload 同 key 深合并进 zh / zh-CN 桶，只动 payload 键', () => {
+  const payload = {
+    translation: { ns: { flat: '新扁平', nested: { leaf: '新叶子' } } },
+    review: { rev: { r: '新评审' } },
+  };
+  const scaffold = buildScaffold({ resVar: 'm', payload });
+  const src = scaffold.slice('resources:'.length).replace(/,$/, '');
+  const en = {
+    en: {
+      translation: { ns: { flat: 'Old flat', sibling: 'Keep en', nested: { leaf: 'Old leaf', other: 'Keep en nested' } } },
+      review: { rev: { r: 'Old review' } },
+    },
+    zh: {
+      translation: { ns: { flat: '旧扁平', sibling: '中文兄弟保留', nested: { leaf: '旧叶', other: '嵌套保留' } } },
+      review: { rev: { r: '旧评审', keep: '评审保留' } },
+    },
+    'zh-CN': {
+      translation: { ns: { flat: '旧扁平CN', nested: { leaf: '旧叶CN' } } },
+    },
+    ja: { translation: { ns: { flat: '古い' } } },
+  };
+  const sandbox = { localStorage: { getItem: () => null, setItem: () => {} }, window: {} };
+  const r = vm.runInNewContext(`(function(){ const m=${JSON.stringify(en)}; return (${src}); })()`, sandbox);
+
+  // en 侧行为不变
+  assert.equal(r.en.translation.ns.flat, '新扁平');
+  assert.equal(r.en.translation.ns.nested.other, 'Keep en nested');
+  // zh 侧：payload 键覆盖、非 payload 键保留、嵌套深合并
+  assert.equal(r.zh.translation.ns.flat, '新扁平');
+  assert.equal(r.zh.translation.ns.sibling, '中文兄弟保留');
+  assert.equal(r.zh.translation.ns.nested.leaf, '新叶子');
+  assert.equal(r.zh.translation.ns.nested.other, '嵌套保留');
+  assert.equal(r.zh.review.rev.r, '新评审');
+  assert.equal(r.zh.review.rev.keep, '评审保留');
+  // zh-CN 同样命中；ja 不受影响
+  assert.equal(r['zh-CN'].translation.ns.flat, '新扁平');
+  assert.equal(r['zh-CN'].translation.ns.nested.leaf, '新叶子');
+  assert.equal(r.ja.translation.ns.flat, '古い');
+});

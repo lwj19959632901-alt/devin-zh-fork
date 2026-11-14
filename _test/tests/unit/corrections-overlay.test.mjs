@@ -59,9 +59,9 @@ test('corrections 安全门：占位符/标签签名不符时跳过并留痕', (
 
 test('真实 corrections.json：21 条术语里 20 条入库，标签损坏的 welcome 条目不收', () => {
   assert.equal(CORRECTIONS[SPEND_EN], '每会话支出限额');
-  assert.equal(CORRECTIONS[TOKENS_EN], '最大上下文 令牌 数');
+  assert.equal(CORRECTIONS[TOKENS_EN], '最大上下文令牌数');
   assert.equal(CORRECTIONS[ORG_FILTER_EN], '审查指标暂不支持按组织筛选');
-  assert.equal(CORRECTIONS['Create a playbook'], '创建 剧本');
+  assert.equal(CORRECTIONS['Create a playbook'], '创建剧本');
   const welcomeEn =
     'Every Devin session has the <mcpLink>Devin MCP</mcpLink> built in and authenticated — no setup needed. Any Devin can inspect other sessions, manage <playbooksLink>playbooks</playbooksLink>, and start batch sessions.';
   assert.equal(Object.hasOwn(CORRECTIONS, welcomeEn), false, 'tag 损坏的条目不能进 corrections（会让 <playbooksLink> 渲染失效）');
@@ -113,4 +113,20 @@ test('corrections 安全门（nls）：助记符不能丢', () => {
   assert.equal(target['vs/menu'].file, '文件', '未通过安全门时保持原值');
   const ok = applyCorrections({ 'vs/menu': {} }, canonical, { '&&File': '文件(&&F)' }, { kind: 'nls' });
   assert.equal(ok.applied, 1);
+});
+
+test('review 层：Devin 资源里的 reviewAnyPrUrl 两条按 EN 覆盖（digest ns）', () => {
+  const target = { digest: { reviewAnyPrUrl: '审阅任意 GitHub PR 链接', reviewAnyPrUrlGeneric: '审阅任意 PR 链接', keep: '保留' } };
+  const canonical = {
+    digest: {
+      reviewAnyPrUrl: 'Review any GitHub PR URL',
+      reviewAnyPrUrlGeneric: 'Review any PR URL',
+      keep: 'Keep me',
+    },
+  };
+  const r = applyCorrections(target, canonical, CORRECTIONS);
+  assert.equal(target.digest.reviewAnyPrUrl, '审查任意 GitHub PR 链接');
+  assert.equal(target.digest.reviewAnyPrUrlGeneric, '审查任意 PR 链接');
+  assert.equal(target.digest.keep, '保留');
+  assert.equal(r.byReason.placeholder, 0);
 });

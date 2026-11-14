@@ -1,7 +1,7 @@
 // behavior-check 抽样口径：嵌套命名空间的叶子必须进入 CJK/格式抽样（不再只覆盖 payload 顶层）。
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { collectTransEntries, sampleEvery, leafExemptionReason, namespaceExemption, assessNamespaces } from '../../../tools/behavior-check.mjs';
+import { collectTransEntries, sampleEvery, leafExemptionReason, namespaceExemption, assessNamespaces, isUnitOnlyEntry } from '../../../tools/behavior-check.mjs';
 
 test('behavior-check：嵌套 payload 的叶子进入抽样候选（4 层路径 + ~> 键）', () => {
   const en = {
@@ -85,4 +85,17 @@ test('E7：含普通英文句子的 ns 不豁免、仍报缺失', () => {
   assert.equal(a.ok, false);
   assert.deepEqual(a.missing, ['mixedNs']);
   assert.deepEqual(a.exempt, []);
+});
+
+test('E9：单位/缩写 + 占位符整条不可译 → CJK 抽样豁免（ACUs ({{label}})）', () => {
+  assert.equal(isUnitOnlyEntry('ACUs ({{label}})'), true);
+  assert.equal(isUnitOnlyEntry('ACU'), true);
+  assert.equal(isUnitOnlyEntry('PRs'), true);
+  assert.equal(isUnitOnlyEntry('UTC'), true);
+  assert.equal(isUnitOnlyEntry('API'), true);
+  assert.equal(isUnitOnlyEntry('Devin'), true);
+  assert.equal(isUnitOnlyEntry('ACUs ({count})'), true);
+  assert.equal(isUnitOnlyEntry('Load failed'), false, '普通英文句子不在豁免范围');
+  assert.equal(isUnitOnlyEntry('Hello'), false, '单个普通词不在豁免范围');
+  assert.equal(isUnitOnlyEntry('12 ACUs used'), false, '含普通词不豁免');
 });
