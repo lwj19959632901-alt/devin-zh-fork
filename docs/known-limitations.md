@@ -45,3 +45,16 @@ Devin 自有模块也显示中文（无语言包时顶栏也有中文的代价�
 机翻译文直接进 VS Code 核心 UI（菜单/设置/对话框），爆炸半径大于 webapp 层：
 batch1（Devin 模块 + 高频 UI 白名单）默认启用；batch2（其余上游模块）必须显式
 `--mt-batch2`，且可单独 `--rollback-dict --layer mt-batch2` 回滚。
+
+
+## 2026-11-14 复核新增：21 个命名空间零覆盖
+
+`tools/behavior-check.mjs` 对活体 bundle 跑 271 项检查，唯一失败项是 `namespaces:full-coverage`：
+350 个命名空间里 21 个一条中文都没有。其余 270 项（CJK 抽样 200、占位符 50、DOM 10、marker 2）全过。
+
+缺失清单（按影响面粗分）：
+
+- 可能直接可见：`schedules`、`campaigns`、`botOverview`、`rolePermissions`、`notes`、`messageHistory`、`wikiHeaderActions`、`quotePill`、`localSettings`、`githubSettings`、`gateway`、`enterpriseMcp`、`enterpriseApiKeys`、`contextMap`、`eventRenderer`、`startupProgram`
+- 大概率内部/低可见：`ui`、`windsurf`、`metrics`、`omni`、`state`
+
+原因：这些命名空间的英文键从未进入 `en-catalog`（上游三套词库都没有），所以 11,249 条缺口里不包含它们，机翻链路也就没碰过。补法：在**官方态**下重跑 `tools/derive-gaps.mjs`（必须先 `--restore`，否则会把中文当源文）→ `fill-missing` → `merge-fills` → `dict-dom` → `patch` → `--verify`。
