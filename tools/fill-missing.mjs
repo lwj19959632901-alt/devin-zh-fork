@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // fill-missing.mjs —— 按 gaps.json 批量机翻缺口，产出 fill 层与词库清单
 //
-// 车道：node <local-ai>/llm.mjs chat --cloud spark "<prompt>"（spark-x2.6）
+// 车道：node <llm 适配器> chat --cloud <model> "<prompt>"（默认 llm.mjs + spark-x2.6）
+//   manifest / 记录里的 lane、provenance、model 必须反映**真实车道**：--lane / --provenance /
+//   --model 显式指定，否则由 --llm 与 MT_MODEL / MT_PROVIDER 推导（shim 不会记成 spark）。
 // 产出：
 //   dict/zh.fill.translation.json   i18next translation 补空
 //   dict/zh.fill.review.json        i18next review 补空
@@ -16,6 +18,8 @@
 //
 // 用法：node tools/fill-missing.mjs [--batch devin|rest|all] [--resume] [--dry]
 //                                   [--size 20..40] [--conc 2] [--limit N] [--gaps <file>]
+//                                   [--llm <adapter>] [--lane <label>] [--provenance <label>]
+//                                   [--model <name>]
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -24,9 +28,13 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(HERE, '..');
-const PROVENANCE = 'mt-spark-x2.6';
-const MODEL = 'spark-x2.6';
+const DEFAULT_PROVENANCE = 'mt-spark-x2.6';
+const DEFAULT_MODEL = 'spark-x2.6';
 const DEFAULT_LLM = 'C:/Users/<user>/.zcode/skills/local-ai/llm.mjs';
+
+/** 当前生效的车道元数据（main 里按 CLI/环境变量解析；finalize 与 manifest 共用） */
+const LANE = { provenance: DEFAULT_PROVENANCE, model: DEFAULT_MODEL, lane: `node ${DEFAULT_LLM} chat --cloud spark "<prompt>"` };
+const slugModel = (m) => String(m).trim().toLowerCase().replace(/[^a-z0-9.+-]+/g, '-').replace(/^-+|-+$/g, '');
 
 /* ------------------------------ CLI ------------------------------ */
 
@@ -44,7 +52,10 @@ const USAGE = `fill-missing.mjs —— 批量机翻缺口
   --limit <N>               本次最多处理 N 条（自测用）
   --gaps <file>             gaps.json（默认 <repo>/dict/gaps.json）
   --dict <dir>              输出目录（默认 <repo>/dict）
-  --llm <file>              llm.mjs 路径（默认 ${DEFAULT_LLM}）
+  --llm <file>              llm 适配器路径（默认 ${DEFAULT_LLM}）
+  --lane <label>            写进 manifest 的车道描述（默认按 --llm / MT_MODEL / MT_PROVIDER 推导）
+  --provenance <label>      写入 fill 的 provenance（默认 mt-<model>；spark 即 mt-spark-x2.6）
+  --model <name>            车道模型名（默认 $MT_MODEL 或 spark-x2.6）
   --timeout <ms>            单批总超时（默认 240000）
   --idle-timeout <ms>       单批空闲看门狗（默认 90000；无任何输出即 kill）
   -h, --help                本帮助
@@ -62,6 +73,9 @@ function parseArgs(argv) {
     gaps: null,
     dict: null,
     llm: DEFAULT_LLM,
+    lane: null,
+    provenance: null,
+    model: null,
     timeout: 240000,
     idleTimeout: 90000,
     help: false,
@@ -89,6 +103,12 @@ function parseArgs(argv) {
     else if (a.startsWith('--dict=')) o.dict = a.slice(7);
     else if (a === '--llm') o.llm = need(i, '--llm'), i++;
     else if (a.startsWith('--llm=')) o.llm = a.slice(6);
+    else if (a === '--lane') o.lane = need(i, '--lane'), i++;
+    else if (a.startsWith('--lane=')) o.lane = a.slice(7);
+    else if (a === '--provenance') o.provenance = need(i, '--provenance'), i++;
+    else if (a.startsWith('--provenance=')) o.provenance = a.slice(13);
+    else if (a === '--model') o.model = need(i, '--model'), i++;
+    else if (a.startsWith('--model=')) o.model = a.slice(8);
     else if (a === '--timeout') o.timeout = Number(need(i, '--timeout')), i++;
     else if (a.startsWith('--timeout=')) o.timeout = Number(a.slice(10));
     else if (a === '--idle-timeout') o.idleTimeout = Number(need(i, '--idle-timeout')), i++;
@@ -433,6 +453,18 @@ async function main() {
     return;
   }
 
+  // 解析真实车道：CLI 显式 > 环境变量（MT_MODEL/MT_PROVIDER）> 默认 spark。
+  // 这样用 shim 跑批时，manifest 里不会再出现 "spark" 的谎话。
+  const envModel = process.env.MT_MODEL ? String(process.env.MT_MODEL).trim() : '';
+  const envProvider = process.env.MT_PROVIDER ? String(process.env.MT_PROVIDER).trim() : '';
+  const usedDefaultAdapter = path.resolve(o.llm) === path.resolve(DEFAULT_LLM);
+  const model = o.model || envModel || (usedDefaultAdapter ? DEFAULT_MODEL : 'custom');
+  LANE.model = model;
+  LANE.provenance = o.provenance || `mt-${slugModel(model) || 'custom'}`;
+  LANE.lane =
+    o.lane ||
+    `node ${o.llm} chat${envProvider ? ` --provider "${envProvider}"` : ''} --cloud ${model} "<prompt>"`;
+
   const gapsFile = path.resolve(o.gaps || path.join(REPO_ROOT, 'dict', 'gaps.json'));
   const dictDir = path.resolve(o.dict || path.join(REPO_ROOT, 'dict'));
   const workDir = path.join(dictDir, '_work');
@@ -476,12 +508,15 @@ async function main() {
       size: o.size,
       conc: o.conc,
       dry: o.dry,
+      lane: LANE.lane,
+      model: LANE.model,
+      provenance: LANE.provenance,
       progress: path.basename(progressFile),
     }),
   );
 
   if (o.dry) {
-    console.log(JSON.stringify({ dry: true, todo: todo.length, batches: batches.length, firstBatch: batches[0]?.slice(0, 3) }, null, 1));
+    console.log(JSON.stringify({ dry: true, todo: todo.length, batches: batches.length, lane: LANE, firstBatch: batches[0]?.slice(0, 3) }, null, 1));
     return;
   }
   if (!batches.length) {
@@ -520,10 +555,25 @@ async function main() {
     while (attempt < 3) {
       attempt++;
       const { code, out, err, killed } = await runLLM(o.llm, prompt, { timeoutMs: o.timeout, idleMs: o.idleTimeout });
+      // 车道进程非零退出 = 适配器/凭据/端点错误：原样打印 stderr 并**立即停止**，
+      // 不重试、不静默（重试只会把同一个错误掩盖成 "empty"）。
+      if (!killed && code !== 0) {
+        const rawErr = String(err || '').trim() || '(stderr 为空)';
+        console.error(`[lane-error] exit=${code} lane=${LANE.lane}\n${rawErr}`);
+        batchFail++;
+        for (const it of items) {
+          write(rejFd, { ...rec(it, idx), status: 'rejected', reason: `lane-error:exit=${code}`, attempt });
+          rejCount++;
+        }
+        stopped = true;
+        console.error(`STOP：车道报错，已停止后续批次（batch#${idx + 1}，${items.length} 条）`);
+        return;
+      }
       const body = stripBanner(out || '');
       if (!body) {
         emptyStreak++;
         lastErr = `${killed ? `watchdog-${killed}` : `empty(code=${code})`} ${String(err).slice(0, 160).replace(/\n/g, ' ')}`;
+        console.error(`batch#${idx + 1} attempt ${attempt}/3 空回答：${lastErr}`);
         if (emptyStreak >= 20) {
           stopped = true;
           console.error('STOP：连续 20 批空回答，疑似车道不可用');
@@ -536,6 +586,7 @@ async function main() {
       const obj = parseJsonLoose(out);
       if (!obj || typeof obj !== 'object') {
         lastErr = `parse-fail ${body.slice(0, 140).replace(/\n/g, ' ')}`;
+        console.error(`batch#${idx + 1} attempt ${attempt}/3 JSON 解析失败：${lastErr}`);
         await sleep(1500 * attempt);
         continue;
       }
@@ -593,6 +644,9 @@ async function main() {
       scope: it.scope,
       batch: idx + 1,
       at: new Date().toISOString(),
+      provenance: LANE.provenance,
+      model: LANE.model,
+      lane: LANE.lane,
     };
   }
 
@@ -665,7 +719,9 @@ function finalize({
     for (const e of entries) {
       (out[e.module] ||= {})[e.key] = {
         zh: e.zh,
-        provenance: PROVENANCE,
+        // 逐条沿用记录里的真实 provenance（续跑可混车道；缺省才回落到本次车道）
+        provenance: e.provenance || LANE.provenance,
+        model: e.model || LANE.model,
         class: e.class,
         srcHash: e.srcHash,
         batch: e.batch,
@@ -773,10 +829,12 @@ function finalize({
   const manifest = {
     schema: 'devin-zh-dict-manifest/v1',
     generatedAt: new Date().toISOString(),
-    model: MODEL,
-    provenance: PROVENANCE,
+    model: LANE.model,
+    provenance: LANE.provenance,
+    // 续跑可能混车道：把本轮实际用到的 provenance 全列出来（单车道时只有一个）
+    provenanceSources: [...new Set(vals.map((v) => v.provenance || LANE.provenance))].sort(),
     tools: {
-      lane: `node ${DEFAULT_LLM} chat --cloud spark "<prompt>"`,
+      lane: LANE.lane,
       gaps: 'tools/derive-gaps.mjs',
       filler: 'tools/fill-missing.mjs',
       gate: 'tools/gate-check.mjs',
@@ -833,6 +891,7 @@ function finalize({
 
   return {
     batch,
+    lane: LANE,
     done: okCount,
     rejected: rejCount,
     remaining,

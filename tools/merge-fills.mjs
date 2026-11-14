@@ -35,6 +35,9 @@ const USAGE = `merge-fills.mjs —— 汇总 jsonl 为 fill JSON + manifest
   --dry-run              只统计并打印，不写任何文件
   --dict <dir>           词典目录（默认 <repo>/dict）
   --gaps <file>          gaps.json（默认 <repo>/dict/gaps.json）
+  --provenance <label>   覆盖 manifest 的 provenance（默认取 jsonl 记录里的真实值）
+  --model <name>         覆盖 manifest 的 model（默认取 jsonl 记录里的真实值）
+  --lane <label>         覆盖 manifest 的 tools.lane（默认取 jsonl 记录里的真实值）
   -h, --help             本帮助
 
 输入：dict/_work/fill-*.jsonl + dict/_work/shard-*.jsonl + dict/_work/rejected.jsonl
@@ -44,7 +47,7 @@ const USAGE = `merge-fills.mjs —— 汇总 jsonl 为 fill JSON + manifest
 退出码：0 成功  2 用法错误  6 环境错误`;
 
 function parseArgs(argv) {
-  const o = { dry: false, dict: null, gaps: null, help: false };
+  const o = { dry: false, dict: null, gaps: null, provenance: null, model: null, lane: null, help: false };
   const need = (i, name) => {
     const v = argv[i + 1];
     if (v === undefined || v.startsWith('--')) throw new Error(`${name} 缺少值`);
@@ -57,6 +60,12 @@ function parseArgs(argv) {
     else if (a.startsWith('--dict=')) o.dict = a.slice(7);
     else if (a === '--gaps') o.gaps = need(i, '--gaps'), i++;
     else if (a.startsWith('--gaps=')) o.gaps = a.slice(7);
+    else if (a === '--provenance') o.provenance = need(i, '--provenance'), i++;
+    else if (a.startsWith('--provenance=')) o.provenance = a.slice(13);
+    else if (a === '--model') o.model = need(i, '--model'), i++;
+    else if (a.startsWith('--model=')) o.model = a.slice(8);
+    else if (a === '--lane') o.lane = need(i, '--lane'), i++;
+    else if (a.startsWith('--lane=')) o.lane = a.slice(7);
     else if (a === '-h' || a === '--help') o.help = true;
     else throw new Error(`未知参数：${a}`);
   }
@@ -199,7 +208,7 @@ function droppedKeysOf(dictDir) {
   }
 }
 
-function nest(entries) {
+function nest(entries, provenance = PROVENANCE) {
   const out = {};
   const sorted = [...entries].sort((a, b) =>
     a.module === b.module ? a.key.localeCompare(b.key) : a.module.localeCompare(b.module),
@@ -207,7 +216,9 @@ function nest(entries) {
   for (const e of sorted) {
     (out[e.module] ||= {})[e.key] = {
       zh: e.zh,
-      provenance: PROVENANCE,
+      // 逐条沿用 jsonl 里的真实 provenance（可能是 shim 车道），缺省才回落到默认
+      provenance: e.provenance || provenance,
+      model: e.model || undefined,
       class: e.class,
       srcHash: e.srcHash,
       batch: e.batch,
@@ -389,6 +400,9 @@ function main() {
       batch: r.batch ?? null,
       at: r.at ?? null,
       machine: picked.machine,
+      provenance: r.provenance ?? null,
+      model: r.model ?? null,
+      lane: r.lane ?? null,
       sourceMissing: !src,
       sourceHashMismatch: !!(src?.srcHash && r.srcHash && src.srcHash !== r.srcHash),
     });
@@ -476,10 +490,24 @@ function main() {
   }
 
   /* ---------- 三份 fill ---------- */
+  // 车道元数据：以 jsonl 记录里的真实值为准（shim / 工作流子代理产出都带 provenance），
+  // CLI 可覆盖；混车道时明确标 mixed，绝不把非 spark 的产出记成 spark。
+  const uniq = (arr) => [...new Set(arr.filter(Boolean))].sort();
+  const laneValues = uniq(merged.map((e) => e.lane));
+  const modelValues = uniq(merged.map((e) => e.model));
+  const provValues = uniq(merged.map((e) => e.provenance));
+  const pickOne = (list, fallback) => (list.length === 1 ? list[0] : list.length ? `mixed(${list.join(',')})` : fallback);
+  const laneMeta = {
+    provenance: o.provenance || pickOne(provValues, PROVENANCE),
+    model: o.model || pickOne(modelValues, MODEL),
+    lane: o.lane || pickOne(laneValues, `node ${DEFAULT_LLM} chat --cloud spark "<prompt>"`),
+    sources: { provenance: provValues, model: modelValues, lane: laneValues },
+  };
+
   const byClass = (c) => merged.filter((e) => e.class === c);
-  const trans = nest(byClass('i18next'));
-  const review = nest(byClass('review'));
-  const pack = nest([...byClass('pack-A'), ...byClass('pack-B')]);
+  const trans = nest(byClass('i18next'), laneMeta.provenance);
+  const review = nest(byClass('review'), laneMeta.provenance);
+  const pack = nest([...byClass('pack-A'), ...byClass('pack-B')], laneMeta.provenance);
   const unknownClass = merged.filter((e) => !['i18next', 'review', 'pack-A', 'pack-B'].includes(e.class));
 
   const outDocs = [
@@ -558,10 +586,11 @@ function main() {
   const manifest = {
     schema: 'devin-zh-dict-manifest/v1',
     generatedAt: new Date().toISOString(),
-    model: MODEL,
-    provenance: PROVENANCE,
+    model: laneMeta.model,
+    provenance: laneMeta.provenance,
+    provenanceSources: laneMeta.sources.provenance,
     tools: {
-      lane: `node ${DEFAULT_LLM} chat --cloud spark "<prompt>"`,
+      lane: laneMeta.lane,
       gaps: 'tools/derive-gaps.mjs',
       filler: 'tools/shard-fill.mjs',
       merger: 'tools/merge-fills.mjs',
