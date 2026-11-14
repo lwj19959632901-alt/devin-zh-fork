@@ -14,6 +14,7 @@ const CORRECTIONS = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'staging/ups
 const ORG_FILTER_EN = "Review metrics can't be filtered by organization yet";
 const SPEND_EN = 'Spend limit per session';
 const TOKENS_EN = 'Max context tokens';
+const ORG_APPS_EN = 'Only members of your organization can open its apps.';
 
 test('corrections 覆盖：命中即覆盖社区旧值（含嵌套键），未命中不产生影响', () => {
   const community = {
@@ -113,6 +114,15 @@ test('corrections 安全门（nls）：助记符不能丢', () => {
   assert.equal(target['vs/menu'].file, '文件', '未通过安全门时保持原值');
   const ok = applyCorrections({ 'vs/menu': {} }, canonical, { '&&File': '文件(&&F)' }, { kind: 'nls' });
   assert.equal(ok.applied, 1);
+});
+
+test('apps 组织可见性提示：corrections 覆盖缺口（orgAudienceHelp~>org）', () => {
+  assert.equal(CORRECTIONS[ORG_APPS_EN], '只有你所在组织的成员才能打开其应用。');
+  const target = { apps: { 'orgAudienceHelp~>org': '旧机翻' } };
+  const canonical = { apps: { orgAudienceHelp: { org: ORG_APPS_EN } } };
+  const r = applyCorrections(target, canonical, CORRECTIONS);
+  assert.equal(target.apps['orgAudienceHelp~>org'], '只有你所在组织的成员才能打开其应用。');
+  assert.equal(r.applied, 1);
 });
 
 test('review 层：Devin 资源里的 reviewAnyPrUrl 两条按 EN 覆盖（digest ns）', () => {

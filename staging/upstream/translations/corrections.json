@@ -47,6 +47,7 @@
  "No active connection found for remote agent host '{0}'.": "未找到远程智能体主机“{0}”的活动连接。",
  "No items match '{0}'": "没有与“{0}”匹配的项目",
  "No servers match '{0}'": "没有与“{0}”匹配的服务器",
+ "Only members of your organization can open its apps.": "只有你所在组织的成员才能打开其应用。",
  "Open setting '{0}'": "打开设置“{0}”",
  "Plugin '{0}' created successfully.": "插件“{0}”已创建。",
  "Plugin '{0}' not found in '{1}'.": "在“{1}”中未找到插件“{0}”。",

@@ -13,6 +13,8 @@ import './tests/unit/dict-coverage-nested.test.mjs';
 // dict 重建的产物一致性（report 合并 / plural-report / mt-queue 口径 / manifest 指纹）
 import './tests/unit/dict-build-consistency.test.mjs';
 import './tests/unit/inject.test.mjs';
+// document.title 本地化（窗口标题页名不在文本节点层）
+import './tests/unit/dom-title.test.mjs';
 import './tests/unit/dom-templates.test.mjs';
 // P0 残留（08-final-home.png）：数值槽位规则（运行时不塞「个」+ 构建期专有名词量词模板摘除）
 import './tests/unit/dom-slot-numeric.test.mjs';

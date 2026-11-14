@@ -343,6 +343,82 @@ function tr(s){
   }
   return null;
 }
+// 窗口标题本地化：document.title 不是文本节点，上面的 visit 碰不到。
+// 只处理第一段（形如「<页名> Devin」），只翻 NAV 白名单里的页面导航词。
+// 不做无差别 token 查表：EX 里也有 Unknown→未知、Zoom→缩放、Cursor→光标，
+// 那样 "Some Unknown Devin" 会变 "Some 未知 Devin"、品牌名 "Zoom" 会变「缩放」。
+var CJK=/[\\u3400-\\u4DBF\\u4E00-\\u9FFF\\uF900-\\uFAFF]/;
+var NAV={Home:1,Inbox:1,Sessions:1,Chats:1,Apps:1,Ask:1,Automations:1,Review:1,
+Security:1,Compliance:1,Customize:1,Customizations:1,Settings:1,Analytics:1,
+Billing:1,Usage:1,Knowledge:1,Wiki:1,Library:1,Team:1,Members:1,Organizations:1,
+Organization:1,Admin:1,Agents:1,Skills:1,Plugins:1,Hooks:1,Memory:1,Docs:1,
+Documentation:1,Community:1,Support:1,Feedback:1,Labs:1,Plans:1,Pricing:1,
+Invoices:1,Approvals:1,Permissions:1,Environments:1,Repositories:1,Machines:1,
+Snapshots:1,Secrets:1,Logs:1,Blueprint:1,Blueprints:1,Boards:1,Migrations:1,
+Oncall:1,Dashboard:1,Search:1,Insights:1,Metrics:1,Reports:1,Deployments:1,
+Workspace:1,Workspaces:1,Profile:1,Account:1,Audit:1,Roles:1,Access:1,
+Integrations:1,Playbooks:1,Scans:1,Schedules:1,Budgets:1,Notifications:1,
+Activity:1,Costs:1,Credits:1,Marketplace:1,Models:1,Previews:1,Todos:1,
+Tasks:1,Workflows:1,Templates:1,Servers:1,Connections:1,Webhooks:1,
+Clusters:1,Controls:1,Catalogs:1,Findings:1,Threats:1,Incidents:1,Runbooks:1};
+function titleTok(tok){
+  if(!/^[A-Za-z][A-Za-z0-9-]*$/.test(tok))return null;
+  if(!Object.prototype.hasOwnProperty.call(NAV,tok))return null;
+  if(!Object.prototype.hasOwnProperty.call(EX,tok))return null;
+  var z=EX[tok];
+  return (typeof z==='string'&&CJK.test(z))?z:null;
+}
+function trSeg(seg){
+  var k=nk(seg);
+  if(Object.prototype.hasOwnProperty.call(EX,k))return EX[k];
+  var ph=/^(\\s*)(.*\\S)\\s+Devin$/.exec(seg);
+  var base=seg,lead='',tail='';
+  if(ph){
+    lead=ph[1];base=ph[2];tail=' Devin';
+    // 多词页名（My Team → 我的团队）优先整短语命中；单 token 不走这里，
+    // 否则品牌名（Zoom/Cursor）会被 EX 整词命中译坏。
+    if(/\\s/.test(base)){
+      var pk=nk(base);
+      if(Object.prototype.hasOwnProperty.call(EX,pk))return lead+EX[pk]+tail;
+    }
+  }
+  // 逐 token 只翻 NAV 页面导航词；段内只要有一个实词翻不了就整段放弃，
+  // 避免「Knowledge Base Devin」半中半英成「知识 Base Devin」。
+  var parts=base.split(/(\\s+)/),out='',ch=false;
+  for(var i=0;i<parts.length;i++){
+    var p=parts[i];
+    if(!p||/^\\s+$/.test(p)){out+=p;continue;}
+    if(!/^[A-Za-z][A-Za-z0-9-]*$/.test(p)){out+=p;continue;}
+    var z=titleTok(p);
+    if(z===null)return seg;
+    out+=z;ch=true;
+  }
+  return ch?lead+out+tail:seg;
+}
+function trTitle(t){
+  if(typeof t!=='string'||!t)return t;
+  var at=t.indexOf(' - ');
+  var seg=at<0?t:t.slice(0,at),rest=at<0?'':t.slice(at);
+  if(!seg||CJK.test(seg))return t;
+  var z=trSeg(seg);
+  return z===seg?t:z+rest;
+}
+function fixTitle(){
+  try{var t=document.title;if(typeof t!=='string'||!t)return;
+    var z=trTitle(t);if(z!==t)document.title=z;}catch(e){}
+}
+var tEl=null,tmo=null;
+function hookTitle(){
+  // <title> 元素被整只替换时（少数 SPA），旧 observer 已失效，重挂到新元素
+  if(tEl&&tEl.isConnected===false){tEl=null;tmo=null;}
+  if(tEl)return;
+  var el=document.querySelector?document.querySelector('title'):null;
+  if(!el)return;
+  tEl=el;
+  if(typeof MutationObserver==='undefined')return;
+  tmo=new MutationObserver(function(){fixTitle();});
+  tmo.observe(el,{childList:true,characterData:true,subtree:true});
+}
 function visit(root){
   var els=root.querySelectorAll?root.querySelectorAll(SEL):[];
   for(var i=0;i<els.length;i++){
@@ -360,9 +436,12 @@ function visit(root){
 }
 var mo=new MutationObserver(function(list){
   for(var i=0;i<list.length;i++){var an=list[i].addedNodes;
-    for(var j=0;j<an.length;j++){if(an[j].nodeType===1)visit(an[j]);}}});
+    for(var j=0;j<an.length;j++){if(an[j].nodeType===1)visit(an[j]);}}
+  hookTitle();});
 mo.observe(document.documentElement,{childList:true,subtree:true});
 visit(document.documentElement);
+fixTitle();
+hookTitle();
 if(typeof window!=='undefined')window.__devinZhDom={exact:Object.keys(EX).length,templates:TPL.length};
 }catch(e){if(typeof window!=='undefined')window.__devinZhDom=null;}
 })();
