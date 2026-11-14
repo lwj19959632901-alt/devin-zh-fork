@@ -617,38 +617,38 @@ export async function deriveGaps(opts = {}) {
   const revMerged = new Map();
   const revStats = newLayerStats();
   for (const { ns, key: k, zh } of flattenLayer(upReview)) {
-      revStats.in++;
-      let pair = revIndex.get(`${ns}\u0000${k}`);
-      let punct = null;
-      if (!pair) {
-        const cand = revNormIndex.get(`${ns}\u0000${normalizePunct(k)}`);
-        if (cand && cand.length === 1) {
-          pair = cand[0];
-          punct = { kind: 'key', module: ns, sourceKey: k, targetKey: pair.key };
-        }
+    revStats.in++;
+    let pair = revIndex.get(`${ns}\u0000${k}`);
+    let punct = null;
+    if (!pair) {
+      const cand = revNormIndex.get(`${ns}\u0000${normalizePunct(k)}`);
+      if (cand && cand.length === 1) {
+        pair = cand[0];
+        punct = { kind: 'key', module: ns, sourceKey: k, targetKey: pair.key };
       }
-      if (!pair) {
-        dropped.push({ source: 'upstream-review', module: ns, key: k });
-        revStats.extra++;
-        continue;
-      }
-      const id = `${pair.ns}\u0000${pair.key}`;
-      if (revMerged.has(id)) {
-        revStats.dup++;
-        continue;
-      }
-      const bad = validatePair(pair.en, zh);
-      if (bad) {
-        revStats.bad++;
-        revStats.byReason[bad] = (revStats.byReason[bad] || 0) + 1;
-        continue;
-      }
-      revMerged.set(id, { zh, from: 'upstream' });
-      revStats.hit++;
-      if (punct) {
-        revStats.punctNormalized++;
-        punctAudit.push({ source: 'upstream-review', ...punct });
-      }
+    }
+    if (!pair) {
+      dropped.push({ source: 'upstream-review', module: ns, key: k });
+      revStats.extra++;
+      continue;
+    }
+    const id = `${pair.ns}\u0000${pair.key}`;
+    if (revMerged.has(id)) {
+      revStats.dup++;
+      continue;
+    }
+    const bad = validatePair(pair.en, zh);
+    if (bad) {
+      revStats.bad++;
+      revStats.byReason[bad] = (revStats.byReason[bad] || 0) + 1;
+      continue;
+    }
+    revMerged.set(id, { zh, from: 'upstream' });
+    revStats.hit++;
+    if (punct) {
+      revStats.punctNormalized++;
+      punctAudit.push({ source: 'upstream-review', ...punct });
+    }
   }
   const revGap = [];
   let revUntranslatable = 0;
