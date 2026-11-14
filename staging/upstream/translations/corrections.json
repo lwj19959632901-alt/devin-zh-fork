@@ -165,13 +165,15 @@
  "{{count}} open findings to review": "{{count}} 个待审查的未解决发现项",
  "Mark as reviewed": "标记为已审查",
  "Mark as unreviewed": "标记为未审查",
- "Create a playbook": "创建 剧本",
+ "Create a playbook": "创建剧本",
  "Review pull requests and flag bugs": "审查拉取请求并标记缺陷",
- "Suggested a new playbook": "建议了新的 剧本",
- "Create Playbook": "创建 剧本",
+ "Suggested a new playbook": "建议了新的剧本",
+ "Create Playbook": "创建剧本",
  "Review PR": "审查 PR",
- "You don't have permission to manage playbooks": "您无权管理 剧本",
+ "You don't have permission to manage playbooks": "您无权管理剧本",
  "Playbook (Optional)": "剧本（可选）",
- "Max context tokens": "最大上下文 令牌 数",
- "Max output tokens": "最大输出 令牌 数"
+ "Max context tokens": "最大上下文令牌数",
+ "Max output tokens": "最大输出令牌数",
+ "Review any GitHub PR URL": "审查任意 GitHub PR 链接",
+ "Review any PR URL": "审查任意 PR 链接"
 }
