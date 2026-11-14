@@ -90,6 +90,8 @@ export function requireUniqueAnchor(file, { log } = {}) {
  * 命名空间内部的值现在可能是嵌套对象（schedules/botOverview/…），所以第三层改为**深合并**：
  * 字符串覆盖、普通对象递归（上限 6 层）、数组当值覆盖；扁平 payload 的行为与原来的
  * `Object.assign({},b[n],m)` 完全一致（同一批键顺序、同一个覆盖语义）。
+ * 除 `en` 外，若资源里存在中文 locale 桶（zh / zh-CN / zh-cn / zh-Hans / zh-hans，
+ * 大小写不敏感），同一批 key 也深合并进去（只覆盖 payload 里出现的 key，不动其它）。
  */
 export function buildScaffold({ resVar, payload }) {
   const P = jsonForJs(payload);
@@ -108,10 +110,17 @@ export function buildScaffold({ resVar, payload }) {
     `for(const k in s){const v=s[k],c=o[k];if(k==='__proto__')continue;` +
     `o[k]=(d<6&&v&&typeof v==='object'&&!Array.isArray(v)&&c&&typeof c==='object'&&!Array.isArray(c))?mg(c,v,d+1):v;}` +
     `return o;};` +
+    // 中文 locale 桶判定：zh / zh-CN / zh-cn / zh-Hans / zh-hans（大小写不敏感）
+    `const isZh=n=>/^zh(-cn|-hans)?$/i.test(n);` +
     `for(const L in P){const d=P[L];if(!d||typeof d!=='object')continue;` +
     `r.en=r.en||{};const b=r.en[L]=r.en[L]||{};` +
     `for(const n in d){const m=d[n];if(!m||typeof m!=='object')continue;` +
-    `b[n]=mg(b[n]||{},m,0);}}` +
+    `b[n]=mg(b[n]||{},m,0);}` +
+    // zh 侧：只在桶已存在时覆盖，避免凭空创建语言
+    `for(const z in r){if(z==='en'||!isZh(z))continue;const zd=r[z];if(!zd||typeof zd!=='object')continue;` +
+    `const zb=zd[L]=zd[L]||{};` +
+    `for(const n in d){const m=d[n];if(!m||typeof m!=='object')continue;` +
+    `zb[n]=mg(zb[n]||{},m,0);}}}` +
     `return r;})(` +
     `${resVar}),`
   );
