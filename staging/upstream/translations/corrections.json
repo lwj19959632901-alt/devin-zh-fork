@@ -175,5 +175,6 @@
  "Max context tokens": "最大上下文令牌数",
  "Max output tokens": "最大输出令牌数",
  "Review any GitHub PR URL": "审查任意 GitHub PR 链接",
- "Review any PR URL": "审查任意 PR 链接"
+ "Review any PR URL": "审查任意 PR 链接",
+ "Review": "审查"
 }

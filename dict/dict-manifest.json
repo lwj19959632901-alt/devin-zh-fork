@@ -1,14 +1,15 @@
 {
  "schema": "devin-zh-dict-manifest/v1",
- "generatedAt": "2026-11-14T04:50:11.586Z",
+ "generatedAt": "2026-11-14T05:30:34.902Z",
  "model": "spark-x2.6",
- "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+ "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
  "provenanceSources": [
   "manual-termfix-20261114",
+  "manual-termfix2",
   "mt-glm-5.3-flash"
  ],
  "tools": {
-  "lane": "provenance=mixed(manual-termfix-20261114,mt-glm-5.3-flash)（由外部 jsonl 提供，未记录具体命令）",
+  "lane": "provenance=mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)（由外部 jsonl 提供，未记录具体命令）",
   "gaps": "tools/derive-gaps.mjs",
   "filler": "tools/shard-fill.mjs",
   "merger": "tools/merge-fills.mjs",
@@ -31,8 +32,8 @@
    }
   },
   "report.json": {
-   "sha256": "ce0a0c88abbfa56f80161c13455c5dd435e9e528fcead1b2efaaaf268bb886a8",
-   "bytes": 26220,
+   "sha256": "c8b33d10d4db8bcbf837ff9dfb1b7413770f087ba6b2df3091702041731387ea",
+   "bytes": 26822,
    "totals": {
     "translation": 11230,
     "review": 468,
@@ -44,23 +45,23 @@
    "droppedTotal": 8794
   },
   "plural-report.json": {
-   "sha256": "ed1fc70e4d028b271fdb73d1f18083b2d6fa64880836fd500c009ec6c075fe6d",
+   "sha256": "8d747e11c2ab8da23281dc5a6b512bae0cb552a71731ec37b687e86be8897e32",
    "bytes": 2233
   }
  },
  "counts": {
-  "filled": 11622,
+  "filled": 11640,
   "byClass": {
-   "i18next": 5254,
+   "i18next": 5272,
    "review": 310,
    "pack-A": 2251,
    "pack-B": 3807,
    "unknown": 0
   },
-  "okRecords": 15793,
-  "distinctKeys": 11626,
+  "okRecords": 15814,
+  "distinctKeys": 11644,
   "duplicates": 2181,
-  "conflicts": 1863,
+  "conflicts": 1865,
   "conflictSamples": [
    {
     "key": "i18next|artifactShares|yourEnterprise",
@@ -185,9 +186,9 @@
   ],
   "sourceChanged": 0,
   "sourceChangedSamples": [],
-  "sourceMissing": 154,
+  "sourceMissing": 172,
   "sourceHashMismatch": 0,
-  "fallback": 2,
+  "fallback": 3,
   "validationDropped": 4,
   "validationDroppedByReason": {
    "identity": 4
@@ -565,13 +566,24 @@
     "okRecords": 297,
     "rejectedRecords": 0,
     "mtime": "2026-11-13T17:17:38.018Z"
+   },
+   {
+    "file": "fill-termfix2-1794634217986.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 4804,
+    "rows": 21,
+    "okRecords": 21,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T05:30:17.987Z"
    }
   ],
   "targets": [],
   "byMachine": {
    "main": {
-    "okRecords": 15793,
-    "keys": 11626,
+    "okRecords": 15814,
+    "keys": 11644,
     "rejectedRecords": 297,
     "files": [
      "fill-1794564209416-2908.jsonl",
@@ -603,7 +615,8 @@
      "fill-glm53f2-1.jsonl",
      "fill-glm53f2-2.jsonl",
      "fill-glm53f2-3.jsonl",
-     "fill-glm53f2-4.jsonl"
+     "fill-glm53f2-4.jsonl",
+     "fill-termfix2-1794634217986.jsonl"
     ]
    }
   },
@@ -892,28 +905,28 @@
  },
  "files": {
   "zh.fill.translation.json": {
-   "sha256": "677cd325366ebc0ffa3e12a2b050fb37ee4938eb17501069e337b29b9d82773b",
-   "bytes": 1706092,
+   "sha256": "9211456fa8596dac34d4601864e510b5fee6b7cbf707a281b052965aba69cf47",
+   "bytes": 1780471,
    "role": "mt-fill"
   },
   "zh.fill.review.json": {
-   "sha256": "6a1a7f7087ce26c6861179d24d8a1c79f78f3c12d51c2e109290a20fa7099db8",
-   "bytes": 98761,
+   "sha256": "9fd61d409ff019dc651ad290f78297673f9961d4cc80d19bf7faafac120ca964",
+   "bytes": 103385,
    "role": "mt-fill"
   },
   "langpack.fill.json": {
-   "sha256": "76bbdfa2fb6f25eea476655dab2fdf0de8aa6289b6aa72b84f5f69bf91ac757b",
-   "bytes": 2188368,
+   "sha256": "af2263a0c3839ff1d6d7f8d7d692663d697a747ae793f55d63d4e68d31135195",
+   "bytes": 2283376,
    "role": "mt-fill"
   },
   "webapp.translation.json": {
-   "sha256": "45788dedbb3f570cdee5f12e70277da077ba740f41505523261c55a8757770b6",
-   "bytes": 975230,
+   "sha256": "542d1c206af6e853c9ec2f7c79e77aa3623032c73ff1c9d92602497bb01cfb36",
+   "bytes": 975504,
    "role": "dict"
   },
   "webapp.review.json": {
-   "sha256": "c0fdde175b9926b989082edcd1bee6e4ab3f00bc83353f0c049bbd3c7ef081d3",
-   "bytes": 53815,
+   "sha256": "3cd31ca92a49f621e48327e356db4deedd7ff2e45d2e43d0b351d73b6be75341",
+   "bytes": 53858,
    "role": "dict"
   },
   "nls.devin.json": {
@@ -922,18 +935,18 @@
    "role": "dict"
   },
   "nls.pack-fill.json": {
-   "sha256": "70d218ea7a8853d7247c5a044597d80d9a750f0d36ea46546b60c2aafc4967b0",
-   "bytes": 604860,
+   "sha256": "8cb7f6a8712964bc5fb47ddf14816470fc7d69f4c893e8e2bec6b6ff237d8f04",
+   "bytes": 619212,
    "role": "dict"
   },
   "dom.json": {
-   "sha256": "a70a8c4201956bdc5a3cc0ef3317e2160a9e9d553b16603d152ec8116183848f",
-   "bytes": 1319220,
+   "sha256": "43e42ce06e44fa85277789c3e414a42c9004bc89befcd9c0bbfb36f71b0219b8",
+   "bytes": 1319731,
    "role": "dict"
   },
   "mt-queue.json": {
-   "sha256": "f7769558310e36b3db963b9c24334f8d29c5ba3d26ba5741b6470e2c5191903f",
-   "bytes": 3644112,
+   "sha256": "1d5ae032a7bb0fc7b8e9597d9f87e968e5aabb9bbd85e237d9b922e90d85add1",
+   "bytes": 3642163,
    "role": "dict"
   },
   "gaps.json": {
@@ -942,12 +955,12 @@
    "role": "dict"
   },
   "report.json": {
-   "sha256": "ce0a0c88abbfa56f80161c13455c5dd435e9e528fcead1b2efaaaf268bb886a8",
-   "bytes": 26220,
+   "sha256": "c8b33d10d4db8bcbf837ff9dfb1b7413770f087ba6b2df3091702041731387ea",
+   "bytes": 26822,
    "role": "dict"
   },
   "plural-report.json": {
-   "sha256": "ed1fc70e4d028b271fdb73d1f18083b2d6fa64880836fd500c009ec6c075fe6d",
+   "sha256": "8d747e11c2ab8da23281dc5a6b512bae0cb552a71731ec37b687e86be8897e32",
    "bytes": 2233,
    "role": "dict"
   },
@@ -960,7 +973,7 @@
  "fills": {
   "translation": {
    "name": "zh.fill.translation.json",
-   "entries": 5254
+   "entries": 5272
   },
   "review": {
    "name": "zh.fill.review.json",

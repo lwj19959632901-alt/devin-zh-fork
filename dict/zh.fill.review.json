@@ -2,7 +2,7 @@
  "agent": {
   "chatPanel": {
    "zh": "对话面板",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "85bd85580eb820d5a96678648ef873b69bcfab95421304083a3f52248da71de6",
    "batch": 158,
@@ -11,7 +11,7 @@
   },
   "closePanel": {
    "zh": "关闭面板",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "a6d5d4285d114499f56b933c9ae902e7fc1e8fee5004c17108d0b5939603c712",
    "batch": 158,
@@ -20,7 +20,7 @@
   },
   "commitFailedForFile": {
    "zh": "提交 {{file}} 失败：{{error}} 之前的文件已提交；该文件及其余文件仍待处理，你可以重试。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "ee130023f6ea170389520ef92e1ab067a48de5c15e68f842135037def26cdb37",
    "batch": 158,
@@ -29,7 +29,7 @@
   },
   "commitPerFile": {
    "zh": "此 git 提供商一次提交一个文件，因此每个文件都会以这条消息独立提交。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "d46db86ac8a0ec7ee19335e1a55857f22c511a743784009e4aefa3a9ab5914c5",
    "batch": 158,
@@ -38,7 +38,7 @@
   },
   "commitUnsupported": {
    "zh": "此 git 提供商尚不支持提交更改。请手动应用建议的更改。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "913bb8f1ca54de029a1b381f299420f80e15daf2edee22f065a7ea8223c8d0f0",
    "batch": 158,
@@ -47,7 +47,7 @@
   },
   "editsApplied_manyFiles_one": {
    "zh": "已在 {{fileCount}} 个文件中应用 {{count}} 处编辑",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "5abc3d6088f8832db618b7fb96e4f916db17feed72e376390b293fea7b078600",
    "batch": 158,
@@ -56,7 +56,7 @@
   },
   "editsApplied_manyFiles_other": {
    "zh": "已在 {{fileCount}} 个文件中应用 {{count}} 处编辑",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "89461ee73d94af8c102e7af08f99ab4434d285e014c83d3c25a86f399b2fa2c0",
    "batch": 158,
@@ -65,7 +65,7 @@
   },
   "editsApplied_oneFile_one": {
    "zh": "已在 {{fileCount}} 个文件中应用 {{count}} 处编辑",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "47e183723d3ffb57f62d22bf981a389314419f934e1cacad7fd182e49edf7ac1",
    "batch": 158,
@@ -74,7 +74,7 @@
   },
   "editsApplied_oneFile_other": {
    "zh": "已在 {{fileCount}} 个文件中应用 {{count}} 处编辑",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "ddea7e05a261c731e85db0ddd77af1927975dd815cd4709f6814c28a2f89cca3",
    "batch": 158,
@@ -83,7 +83,7 @@
   },
   "explainArchitecturePrompt": {
    "zh": "说明架构决策",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "f070adb04db5910a6d4cc5572ebdf3d7f518a36f83fdd83933be4005ecddbb84",
    "batch": 158,
@@ -92,7 +92,7 @@
   },
   "fixBugsPrompt": {
    "zh": "修复本次 PR 中发现的错误",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "b33d32d54c8952cdbcdf7e4004ef1619467f1f7161c95fc18d2f67aeeccaca8a",
    "batch": 158,
@@ -110,7 +110,7 @@
   },
   "maxIterationsReached": {
    "zh": "已达到工具调用上限 — 发送另一条消息以继续",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "e7bcfda961ccf209c116f0e5a01d97b12bc2498a29244704e23922426e730840",
    "batch": 158,
@@ -200,7 +200,7 @@
   },
   "proposedChanges": {
    "zh": "建议的更改",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "476be637ec04e6a52830fb86b52a05c3d8531a7259d3ae20ea32c7010a76e507",
    "batch": 158,
@@ -209,7 +209,7 @@
   },
   "removeMention": {
    "zh": "移除提及",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "b0adc2739c2cf259cc1a27737afe3734d449728bdfd912c2e3bba53fceca6b44",
    "batch": 158,
@@ -218,7 +218,7 @@
   },
   "retrySettings": {
    "zh": "重试",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "fcfe705aac29ba1f54ec4e871a779a284f4ce95d9f523e40da14450851c23754",
    "batch": 158,
@@ -227,7 +227,7 @@
   },
   "summarizeChangesPrompt": {
    "zh": "总结主要更改",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "4f6b1d28b3dcc10a314ce3e9d4e6a60fe5ffe09ba45b6b79af3d9eaf179ac1fc",
    "batch": 158,
@@ -236,7 +236,7 @@
   },
   "unnamedChat": {
    "zh": "未命名",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "34a44dbe300810b4eeb278869799443f15157a1afb84239287e8ebfc362901e3",
    "batch": 158,
@@ -247,7 +247,7 @@
  "analysis": {
   "bugDetectionFailedDescription": {
    "zh": "无法生成缺陷检测结果。请重新运行审查。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "21f72ee776bca7eafef5f8c675e052e972d11bfedcf7c7f0a80092202e6d9663",
    "batch": 159,
@@ -256,7 +256,7 @@
   },
   "codePattern": {
    "zh": "代码质量",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "e6c424ad81d3e1de63618f0daee1606f8b642a1b63d24c4006fa0eeb1a319778",
    "batch": 159,
@@ -265,7 +265,7 @@
   },
   "codePatternIssuesHeader_one": {
    "zh": "{{count}} 个代码质量问题",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "972f1daa9912e83cda08810b061cc513192553378a8a22cb4b0a221dd52aabce",
    "batch": 159,
@@ -274,7 +274,7 @@
   },
   "codePatternIssuesHeader_other": {
    "zh": "{{count}} 个代码质量问题",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "6ea9d4fc275869626d5c34893b97a7e7f2a661cb04ea642733194dd929f796e9",
    "batch": 159,
@@ -283,7 +283,7 @@
   },
   "codeQualityCheckFailed": {
    "zh": "代码质量检查失败",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "679aa52af99e1f72ef1d3726a03c123f33cec0b2acb3c8ae4721fbc2a44893a0",
    "batch": 159,
@@ -292,7 +292,7 @@
   },
   "codeQualityCheckFailedDescription": {
    "zh": "无法生成代码质量结果。请重新运行审查。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "b8ec7234718f445f77925c1306b661c09d547114e668f6b4d8707987b7e72ab7",
    "batch": 159,
@@ -301,7 +301,7 @@
   },
   "copyFinding": {
    "zh": "复制发现",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "211fe50e19b237330e95d4a6c9c4dc0c1e00c1bc252a39c6cb08ef9d0488526c",
    "batch": 159,
@@ -310,7 +310,7 @@
   },
   "customReviewer": {
    "zh": "自定义审查者",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "a8e14e366a6a38dfeb92abd4ac233af636dca976ac85df4d1f0debba0804515b",
    "batch": 159,
@@ -319,7 +319,7 @@
   },
   "dismissedByReviewer": {
    "zh": "审查者已驳回。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "774e8b06d6e7c8ac824e975ab485f044d0a8deb7a0487efa58dad230d1aafb57",
    "batch": 159,
@@ -328,7 +328,7 @@
   },
   "lowConfidence": {
    "zh": "低置信度",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "fe1bcf4e62c9b362562ff9908e90172f14f3c516a5d132d433cc28c2648da803",
    "batch": 159,
@@ -337,7 +337,7 @@
   },
   "mediumConfidence": {
    "zh": "中置信度",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "558de08b6061e9ede385907d883ba1dda27c323139384e8a8cb37535630ed09f",
    "batch": 159,
@@ -346,7 +346,7 @@
   },
   "noCodePatternIssuesFound": {
    "zh": "未发现代码质量问题",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "c4bf4d75cc33b66ef5086d8bdbb03143c6167c2be850b6fb9e378e3d3024adc0",
    "batch": 159,
@@ -355,7 +355,7 @@
   },
   "noCodePatternIssuesToCopy": {
    "zh": "没有可复制的代码质量问题",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "1200c2412ba87d651507a9632301f068fdfbb431357fbb1d908d4b468a59f1af",
    "batch": 159,
@@ -364,7 +364,7 @@
   },
   "quoteInChat": {
    "zh": "在对话中引用",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "e0d1f3ca822f4007637b6e6c12f1f3463a1fca9dc3d2f45302cbf2f2119ad511",
    "batch": 159,
@@ -373,7 +373,7 @@
   },
   "rejected": {
    "zh": "已拒绝",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "072b4508fc2e4ce32e097cd03c1d59091b4b7b334002a201c2103cfa07120abe",
    "batch": 159,
@@ -400,7 +400,7 @@
   },
   "security": {
    "zh": "安全",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "da4dd767754a7fbbfe4349c300bb0697040f840f53e8a1d0815dd27494898c98",
    "batch": 159,
@@ -409,7 +409,7 @@
   },
   "securityWithSeverity": {
    "zh": "安全 {{severity}}",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "a80b5b2d7b49495fd03752f088509b4b04ae69cca8134acd635889e625b1b5da",
    "batch": 159,
@@ -420,7 +420,7 @@
  "autofix": {
   "selectEnvironmentFirst": {
    "zh": "先在主页的编辑器中选择一个环境。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "b4ebb41b8211244aaf748f19571807e219647de0186615ec05c75e5e340adb80",
    "batch": 160,
@@ -429,7 +429,7 @@
   },
   "startingSession": {
    "zh": "正在启动会话…",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "c9de11b0474101876f130a9e4e0d1f78e3afc3f9343b82b447a49adecadfdbb6",
    "batch": 160,
@@ -438,7 +438,7 @@
   },
   "willFixBugsOnceTooltip": {
    "zh": "Devin 将开启一个会话来修复此 PR 中发现的 Bug。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "be4c9e0839934e82897756e1be262aa6c7b65e58f9fced35f471352d82e91ab8",
    "batch": 160,
@@ -449,7 +449,7 @@
  "bugsTab": {
   "allTriaged": {
    "zh": "全部已分类处理。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "4e01d45d840560c817ad21e919ef6683529f37e2bf8743076c71d07d9dd8c938",
    "batch": 161,
@@ -458,7 +458,7 @@
   },
   "codePatternIssues": {
    "zh": "代码质量",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "11554740e13fbaae2d3b3e1f52684ce23b1a526faa1897e0aac8e7de8c0ef379",
    "batch": 161,
@@ -467,7 +467,7 @@
   },
   "customReviewers": {
    "zh": "自定义审查者",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "7beab78ee4d36595f7a9bdabe2b52c59ab7ac885abe661373591257f04ffb372",
    "batch": 161,
@@ -476,7 +476,7 @@
   },
   "devinTriaging": {
    "zh": "Devin 正在修复",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "b16138859893ff01c0cb431a58ff0dcf0f92435f28b948a52125f24d79f92057",
    "batch": 161,
@@ -485,7 +485,7 @@
   },
   "dismissalReason": {
    "zh": "失效原因",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "d25dc70d986ec25ecacc455a13bd628039c2683ae700708105608bce0524d9fd",
    "batch": 161,
@@ -494,7 +494,7 @@
   },
   "dismissed": {
    "zh": "已失效",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "1ea4e818031066ecce83f0b2eebfddef9c076c23d083f3988a986f8fc97935f9",
    "batch": 161,
@@ -503,7 +503,7 @@
   },
   "dismissedByYou": {
    "zh": "由你标记失效",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "bf70e8321c39e263c13b6d190593f6cccc6efc7977387adb8ba87e750972a0dd",
    "batch": 161,
@@ -512,7 +512,7 @@
   },
   "escalatedByDevin": {
    "zh": "由 Devin 升级",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "2ce18fc4cf37dd8b2ff918f1b749226691a570715a79d48f05c326f08db53f00",
    "batch": 161,
@@ -521,7 +521,7 @@
   },
   "escalationReason": {
    "zh": "升级原因",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "4314c56114fa598aed24996b6049302095605ee9417e4c1a384a645b1d891b9c",
    "batch": 161,
@@ -530,7 +530,7 @@
   },
   "goToCode": {
    "zh": "转到代码",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "79fc399f99e91f80e3d47009a4c5b6c9cbf22b273934ea4ec6ec8a801c6a6aeb",
    "batch": 161,
@@ -539,7 +539,7 @@
   },
   "needsAttention": {
    "zh": "需要你处理",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "9a54009555cf97f50f6ad36ce3003ddc8451d5c3adabe679f14c63f33730320c",
    "batch": 161,
@@ -557,7 +557,7 @@
   },
   "nothingDismissed": {
    "zh": "无失效项",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "eecab4d281dd2d87f0bdbddb005f171a1676296117ac6fbb43dc0243291e077b",
    "batch": 161,
@@ -566,7 +566,7 @@
   },
   "nothingNeedsAttention": {
    "zh": "无待你分类处理项",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "6079b68621b7efef103e9eb066efa1a5908d7c6fb0933566bd40a459161bff98",
    "batch": 161,
@@ -575,7 +575,7 @@
   },
   "nothingResolved": {
    "zh": "暂无修复",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "0416d294a503a18108da402cda33e0120341ef46582856d21995e2f467c4d2f5",
    "batch": 161,
@@ -584,7 +584,7 @@
   },
   "nothingTriaging": {
    "zh": "无待 Devin 修复项",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "4804dd759b8f02167e364132d41fa220cbf1d02a4636c602095688f60fd35b6c",
    "batch": 161,
@@ -593,7 +593,7 @@
   },
   "originalFinding": {
    "zh": "原始发现",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "02b6faed02611c439b7e3215eaaec4195b594b57b3890ec7110ec6c63af8539d",
    "batch": 161,
@@ -602,7 +602,7 @@
   },
   "rejectedByDevin": {
    "zh": "由 Devin 标记失效",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "d7169c1be111d8759d6f327843173245188a631f6c76e65b4e999b54fe101947",
    "batch": 161,
@@ -611,7 +611,7 @@
   },
   "resolutionReason": {
    "zh": "解决原因",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "b73a124ed6ba871879478221828d14e242b6c4b5624bad3e41743572d2983131",
    "batch": 161,
@@ -620,7 +620,7 @@
   },
   "resolvedByDevin": {
    "zh": "由 Devin 修复",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "9b3f5415f6b8115d08cda0b557ac61bb7bb7954646a7324b3384fb8f9b90dcf2",
    "batch": 161,
@@ -629,7 +629,7 @@
   },
   "resolvedByYou": {
    "zh": "由你修复",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "3b521e71a76550cb2de09db6ca00551b48f3a63e8529cec45b1c46a8cb18819a",
    "batch": 161,
@@ -640,7 +640,7 @@
  "changesSince": {
   "allCommits": {
    "zh": "全部提交",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "e2b242e0c348ff528b5c3a5efc129a739994e8f84459c7b914ebfc192bf6cf4e",
    "batch": 162,
@@ -649,7 +649,7 @@
   },
   "error": {
    "zh": "无法加载自此次提交以来的更改。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "1600a75e2ea143cd88254aded7ea9e7e83b5fca97829dffed2c62741da7bab67",
    "batch": 162,
@@ -667,7 +667,7 @@
   },
   "loading": {
    "zh": "比较中…",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "bcb90f8045823e4ed25bfc174e6bf2656dbcd56b31c65553b2aa7638351c38be",
    "batch": 162,
@@ -676,7 +676,7 @@
   },
   "noChanges": {
    "zh": "PR 自身的差异没有更改；仅已变基。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "e68e1e273a12d7414e06aa1491faacabfa53cf9194b48581c1f6094ba863a6eb",
    "batch": 162,
@@ -685,7 +685,7 @@
   },
   "noPreviousVisit": {
    "zh": "未找到之前的访问",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "cc12bd6e89a185e0bbbeae7414c69b3e83257fe19be7b7ac388d410dc6b10e0b",
    "batch": 162,
@@ -694,7 +694,7 @@
   },
   "nothingToList": {
    "zh": "无内容可列出；请查看差异上方标记的文件。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "4d3fb1885aaf2e9ac77166edb487dde046dd0db9ef4436e2e875bdc242651b96",
    "batch": 162,
@@ -703,7 +703,7 @@
   },
   "pickRun": {
    "zh": "选择一系列推送",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "eecc8864ff3c9ae999eda2678edc8389b16c888867eb8546ae0343290b6601ad",
    "batch": 162,
@@ -712,7 +712,7 @@
   },
   "pushCount_one": {
    "zh": "{{count}} 个已审查推送",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "59ceeb61c12b44f499fb471468f7f45d45bbaa15dc3b57cc4c03000f970178ee",
    "batch": 162,
@@ -721,7 +721,7 @@
   },
   "pushCount_other": {
    "zh": "{{count}} 个已审查推送",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "960f5085ff00cc03c40b69ee74b88c9bfbfce88bd3a068d8e322e0a558bb04cb",
    "batch": 162,
@@ -730,7 +730,7 @@
   },
   "selectCommits": {
    "zh": "选择提交以查看",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "f6051e41e73657fbbd1778c8c11491472e43bb18e4712956e4c47a22764702e3",
    "batch": 162,
@@ -739,7 +739,7 @@
   },
   "selectRange": {
    "zh": "选择一段范围的提交",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "c7eb640409ee6c89fccd2008f3764bbbb944b761b8987bd1235e29b4fd44d7a4",
    "batch": 162,
@@ -748,7 +748,7 @@
   },
   "showAllCommits": {
    "zh": "显示全部提交",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "de13be05766085c4d7da1cf2f2912182d8bca32fd6cec38d611a77583d953d31",
    "batch": 162,
@@ -757,7 +757,7 @@
   },
   "showFullDiff": {
    "zh": "显示完整差异",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "0710e6036cb6a5b61ff13df6ddec9a2121ca974587840ee3ed2d3e61c6c06ffc",
    "batch": 162,
@@ -766,7 +766,7 @@
   },
   "showRange": {
    "zh": "显示范围…",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "7b4d886c04d911c0f83b89e3bb1d6caae047e57a9a76783aa24a5fb14540f279",
    "batch": 162,
@@ -784,7 +784,7 @@
   },
   "sinceLastVisitShort": {
    "zh": "自上次访问以来",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "6796c4a2ac94032a56df2495407246a4675b0f558f3f864939a9741619f03267",
    "batch": 162,
@@ -793,7 +793,7 @@
   },
   "summary_one": {
    "zh": "{{count}} 个文件已更改，{{unchanged}} 未更改",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "3acd96fb0bd2792c5eeb0fcc426f2e4d93468c3eb60a981d3ca9ccede85d16b3",
    "batch": 162,
@@ -802,7 +802,7 @@
   },
   "summary_other": {
    "zh": "{{count}} 个文件已更改，{{unchanged}} 未更改",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "8dcb9d6014dd145552c92eff37e0af1eb677e6df139ab4a3a577a3b7584115d0",
    "batch": 162,
@@ -811,7 +811,7 @@
   },
   "viewing": {
    "zh": "正在查看",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "d8f14f5fed0c82065ab7f2c0f6ec159807b307a0bf0d6e5f7d39a8df6b5cb27d",
    "batch": 162,
@@ -822,7 +822,7 @@
  "collapsedToolbar": {
   "codePatterns": {
    "zh": "代码质量",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "37b96acaa0e1113d60de1433545ca4ed4f7518bf282e62ca167d8a5002788423",
    "batch": 163,
@@ -833,7 +833,7 @@
  "comments": {
   "dismiss": {
    "zh": "忽略",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "58f1136c06b48e8f22020c4ea293a0a0dbe3911d83ecff47a1aeb6f599aa75de",
    "batch": 164,
@@ -842,7 +842,7 @@
   },
   "dismissReason": {
    "zh": "原因",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "0fc1b0e815efbb47127e39c5f1f157e080e41b920a64cad425da0ee48e5cda89",
    "batch": 164,
@@ -851,7 +851,7 @@
   },
   "dismissReasonPlaceholder": {
    "zh": "为何此发现无需修复",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "ec384e81780ae9edd4e19a7f69dd8e9ecc9c92c7c1d7e87877743b4d9032da10",
    "batch": 164,
@@ -860,7 +860,7 @@
   },
   "escalated": {
    "zh": "已升级",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "28310658b82774e4ec966fba5b8b68a4c687da1083d6b9df340d5fe6bb90f884",
    "batch": 164,
@@ -869,7 +869,7 @@
   },
   "markInvalid": {
    "zh": "标记无效",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "0d852bbb6aa2268033f5512a319df24bf465e91fd21dfee6f7e04a80eafdfa55",
    "batch": 164,
@@ -878,7 +878,7 @@
   },
   "rejected": {
    "zh": "已拒绝",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "f2ea1dfdc6b4807287167f8d52fc8c6b2e725ae67c925b5934e9a248079f04df",
    "batch": 164,
@@ -887,7 +887,7 @@
   },
   "reopen": {
    "zh": "重新打开",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "cd337c202b711bafc9d2da83b2b09a8d1df98865a6ee20b55cfdb95de4be9718",
    "batch": 164,
@@ -896,7 +896,7 @@
   },
   "resolve": {
    "zh": "标记已修复",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "57f2a742ae31f43630dedde26f9b75ab74b1fb9b512f9c9d74dfb9189369b9e1",
    "batch": 164,
@@ -905,7 +905,7 @@
   },
   "resolveLoadingThreads": {
    "zh": "正在加载审查线程…",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "aab8d3fe2a21b0270c41788e9391a71540051e4754f19a5a683d3a7315792d91",
    "batch": 164,
@@ -914,7 +914,7 @@
   },
   "resolveThreadsFailed": {
    "zh": "无法加载审查线程 — 点击重试",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "7f7216605af8bf510fe2664205ccc268ed7b034db2bad83bc61effa9f60afef7",
    "batch": 164,
@@ -923,7 +923,7 @@
   },
   "reviewer": {
    "zh": "审查者",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "f2b6edf4e446f7a7e08a056c99ffc13b354a2b5c93cc5db4538f8bc954a102d0",
    "batch": 164,
@@ -934,7 +934,7 @@
  "common": {
   "fileTreeOnLeft": {
    "zh": "左侧文件树",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "ae6717ac0c94d4df2f346d8afc77d2a9f0058eab77e55de5efff038f2776f10d",
    "batch": 165,
@@ -943,7 +943,7 @@
   },
   "fileTreeView": {
    "zh": "文件树视图",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "7f74a4d71ffb1075219995da4af90fee76d6a68f1f43ae800596e319f2ded946",
    "batch": 165,
@@ -952,7 +952,7 @@
   },
   "guideView": {
    "zh": "指南视图",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "c5970b18fe45bdc716569974593cb4f7c8e2a51199cfe02fcd47588a880e9dbf",
    "batch": 165,
@@ -961,7 +961,7 @@
   },
   "layout": {
    "zh": "布局",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "06446e31f9532650aa82ce7c16a6fdac0943317c39a082bda3ad4cb27a2b35a1",
    "batch": 165,
@@ -970,7 +970,7 @@
   },
   "queued": {
    "zh": "已排队",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "cbd650afcdad1660e3ad1ae2433945a8c010d18860314be4f8dede1a2a2ede78",
    "batch": 165,
@@ -979,7 +979,7 @@
   },
   "signUp": {
    "zh": "注册",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "38714b1f9c49d2b3c29425661919436ee1a4a01ed2bef09156ccbd5074ff4fb1",
    "batch": 165,
@@ -988,7 +988,7 @@
   },
   "smartDiffs": {
    "zh": "智能差异",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "2f1dd6a175e43dc3eb625108cd11a986ee62cf52d037b98b3ed090d613aa244b",
    "batch": 165,
@@ -997,7 +997,7 @@
   },
   "smartView": {
    "zh": "智能视图",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "861c6191e78fa136215956ac49e7dfbba825cd21ef7aac7cf738f5d803f094bc",
    "batch": 165,
@@ -1008,7 +1008,7 @@
  "connections": {
   "linking": {
    "zh": "连接中…",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "3695b74a259011afdd7aa704a7114492adbe403f488d3a47311d4723a94a1575",
    "batch": 166,
@@ -1017,7 +1017,7 @@
   },
   "unlinking": {
    "zh": "断开连接中…",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "7835d0939a326fefd8c4ec6575563087caf7f550553b4851c53f4a0c85c5ed45",
    "batch": 166,
@@ -1028,7 +1028,7 @@
  "consumption": {
   "account": {
    "zh": "账户",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "b6ff23ad16a7e4eb0e4c28500870f1a8eac11a227a740a4dd5eafc68dab2b12e",
    "batch": 167,
@@ -1037,7 +1037,7 @@
   },
   "autoReviewLimit": {
    "zh": "自动审查限制",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "b9e90b230f03ba7e00058285ee483410aa770362a5754dca0dbc4bdad2dd679c",
    "batch": 167,
@@ -1046,7 +1046,7 @@
   },
   "billedAtAccountLevel": {
    "zh": "最近一次审查按账户级别计费，而非特定组织。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "6c1d9a01e4c38e811dc8e49d5d935a94f7475619495b04f6ec4f169339942e25",
    "batch": 167,
@@ -1055,7 +1055,7 @@
   },
   "currentReview": {
    "zh": "当前审查",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "a14c3aca1b8dcff5f872c9fc6112459b1eb5bfc54c87a15c91dd638ac92c4ea7",
    "batch": 167,
@@ -1064,7 +1064,7 @@
   },
   "lastBilledTo": {
    "zh": "上次计费对象",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "b60dd90b66a3b99e6624a62cb142b874aec55e16b880b140599f39985af370e1",
    "batch": 167,
@@ -1073,7 +1073,7 @@
   },
   "limitExempt": {
    "zh": "此 PR 已启用自动审查，因此该限制不再适用。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "d4a9173e3ebbf08b4f8f98c3112ce45af24c00416639e97c4dc78527608bc39a",
    "batch": 167,
@@ -1082,7 +1082,7 @@
   },
   "limitReachedNextSkipped": {
    "zh": "已达到限制 — 此 PR 的下一次自动审查将被跳过。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "7616a7767d554e7ae2417c6e64f3e956a2e95f697f12fee87ac8c62b24be20af",
    "batch": 167,
@@ -1091,7 +1091,7 @@
   },
   "limitReachedPaused": {
    "zh": "已达到限制 — 此 PR 的自动审查已暂停，直至重新启用自动审查。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "cad4fc127bbbc17b0261a661bc2da5c4485e39601674df100370a4b9d264d2d6",
    "batch": 167,
@@ -1100,7 +1100,7 @@
   },
   "pausesAtLimit": {
    "zh": "此 PR 的总用量达到限制后，自动审查将暂停。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "478834130d22e4666944a40b708206fe87f66468ce57a4ae044a3051e454cde2",
    "batch": 167,
@@ -1109,7 +1109,7 @@
   },
   "reviewsRan": {
    "zh": "已执行的审查",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "2e7c90e3733b6e37e0d47091de8c984b57932e7c2d362cb97bb6d77e7474f672",
    "batch": 167,
@@ -1118,7 +1118,7 @@
   },
   "size": {
    "zh": "大小",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "18d6bb746258f86f5669e2ba34e5e27bc13672fa8d56843102722a72acc16ad0",
    "batch": 167,
@@ -1127,7 +1127,7 @@
   },
   "totalAcuUsage": {
    "zh": "ACU 总用量",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "190a3d3fe78650ca9c7e9f4e75fecd9c7c15efa8911ddbd755d7957fbb328779",
    "batch": 167,
@@ -1136,7 +1136,7 @@
   },
   "totalOnDemandUsage": {
    "zh": "按需总用量",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "bdc1b1610a86f3bee75cb9e511aa5bcd29269a03c320f864576b4d57238bddb0",
    "batch": 167,
@@ -1147,7 +1147,7 @@
  "customReviewers": {
   "findingsUnavailable": {
    "zh": "无法加载此审查者的发现。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "02fea4df2a0999b71e14844c39a910dc954a985f99a35713666cd41be1093835",
    "batch": 168,
@@ -1156,7 +1156,7 @@
   },
   "loadFailed": {
    "zh": "无法加载此次审查的自定义审查者。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "1dd480e664c7915a7c52a9b6154f4c88b1848724a0ebcb029f5d1d77180a4a65",
    "batch": 168,
@@ -1165,7 +1165,7 @@
   },
   "noFindings": {
    "zh": "无发现。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "face28568df45de9611f5029bc1e8ba1a1862f3dd8c0f64b20f2c96b1e0c16d5",
    "batch": 168,
@@ -1174,7 +1174,7 @@
   },
   "rerun": {
    "zh": "重新运行",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "5e4829644af9154dfd0e6bd5773443d53cdbf5c09cbd64e63589b822fcf3a9da",
    "batch": 168,
@@ -1183,7 +1183,7 @@
   },
   "rerunConflict": {
    "zh": "无法重新运行：拉取请求有新提交或审查已在进行中。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "042b58bcc2e293bd9d924e77a4812e98c5c941b4f9488ba14378172581455860",
    "batch": 168,
@@ -1192,7 +1192,7 @@
   },
   "rerunFailed": {
    "zh": "无法重新运行此审查者。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "76500df4d2457d780c56ef68fe4818e60abaa45b7017ee7bb14eb30a8f1285bd",
    "batch": 168,
@@ -1201,7 +1201,7 @@
   },
   "title": {
    "zh": "自定义审查者",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "690c711c7a3f603d79869da7d7075f0a6493f68b6dac1a76fa20a8f16cf981ab",
    "batch": 168,
@@ -1212,7 +1212,7 @@
  "debug": {
   "analysesPlayground": {
    "zh": "分析演练场",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "2e1b9275d0f1b18aeabfa3126c6fe5088819665c212362bd2ec8c770f1ec6dec",
    "batch": 169,
@@ -1221,7 +1221,7 @@
   },
   "analysisDedupPlayground": {
    "zh": "分析去重演练场",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "e1e408078b4439095e9d2a38fdd7b70c2d0ab0a10ec222449e61079d11e1f3aa",
    "batch": 169,
@@ -1230,7 +1230,7 @@
   },
   "bugDedupPlayground": {
    "zh": "缺陷去重演练场",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "3d52bac14b2cad92a8a691a09118ecf6fc527b99416f7c54cdd8307d9ed7f863",
    "batch": 169,
@@ -1239,7 +1239,7 @@
   },
   "copyMoveDetectionPlayground": {
    "zh": "复制/移动检测演练场",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "8b4e30ddfa77de1b0a6885d44661c907a362ab277c804a67fddc7427fa820c18",
    "batch": 169,
@@ -1248,7 +1248,7 @@
   },
   "copyRawJson": {
    "zh": "复制原始 JSON",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "dc8180eaff95c519c89d791a7651b51e30ed158ee20435cf88529d1a2240e9a8",
    "batch": 169,
@@ -1257,7 +1257,7 @@
   },
   "datadogLogs": {
    "zh": "Datadog 日志",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "cbdd890a3335046ee1e2b5039fc46d7d8c27072688995accecf44db2b9764b99",
    "batch": 169,
@@ -1266,7 +1266,7 @@
   },
   "internalDebug": {
    "zh": "内部调试",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "8ee4806afcc236b0d1bc0752363c9097c397f3bd6d5d46f66a65be24ef490e51",
    "batch": 169,
@@ -1275,7 +1275,7 @@
   },
   "jobHistory": {
    "zh": "任务历史",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "22e7e2552ad2194094093e44d77f4e151a041a8a98fe690a502abbc988ad9f8f",
    "batch": 169,
@@ -1284,7 +1284,7 @@
   },
   "lifeguardPlayground": {
    "zh": "Lifeguard 演练场",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "6c9ff7419647b1b8a7f1c960d3d42739f22948d6d0b17e515842cb6fd7c273d2",
    "batch": 169,
@@ -1293,7 +1293,7 @@
   },
   "noJobsYet": {
    "zh": "暂无任务",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "bd3bc2a16db2208adf0942cb81e2ad56606a67297ea27ced5f3fa18543bfedda",
    "batch": 169,
@@ -1302,7 +1302,7 @@
   },
   "regenerating": {
    "zh": "正在重新生成",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "07147fd127d1f2d882bfbf6ac6f8d808cbc6d6d5c83c0a897a4bc08605b70d33",
    "batch": 169,
@@ -1311,7 +1311,7 @@
   },
   "viewJobHistory": {
    "zh": "查看任务历史",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "52f4fde231e21fa2d941698361cb65e68d51eafec36f6920757d5e278c5ef8dd",
    "batch": 169,
@@ -1322,7 +1322,7 @@
  "detail": {
   "copySourceBranchName": {
    "zh": "复制源分支名称",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "f7dfa3a38a4ceafebf776bbce3ef252edb224b8a6419e4522add8acce3573ab1",
    "batch": 170,
@@ -1331,7 +1331,7 @@
   },
   "copyTargetBranchName": {
    "zh": "复制目标分支名称",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "b57f5a60b9687eeb6e61c9749cf9cb628d959ee8e9eb65bfb9b7fb982157122f",
    "batch": 170,
@@ -1340,7 +1340,7 @@
   },
   "createdAgo": {
    "zh": "创建于 {{time}}",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "7647fc5941831cd0c4da572b0227d183ef2ae35db5c7028d713a0a40bc379a53",
    "batch": 170,
@@ -1349,7 +1349,7 @@
   },
   "loadingDiffs": {
    "zh": "正在加载差异…",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "4c2783c2996573f53d3f0608e729494d7187d8b96bd32ab5f22dbbf4a6be1531",
    "batch": 170,
@@ -1358,7 +1358,7 @@
   },
   "mergedAgo": {
    "zh": "合并于 {{time}}",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "ef9d32a4f3cb9d7659322a7664a708fa243d6f15f7bf3c74b16d930a80d44441",
    "batch": 170,
@@ -1367,7 +1367,7 @@
   },
   "prTooLargeBanner": {
    "zh": "此拉取请求更改的文件过多，{{provider}} 无法加载。检查、审查者和评论可能缺失或已过时。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "6e04d30e2b0eeae979351685f507f3c9cfc1da00e5111b5d78569a4984cfa1fe",
    "batch": 170,
@@ -1378,7 +1378,7 @@
  "diffViewer": {
   "collapseExpandedLines": {
    "zh": "折叠展开的行",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "153ac44afc37490ea52dcfc47cb217e3ea8ac4ddb8eb81eec2645eeb6457492a",
    "batch": 171,
@@ -1387,7 +1387,7 @@
   },
   "collapseImage": {
    "zh": "折叠图像",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "b3db82b5fd90daa5fd0058e38cc1d7853f6c1766f8b7a3a28b973421765a58bb",
    "batch": 171,
@@ -1396,7 +1396,7 @@
   },
   "expandAllLines": {
    "zh": "展开所有行",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "bf437341b014f06cfeab8dc9df0a3bf48f450bc2243f44a1bafd54d212c129e6",
    "batch": 171,
@@ -1405,7 +1405,7 @@
   },
   "expandImage": {
    "zh": "展开图像",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "5acebd94abb66b98f2b9dc513f0d88b8133eb6f72acdd62179c3add8270f0cc5",
    "batch": 171,
@@ -1414,7 +1414,7 @@
   },
   "loadingLines_one": {
    "zh": "正在加载 {{count}} 行",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "1859720996f5ce4f669c81541f766dd099f7e0aedfda411bc9b434717caf82f7",
    "batch": 171,
@@ -1423,7 +1423,7 @@
   },
   "loadingLines_other": {
    "zh": "正在加载 {{count}} 行",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "74ee7ff9ebf1aed3312950e79f4c0333aab8398af88123fd53f8f38605f272a8",
    "batch": 171,
@@ -1432,7 +1432,7 @@
   },
   "loadingRenderedDiff": {
    "zh": "正在加载渲染后的差异…",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "ec3e9db49e840e87cb023afbbd01dbb808896766a95f6270842135711c35ec26",
    "batch": 171,
@@ -1441,7 +1441,7 @@
   },
   "openInEditor": {
    "zh": "在编辑器中打开",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "2ab757825bd1097e50af6edd4e7b5a468862a1fccba4324616c08e7da5624f99",
    "batch": 171,
@@ -1450,7 +1450,7 @@
   },
   "openInProvider": {
    "zh": "在 {{provider}} 中打开",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "92f79d30ba2012e99c6781d1634b98af431e7fceb2e1603b283e2aa5c7fed359",
    "batch": 171,
@@ -1461,7 +1461,7 @@
  "digest": {
   "or": {
    "zh": "或",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "0602d022f0a2b39e577be224927b7ca29df338a41dd7e698c34aaa758bdb6aca",
    "batch": 172,
@@ -1470,7 +1470,7 @@
   },
   "searchOwners": {
    "zh": "搜索所有者…",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "301ae584546d578972a2139ff5925c2e81fd730e5a0ca1792c1141366df1c8c9",
    "batch": 172,
@@ -1479,7 +1479,7 @@
   },
   "searchRepos": {
    "zh": "搜索仓库…",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "78f033a10b98fc69aa0afedddacf67757aaaed4343403fa5d4abc0d6ca541cc5",
    "batch": 172,
@@ -1488,7 +1488,7 @@
   },
   "unresolvedSecurityFindings": {
    "zh": "未解决的安全发现",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "bc5065bc1e697296606b4f2e4d4a31a60d0b54d960f342ff8aa10ad7967153bb",
    "batch": 172,
@@ -1499,7 +1499,7 @@
  "discussion": {
   "leaveCommentPlaceholder": {
    "zh": "发表评论...",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "7f829c3a560a302c4f1c576024dbc6248979021dfd9a7867ac4afe5e2421684c",
    "batch": 173,
@@ -1508,7 +1508,7 @@
   },
   "noDiscussionYet": {
    "zh": "暂无讨论",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "637048fafdb6c46e80656eb93d651027693badcab30aa3e157780d3b4a0c056a",
    "batch": 173,
@@ -1517,7 +1517,7 @@
   },
   "suggestChange": {
    "zh": "建议修改",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "c803db0f25c7dd1bc847535c91dfe68dffd4e5e717ef0bb69901363f44e76b4a",
    "batch": 173,
@@ -1528,7 +1528,7 @@
  "endCard": {
   "stackPendingChanges_one": {
    "zh": "{{count}} 待处理更改",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "370af344835f843a153c189552b6a72e7b6d16027e966044477f742bf0c819ca",
    "batch": 174,
@@ -1537,7 +1537,7 @@
   },
   "stackPendingChanges_other": {
    "zh": "{{count}} 待处理更改",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "fb8b0c1682c52068f7c653628d5a580a846d968e4eee57aacf490b084a4c869c",
    "batch": 174,
@@ -1548,7 +1548,7 @@
  "errors": {
   "networkError": {
    "zh": "无法连接。请检查网络连接并重试。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "4bcad9c73c11727758501729135be1c2bc625ca9e2a78887b6857316c1d80bf0",
    "batch": 175,
@@ -1557,7 +1557,7 @@
   },
   "prTooLarge": {
    "zh": "此拉取请求更改的文件过多，{{provider}} 无法加载。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "b42977a106e544d0b0d41b03dd6ca6015b9322a6c9814301219d79e4ac64d1ff",
    "batch": 175,
@@ -1566,7 +1566,7 @@
   },
   "rateLimited": {
    "zh": "API 速率限制已超出。请几分钟后重试。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "5a621dda8af622b857062383977b4320df2487cceec49fb369563d5946f29477",
    "batch": 175,
@@ -1577,7 +1577,7 @@
  "find": {
   "changedLinesOnly": {
    "zh": "仅更改的行",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "da6d478754b5065dd783af3f35cf613be857c457d191e5aed7169a2bf47681fe",
    "batch": 176,
@@ -1586,7 +1586,7 @@
   },
   "filterMatches": {
    "zh": "筛选匹配项",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "c4e09ed7a02959ad5d64c50d6dd9084f38cf5a0aa692c712bf4ed1e3ccf069f6",
    "batch": 176,
@@ -1595,7 +1595,7 @@
   },
   "matchCase": {
    "zh": "区分大小写",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "ea8d41b0732c05c0d072cce1765ef1d951847d722749e185dd20a90e054c3dc8",
    "batch": 176,
@@ -1604,7 +1604,7 @@
   },
   "skipViewedFiles": {
    "zh": "跳过已查看的文件",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "4c3dc2a6a93722072b4f19e37eb45c4e01f60dd7ad0e3b6bc0105df3b88f3548",
    "batch": 176,
@@ -1615,7 +1615,7 @@
  "guide": {
   "askDevinToFix": {
    "zh": "请 Devin 修复",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "430dd67c609eeb2cbf847213787ecdb298756729e1a2e8a811ffbc14a3e0cfae",
    "batch": 177,
@@ -1624,7 +1624,7 @@
   },
   "close": {
    "zh": "关闭",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "4240ec6896232d5e613ecaad2e4a38b4f332b369afdc6c832aa66eaa36eae79d",
    "batch": 177,
@@ -1633,7 +1633,7 @@
   },
   "commentFailed": {
    "zh": "无法发布评论。请重试。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "a196993f9e32a5c943233ddc96140a3ef7630380b9cc3fc49d7720c89f625677",
    "batch": 177,
@@ -1642,7 +1642,7 @@
   },
   "commentPlaceholder": {
    "zh": "添加评论或请求更改…",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "963657da2f0cac139fab2e783cbc23697eafb08600f1432ed3935f3e20c504a6",
    "batch": 177,
@@ -1651,7 +1651,7 @@
   },
   "commentPosted": {
    "zh": "评论已发布至 PR",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "97585d94fa2a2d95cc0cb3ddc1a9ea279b2a324fb9fdd81359850afbb93111e7",
    "batch": 177,
@@ -1660,7 +1660,7 @@
   },
   "devinRequested": {
    "zh": "已请 Devin 进行此更改",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "42e4055e36c521c2040a8edeafc3b28a573f2b3d6c38d576b072ad5c9d47df4d",
    "batch": 177,
@@ -1669,7 +1669,7 @@
   },
   "devinRequestFailed": {
    "zh": "无法请 Devin 进行此更改。请重试。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "302f81fc372403e2cb91b08a761039c453a769a434e04703aa6e74415587cfb7",
    "batch": 177,
@@ -1678,7 +1678,7 @@
   },
   "diagramSource": {
    "zh": "图表来源",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "9d9376bd185911f1a5a84ed628ea4736ecb41e0d727f67a507a5fbc893269942",
    "batch": 177,
@@ -1687,7 +1687,7 @@
   },
   "discussItem": {
    "zh": "讨论此项",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "fd7a722aa230c35f6a37ad05103a6ee4d326096b110fe32678b2b62690af6fda",
    "batch": 177,
@@ -1696,7 +1696,7 @@
   },
   "issueCommentsUnsupported": {
    "zh": "此提供方不支持 PR 评论",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "88db7930bc9adeb23fdf0a2fa635ebb9842e4f804897b017fd4e06afb54239a6",
    "batch": 177,
@@ -1705,7 +1705,7 @@
   },
   "noDescription": {
    "zh": "此分组暂无说明。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "181c4d6244a142681d27dc01c61fd1c8779f1fdaa0ad31f8566c58309206a8e7",
    "batch": 177,
@@ -1714,7 +1714,7 @@
   },
   "noDevinSession": {
    "zh": "此 PR 未关联 Devin 会话",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "3dbfb2d00f8ab849a7e617e4a05c72b54c065ea7645c6cc6d744aebb9933579c",
    "batch": 177,
@@ -1723,7 +1723,7 @@
   },
   "openInChanges": {
    "zh": "在更改中打开",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "5c4fe7eecb99b36d7c4485180feb8843df85a3d20a848412f1feece40f5601e7",
    "batch": 177,
@@ -1732,7 +1732,7 @@
   },
   "openReference": {
    "zh": "打开引用 {{number}}",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "f91162b8719c03f129e8dcb5a3f5083f0ddf505b6cf227b7cc3697ccbb2a0132",
    "batch": 177,
@@ -1741,7 +1741,7 @@
   },
   "postAsPRComment": {
    "zh": "作为 PR 评论发布",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "f1222053827b49b5ed884cc2cc163b0db5e7414b1fb7a55dda0f9ee85c460012",
    "batch": 177,
@@ -1750,7 +1750,7 @@
   },
   "showFullChange": {
    "zh": "显示完整更改",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "6c18538491eadc11f9ca0d71a30aed4081a6643d16c6b3cffa90e712e062f50b",
    "batch": 177,
@@ -1759,7 +1759,7 @@
   },
   "showReferencedLines": {
    "zh": "显示引用的行",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "9b203b25f2b95a720810d79a1bf07187a7eb53a89c4c41730b2dcbfc2e3bccab",
    "batch": 177,
@@ -1768,7 +1768,7 @@
   },
   "step": {
    "zh": "第 {{number}} 部分，共 {{total}} 部分",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "7ad41c43eb53df0c164bea68d6b201d29081d53a6490c29f4e49efe008c3339c",
    "batch": 177,
@@ -1777,7 +1777,7 @@
   },
   "viewed": {
    "zh": "已查看",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "b5de3b030fc78224951373d6d4933b73150d4c8824561756e860988175092c83",
    "batch": 177,
@@ -1788,7 +1788,7 @@
  "headerActions": {
   "copyDevinPrLink": {
    "zh": "Devin PR 链接",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "62d0655c1f2835bcdc25646b420eabf03b99fc0d767c1299ab019ff9f5bbf773",
    "batch": 178,
@@ -1806,7 +1806,7 @@
   },
   "copyFromPullRequest": {
    "zh": "从拉取请求复制",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "0c5eca233de3b007696c60e9d588e19e7aef3bfd7cd94829994746bc349cc02b",
    "batch": 178,
@@ -1815,7 +1815,7 @@
   },
   "copyMenu": {
    "zh": "复制…",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "9e5491422762672bf900766f6eb03541168e34e32b1b8183b880ad4cb5a8356e",
    "batch": 178,
@@ -1824,7 +1824,7 @@
   },
   "copyPrDescription": {
    "zh": "复制拉取请求描述",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "a201a5c2692d28244b49b97850c967bcc44cc71c2ecd3640b653079ae6af77fd",
    "batch": 178,
@@ -1833,7 +1833,7 @@
   },
   "copyPrNumber": {
    "zh": "复制拉取请求编号",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "0993d9c034357d82516064c32c6fc1b2b46e71efdd0c7b590369c33f8dbfed67",
    "batch": 178,
@@ -1842,7 +1842,7 @@
   },
   "copyProviderPrLink": {
    "zh": "{{provider}} PR 链接",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "5639b93b656ac13cd47ce154736011677fcd8906eff3876f11a763aa667cb9c1",
    "batch": 178,
@@ -1851,7 +1851,7 @@
   },
   "copyProviderPrUrl": {
    "zh": "复制 {{provider}} URL",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "56e93822c14a8acaf3148b2bc29414a3e633406d53b77a03c5e12fe2d3ec48fd",
    "batch": 178,
@@ -1860,7 +1860,7 @@
   },
   "copyPrTitle": {
    "zh": "复制拉取请求标题",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "bdc8e0f15035568ad4f5bb23a6e6639b96c6f2aec43c76d80d4271e2efb67899",
    "batch": 178,
@@ -1869,7 +1869,7 @@
   },
   "devinReview": {
    "zh": "Devin 审查",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "b27a1eede73900f40e30ecf8076719fe266bb074b720e5b7c588ed123ab2881b",
    "batch": 178,
@@ -1878,7 +1878,7 @@
   },
   "newAnalysis": {
    "zh": "新建分析",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "8163e8eb6d279716072eb1b8fbed07619bfd7ed04cd68cd22fe94019b5079067",
    "batch": 178,
@@ -1887,7 +1887,7 @@
   },
   "newAnalysisFindings_one": {
    "zh": "分析完成，发现 {{count}} 个问题。点击查看。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "5df096f0c9ff165cd6a3e14161a39dbdee34318e7ceaf7683b3f1fdddffd8e17",
    "batch": 178,
@@ -1896,7 +1896,7 @@
   },
   "newAnalysisFindings_other": {
    "zh": "分析完成，发现 {{count}} 个问题。点击查看。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "f1a941afec652336cd7e8966532d13164fd57d2fa95906de7d80340e682ed4bc",
    "batch": 178,
@@ -1905,7 +1905,7 @@
   },
   "newCommit": {
    "zh": "新建提交",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "381795c011c18a147178ab5d01d425e1799871f470aef48c3113ab147ae813d2",
    "batch": 178,
@@ -1914,7 +1914,7 @@
   },
   "newCommitAnalyzing": {
    "zh": "新提交已推送，分析进行中。点击立即查看代码。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "6c2f330e6865f75dcbad78b9fbd499adfa664b5a9bf25e4cf0c569295f7934b4",
    "batch": 178,
@@ -1923,7 +1923,7 @@
   },
   "openIn": {
    "zh": "在…中打开",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "a773ddb95bc9c73d6fb0c05d6289bfc863b3bab3f8aee01dbf3c842512a99670",
    "batch": 178,
@@ -1932,7 +1932,7 @@
   },
   "openPullRequestIn": {
    "zh": "在…中打开拉取请求",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "cea4eaaaa480cab390ac036239f414920955c408d4265a5b70f864ec5f677328",
    "batch": 178,
@@ -1941,7 +1941,7 @@
   },
   "openPullRequestInTarget": {
    "zh": "在 {{target}} 中打开拉取请求",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "e3aadbe4185b293193a61b0fa3354a8c74fc4da4fde30884ee9c9410ff52cf01",
    "batch": 178,
@@ -1950,7 +1950,7 @@
   },
   "prBranchName": {
    "zh": "PR 分支名称",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "7c0fdb1e3c90525b34764eaf7931ff286b16dc271b567f26596b47226e4a7794",
    "batch": 178,
@@ -1959,7 +1959,7 @@
   },
   "quotePr": {
    "zh": "在对话中引用 PR",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "380a27de3f74af84bc945acef4217b8f88d1fc59e2f32442452cb917c4317cbb",
    "batch": 178,
@@ -1968,7 +1968,7 @@
   },
   "reviewTriggerOption": {
    "zh": "审查触发：{{option}}",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "c10f774fe3600ee515df56b57c9354e2aa37b07183c0f6a48cd2beb3dbaed936",
    "batch": 178,
@@ -1977,7 +1977,7 @@
   },
   "seeChanges": {
    "zh": "查看更改",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "84576a0f5f3a8f86f3ceb5115b6a5aa869641134aa507c8f6728d8d339276b8d",
    "batch": 178,
@@ -1986,7 +1986,7 @@
   },
   "turnOffAutoReviewThisPr": {
    "zh": "关闭此 PR 的自动审查",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "e19209e5c7883fc695ed0a5cd366bb6a67b9a6b8e9cbaa5f1e81cb567bbaba0d",
    "batch": 178,
@@ -1995,7 +1995,7 @@
   },
   "turnOnAutoReviewThisPr": {
    "zh": "开启此 PR 的自动审查",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "c74329d1ab138c7fe51f181767d395805911513c0b7f7b0c4488a5fc4b40d24c",
    "batch": 178,
@@ -2006,7 +2006,7 @@
  "ide": {
   "collapseUnchanged": {
    "zh": "折叠未更改区域",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "324e312da6e103eacdc93da03e070dfed33aca178d7f217e1adc04397540660d",
    "batch": 179,
@@ -2015,7 +2015,7 @@
   },
   "openingDiff": {
    "zh": "正在打开差异…",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "0f738b5e15b50ace9ce0ecb958ca54aaadd1e216ce0f629ef748633985219689",
    "batch": 179,
@@ -2024,7 +2024,7 @@
   },
   "showFullFile": {
    "zh": "显示完整文件",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "39c86e2d123a7463a2e23b2606a74512e02a4af8c49e8d4d3ab4670db4e2e66f",
    "batch": 179,
@@ -2035,7 +2035,7 @@
  "jobProgress": {
   "bugDetection": {
    "zh": "缺陷检测",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "3c9f3db61d3a5b27d21e80eab436ccd1183de0bf67c8136e646337da78e3eefa",
    "batch": 180,
@@ -2044,7 +2044,7 @@
   },
   "checkedMergeReadiness": {
    "zh": "已检查合并就绪",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "2cfa251927c83fb0f1f2d7bb038f786acec560a70d18873b97ac72f289acbec6",
    "batch": 180,
@@ -2053,7 +2053,7 @@
   },
   "checkingMergeReadiness": {
    "zh": "正在检查合并就绪",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "1bbb4879a9300621b15ae19fb1292f7a74eb8652f29a6669a5f0533247265d8b",
    "batch": 180,
@@ -2062,7 +2062,7 @@
   },
   "codePatternIssues": {
    "zh": "已审查代码质量",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "0b53322240042fd4ffc051f0c2281c995e19fd8f96e8051c43696ddf75f4953e",
    "batch": 180,
@@ -2071,7 +2071,7 @@
   },
   "codeQuality": {
    "zh": "代码质量",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "b6ea93e0891dade8893ecd94b1aa0726e30d028744cd59bdb0bb0a1543de3757",
    "batch": 180,
@@ -2080,7 +2080,7 @@
   },
   "failed": {
    "zh": "失败",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "f6c434a042ee2bec01013404b463c97d50cd749ac197bd93b41e522e963d16cb",
    "batch": 180,
@@ -2089,7 +2089,7 @@
   },
   "findingBadCodePatterns": {
    "zh": "正在审查代码质量",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "746da796686772c03e754a9593855c9831912c5f5a0a88ac6240a7507decbc20",
    "batch": 180,
@@ -2116,7 +2116,7 @@
   },
   "noFindingsToTriage": {
    "zh": "暂无待处理事项",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "5a45218ba9b699925fa76a9a2d9803130019439385af89a25f345b7583687357",
    "batch": 180,
@@ -2125,7 +2125,7 @@
   },
   "ranCustomReviewers": {
    "zh": "已运行自定义审查者",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "19fa94b0429ebca0ceec90e298b440f96d90a5e8a1c44f397da3813873b808c8",
    "batch": 180,
@@ -2134,7 +2134,7 @@
   },
   "runningCustomReviewers": {
    "zh": "正在运行自定义审查者",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "526acb8217cbf18359364e8f2e5aa7888ae41f332f9f5de3d010dcb4c5688290",
    "batch": 180,
@@ -2145,7 +2145,7 @@
  "merge": {
   "addToMergeQueue": {
    "zh": "添加到合并队列",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "949e60db3769eb7505cfe948f4cad3eb58d94718f6acbbde1cec03730b3dc305",
    "batch": 181,
@@ -2154,7 +2154,7 @@
   },
   "approvalRequired": {
    "zh": "需要批准",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "61a70bc7b14cc85a45fd84535569a6e45d4716c914f35e664156a30a2bef41d0",
    "batch": 181,
@@ -2163,7 +2163,7 @@
   },
   "approvalsOfRequired_one": {
    "zh": "{{approved}}/{{required}} 次批准",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "d21410c7934e9da5c6ed9fa050ebf1c8f1f43291e63f217882b5f8617c2d79f1",
    "batch": 181,
@@ -2172,7 +2172,7 @@
   },
   "approvalsOfRequired_other": {
    "zh": "{{approved}}/{{required}} 次批准",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "373c09d32d3489e148232d785257583cb643e4e5460d22bafaadc1e0800d052c",
    "batch": 181,
@@ -2181,7 +2181,7 @@
   },
   "askingDevin": {
    "zh": "正在询问 Devin…",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "aa4ad70a32707d7099ff8ea3da4a90fba31b7ab760eb1eb123288e86cc72830d",
    "batch": 181,
@@ -2190,7 +2190,7 @@
   },
   "autoMergeShort": {
    "zh": "自动合并",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "2faa69e3c3dfbb1b972ab137fb4af97fafdfe2069c8771e85ea4922046f5d598",
    "batch": 181,
@@ -2199,7 +2199,7 @@
   },
   "bypassRulesAndMerge": {
    "zh": "不等待要求直接合并（绕过规则）",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "a63b9879343b6b7959f49afe1ae13a17051c843a30aa2f46687b1dfddd1335d5",
    "batch": 181,
@@ -2208,7 +2208,7 @@
   },
   "bypassRulesDialogDescription": {
    "zh": "此拉取请求不满足仓库的合并要求。你的 GitHub 账户允许绕过这些要求，因此现在合并将跳过必需的检查和审查。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "7dabe25d033ec5db4338d85fc9af0493b1519195c263bcca57d72b3ae0700145",
    "batch": 181,
@@ -2217,7 +2217,7 @@
   },
   "bypassRulesDialogTitle": {
    "zh": "绕过规则并合并？",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "7822a2db97a5d31551835c27f7287a810c21447950fe18872daeb1435c65b9be",
    "batch": 181,
@@ -2226,7 +2226,7 @@
   },
   "createMergeCommitShort": {
    "zh": "创建合并提交",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "29640796dd00d93a9537bcbe04b3ec2d0f1b71ce9ca9ec5196cd6addb4833550",
    "batch": 181,
@@ -2235,7 +2235,7 @@
   },
   "fixConflicts": {
    "zh": "解决冲突",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "f9d1d415646111bdc094e5ad277e0e43d0a3a987358d36e38a39a75397c54c04",
    "batch": 181,
@@ -2244,7 +2244,7 @@
   },
   "looksReadyToMerge": {
    "zh": "看起来可以合并了，正在确认...",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "fac65ebb77c1e1eb1e8e88438de912e7885846dc4342bbaf1340efa9b24b0f91",
    "batch": 181,
@@ -2253,7 +2253,7 @@
   },
   "markReadyForReview": {
    "zh": "标记为可审查",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "c21d85fa12e1db8c920eab27d5a888e3d582eec4789324c08bb915be02198ade",
    "batch": 181,
@@ -2262,7 +2262,7 @@
   },
   "mergeQueueWhenChecksPass": {
    "zh": "检查通过后将进入合并队列",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "5a9b29736d6482dc5bda7fc71eb3e3e3fe2134ba7fddded8d8eb4cc8386b47cf",
    "batch": 181,
@@ -2271,7 +2271,7 @@
   },
   "queuePosition_ordinal_few": {
    "zh": "队列中第 {{position}} 个",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "7306cd87a5bd08f1aca901fe20c3bc29e80dd8c1eaab5203d23c8bf8e40e540b",
    "batch": 181,
@@ -2280,7 +2280,7 @@
   },
   "queuePosition_ordinal_one": {
    "zh": "队列中第 {{position}} 个",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "08f7054806802ffddbaa0e31db4dd460525e4976a4da770950f641f828307fdf",
    "batch": 181,
@@ -2289,7 +2289,7 @@
   },
   "queuePosition_ordinal_other": {
    "zh": "队列中第 {{position}} 个",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "d4eeee8b11a8ed3a87e2f3dcaf831239bd768ab0f96f03efe6a0b50b2b49869b",
    "batch": 181,
@@ -2298,7 +2298,7 @@
   },
   "queuePosition_ordinal_two": {
    "zh": "队列中第 {{position}} 个",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "a04a6fd85ee613539191cd62e6fdd076b9376b5d908aa3cba6a2e6842bb9edd5",
    "batch": 181,
@@ -2307,7 +2307,7 @@
   },
   "removeFromQueue": {
    "zh": "从队列中移除",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "4d07e12d95066eb8df6c64114d4cc219728546ae0bd2017c4c622f13853e8fb6",
    "batch": 181,
@@ -2316,7 +2316,7 @@
   },
   "removingFromQueue": {
    "zh": "正在移除",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "252c8d4d9ce67a7daaf96ca4054af9f2e05d188ccc174fd714544ba246c223f6",
    "batch": 181,
@@ -2325,7 +2325,7 @@
   },
   "retryFixConflicts": {
    "zh": "重试",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "c75c214fa94d27a7d272e6a9ab2db69b22f99c9e5b5d0b056466e6a962a72167",
    "batch": 181,
@@ -2334,7 +2334,7 @@
   },
   "reviewDraft": {
    "zh": "审查草稿",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "e429279a5cf8dcfbee346d5c0d951cca2da0d04347f068ea26ae848643c6f399",
    "batch": 181,
@@ -2345,7 +2345,7 @@
  "mergeManager": {
   "loadFailed": {
    "zh": "无法加载合并风险结果。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "b98e7d2c693b3acf2cf650d9f458f76793c31ff5bd950bd1af4d76e73444a755",
    "batch": 182,
@@ -2363,7 +2363,7 @@
   },
   "title": {
    "zh": "自动批准程序",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "9dace5f75cecfb0f5c916df44b9aaa5286204bd8998ebb88ae33a1d1419db5b2",
    "batch": 337,
@@ -2374,7 +2374,7 @@
  "overview": {
   "fromLastAnalysis": {
    "zh": "从上次分析",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "08e498a4cc1ce543f24a9455af4779ee6fd3bed3389f23221f72bda8b3103caa",
    "batch": 183,
@@ -2383,7 +2383,7 @@
   },
   "viewFullSummary": {
    "zh": "查看完整摘要",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "0e74af5c993b532296f87f9bf816e00d66810cf45bd4b62e519db76338bfb58a",
    "batch": 183,
@@ -2394,7 +2394,7 @@
  "perfOverlay": {
   "cached": {
    "zh": "已缓存",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "99d4d38b23221d8427e2697a9ebce20255604f2fc1b0b501775e94b79c3f2014",
    "batch": 184,
@@ -2403,7 +2403,7 @@
   },
   "cacheHitTooltip": {
    "zh": "数据由缓存提供；冷加载里程碑被抑制，但用户可用指标包含此加载。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "f667fec3eb5d912ee1f50b80cafe814c9702afcbbf3438cf740fdd4c3642f57f",
    "batch": 184,
@@ -2412,7 +2412,7 @@
   },
   "collapseWaterfall": {
    "zh": "折叠瀑布图",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "af49ba129e4ed0367d6f7ec1a9d33dd80cb8ece3374b4f3d040e04824fc69cc1",
    "batch": 184,
@@ -2421,7 +2421,7 @@
   },
   "crossOrigin": {
    "zh": "跨源 (无 Timing-Allow-Origin)",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "7ff721e3d8e30de385502580031d1916754d51f66417027e47d55c20d65877cf",
    "batch": 184,
@@ -2430,7 +2430,7 @@
   },
   "dismissOverlay": {
    "zh": "关闭性能覆盖层",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "ea49995e296bd0bb4ffd6eeb603edf8c15993359cf466a707ba9ac3aa449d2e4",
    "batch": 184,
@@ -2439,7 +2439,7 @@
   },
   "expandWaterfall": {
    "zh": "展开瀑布图",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "69e3a8c005e5f8871fc2b636aa12363d8e444f20435505f2cad1450ae0d4dcd8",
    "batch": 184,
@@ -2448,7 +2448,7 @@
   },
   "milestoneLegend": {
    "zh": "里程碑",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "f0c89c14b08c393f1efb560a42cedff0f865be4cfe0b0ec08c1eae7c6875486b",
    "batch": 184,
@@ -2457,7 +2457,7 @@
   },
   "openRumSession": {
    "zh": "在 Datadog RUM 中打开此浏览器会话的请求",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "3211c66c1835ae9015420132928afcf0b075418d3870aa457ae851d671bf4dde",
    "batch": 184,
@@ -2466,7 +2466,7 @@
   },
   "requestCount_one": {
    "zh": "{{count}} 个请求",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "0efdf99864fd7046271242401ca67da9f1407f564c0d8b53e4f61b40fc9ae550",
    "batch": 184,
@@ -2475,7 +2475,7 @@
   },
   "requestCount_other": {
    "zh": "{{count}} 个请求",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "c9c79027c7c88c50bbb4286723c03ce4bed5692c28d576e2ac4bdbf0add0b0d8",
    "batch": 184,
@@ -2486,7 +2486,7 @@
  "privateAccess": {
   "continueWithGithub": {
    "zh": "使用 GitHub 继续",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "7f9db213345b6d084d361e93176910d9efe055d6b329e0a5fb7c8e514edb029f",
    "batch": 185,
@@ -2495,7 +2495,7 @@
   },
   "continueWithGithubHost": {
    "zh": "使用 GitHub 继续 ({{host}})",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "6d826d52310ce00153a5dc729e8815cd61ad7399d36169f889aa4e8ba6be10f4",
    "batch": 185,
@@ -2504,7 +2504,7 @@
   },
   "ghesNoOrgAccess": {
    "zh": "你的任何组织均未连接到 {{host}} 上的 {{owner}}。请让管理员将其连接到 Devin，或把你添加到已有该连接的组织。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "60dc5a2cfcc0ab06f7e785834d885828b478e2fa9386ed56d81ce60abdbbf2d7",
    "batch": 185,
@@ -2513,7 +2513,7 @@
   },
   "logInToViewMergeRequest": {
    "zh": "登录以查看此合并请求",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "b6f6570b74d31c802534d997ef26f561f3a317f280feb026ad77c0b17063bda9",
    "batch": 185,
@@ -2522,7 +2522,7 @@
   },
   "logInToViewPullRequest": {
    "zh": "登录以查看此拉取请求",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "cd89b91c610f38679386c7653982a397b7ac2ee82e7ff01978aa9c82bec3db9e",
    "batch": 185,
@@ -2531,7 +2531,7 @@
   },
   "privateOrMissing": {
    "zh": "{{repo}} #{{number}} 位于私有仓库中，或不存在。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "ffbe93a1451c981ead5af58dd0cc8e37e6e15cee4aa2f52e47cd815f7913a2f7",
    "batch": 185,
@@ -2540,7 +2540,7 @@
   },
   "unifiedManageRepoAccess": {
    "zh": "管理仓库访问权限",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "a53c5ce63241d2d14933ae2d3488d7de1201da40d0dc71729e20c88921fd8e11",
    "batch": 185,
@@ -2549,7 +2549,7 @@
   },
   "unifiedNeedsRepoGrant": {
    "zh": "你需要仓库授权才能审查此拉取请求。请让账户管理员授予你此仓库的访问权限。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "53d1663c91c5b41906281dae4f494386daf01ed7786746c2cc16b66bd00794cf",
    "batch": 185,
@@ -2560,7 +2560,7 @@
  "reference": {
   "on": {
    "zh": "开",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "76469fab9a90b28db063ca7b82a1e41d56aba81bce98e373aba0e098fccf85f9",
    "batch": 186,
@@ -2569,7 +2569,7 @@
   },
   "to": {
    "zh": "至",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "62b0a133b762f44ee141574bc6bbfc2cf57f171b3d9286f202bca27989e19955",
    "batch": 186,
@@ -2580,7 +2580,7 @@
  "sidebar": {
   "checksCount": {
    "zh": "{{count}} 项检查",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "7f3276aa48a9b28b2625fb208d0e03b813a411ef3fd043a7f82ad840afb1c3f7",
    "batch": 187,
@@ -2589,7 +2589,7 @@
   },
   "codePatternIssue": {
    "zh": "代码质量问题",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "77f3636d1655d28e8761a2b0ba62be7fb949fb8f43a2503c08249a12bb026cc2",
    "batch": 187,
@@ -2598,7 +2598,7 @@
   },
   "collapseChecks": {
    "zh": "折叠",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "8f69deed99ff758242ae06b9a8b1b6d65c3c8aeb5014bd57e56b1cb162a2a9e4",
    "batch": 187,
@@ -2607,7 +2607,7 @@
   },
   "expandChecks": {
    "zh": "展开(还有 {{count}} 项)",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "8e04d166ebea7b1c6f1be0c6890bd042387f9c07ce1722877b8119ae13464daa",
    "batch": 187,
@@ -2616,7 +2616,7 @@
   },
   "settingsUnavailable": {
    "zh": "审查设置不可用",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "dcaebab5f2369b721a95ef9c4139800aa6ba5ec7407557bc0ca2250a282d8ee9",
    "batch": 187,
@@ -2625,7 +2625,7 @@
   },
   "settingsUnavailableDescription": {
    "zh": "审查设置无法更新。请重试，如问题持续请联系管理员。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "1a7d75f7e554b779edf33a4a6e3e70cdae20a2a992a0622ff04b3a082bb1d3b9",
    "batch": 187,
@@ -2636,7 +2636,7 @@
  "sinceViewed": {
   "changed": {
    "zh": "自上次查看以来的更改",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "4f7471a6c49b4128c5613caebe69d8a00d625a2c724362b04f34bc9d77b4366d",
    "batch": 188,
@@ -2645,7 +2645,7 @@
   },
   "showNewChanges": {
    "zh": "显示新更改",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "8f21711555338883722401d4af0dca7c73c91dceb9c7ba1ed90d15a43cc2a4d4",
    "batch": 188,
@@ -2656,7 +2656,7 @@
  "stack": {
   "reverseOrder": {
    "zh": "反转堆栈顺序",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "e5d7e3ffd8969ac4621a41b6ff3d3301982e0c8a33cc8825767224f70368b4d3",
    "batch": 189,
@@ -2667,7 +2667,7 @@
  "stopBanner": {
   "bugsTabDisabled": {
    "zh": "此提交没有可用的审查",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "d0332f4a313bccc4120d4e169c9621f66d066c8d3b7ef1ae68709bb3d5737926",
    "batch": 190,
@@ -2678,7 +2678,7 @@
  "tabs": {
   "architecture": {
    "zh": "架构",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "0c6a1ed853e1d935d099a8463fd73e1922942433a2d9270dacc798976aefd28b",
    "batch": 191,
@@ -2687,7 +2687,7 @@
   },
   "summary": {
    "zh": "摘要",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "e5e4a6c61c86d1687c874201d87e434da597a19d11db93fbb241eeef03b513da",
    "batch": 191,
@@ -2698,7 +2698,7 @@
  "toasts": {
   "bitbucketDataCenterOauthFailed": {
    "zh": "启动 Bitbucket OAuth 流程失败",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "fd85b02e56d7ff4b2016490d81fe781fbf40b93330753edccd6ed272f220c93b",
    "batch": 192,
@@ -2707,7 +2707,7 @@
   },
   "bitbucketDataCenterUnlinked": {
    "zh": "Bitbucket 账户已解除关联",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "f4268cdbfaa280c1f8c9f60425af4f5e334bcb519c3d8683fe82f8820b7396f4",
    "batch": 192,
@@ -2716,7 +2716,7 @@
   },
   "bitbucketDataCenterUnlinkFailed": {
    "zh": "解除关联 Bitbucket 账户失败",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "94fad82a8f6a0f0aba7de2d3fffe78b4d39db810a26bc98962d52557a1ac414b",
    "batch": 192,
@@ -2725,7 +2725,7 @@
   },
   "failedToRemoveFromMergeQueue": {
    "zh": "从合并队列中移除失败",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "1c3b06b86b59909561a6a35adfe2191a0d0f5779d12f464b52a3bace4adf5b63",
    "batch": 192,
@@ -2734,7 +2734,7 @@
   },
   "failedToTriageFinding": {
    "zh": "更新发现失败",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "9eb208d3e6ae1d35eca882b49ecee0c611e2d14c1bcb7a1fcd5ec28619b11c32",
    "batch": 192,
@@ -2743,7 +2743,7 @@
   },
   "newCommitsPushed": {
    "zh": "此拉取请求已推送新提交。审查更改并重试。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "3c2e9dffca8713edc2845b804756eb94b5281b92b62cf0b95ecc7ae6026fe318",
    "batch": 192,
@@ -2752,7 +2752,7 @@
   },
   "prDescriptionCopied": {
    "zh": "拉取请求描述已复制",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "29c0147c21a584cd28cea82ec66f4593b882e816d657f026404bbaf336d95c21",
    "batch": 192,
@@ -2761,7 +2761,7 @@
   },
   "prNumberCopied": {
    "zh": "拉取请求编号已复制",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "6ac8227f938f812470711dea897716bbcb9d26566fff0fa8f48e8fc4664fafd4",
    "batch": 192,
@@ -2770,7 +2770,7 @@
   },
   "prTitleCopied": {
    "zh": "拉取请求标题已复制",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "3594eab8dbb92c7f8dbcb686e697583ec92e9f0bf4d5b39e4cff3f13d5702148",
    "batch": 192,
@@ -2779,7 +2779,7 @@
   },
   "removedFromMergeQueue": {
    "zh": "已从合并队列中移除",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "9fe8b846c6c82e44a6de243137a27d95f85f924a0ccc891ba7352c856d141751",
    "batch": 192,
@@ -2788,7 +2788,7 @@
   },
   "removedFromMergeQueueDescription": {
    "zh": "PR #{{prNumber}} 已不再排队等待合并",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "9b332e861b684d263208ab51a178c0acefa89e3478afac50c8e115f0c6c1d671",
    "batch": 192,
@@ -2799,7 +2799,7 @@
  "trial": {
   "readPricingAnnouncement": {
    "zh": "阅读定价公告 →",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "25b4e46db9ec5c0d00d6dcdb44f6834ebbde484aed5c7ebc8eb6dcc2eaac34a0",
    "batch": 193,
@@ -2810,7 +2810,7 @@
  "upsell": {
   "chaptersFromLastAnalysis": {
    "zh": "上次分析的章节。新的分析正在运行。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "331d02bcd841764e7bb66596c03c1b901b9e6dc948edc1ab55e78ee1541e7a96",
    "batch": 194,
@@ -2819,7 +2819,7 @@
   },
   "chaptersFromLastAnalysisNotAnalyzed": {
    "zh": "上次分析的章节。此提交尚未分析。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "29883106fdff1b95798e33513cf5a81b5ff06f3f4c5cf87954710be043bf5b70",
    "batch": 194,
@@ -2828,7 +2828,7 @@
   },
   "notInChapterYet": {
    "zh": "尚未归入章节",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "e724c8212c34ad4ef77804187a9a54b94d20c71240e5e133f265a99b2b781eaf",
    "batch": 194,
@@ -2837,7 +2837,7 @@
   },
   "notInChapterYetDescription": {
    "zh": "上次分析未覆盖文件的更改。",
-   "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+   "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
    "class": "review",
    "srcHash": "7f9f42581f0de3ac1cd174971bf6f7635a12076661502df329d2b6c6ede370a9",
    "batch": 194,

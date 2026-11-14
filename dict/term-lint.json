@@ -1,1 +1,1 @@
-{"note":"术语归一的逐条 before/after 记录在 dict/report.json 的 termChanges 计数中；如需明细请重跑 dict 并开启 --verbose","rows":[{"layer":"translation","byReason":{"not-translated":24,"placeholder":32,"tag":3,"identity":2}},{"layer":"review","byReason":{}}]}
+{"note":"术语归一的逐条 before/after 记录在 dict/report.json 的 termChanges 计数中；如需明细请重跑 dict 并开启 --verbose","rows":[{"layer":"translation","byReason":{"not-translated":23,"placeholder":32,"tag":3,"identity":2}},{"layer":"review","byReason":{}}]}

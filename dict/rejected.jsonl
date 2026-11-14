@@ -22,7 +22,6 @@
 {"layer":"translation","ns":"inputBox","key":"guideDevinWithQueuedRich","en":"Guide {{name}} while it works, or press <kbdShortcut/> to queue","zh":"在 Devin 工作时提供指导，或按 <kbdShortcut/> 加入队列","reason":"placeholder"}
 {"layer":"translation","ns":"inputBox","key":"respondToQuestion","en":"Respond directly to {{name}}'s question or ask something else","zh":"直接回答 Devin 的问题或提出其他问题","reason":"placeholder"}
 {"layer":"translation","ns":"liveSupport","key":"admin~>claimedValue","en":"{{time}} by {{name}}","zh":"{{time}} · {{name}}","reason":"not-translated"}
-{"layer":"translation","ns":"localSettings","key":"sections~>agents","en":"Agents","zh":"Agent","reason":"not-translated"}
 {"layer":"translation","ns":"onboarding","key":"countOfTotal","en":"{{count}} of {{total}}","zh":"{{count}} / {{total}}","reason":"not-translated"}
 {"layer":"translation","ns":"onboarding","key":"attributionYoutube","en":"YouTube","zh":"YouTube","reason":"not-translated"}
 {"layer":"translation","ns":"oncall","key":"reporting~>run~>prs","en":"PRs","zh":"PR","reason":"not-translated"}
