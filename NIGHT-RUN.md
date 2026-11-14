@@ -26,7 +26,7 @@
 - **覆盖率**：i18next 17,395/23,551 = **73.9%**（分母含 8,012 个新纳入的嵌套叶子）；review 1,180/1,338 = 88.2%；DOM 19,915；NLS gapA/B 2,248/3,953
 - **嵌套结构**：`~>` 展平 + 构建端回嵌套 + 注入深合并（≤6 层）；`derive-gaps` 递归；两轮工作流补译 675/680（剩 5 条按规则留英文）
 - **自测**：`node --test _test` = **145/145**；`dict-artifacts` 9/9
-- **BOX 移植性**：Ubuntu 干净克隆 `node --test` **134/134**（当时版本；结论：套件跨平台可用，但依赖 `dict/_work/en-catalog.json`，已入库）
+- **BOX 移植性**：Ubuntu 干净克隆 **150/150**（HEAD `621fdad`）；此前 0 通过是因为 `en-catalog.json` 被忽略，随后 1 条失败是 CRLF 哈希，已用 `.gitattributes`（`text=auto eol=lf`）+ LF 字节重算 manifest 闭环
 - **GitHub**：`31d9ad4`（嵌套词库+产物）→ `4c850d1` → `1494359`…；远端与本地 rev 一致
 - **SCNet**：最终 fills/products/manifest/dom/mt-queue + 截图 14 已同步
 - **磁盘**：C 51.7G / D 83.9G 可用；`hk-check` GREEN；**D 盘 pagefile 仍 16–32GB（未动，需重启才生效）**
