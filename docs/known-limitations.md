@@ -47,14 +47,23 @@ batch1（Devin 模块 + 高频 UI 白名单）默认启用；batch2（其余上�
 `--mt-batch2`，且可单独 `--rollback-dict --layer mt-batch2` 回滚。
 
 
-## 2026-11-14 复核新增：21 个命名空间零覆盖
+## 2026-11-14 晚：21 个命名空间已补（嵌套结构已支持），状态与新的限制
 
-`tools/behavior-check.mjs` 对活体 bundle 跑 271 项检查，唯一失败项是 `namespaces:full-coverage`：
-350 个命名空间里 21 个一条中文都没有。其余 270 项（CJK 抽样 200、占位符 50、DOM 10、marker 2）全过。
+**已解决**：那 21 个命名空间不是"漏翻"，而是 i18next 目录里的**嵌套对象**（`{migrate:{bannerBody:…}}`）——
+抽键只取第一层字符串，680 个叶子从未进过 gaps；注入端也只有两层 `Object.assign`，嵌套会被整体覆盖。
+现已补齐：
 
-缺失清单（按影响面粗分）：
+- 展平用 `~>` 连接（不用 `.`：词库里有 6 个真实含点键）
+- `derive-gaps` 递归展开叶子；构建端展开回嵌套对象；注入 scaffold 改深合并（≤6 层，扁平 payload 行为不变）
+- 两轮 Start Plan/GLM-5.3-Flash 工作流补译 **675/680**（剩 5 条 `ACU/PRs/UTC/API/acme` 按规则保留英文），占位符不符 0
+- `behavior-check`：**350/350 命名空间**（`exempt=2`：`quotePill` 纯引号、`gateway` 标识符），272 检查 0 失败
+- 覆盖率口径变化：i18next 分母 15,539 → **23,551**（新增 8,012 个此前既没翻也没算的嵌套叶子），当前 17,395 = **73.9%**；
+  这不是退化，是把隐形的漏翻显性化。review 1,180/1,338 = 88.2%
 
-- 可能直接可见：`schedules`、`campaigns`、`botOverview`、`rolePermissions`、`notes`、`messageHistory`、`wikiHeaderActions`、`quotePill`、`localSettings`、`githubSettings`、`gateway`、`enterpriseMcp`、`enterpriseApiKeys`、`contextMap`、`eventRenderer`、`startupProgram`
-- 大概率内部/低可见：`ui`、`windsurf`、`metrics`、`omni`、`state`
+**新的限制 / 注意**
 
-原因：这些命名空间的英文键从未进入 `en-catalog`（上游三套词库都没有），所以 11,249 条缺口里不包含它们，机翻链路也就没碰过。补法：在**官方态**下重跑 `tools/derive-gaps.mjs`（必须先 `--restore`，否则会把中文当源文）→ `fill-missing` → `merge-fills` → `dict-dom` → `patch` → `--verify`。
+1. **补丁态下不要跑 `derive-gaps`**：语言包已被合并成中文，langpackA/B 会从 2,248/3,953 塌成 119/49 且不报错；必须先 `--restore`（或带 `--allow-translated-pack`）。
+2. 词库产物（`webapp.translation.json` 等）在盘上是**展平**形态（键含 `~>`），只有注入 payload 是嵌套对象；外部工具若假设严格 i18next 形状需自行展平。
+3. `diffCatalogs` 目前仍只比顶层键，嵌套层级的差异不会告警（不影响注入正确性）。
+4. 深合并上限 6 层（当前最大深度 4）。
+5. 术语仍有少量不一致，例如审查页出现"审阅任意 PR 链接"（术语表定的是"审查"）；属机翻/社区词库混用，待下一轮术语统一。

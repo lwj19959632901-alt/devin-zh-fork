@@ -20,21 +20,23 @@
 - **P0 已修**：DOM 层模板通配劫持导致多余"个"（`My Team`→`My 个Team`、`john lin`→`john 个lin`、`…使用 个 Devin`）。根因＝上游词库里"只有占位符没有实词"的条目（`{0} {1}`、`{0}s`、`{0} h` 等）被编译成 `^(.+?) (.+?)$` 之类的通配正则。已加骨架/覆盖率护栏 + 运行时句读护栏，摘除 24 条（tpl 1,489→1,465），重打后截图复核通过。沉淀：`{{LOCAL_PATH}}工具-DOM模板通配劫持中文量词.md`
 - 设置页仍有一处英文残留：`General editor preferences open in a separate page`（中文词条在 `staging/goodway/data/settings-display.zh.json` 里，但该源没接进 DOM 词库）→ 已列入实现员 B 的 B5 项
 
-## 最终状态（2026-11-14 05:0x，交付完成）
-- **活体最终态**：`restore → patch`（changed=6，dictHash `2223692f`，layers i18n/dom/nls 全 ok）→ `--verify` **RC=0 / 34 PASS / 0 FAIL**；`gate-check` = `patched`（pack、nls 按 `.en-backup` + `.zh-desktop-state.json` 三重归因记 `patched-backup`）
-- **基线**：`--record-official --from-install-dir … --pack-vsix` 录制成功，`packSource={kind:openvsx-vsix, packHash:dd07fd81…, vsixSha256:7ffc9dbe…}`、`packUnverified=false`
-- **词库**：DOM union 19,956 / kept 19,915 / exact 18,317 / templates 1,598；模板护栏累计摘 **28** 条（含 `numeral-slot-proper-noun` 4：`{0} Devin`/`{0} Devins`/`{0} ACU`/`{0} ACUs`）
-- **自测**：`node --test _test` = **124/124 / 0 fail**
-- **实机**：首页/设置/帮助菜单全中文；`My Team`→`我的团队`、`通用编辑器偏好设置在单独页面中打开`、提示条无多余"个"
-- **GitHub**：`303e9ed`（最终截图）→ `24a3a57`（最终词库+重打）→ `303befc`（数值槽位）→ `becb36b`…；远端与本地 rev 一致
-- **SCNet**：`devin-zh/dict/` 最终 dom/report/manifest/builds + 截图；`devin-zh/installer/pack.vsix`（官方语言包原件）
-- **磁盘**：本项目 51MB；TEMP 清掉 1.0GB（3 天前遗留）；**D 盘红是 `D:\pagefile.sys` 20.5GB**，非本项目
+## 最终状态（2026-11-14 13:0x，含嵌套命名空间补译）
+- **活体最终态**：`patch` changed=6，dictHash `09104d2a`，layers i18n/dom/nls 全 ok；`--verify` **RC=0 / 34 PASS / 0 FAIL**
+- **行为验收**：`behavior-check` **ok=true，272 检查 0 失败，命名空间 350/350**（`exempt`：`quotePill` 纯引号 2 条、`gateway` 标识符 1 条）
+- **覆盖率**：i18next 17,395/23,551 = **73.9%**（分母含 8,012 个新纳入的嵌套叶子）；review 1,180/1,338 = 88.2%；DOM 19,915；NLS gapA/B 2,248/3,953
+- **嵌套结构**：`~>` 展平 + 构建端回嵌套 + 注入深合并（≤6 层）；`derive-gaps` 递归；两轮工作流补译 675/680（剩 5 条按规则留英文）
+- **自测**：`node --test _test` = **145/145**；`dict-artifacts` 9/9
+- **BOX 移植性**：Ubuntu 干净克隆 `node --test` **134/134**（当时版本；结论：套件跨平台可用，但依赖 `dict/_work/en-catalog.json`，已入库）
+- **GitHub**：`31d9ad4`（嵌套词库+产物）→ `4c850d1` → `1494359`…；远端与本地 rev 一致
+- **SCNet**：最终 fills/products/manifest/dom/mt-queue + 截图 14 已同步
+- **磁盘**：C 51.7G / D 83.9G 可用；`hk-check` GREEN；**D 盘 pagefile 仍 16–32GB（未动，需重启才生效）**
 
 ## 已知遗留（不是 bug，是选择）
-- 设置页 `Agents` 段的 `Normal` 等运行时枚举值仍英文（`Normal/Ultra` 属模型档位名，保留）
-- `--pack-sha` 只能用于复认证（首次录制必须 `--pack-vsix`）
-- gate-check 顶层 verdict 会被 `anyPatched` 掩盖单文件 divergent（verifier 2 已记录，属设计口径）
-- BOX 移植性测试需把仓库 token 交给云机，未在夜间做（等用户定）
+- 设置页/审查页仍有零星英文与术语不一致（`Review` 页名、`审阅`vs`审查`、模型档位名 `Normal/Ultra`）
+- `--pack-sha` 只能复认证（首次录制必须 `--pack-vsix`）
+- gate-check 顶层 verdict 会被 `anyPatched` 掩盖单文件 divergent（设计口径）
+- Devin OTA 升级后的重打未实测（等新版本，BOX 预演 runbook 已备）
+- ja/pt/es 回退时序未实测
 
 ## 已完成（有证据）
 | 项 | 证据 |

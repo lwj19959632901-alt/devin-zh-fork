@@ -2,9 +2,8 @@
 
 > 写于 2026-11-13 22:5x，供会话压缩后接续。读完这一页即可继续，无需回溯对话。
 
-## 一句话状态（2026-11-14 11:3x 更新）
-**已迁移到 D 盘并全部验证通过**：`D:\Devin`（App 1.26G + UserData + extensions + codeium + devin-home），`C:\Devin` 已删除。静默卸载 → `/DIR=D:\Devin\App` 重装 → 4 个 Junction 改指 D → `devin://`/`windsurf://` 与桌面快捷方式改指 D → 重打补丁。验收：`--verify` RC=0（34 PASS）、`gate-check` = `patched`、登录态保留、界面全中文、`node --test` 124/124。补丁器默认路径改为"先查 D 再回退 C"（`src/consts.mjs`），`gate-check`/`derive-gaps`/`behavior-check` 统一走该常量。
-**已知遗留**：`behavior-check` 271 项里唯一失败＝21 个命名空间零中文（`schedules/campaigns/botOverview/rolePermissions/…`，英文键从未进 en-catalog）；补法见 `docs/known-limitations.md`（官方态下 derive-gaps→fill→merge→dict-dom→patch）。
+## 一句话状态（2026-11-14 13:1x 更新）
+**嵌套命名空间也补完了**：21 个嵌套 ns 的 680 条里译出 675 条（剩 5 条 `ACU/PRs/UTC/API/acme` 按规则留英文），`patch` dictHash `09104d2a`、`--verify` 34/0、`behavior-check` **350/350 命名空间、272 检查 0 失败**。覆盖率口径变诚实：i18next 分母 15,539→23,551（新增 8,012 个此前隐形的嵌套叶子），当前 17,395 = 73.9%。自测 **145/145**。安装位置仍是 `D:\Devin`。
 
 ## 当前 run（历史）
 - `dwfrun-ecf01167-4b09-4177-9057-90cf080f4749`（子代理 `account:bigmodel-start-plan/GLM-5.3-Flash$max`）已 completed
