@@ -2,7 +2,7 @@
 // 口径：语言包“缺” = pack 没有该键的字符串条目（DESIGN §4.7.2），不按“值是否中文”判断。
 import path from 'node:path';
 import { exists, readJsonIfExists, writeFileAtomicSync, sha256FileSync } from './fsx.mjs';
-import { assetPaths, loadFill, fillOnlyEmpty, countEntries, readAssetMap } from './dict.mjs';
+import { assetPaths, loadFill, fillOnlyEmpty, countEntries, readAssetMap, applyCorrections } from './dict.mjs';
 import { validateNlsDict, coverage } from './validate.mjs';
 import { validateError } from './errors.mjs';
 import { loadNlsKeys, loadNlsMetadata } from './catalog.mjs';
@@ -195,6 +195,11 @@ export function buildNlsDict({ paths, canonicalEn, packDoc, log, opts = {} }) {
     if (!Object.keys(mergeWithFill[mod] || {}).length) delete mergeWithFill[mod];
   }
 
+  // corrections 最高优先级：按 EN 原文覆盖 pack/klarkxy/机翻（stageLanguagePack 用
+  // packMerge 以 onlyEmpty:false 落盘，所以能把官方 pack 的旧译法也改掉）
+  const corrStats = applyCorrections(mergeWithFill, canonicalEn, corrections, { label: 'nls-corrections', kind: 'nls' });
+  status.corrections = corrStats;
+
   const totalNls = keysIndex.count;
   const packZh = countPackZh(contents);
   const report = {
@@ -204,6 +209,7 @@ export function buildNlsDict({ paths, canonicalEn, packDoc, log, opts = {} }) {
       devin: status.devin,
       menubar: status.menubar,
       buckets: status.buckets,
+      corrections: corrStats,
       packMergeModules: Object.keys(vPack.values).length,
       packMergeKeys: countEntries(vPack.values),
       mtAdded: vMt.stats.kept,

@@ -6,7 +6,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { exists, readJsonIfExists, sha256FileSync } from './fsx.mjs';
 import { FILL_ALIASES } from './consts.mjs';
-import { normalizeDomKey } from './util.mjs';
+import { normalizeDomKey, placeholdersMatch, tagsMatch, mnemonicCount } from './util.mjs';
 
 /* --------------------------- 嵌套键（E1） --------------------------- */
 
@@ -95,6 +95,47 @@ export function expandNestedKeys(node, { sep = NESTED_SEP } = {}) {
     cur[last] = val;
   }
   return { value: out, conflicts };
+}
+
+/* --------------------- corrections 最高优先级覆盖 --------------------- */
+
+/**
+ * 把 `staging/upstream/translations/corrections.json`（扁平 `{EN: zh}`，人工确认译法）
+ * 覆盖到已合并的词库上：按 canonical 展平后的 EN 原文命中，命中即覆盖（新增或改值），
+ * 未命中不影响。corrections 的优先级高于 klarkxy/upstream/goodway/pack/机翻。
+ *
+ * 安全门：占位符多重集与标签签名必须与 EN 一致，否则跳过（进 stats.samples），
+ * 避免「术语替换脚本把 <playbooksLink> 改成 <剧本Link>」这类会破坏渲染的修正生效。
+ *
+ * @param {object} target {ns:{key:zh}}（会被就地修改）
+ * @param {object} canonical {ns:{key:en}}（可含嵌套对象）
+ * @param {object} corrections {EN: zh}
+ * @returns {{applied:number,skipped:number,byReason:object,samples:Array}}
+ */
+export function applyCorrections(target, canonical, corrections, { label = 'corrections', kind = 'i18next' } = {}) {
+  const stats = { layer: label, applied: 0, skipped: 0, byReason: { placeholder: 0, tag: 0, identity: 0, mnemonic: 0 }, samples: [] };
+  if (!corrections || typeof corrections !== 'object') return stats;
+  const flat = flattenCatalog(canonical);
+  for (const [ns, node] of Object.entries(flat)) {
+    for (const [key, en] of Object.entries(node || {})) {
+      const zh = corrections[en];
+      if (typeof zh !== 'string' || zh.trim() === '') continue;
+      let reason = null;
+      if (zh.trim() === en.trim()) reason = 'identity';
+      else if (!placeholdersMatch(en, zh)) reason = 'placeholder';
+      else if (!tagsMatch(en, zh)) reason = 'tag';
+      else if (kind === 'nls' && mnemonicCount(zh) < mnemonicCount(en)) reason = 'mnemonic';
+      if (reason) {
+        stats.skipped++;
+        stats.byReason[reason] = (stats.byReason[reason] || 0) + 1;
+        if (stats.samples.length < 8) stats.samples.push({ ns, key, en: en.slice(0, 120), zh: zh.slice(0, 120), reason });
+        continue;
+      }
+      (target[ns] ||= {})[key] = zh;
+      stats.applied++;
+    }
+  }
+  return stats;
 }
 
 /* ------------------------------ fill 读取 ------------------------------ */

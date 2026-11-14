@@ -15,6 +15,7 @@ import {
   readAssetMap,
   flattenStringLeaves,
   flattenCatalog,
+  applyCorrections,
   NESTED_SEP,
 } from './dict.mjs';
 import { validateI18nDict, checkPluralPairs, coverage } from './validate.mjs';
@@ -78,7 +79,7 @@ export function buildWebappDict({ paths, canonical, log, opts = {} }) {
   const mtBatch1Off = mtDisabled.has('mt-batch1');
   const loadFillIfEnabled = (kind) =>
     mtBatch1Off ? { present: false, file: null, values: {}, meta: {}, sha256: null, entries: 0 } : loadFill(paths, kind);
-  const stats = { layers: {}, rejected: 0, termChanges: 0, goodway: null, fills: {} };
+  const stats = { layers: {}, rejected: 0, termChanges: 0, goodway: null, fills: {}, corrections: null };
 
   // ---- translation 层 ----
   const kl = readAssetMap(assets.klarkxyWebapp);
@@ -89,12 +90,15 @@ export function buildWebappDict({ paths, canonical, log, opts = {} }) {
   const gwDoc = readAssetMap(assets.goodwayMt);
   const gw = gwDoc ? convertGoodwayMt(gwDoc, canonical.translation) : { values: {}, stats: {} };
   stats.goodway = gw.stats;
+  // 人工确认译法（DOM 层也在用）：最高优先级，按 EN 原文覆盖社区词库
+  const corrections = readAssetMap(assets.upstreamCorrections) || {};
 
   const merged = mergeLayers([
     asLayered(klFlat, 'klarkxy'),
     asLayered(upFlat, 'upstream'),
     asLayered(gw.values, 'goodway-mt'),
   ]);
+  const corrT = applyCorrections(merged, canonical.translation, corrections, { label: 'translation-corrections' });
 
   // 缺口口径（供 mt-queue）：只算社区词典层，**不含 spark 机翻 fill**。
   // 与 derive-gaps 的 gaps.json 同源；mt-queue 是「待翻清单」，不是「补完后剩余」。
@@ -138,6 +142,7 @@ export function buildWebappDict({ paths, canonical, log, opts = {} }) {
   const upRev = readAssetMap(assets.upstreamReview);
   const revFlat = upRev ? flattenKlarkxy(upRev) : {};
   const mergedRev = mergeLayers([asLayered(revFlat, 'upstream-review')]);
+  const corrR = applyCorrections(mergedRev, canonical.review, corrections, { label: 'review-corrections' });
   const vDictR = validateI18nDict(mergedRev, canonical.review, { termNormalize: opts.termNormalize !== false, label: 'review-dictionary' });
   const fillR = loadFillIfEnabled('review');
   const fillRStats = { present: fillR.present, file: fillR.file, entries: fillR.entries, sha256: fillR.sha256 };
@@ -166,10 +171,26 @@ export function buildWebappDict({ paths, canonical, log, opts = {} }) {
   const covT = coverage(countEntries(vT.values), totalT);
   const covR = coverage(countEntries(vR.values), totalR);
 
+  // corrections 最高优先级层汇总（覆盖了社区/机翻旧值；跳过项带原因，便于审计）
+  stats.corrections = {
+    applied: corrT.applied + corrR.applied,
+    skipped: corrT.skipped + corrR.skipped,
+    byReason: {
+      placeholder: (corrT.byReason.placeholder || 0) + (corrR.byReason.placeholder || 0),
+      tag: (corrT.byReason.tag || 0) + (corrR.byReason.tag || 0),
+      identity: (corrT.byReason.identity || 0) + (corrR.byReason.identity || 0),
+      mnemonic: (corrT.byReason.mnemonic || 0) + (corrR.byReason.mnemonic || 0),
+    },
+    samples: [...(corrT.samples || []), ...(corrR.samples || [])].slice(0, 8),
+    translation: corrT,
+    review: corrR,
+  };
+
   const report = {
     webapp: {
       coverage: { translation: covT, review: covR },
       layers: stats.layers,
+      corrections: stats.corrections,
       goodway: gw.stats,
       fills: stats.fills,
       rejected: stats.rejected,
