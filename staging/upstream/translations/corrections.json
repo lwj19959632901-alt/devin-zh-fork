@@ -236,5 +236,11 @@
  "Use your ChatGPT plan": "使用你的 ChatGPT 套餐",
  "$20/month": "$20/月",
  "Pro": "Pro",
- "Core": "Core"
+ "Core": "Core",
+ "EU (api.eu.pagerduty.com)": "欧盟（api.eu.pagerduty.com）",
+ "US (api.pagerduty.com)": "美国（api.pagerduty.com）",
+ "API region": "API 区域",
+ "IDE usage quota": "IDE 用量配额",
+ "usage quota": "用量配额",
+ "ChatGPT plan": "ChatGPT 套餐"
 }

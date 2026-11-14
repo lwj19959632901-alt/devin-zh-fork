@@ -1,0 +1,3146 @@
+[
+ {
+  "ns": "settings",
+  "key": "keyboardShortcuts~>commands~>toggleSidebar",
+  "en": "Toggle sidebar",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "keyboardShortcuts~>commands~>toggleNotificationInbox",
+  "en": "Go to notifications",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "keyboardShortcuts~>commands~>closeNotificationInbox",
+  "en": "Close notifications",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "keyboardShortcuts~>commands~>closeBotArtifactPane",
+  "en": "Close panel",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "keyboardShortcuts~>commands~>nextNotification",
+  "en": "Next notification",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "keyboardShortcuts~>commands~>previousNotification",
+  "en": "Previous notification",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "keyboardShortcuts~>commands~>ideQuickOpenFile",
+  "en": "Go to file",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "keyboardShortcuts~>commands~>ideOpenFile",
+  "en": "Open file",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "keyboardShortcuts~>commands~>ideSearchText",
+  "en": "Search workspace",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "keyboardShortcuts~>commands~>ideShowCommands",
+  "en": "Editor commands",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "keyboardShortcuts~>commands~>toggleTerminal",
+  "en": "Toggle terminal",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "keyboardShortcuts~>commands~>boardsNewTicket",
+  "en": "New ticket",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "keyboardShortcuts~>commands~>boardsAssignTicket",
+  "en": "Assign ticket",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "keyboardShortcuts~>commands~>boardsBackToBoard",
+  "en": "Back to board",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "keyboardShortcuts~>commands~>boardsUndo",
+  "en": "Undo ticket change",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "keyboardShortcuts~>commands~>boardsToggleAgent",
+  "en": "Toggle board agent",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "keyboardShortcuts~>commands~>billingTagsNextSession",
+  "en": "Next session",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "keyboardShortcuts~>commands~>billingTagsPrevSession",
+  "en": "Previous session",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "keyboardShortcuts~>commands~>billingTagsToggleSelect",
+  "en": "Select session",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "keyboardShortcuts~>commands~>billingTagsOpenSession",
+  "en": "Open session",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "keyboardShortcuts~>commands~>billingTagsAssignTag",
+  "en": "Assign billing tag",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "keyboardShortcuts~>commands~>billingTagsAcceptSuggestion",
+  "en": "Approve suggestion",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "keyboardShortcuts~>commands~>billingTagsDismissSuggestion",
+  "en": "Reject suggestion",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "keyboardShortcuts~>commands~>billingTagsSearch",
+  "en": "Search sessions",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "keyboardShortcuts~>commands~>billingTagsGoToInbox",
+  "en": "Go to my inbox",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "keyboardShortcuts~>commands~>billingTagsGoToAll",
+  "en": "Go to all sessions",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "keyboardShortcuts~>commands~>billingTagsClearSelection",
+  "en": "Clear keyboard cursor",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "keyboardShortcuts~>commands~>findingPrev",
+  "en": "Previous finding",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "keyboardShortcuts~>commands~>findingNext",
+  "en": "Next finding",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "keyboardShortcuts~>commands~>findingAssign",
+  "en": "Assign finding to Devin",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "keyboardShortcuts~>commands~>findingDismiss",
+  "en": "Dismiss finding",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "keyboardShortcuts~>commands~>toastUndo",
+  "en": "Undo latest action",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "keyboardShortcuts~>commands~>toggleFind",
+  "en": "Find",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "keyboardShortcuts~>commands~>findNext",
+  "en": "Find next",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "keyboardShortcuts~>commands~>findPrevious",
+  "en": "Find previous",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "keyboardShortcuts~>commands~>closeFind",
+  "en": "Close find",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "devinModeFusionFast",
+  "en": "Fusion Fast",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "acuAmount_one",
+  "en": "{{count, number}} ACU",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "acuAmount_other",
+  "en": "{{count, number}} ACUs",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "webhooks",
+  "en": "Webhooks",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "webhooksSidebarLabel",
+  "en": "Webhooks",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "webhookResponseStatus",
+  "en": "HTTP {{status}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "modelGroupCognition",
+  "en": "Cognition",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "modelGroupClaude",
+  "en": "Claude",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "modelGroupGpt",
+  "en": "GPT",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "modelGroupGemini",
+  "en": "Gemini",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "modelGroupXai",
+  "en": "xAI",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "azureDevops",
+  "en": "Azure DevOps",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucket",
+  "en": "Bitbucket",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketWebhook",
+  "en": "Webhook",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "webhookInstallKind~>project",
+  "en": "Project",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "webhookInstallKind~>group",
+  "en": "Group",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "webhookInstallKind~>repository",
+  "en": "Repository",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "webhookInstallOutcome~>installed",
+  "en": "Installed",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "webhookInstallOutcome~>skipped",
+  "en": "Skipped",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "webhookInstallOutcome~>failed",
+  "en": "Failed",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "webhookInstallStatus~>created",
+  "en": "Webhook created.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "webhookInstallStatus~>updated",
+  "en": "Webhook updated.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "webhookInstallStatus~>unchanged",
+  "en": "Webhook already in place.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "webhookInstallStatus~>insufficient_role",
+  "en": "The connection cannot manage webhooks here.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "webhookInstallStatus~>role_lost",
+  "en": "The connection can no longer manage this webhook; it keeps its previous settings.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "webhookInstallStatus~>unsupported",
+  "en": "Webhooks cannot be installed here.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "webhookInstallStatus~>capped",
+  "en": "Not checked in this run: too many targets.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "webhookInstallStatus~>not_reached",
+  "en": "Not checked in this run: it ran out of time.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "webhookInstallStatus~>timeout",
+  "en": "The request timed out.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "webhookInstallStatus~>error",
+  "en": "The request failed.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "webhookInstallSkipReason~>rate_limited",
+  "en": "Not checked in this run: the provider's rate limit was reached. It is retried automatically.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>title",
+  "en": "Bitbucket Data Center user OAuth",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>description",
+  "en": "Register an OAuth application for each Bitbucket Data Center instance so users can link their own accounts from Connections in their personal settings.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>registerLabel",
+  "en": "Register app",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>noPermission",
+  "en": "Available to users who can create Git connections",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>loading",
+  "en": "Loading applications…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>loadError",
+  "en": "Failed to load Bitbucket Data Center applications.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>retry",
+  "en": "Retry",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>empty",
+  "en": "No Bitbucket Data Center applications have been registered yet.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>clientIdValue",
+  "en": "Client ID: {{clientId}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>remove",
+  "en": "Remove",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>confirmRemove",
+  "en": "Confirm remove",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>removing",
+  "en": "Removing…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>removeWarning",
+  "en": "Removing this application unlinks every user's Bitbucket Data Center account on {{host}}. Delete the application link in Bitbucket separately.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>removeSuccess",
+  "en": "Removed Bitbucket Data Center application for {{host}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>removeError",
+  "en": "Failed to remove the Bitbucket Data Center application.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>modalTitle",
+  "en": "Register Bitbucket Data Center application",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>modalDescription",
+  "en": "Create an incoming application link on your Bitbucket Data Center instance with the settings below, then paste its credentials here",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>hostLabel",
+  "en": "Host",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>hostPlaceholder",
+  "en": "Select a Data Center host",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>allHostsRegistered",
+  "en": "Every Bitbucket Data Center connection already has an application. Remove one to register a replacement.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>hostNoLongerAvailable",
+  "en": "The host you selected is no longer available. Select a host again and re-enter its client ID and secret",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>noConnections",
+  "en": "Add a Bitbucket Data Center connection before registering an application.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>stepCreateLabel",
+  "en": "Application link",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>stepCreate",
+  "en": "In Administration > Application links, select Create link, then choose External application and Incoming",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>redirectUriLabel",
+  "en": "Redirect URL",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>copyRedirectUri",
+  "en": "Copy redirect URL",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>copiedRedirectUri",
+  "en": "Copied",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>copyRedirectUriError",
+  "en": "Failed to copy redirect URL",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>openAppLinksUrl",
+  "en": "Open application links",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>copyAppLinksUrl",
+  "en": "Copy application links URL",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>copiedAppLinksUrl",
+  "en": "Copied",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>copyAppLinksUrlError",
+  "en": "Failed to copy application links URL",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>permissionsLabel",
+  "en": "Application permissions",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>permissions",
+  "en": "Select Repositories: Write ({{scope}}).",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>clientIdLabel",
+  "en": "Client ID",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>clientSecretLabel",
+  "en": "Client secret",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>submit",
+  "en": "Register",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>submitting",
+  "en": "Saving…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>createSuccess",
+  "en": "Bitbucket Data Center application registered",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>errorCreate",
+  "en": "Failed to register the Bitbucket Data Center application. Please try again.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>errorPermission",
+  "en": "You don't have permission to register Bitbucket Data Center applications.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>errorDuplicateHost",
+  "en": "An application is already registered for this host. Remove it before registering a replacement.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>errorEnterpriseOnly",
+  "en": "Bitbucket Data Center user OAuth is only available for enterprise accounts.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "bitbucketDataCenterOauth~>errorHostMismatch",
+  "en": "The host must match one of your Bitbucket Data Center connections.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "customizeScopeBots",
+  "en": "{{botNamePlural}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "customizeLocalPluginIssueAtRoot",
+  "en": "{{message}} ({{root}})",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "deepwiki",
+  "en": "DeepWiki",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "devinApi",
+  "en": "Devin API",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "cyberVerificationAllowlistPlaceholder",
+  "en": "name@example.com",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "git",
+  "en": "Git",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "github",
+  "en": "GitHub",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "githubPatDialog~>nameRequired",
+  "en": "Please enter a token name to continue",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "githubPatDialog~>hostnameRequired",
+  "en": "Please enter a hostname to continue",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "githubPatDialog~>tokenRequired",
+  "en": "Please enter a token to continue",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "githubPatDialog~>connectTitle",
+  "en": "Connect Personal Access Token (PAT)",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "githubPatDialog~>connectDescription",
+  "en": "Connects every repository the token can access. You can then assign them to organizations",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "githubPatDialog~>scopeWarning",
+  "en": "Before adding your PAT, double check your token duration and permission scope.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "githubPatDialog~>tokenLabel",
+  "en": "Token",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "githubPatDialog~>nameLabel",
+  "en": "Name (for your reference)",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "githubPatDialog~>namePlaceholder",
+  "en": "PAT name",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "githubPatDialog~>orgIdNotFound",
+  "en": "Organization ID not found",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "githubPatDialog~>added",
+  "en": "Enterprise GitHub PAT successfully added.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "githubPatDialog~>addFailed",
+  "en": "Failed to add Enterprise GitHub PAT. Please check that your token is valid and has access to the specified organizations.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "githubPatDialog~>refreshTitle",
+  "en": "Refresh Connection",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "githubPatDialog~>refreshDescription",
+  "en": "The new token replaces the current one for this connection",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "githubPatDialog~>refreshed",
+  "en": "PAT successfully refreshed.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "githubPatDialog~>refreshFailed",
+  "en": "Failed to refresh PAT. Please check that your token is valid and has access to the specified organizations.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "gitlab",
+  "en": "GitLab",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "gatewayConnectionDirect",
+  "en": "AWS PrivateLink",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "gatewayNamePlaceholder",
+  "en": "corp-network",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "incidentIo",
+  "en": "incident.io",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "jira",
+  "en": "Jira",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "jiraDataCenter",
+  "en": "Jira Data Center",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "learningExportHeldBy",
+  "en": "{{count}} of {{total}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "linear",
+  "en": "Linear",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "mcp",
+  "en": "MCP",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "memberPane~>acuUsage_dollars",
+  "en": "Usage",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "memberPane~>usageOfLimitDollars",
+  "en": "{{usage}} of {{limit}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "memberPane~>usageUncappedDollars",
+  "en": "{{usage}} · no limit",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "memberAnalyticsProductDevin",
+  "en": "Devin",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "microsoftTeamsSendAsUserOff",
+  "en": "Posting as \"Your name by Devin\"",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "oauthClientSetupGuide~>google~>action",
+  "en": "Open Google Cloud console",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "oauthClientSetupGuide~>google~>clientIdRequired",
+  "en": "Enter the client ID of your Google Cloud OAuth client",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "oauthClientSetupGuide~>google~>step1",
+  "en": "In the Google Cloud project enrolled in the Developer Preview, enable the {{name}} API and the {{name}} MCP API.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "oauthClientSetupGuide~>google~>step1Project",
+  "en": "In your Google Cloud project, enable the {{name}} API and grant everyone who will connect the MCP Tool User role (roles/mcp.toolUser).",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "oauthClientSetupGuide~>google~>step2",
+  "en": "Configure the OAuth consent screen if the project doesn't have one yet.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "oauthClientSetupGuide~>google~>step3",
+  "en": "Create an OAuth client ID of type Web application and add the OAuth callback URL shown below as an authorized redirect URI.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "oauthClientSetupGuide~>google~>step4",
+  "en": "Enter the client ID and client secret below.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "oauthClientSetupGuide~>google~>title",
+  "en": "Set up your Google OAuth client",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "oauthClientSetupGuide~>microsoft365~>action",
+  "en": "Open Microsoft Entra admin center",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "oauthClientSetupGuide~>microsoft365~>clientIdRequired",
+  "en": "Enter the Application (client) ID from your Microsoft Entra app registration",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "oauthClientSetupGuide~>microsoft365~>clientSecretRequired",
+  "en": "Enter the client secret Value from your Microsoft Entra app registration",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "oauthClientSetupGuide~>microsoft365~>optionalIntro",
+  "en": "Devin connects with its own Microsoft app by default. To use your organization's app registration instead:",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "oauthClientSetupGuide~>microsoft365~>step1",
+  "en": "Create an app registration under App registrations (in the Microsoft Entra admin center, or Microsoft Entra ID in the Azure portal). Under Supported account types, choose Accounts in any organizational directory (multitenant). Devin signs in through Microsoft's common endpoint, which rejects single-tenant apps.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "oauthClientSetupGuide~>microsoft365~>step2",
+  "en": "Under Authentication, add a Web platform redirect URI with the OAuth callback URL shown below.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "oauthClientSetupGuide~>microsoft365~>step3",
+  "en": "Under API permissions, add the Microsoft Graph delegated permissions that match the scopes selected below. If your tenant requires admin approval, grant admin consent.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "oauthClientSetupGuide~>microsoft365~>step4",
+  "en": "Under Certificates & secrets, create a client secret and copy its Value (not the Secret ID). It is shown only once.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "oauthClientSetupGuide~>microsoft365~>step5",
+  "en": "Enter the Application (client) ID and the secret value below.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "oauthClientSetupGuide~>microsoft365~>title",
+  "en": "Set up your Microsoft Entra app",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "managedMcpUrl",
+  "en": "URL",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "repoRequestAccessUrlProviderDescription",
+  "en": "Used for this provider's repositories instead of the default link. Leave empty to use the default link. {repo}, {url} and {host} in the link are replaced with the repository.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "onboardingLegacyPlaybookOption",
+  "en": "{{title}} (Playbook)",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "teamsAttachmentClassificationGuide~>devinName",
+  "en": "Devin AI",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "teamsAttachmentClassificationGuide~>open",
+  "en": "See how it works",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "teamsAttachmentClassificationGuide~>title",
+  "en": "What people see in Teams",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "teamsAttachmentClassificationGuide~>description",
+  "en": "When someone shares a file with Devin, Devin checks the file's sensitivity label first. Here's what happens in each case.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "teamsAttachmentClassificationGuide~>conversation",
+  "en": "Sales team",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "teamsAttachmentClassificationGuide~>conversationKind",
+  "en": "Group chat",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "teamsAttachmentClassificationGuide~>senderName",
+  "en": "Maya Chen",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "teamsAttachmentClassificationGuide~>senderInitials",
+  "en": "MC",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "teamsAttachmentClassificationGuide~>noSensitivityLabel",
+  "en": "No label",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "teamsAttachmentClassificationGuide~>request",
+  "en": "<mention>@Devin</mention> can you summarize this file?",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "teamsAttachmentClassificationGuide~>picker~>tab",
+  "en": "No known label",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "teamsAttachmentClassificationGuide~>picker~>cardTitle",
+  "en": "Classify this file before Devin can read it",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "teamsAttachmentClassificationGuide~>picker~>cardHint",
+  "en": "Your admin requires every file shared with Devin to be classified. Devin couldn't find a sensitivity label it recognizes on this file, so choose its classification to share it.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "teamsAttachmentClassificationGuide~>picker~>label",
+  "en": "Classification",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "teamsAttachmentClassificationGuide~>picker~>placeholder",
+  "en": "Choose a classification",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "teamsAttachmentClassificationGuide~>picker~>share",
+  "en": "Share with Devin",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "teamsAttachmentClassificationGuide~>picker~>dontShare",
+  "en": "Don't share",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "teamsAttachmentClassificationGuide~>picker~>shared",
+  "en": "✅ <file>customer-notes.pdf</file> was classified as <b>{{level}}</b> by <mention>@{{name}}</mention> and shared with Devin.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "teamsAttachmentClassificationGuide~>picker~>footnote",
+  "en": "Only the person who shared the file can choose. The options are the levels you add here, in the same order. Picking an allowed level shares the file with Devin; a blocked one doesn't.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "teamsAttachmentClassificationGuide~>allowed~>tab",
+  "en": "Allowed label",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "teamsAttachmentClassificationGuide~>allowed~>reply",
+  "en": "Sure, here's a quick summary of <file>q3-plan.docx</file>…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "teamsAttachmentClassificationGuide~>allowed~>footnote",
+  "en": "The file has a label you allowed, so Devin reads it right away. Nobody has to do anything.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "teamsAttachmentClassificationGuide~>blocked~>tab",
+  "en": "Blocked label",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "teamsAttachmentClassificationGuide~>blocked~>reply",
+  "en": "<file>salaries.xlsx</file> is classified {{level}}, which your organization doesn't allow in Devin. It wasn't shared.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "teamsAttachmentClassificationGuide~>blocked~>footnote",
+  "en": "The file has a label you blocked, so Devin never sees it.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "pagerduty",
+  "en": "PagerDuty",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "gerrit",
+  "en": "Gerrit",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "gerritUrl",
+  "en": "Gerrit URL",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "gerritHttpTokenDescription",
+  "en": "Generate an HTTP token for the service account under Settings > HTTP Credentials in Gerrit. If the account has no web login, mint one via REST: PUT /a/accounts/<username>/tokens/<token-id> on Gerrit 3.13+, or PUT /a/accounts/<username>/password.http with {\"generate\": true} on older versions",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "perforceDialog~>connectionNameRequired",
+  "en": "Please enter a connection name to continue",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "perforceDialog~>serverAddressRequired",
+  "en": "Please enter a server address to continue",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "perforceDialog~>serviceUserRequired",
+  "en": "Please enter a service user to continue",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "perforceDialog~>passwordRequired",
+  "en": "Please enter a password to continue",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "perforceDialog~>depotPathsRequired",
+  "en": "Please select or enter at least one depot path to continue",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "pylon",
+  "en": "Pylon",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "startupReferral~>body",
+  "en": "Share your link with other founders. When a startup you referred is accepted into Devin for Startups and completes onboarding, your organization receives ${{amount}} in bonus usage.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "startupReferral~>code",
+  "en": "Referral code: {{code}}. One code for your whole organization.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "startupReferral~>column~>email",
+  "en": "Email",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "startupReferral~>column~>invitedAt",
+  "en": "Invited",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "startupReferral~>column~>status",
+  "en": "Status",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "startupReferral~>copyLink",
+  "en": "Copy link",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "startupReferral~>description",
+  "en": "Refer startups to Devin for Startups and earn bonus usage.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "startupReferral~>joinedNote",
+  "en": "The reward is paid when the referred startup finishes onboarding.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "startupReferral~>link",
+  "en": "Your referral link",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "startupReferral~>referred",
+  "en": "Referred startups",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "startupReferral~>referredError",
+  "en": "We couldn't load your referred startups. Please retry.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "startupReferral~>status~>expired",
+  "en": "Expired",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "startupReferral~>status~>invited",
+  "en": "Invited",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "startupReferral~>status~>joined",
+  "en": "Joined",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "startupReferral~>status~>rewarded",
+  "en": "Rewarded",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "startupReferral~>title",
+  "en": "Refer a startup. Get ${{amount}}.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "mergeManagerInstructions~>title",
+  "en": "Instructions",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "mergeManagerInstructions~>help",
+  "en": "Without instructions, Autoapprover follows its built-in rubric, tuned to work well out of the box. Add instructions to tell it what your team approves without review and what always needs a human, for pull requests in each scope.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "mergeManagerInstructions~>add",
+  "en": "Add instructions",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "mergeManagerInstructions~>addTitle",
+  "en": "Add instructions",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "mergeManagerInstructions~>editTitle",
+  "en": "Edit instructions",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "mergeManagerInstructions~>viewTitle",
+  "en": "Instructions",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "mergeManagerInstructions~>scopeLabel",
+  "en": "Applies to",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "mergeManagerInstructions~>scopeRequired",
+  "en": "Please choose where these instructions apply",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "mergeManagerInstructions~>bodyLabel",
+  "en": "Instructions",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "mergeManagerInstructions~>placeholder",
+  "en": "Changes to billing code always need human review",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "mergeManagerInstructions~>empty",
+  "en": "No instructions yet. Autoapprover follows its built-in rubric.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "mergeManagerInstructions~>updated",
+  "en": "Updated {{date}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "mergeManagerInstructions~>editTooltip",
+  "en": "Edit instructions",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "mergeManagerInstructions~>editAriaLabel",
+  "en": "Edit instructions for {{target}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "mergeManagerInstructions~>viewTooltip",
+  "en": "View instructions",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "mergeManagerInstructions~>viewAriaLabel",
+  "en": "View instructions for {{target}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "mergeManagerInstructions~>removeTooltip",
+  "en": "Remove instructions",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "mergeManagerInstructions~>removeAriaLabel",
+  "en": "Remove instructions for {{target}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "mergeManagerInstructions~>removeTitle",
+  "en": "Remove instructions?",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "mergeManagerInstructions~>removeDescription",
+  "en": "Autoapprover will stop using the instructions for {{target}}.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "mergeManagerInstructions~>removeButton",
+  "en": "Remove",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "mergeManagerInstructions~>removed",
+  "en": "Instructions removed",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "mergeManagerInstructions~>removeFailed",
+  "en": "Couldn't remove instructions",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "mergeManagerInstructions~>removeConflict",
+  "en": "These instructions changed since you loaded them. Reload and try again.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "mergeManagerInstructions~>conflict",
+  "en": "These instructions changed while you were editing. The latest version is shown and your changes were not saved.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "mergeManagerInstructions~>conflictReloadFailed",
+  "en": "These instructions changed while you were editing and the latest version couldn't be loaded. Your changes were not saved.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "mergeManagerInstructions~>saveFailed",
+  "en": "Couldn't save instructions",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "mergeManagerInstructions~>loadError",
+  "en": "Couldn't load instructions",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "mergeManagerInstructions~>saved",
+  "en": "Instructions saved",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "rolloutBuildHealth~>degraded_one",
+  "en": "{{count}} more completed with failed steps.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "rolloutBuildHealth~>degraded_other",
+  "en": "{{count}} more completed with failed steps.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "rolloutBuildHealth~>label",
+  "en": "Healthy environments",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "rolloutBuildHealth~>percent",
+  "en": "That is {{percent}}% of the enterprise.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "rolloutBuildHealth~>tooltip",
+  "en": "Organizations whose latest environment build fully succeeded, out of all organizations.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "rolloutBuildHealth~>unbuilt_one",
+  "en": "{{count}} has never built.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "rolloutBuildHealth~>unbuilt_other",
+  "en": "{{count}} have never built.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "rolloutLastUsableBuild~>none",
+  "en": "None",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "rolloutLatestBuild~>failedCount",
+  "en": "{{count}} failed",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "rolloutLatestBuild~>healthyCount",
+  "en": "{{count}} healthy",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "rolloutLatestBuild~>partialCount",
+  "en": "{{count}} partial",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "rolloutLatestBuild~>platformFailures",
+  "en": "{{platform}}: {{count}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "rolloutLatestBuild~>platformStatus",
+  "en": "{{platform}}: {{status}} · {{when}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "rolloutLatestBuild~>status~>failed",
+  "en": "Failed",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "rolloutLatestBuild~>status~>partial",
+  "en": "Partial",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "rolloutLatestBuild~>status~>success",
+  "en": "Success",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "rolloutNeedsAttention~>tooltip",
+  "en": "Organizations with {{count}} or more consecutive failed builds, or no usable snapshot",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "rolloutNeedsAttention~>tooltipFallback",
+  "en": "Organizations with consecutive failed builds or no usable snapshot",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>title",
+  "en": "Reviewers",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>tabLabel",
+  "en": "Reviewers",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>description",
+  "en": "Custom reviewers check pull requests against your own instructions. Add rules to a reviewer to choose where it runs.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>rules",
+  "en": "Rules",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>rulesBack",
+  "en": "All reviewers",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>rulesDescription",
+  "en": "This reviewer runs on pull requests that match a rule and no exclusion.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>rulesNotRunning",
+  "en": "This reviewer is not enabled. Its rules take effect once you enable it.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>fromSkillLabel",
+  "en": "Start from an existing skill",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>fromSkillRepoPlaceholder",
+  "en": "Search repositories",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>fromSkillReposLoadMoreError",
+  "en": "Could not load more repositories.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>fromSkillReposRetry",
+  "en": "Try again",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>fromSkillSkillPlaceholder",
+  "en": "Choose a skill",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>fromSkillLoading",
+  "en": "Loading skills…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>fromSkillListError",
+  "en": "Could not load skills. Try refreshing.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>fromSkillNone",
+  "en": "No skills found in this repository",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>fromSkillRefresh",
+  "en": "Refresh skills from the repository",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>fromSkillPluginListError",
+  "en": "Could not load skills. Close and try again.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>fromSkillPluginNone",
+  "en": "No skills found",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>followsSource",
+  "en": "Instructions come from <skill/>",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>followSkillDefaultBranch",
+  "en": "the default branch",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>followedSourcePending",
+  "en": "Read at the next review or settings check",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>sourceInvalid",
+  "en": "The skill this reviewer follows is empty or too long to be reviewer instructions. The reviewer still uses its last copy.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>skillReadError",
+  "en": "Could not read this skill. Try again.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>loading",
+  "en": "Loading reviewers…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>loadError",
+  "en": "Could not load reviewers. Refresh the page to try again.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>empty",
+  "en": "No reviewers yet",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>emptyHint",
+  "en": "Create a reviewer to check pull requests against your own instructions.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>manageOnly",
+  "en": "Only people who can manage Review can create or change reviewers",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>newButton",
+  "en": "New reviewer",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>statusDraft",
+  "en": "Draft",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>statusEnabled",
+  "en": "Enabled",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>statusDisabled",
+  "en": "Disabled",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>statusNeedsAttention",
+  "en": "Needs attention",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>sourceChanged",
+  "en": "{{skill}} changed. This reviewer keeps its current instructions until you approve.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>sourceDeleted",
+  "en": "The skill this reviewer was copied from was deleted. The reviewer still uses its saved copy.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>dismiss",
+  "en": "Dismiss",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>enable",
+  "en": "Enable",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>disable",
+  "en": "Disable",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>editTooltip",
+  "en": "Edit reviewer",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>editAriaLabel",
+  "en": "Edit reviewer {{name}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>archiveTooltip",
+  "en": "Archive reviewer",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>archiveAriaLabel",
+  "en": "Archive reviewer {{name}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>archiveTitle",
+  "en": "Archive reviewer",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>archiveDescription",
+  "en": "{{name}} will stop reviewing pull requests and move to the archived list, where it can be restored. Findings it already posted are kept.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>archiveButton",
+  "en": "Archive",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>enabledToast",
+  "en": "{{name}} is enabled",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>disabledToast",
+  "en": "{{name}} is disabled",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>archivedSection",
+  "en": "Archived reviewers",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>archivedEmpty",
+  "en": "No archived reviewers",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>archivedLoadError",
+  "en": "Couldn't load archived reviewers",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>restoreButton",
+  "en": "Restore",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>restoredToast",
+  "en": "{{name}} was restored and is disabled",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>statsRuns_one",
+  "en": "{{count}} run in the last {{days}} days",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>statsRuns_other",
+  "en": "{{count}} runs in the last {{days}} days",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>statsRunsLabel",
+  "en": "{{runs}}, {{name}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>statsNoRuns",
+  "en": "No runs in the last {{days}} days",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>statsWindowHeader",
+  "en": "Last {{days}} days",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>statsWindowCaption",
+  "en": "last {{days}} days",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>statsFindings_one",
+  "en": "{{count}} finding",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>statsFindings_other",
+  "en": "{{count}} findings",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>statsRunCount_one",
+  "en": "{{count}} run",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>statsRunCount_other",
+  "en": "{{count}} runs",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>statsFindingLabel_one",
+  "en": "finding",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>statsFindingLabel_other",
+  "en": "findings",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>statsRunLabel_one",
+  "en": "run",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>statsRunLabel_other",
+  "en": "runs",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>statsFailed",
+  "en": "{{count}} failed",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>statsSkipped",
+  "en": "{{count}} skipped",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>statsWithFindings_one",
+  "en": "{{count}} run with findings",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>statsWithFindings_other",
+  "en": "{{count}} runs with findings",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>statsMedianSeconds",
+  "en": "Median {{seconds}}s",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>statsMedianMinutes",
+  "en": "Median {{minutes}}m {{seconds}}s",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>statsEstimatedAcus",
+  "en": "~{{acus}} ACUs",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>statsEstimatedAcusHint",
+  "en": "Estimated. ACUs are billed per review, so each review's ACUs are split by this reviewer's share of the model cost.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>runsTitle",
+  "en": "Recent runs of {{name}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>runsDescription",
+  "en": "This reviewer's newest runs from the last {{days}} days.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>runsLoading",
+  "en": "Loading runs…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>runsLoadError",
+  "en": "Couldn't load this reviewer's runs",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>runPullRequestNumber",
+  "en": "#{{number}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>runFailed",
+  "en": "Failed",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>runSkipped",
+  "en": "Skipped",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>runSkippedSpendLimit",
+  "en": "Skipped: spend limit reached",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>runFindings_one",
+  "en": "{{count}} finding",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>runFindings_other",
+  "en": "{{count}} findings",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>runNoFindings",
+  "en": "No findings",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>statsResolvedLabel",
+  "en": "resolved",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>runResolved_one",
+  "en": "{{count}} resolved",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>runResolved_other",
+  "en": "{{count}} resolved",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>runIgnored_one",
+  "en": "{{count}} ignored",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>runIgnored_other",
+  "en": "{{count}} ignored",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>runsFilterLabel",
+  "en": "Show runs",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>runsFilterAll",
+  "en": "All",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>runsFilterNoFindings",
+  "en": "No findings",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>runsFilterResolved",
+  "en": "Resolved findings",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>runsFilterIgnored",
+  "en": "Ignored findings",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>runsFilterEmpty",
+  "en": "No runs match this filter",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>archivedToast",
+  "en": "{{name}} was archived",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>savedToast",
+  "en": "{{name}} was saved",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>createdEnabledToast",
+  "en": "{{name}} was created and enabled",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>createdDraftToast",
+  "en": "{{name}} was saved as a draft",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>saveFailed",
+  "en": "Could not save the reviewer",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>createTitle",
+  "en": "New reviewer",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>editTitle",
+  "en": "Edit reviewer",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>dialogDescription",
+  "en": "Add the reviewer's details, then choose where its instructions come from",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>editDescription",
+  "en": "Changes apply to the next review",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>loadingReviewer",
+  "en": "Loading reviewer…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>loadReviewerError",
+  "en": "Could not load this reviewer. Close and try again.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>instructionsUnavailable",
+  "en": "The saved instructions could not be read, so this reviewer cannot run. Save new instructions to fix it.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>instructionsRestricted",
+  "en": "These instructions come from another organization's skill. Only members of that organization can read them.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>nameLabel",
+  "en": "Name",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>namePlaceholder",
+  "en": "Security reviewer",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>nameRequired",
+  "en": "Name required",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>descriptionLabel",
+  "en": "Description",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>descriptionPlaceholder",
+  "en": "What this reviewer checks",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>instructionsLabel",
+  "en": "Instructions",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>instructionsPlaceholder",
+  "en": "Describe what this reviewer should look for and what it should ignore.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>instructionsRequired",
+  "en": "Instructions required",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>instructionsTooLong",
+  "en": "Instructions must be 64 KB or less",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>saveDraftButton",
+  "en": "Save as draft",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>createEnableButton",
+  "en": "Create and enable",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>iconLabel",
+  "en": "Icon",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>iconPicker",
+  "en": "Icon: {{icon}}. Change icon",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>urgencyLabel",
+  "en": "Finding urgency",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>urgencyHint",
+  "en": "How this reviewer's findings are shown in the review and on the pull request",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>urgencySevere",
+  "en": "Severe",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>urgencyModerate",
+  "en": "Moderate",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>urgencyInfo",
+  "en": "Info",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>ciCheckLabel",
+  "en": "CI check",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>ciCheckUmbrella",
+  "en": "Part of Devin Review",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>ciCheckNone",
+  "en": "No check",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>ciCheckSeparate",
+  "en": "Separate check",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>ciCheckSeparateLocked",
+  "en": "Requires CI check to be enabled for Devin Review by an admin",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>ciCheckModeLabel",
+  "en": "Post CI check",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>ciCheckModeDescription",
+  "en": "A separate check will be posted in addition to the Devin Review check if enabled.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>ciCheckPassesWhenLabel",
+  "en": "Passing condition",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>ciCheckPassesWhenDescription",
+  "en": "When the check turns green. To block merges on it, mark it as required in your repository's branch rules.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>ciCheckPassesWhenFinished",
+  "en": "Reviewer finishes",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>ciCheckPassesWhenComments",
+  "en": "All comments are resolved",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>ciCheckPassesWhenFindings",
+  "en": "There are no open findings",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>spendLimitLabel",
+  "en": "Spend limit",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>spendLimitModeLabel",
+  "en": "Budget",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>spendLimitModeDescription",
+  "en": "Whether this reviewer spends from the pull request's Devin Review spend limit or from a limit of its own. A separate budget keeps the reviewer running after the Devin Review limit is reached.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>spendLimitUmbrella",
+  "en": "Part of Devin Review limit",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>spendLimitSeparate",
+  "en": "Separate budget",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>spendLimitAmountLabel",
+  "en": "Limit per pull request",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>spendLimitAmountDescription",
+  "en": "Once reached, the reviewer is skipped on later automatic reviews of the pull request. Leave empty for no limit of its own.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>spendLimitRequired",
+  "en": "A separate budget needs a limit",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>spendLimitInvalid",
+  "en": "Enter a number greater than 0, or leave empty for no limit of its own",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>spendLimitNone",
+  "en": "No limit",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>urgencySevereDescription",
+  "en": "Problems that must be fixed",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>urgencyModerateDescription",
+  "en": "Flags worth investigating",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>urgencyInfoDescription",
+  "en": "Suggestions and context",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>urgencySevereFindings",
+  "en": "Severe findings",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>urgencyModerateFindings",
+  "en": "Moderate findings",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>urgencyInfoFindings",
+  "en": "Info findings",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>knowledgeLabel",
+  "en": "Knowledge sources",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>knowledgeDescription",
+  "en": "What this reviewer can look up while it reviews, to find bugs the diff alone does not show. Lookups are read-only.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>knowledgeRepositoryHistory",
+  "en": "Repository history",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>knowledgeRepositoryHistoryDescription",
+  "en": "Commits and past pull request discussions on the repository.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>knowledgeReviewHistory",
+  "en": "Review history",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>knowledgeReviewHistoryDescription",
+  "en": "What Devin Review already found on the repository and what the team did about it.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>knowledgeOncall",
+  "en": "Devin Oncall",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>knowledgeOncallDescription",
+  "en": "Incident learnings and system facts from Devin Oncall.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>knowledgeSecurity",
+  "en": "Devin Security",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>knowledgeSecurityDescription",
+  "en": "Scan findings from Devin Security on the repository.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>icons~>sparkles",
+  "en": "Sparkles",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>icons~>loop",
+  "en": "Loop",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>icons~>bug",
+  "en": "Bug",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>icons~>flag",
+  "en": "Flag",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>icons~>shield",
+  "en": "Shield",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>icons~>lightning",
+  "en": "Lightning",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>icons~>broom",
+  "en": "Broom",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>icons~>magnifier",
+  "en": "Magnifier",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>icons~>lock",
+  "en": "Lock",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>icons~>book",
+  "en": "Book",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>icons~>brain",
+  "en": "Brain",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>icons~>clock",
+  "en": "Clock",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>icons~>gauge",
+  "en": "Gauge",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>icons~>eye",
+  "en": "Eye",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>icons~>testTube",
+  "en": "Test tube",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>sourceText",
+  "en": "Plain text",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>sourceRepository",
+  "en": "Repository skill",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>sourceOrganizationSkill",
+  "en": "Organization skill",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>sourceEnterpriseSkill",
+  "en": "Enterprise skill",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>sourceHelpText",
+  "en": "Written here and saved with the reviewer. Edit it any time.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>sourceHelpRepository",
+  "en": "Instructions come from a SKILL.md in one of your repositories, read from {{branch}}.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>sourceHelpPlugin",
+  "en": "Instructions come from a skill uploaded in Customize.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>sourcePluginNone",
+  "en": "No skills to choose from",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>sourceRequired",
+  "en": "Choose a skill first.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>previewReadOnly",
+  "en": "Read-only",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>previewRef",
+  "en": "{{branch}} · {{commit}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>previewFooterRepository",
+  "en": "To change these instructions, edit the skill in the repository, or unlink the reviewer to edit the text here.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>previewFooterPlugin",
+  "en": "To change these instructions, edit the skill in Customize, or unlink the reviewer to edit the text here.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>followedOrgSkillWarning",
+  "en": "This reviewer is shared across the enterprise, but this organization's skill text, including its future edits, can only be read by members of this organization.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>unlink",
+  "en": "Unlink",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>reviewChanges",
+  "en": "Review update",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>unlinkedToast",
+  "en": "{{name}} is unlinked from its skill; its text stays as plain instructions",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>sourceChangedTitle",
+  "en": "Skill update waiting for approval",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>sourceDeletedTitle",
+  "en": "Skill deleted",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>sourceInvalidTitle",
+  "en": "Skill can't be used",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>skillChangesTitle",
+  "en": "Review skill update",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>skillChangesDescription",
+  "en": "How {{skill}} changed since this reviewer last took its text. Approving replaces the reviewer's instructions with the skill's current text.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>skillChangesNone",
+  "en": "The skill's text matches this reviewer's instructions. Approve to mark the reviewer as current.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>skillChangesDiffLabel",
+  "en": "Changes to the instructions",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>skillChangesUpdate",
+  "en": "Approve update",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>sourceHelpDetach",
+  "en": "Unlinks the reviewer from its skill. The current text stays as plain instructions you can edit.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>followLabel",
+  "en": "Keep the reviewer in sync with the skill",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>followHint",
+  "en": "Otherwise, skill updates wait for your approval.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>instructionsMenu",
+  "en": "Instructions options",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>changeSource",
+  "en": "Change source…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>versionsOpen",
+  "en": "View version history",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>versionsTitle",
+  "en": "Version history of {{name}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>versionsDescription",
+  "en": "Each version shows what changed from the one before it. Restoring a version saves its instructions as a new version.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>versionsListLabel",
+  "en": "Versions",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>versionsNone",
+  "en": "No versions have been saved yet.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>versionLabel",
+  "en": "Version {{number}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>versionCurrent",
+  "en": "Current",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>versionChangesFrom",
+  "en": "Changes from version {{number}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>versionFirst",
+  "en": "First version",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>versionDiffLabel",
+  "en": "Changes in the instructions",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>versionDiffNone",
+  "en": "The instructions did not change in this version.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>versionUnavailable",
+  "en": "This version's instructions are no longer available.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>versionLoadError",
+  "en": "Could not load this version.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>versionRestore",
+  "en": "Restore",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>versionRestoreFollowing",
+  "en": "This reviewer follows a skill. Stop following it to restore an earlier version.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewers~>versionRestoredToast",
+  "en": "Restored version {{number}} of {{name}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewContextFilePatternPlaceholder",
+  "en": "e.g. docs/**/*.md",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "reviewScopePlaceholderRepositoryGithub",
+  "en": "acme/api",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "sendShortcutModeModEnter",
+  "en": "{{shortcut}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "renameServiceUser~>actionFor",
+  "en": "Rename service user {{name}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "renameServiceUser~>title",
+  "en": "Rename service user",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "renameServiceUser~>nameLabel",
+  "en": "Name",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "renameServiceUser~>confirm",
+  "en": "Rename",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "renameServiceUser~>renamed",
+  "en": "Service user renamed",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "renameServiceUser~>failed",
+  "en": "Couldn't rename the service user",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "serviceUserSlackApp~>action",
+  "en": "Slack app",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "serviceUserSlackApp~>setUpAction",
+  "en": "Set up Slack app",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "serviceUserSlackApp~>orgScopedOnly",
+  "en": "Only org-scoped service users are supported",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "serviceUserSlackApp~>installedAction",
+  "en": "Slack app @{{handle}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "serviceUserSlackApp~>title",
+  "en": "Slack app for {{name}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "serviceUserSlackApp~>description",
+  "en": "A Slack app of its own for this user. Note, @mentions and DMs reach Devin only through an automation that runs as this service user and uses the \"Slack app mentioned\" trigger.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "serviceUserSlackApp~>createAutomationHint",
+  "en": "Nothing listens to this app until an automation uses it. Create an automation or oncall responder with \"Slack app mentioned\" trigger to start responding.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "serviceUserSlackApp~>iconLabel",
+  "en": "App icon",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "serviceUserSlackApp~>iconDescription",
+  "en": "What this app looks like in Slack. Uses the Devin icon until you upload your own.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "serviceUserSlackApp~>iconUpload",
+  "en": "Upload icon",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "serviceUserSlackApp~>iconUseDefault",
+  "en": "Use Devin icon",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "serviceUserSlackApp~>iconUploading",
+  "en": "Updating the Slack app's icon…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "serviceUserSlackApp~>iconUploaded",
+  "en": "Slack app icon updated",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "serviceUserSlackApp~>iconUploadError",
+  "en": "Couldn't update the Slack app's icon",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "serviceUserSlackApp~>iconResetting",
+  "en": "Restoring the Devin icon…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "serviceUserSlackApp~>iconReset",
+  "en": "Slack app icon reset to the Devin icon",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "serviceUserSlackApp~>iconResetError",
+  "en": "Couldn't reset the Slack app's icon",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "deleteServiceUsers~>selectedCount_one",
+  "en": "{{count}} selected",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "deleteServiceUsers~>selectedCount_other",
+  "en": "{{count}} selected",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "deleteServiceUsers~>action",
+  "en": "Delete",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "deleteServiceUsers~>confirmTitle_one",
+  "en": "Delete {{count}} service user",
+  "cls": "i18next"
+ },
+ {
+  "ns": "settings",
+  "key": "deleteServiceUsers~>confirmTitle_other",
+  "en": "Delete {{count}} service users",
+  "cls": "i18next"
+ }
+]

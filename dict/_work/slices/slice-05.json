@@ -1,0 +1,3146 @@
+[
+ {
+  "ns": "blueprints",
+  "key": "source~>syncingFrom",
+  "en": "Syncing from {{provider}}…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "blueprints",
+  "key": "source~>syncedOn",
+  "en": "Synced {{time}} on {{provider}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "blueprints",
+  "key": "source~>pullLatestFrom",
+  "en": "Pull latest from {{provider}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "blueprints",
+  "key": "source~>syncFrom",
+  "en": "Sync from {{provider}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "blueprints",
+  "key": "source~>switchingTo",
+  "en": "Switching to {{provider}}…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "blueprints",
+  "key": "source~>devinStorage",
+  "en": "Devin storage",
+  "cls": "i18next"
+ },
+ {
+  "ns": "blueprints",
+  "key": "source~>unsavedChanges",
+  "en": "Unsaved changes",
+  "cls": "i18next"
+ },
+ {
+  "ns": "blueprints",
+  "key": "source~>recently",
+  "en": "recently",
+  "cls": "i18next"
+ },
+ {
+  "ns": "blueprints",
+  "key": "source~>openCanonical",
+  "en": "Open canonical blueprint",
+  "cls": "i18next"
+ },
+ {
+  "ns": "blueprints",
+  "key": "source~>followsCanonical",
+  "en": "Follows the canonical blueprint",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "noBotsYet",
+  "en": "You haven't added a {{botName}} yet",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "title",
+  "en": "{{botNamePlural}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "defaultBotName",
+  "en": "Devin",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "homeDevinName",
+  "en": "{{botName}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "nameSuggestion4",
+  "en": "Juno",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "nameSuggestion5",
+  "en": "Nathan",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "nameSuggestion6",
+  "en": "Remy",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "nameSuggestion7",
+  "en": "Nico",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "nameSuggestion8",
+  "en": "Wren",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "nameSuggestion9",
+  "en": "Maia",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>android-solid",
+  "en": "Android",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>apple-solid",
+  "en": "Apple",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>circle-info-solid",
+  "en": "Information",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>circle-question-solid",
+  "en": "Question",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>compass-solid",
+  "en": "Compass",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>cross-solid",
+  "en": "Cross",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>deno-solid",
+  "en": "Deno",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>discord-solid",
+  "en": "Discord",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>docker-solid",
+  "en": "Docker",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>drag-and-drop-solid",
+  "en": "Drag and drop",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>eraser-solid",
+  "en": "Eraser",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>facebook-solid",
+  "en": "Facebook",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>gear-solid",
+  "en": "Gear",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>github-solid",
+  "en": "GitHub",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>gitlab-solid",
+  "en": "GitLab",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>gmail-solid",
+  "en": "Gmail",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>google-chrome-solid",
+  "en": "Google Chrome",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>hourglass-solid",
+  "en": "Hourglass",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>infinity-solid",
+  "en": "Infinity",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>instagram-solid",
+  "en": "Instagram",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>key-solid",
+  "en": "Key",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>keyboard-solid",
+  "en": "Keyboard",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>label-solid",
+  "en": "Label",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>laptop-solid",
+  "en": "Laptop",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>layout-solid",
+  "en": "Layout",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>linkedin-2-solid",
+  "en": "LinkedIn",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>linux-solid",
+  "en": "Linux",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>map-solid",
+  "en": "Map",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>mastodon-solid",
+  "en": "Mastodon",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>message-reply-solid",
+  "en": "Reply",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>mug-solid",
+  "en": "Mug",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>netlify-solid",
+  "en": "Netlify",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>pause-solid",
+  "en": "Pause",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>plug-solid",
+  "en": "Plug",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>pnpm-solid",
+  "en": "pnpm",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>qr-code-solid",
+  "en": "QR code",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>react-solid",
+  "en": "React",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>refresh-solid",
+  "en": "Refresh",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>slack-solid",
+  "en": "Slack",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>snowflake-solid",
+  "en": "Snowflake",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>stop-solid",
+  "en": "Stop",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>sun-solid",
+  "en": "Sun",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>telegram-solid",
+  "en": "Telegram",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>tools-solid",
+  "en": "Tools",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>twitter-bird-solid",
+  "en": "Twitter",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>usb-solid",
+  "en": "USB",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>vercel-solid",
+  "en": "Vercel",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>volume-x-solid",
+  "en": "Muted volume",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>wand-solid",
+  "en": "Wand",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>watch-solid",
+  "en": "Watch",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>whatsapp-solid",
+  "en": "WhatsApp",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>x-solid",
+  "en": "X",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>youtube-solid",
+  "en": "YouTube",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>hex-1",
+  "en": "Single hexagon",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>hex-2",
+  "en": "Two hexagons",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>dots-3",
+  "en": "Three dots",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>dots-4",
+  "en": "Four dots",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>strip",
+  "en": "Strip",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>visor",
+  "en": "Visor",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>bug",
+  "en": "Bug",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>search",
+  "en": "Search",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>phone",
+  "en": "Phone",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>robot",
+  "en": "Robot",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>lock",
+  "en": "Lock",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>bell",
+  "en": "Bell",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>inbox",
+  "en": "Inbox",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>book-open",
+  "en": "Open book",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>briefcase",
+  "en": "Briefcase",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarLedFace~>pen",
+  "en": "Pen",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarCasing~>square",
+  "en": "Square",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarCasing~>cross",
+  "en": "Blue cross",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarCasing~>plate",
+  "en": "Violet plate",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarCasing~>disc",
+  "en": "Pink disc",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarCasing~>tab",
+  "en": "Coral tab",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarCasing~>bracket",
+  "en": "Yellow bracket",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "avatarCasing~>dome",
+  "en": "Mint dome",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "createNamePlaceholder",
+  "en": "{{botName}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "loadError",
+  "en": "Failed to load {{botNamePlural}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "createFailed",
+  "en": "Couldn't add {{botName}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "intro~>continue",
+  "en": "Continue",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "intro~>todayTitle",
+  "en": "Each task is its own session.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "intro~>todayDescription",
+  "en": "You start them, sort them into folders, and check back to see how each one went.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "intro~>todayTitleGeneral",
+  "en": "Each task is its own session.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "intro~>todayDescriptionGeneral",
+  "en": "Each one gets sorted into a folder and checked on later to see how it went.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "intro~>meetTitle",
+  "en": "A {{botName}} runs them for you.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "intro~>meetDescription",
+  "en": "Tell it what you want done. It starts sessions for you, keeps an eye on them, and tells you when they're finished. Ask it anything along the way.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "intro~>meetDescriptionGeneral",
+  "en": "Tell it what you want done. It starts sessions for you, keeps an eye on them, and tells you when they're finished. Ask it anything along the way.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "intro~>pickTitle",
+  "en": "Add more {{botNamePlural}} to your team",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "intro~>pickDescription",
+  "en": "Yours is already on your team. Add one for each job you want off your plate.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "intro~>forAnything",
+  "en": "For anything",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "intro~>included",
+  "en": "Included",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "intro~>pickedCount_one",
+  "en": "{{count}} selected",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "intro~>pickedCount_other",
+  "en": "{{count}} selected",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "intro~>suggested",
+  "en": "Suggested",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "intro~>addToTeam",
+  "en": "Add to team",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "intro~>back",
+  "en": "Back",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "intro~>folderActive",
+  "en": "Active",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "intro~>folderDone",
+  "en": "Done",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "intro~>fleet~>appleSignIn",
+  "en": "Sign in with Apple on onboarding",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "intro~>fleet~>androidCrash",
+  "en": "Crash opening Settings on Android 15",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "intro~>fleet~>checkoutRetry",
+  "en": "Retry checkout on transient 5xx",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "intro~>fleet~>storeKit",
+  "en": "StoreKit 2 migration options",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "intro~>homeTitle",
+  "en": "This is your {{botName}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "intro~>homeDescriptionBotsPane",
+  "en": "It heads your {{botNamePlural}} and gets a chat of its own. Tell it what you work on and it takes it from there.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "toolToggleLabel",
+  "en": "Let this {{botName}} use {{name}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "toolConnectedOrgLevel",
+  "en": "Connected for the whole organization. Every {{botName}} can use it; manage it in Settings.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "noToolsConnected",
+  "en": "No apps connected yet. Add an MCP server to give this {{botName}} more tools.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "settingsSlackAppInstalled",
+  "en": "DM or @-mention {{name}} in Slack",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "settingsSlack",
+  "en": "Slack",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "settingsImessage",
+  "en": "iMessage",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "secrets~>title",
+  "en": "Secrets",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "secrets~>description",
+  "en": "Secrets {{name}} and its sessions can use; only they load them",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "secrets~>add",
+  "en": "Add secret",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "secrets~>bulkAdd",
+  "en": "Bulk add secrets",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "secrets~>loadError",
+  "en": "Couldn't load secrets",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>title",
+  "en": "Connections",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>description",
+  "en": "Apps, MCP servers and plugins {{name}} can use",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>search_one",
+  "en": "Search {{count}} connection",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>search_other",
+  "en": "Search {{count}} connections",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>connected",
+  "en": "Connected",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>connectedTo",
+  "en": "Connected to {{name}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>marketplace",
+  "en": "Marketplace",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>signInRequired",
+  "en": "Sign-in required",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>connect",
+  "en": "Connect",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>scopedType",
+  "en": "{{scope}} {{type}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>manage",
+  "en": "Manage",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>viewDetails",
+  "en": "View details",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>disconnect",
+  "en": "Disconnect",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>typeMcp",
+  "en": "MCP",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>scopePersonal",
+  "en": "Personal",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>scopeOrganization",
+  "en": "Organization",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>scopeEnterprise",
+  "en": "Enterprise",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>scopeOwn",
+  "en": "{{name}}'s own",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>connectHint",
+  "en": "If sign-in is required, {{name}} will act on behalf of the authenticated user",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>notWorking",
+  "en": "Not working",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>giveAccess",
+  "en": "Share",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>replaceSignInTitle",
+  "en": "Switch to your sign-in?",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>replaceSignInDescription",
+  "en": "{{name}} uses {{giver}}'s sign-in for {{mcp}} now. If you switch, its sessions act as you there instead.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>replaceSignInConfirm",
+  "en": "Switch to mine",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>signIn",
+  "en": "Sign-in",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>reconnect",
+  "en": "Reconnect",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>givenIntro",
+  "en": "What you gave {{name}}. Only members who can manage {{name}} see its other connections.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>givenSignIn",
+  "en": "Your sign-in",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>givenPlugin",
+  "en": "Your plugin",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>givenRemove",
+  "en": "Remove",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>givenNothing",
+  "en": "You haven't given {{name}} any sign-in or plugin.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>givenRemoveFailed",
+  "en": "Couldn't remove it from {{name}}.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>typePlugin",
+  "en": "Plugin",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>removeSignIn",
+  "en": "Remove sign-in",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>removeNamedSignIn",
+  "en": "Remove {{server}} sign-in",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>off",
+  "en": "Off",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>offFor",
+  "en": "Off for {{name}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>addedBy",
+  "en": "Added by",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>signedInAs",
+  "en": "Signed in as",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>notApplicable",
+  "en": "Not applicable",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>unknown",
+  "en": "Unknown",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>fixedOrg",
+  "en": "Connections made at the organization-level cannot be disconnected",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>fixedEnterprise",
+  "en": "Connections made at the enterprise-level cannot be disconnected",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>fixedOrgEnterprise",
+  "en": "Connections made at the organization and enterprise-levels cannot be disconnected",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>fixedBundledPlugin",
+  "en": "Connected through another plugin, so it cannot be disconnected on its own",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>noMatch",
+  "en": "No matching connections.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>shareAllMine",
+  "en": "Share all of yours",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>nothingConnected",
+  "en": "Nothing connected yet.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>install",
+  "en": "Install",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>ownerYou",
+  "en": "Yours",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>ownerCatalog",
+  "en": "In the catalog",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>loadError",
+  "en": "Couldn't load connections.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>retry",
+  "en": "Try again",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>savedNotRefreshed",
+  "en": "Saved, but the list couldn't be refreshed.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>someone",
+  "en": "a member",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>memberPlugin",
+  "en": "A member's plugin",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>matches_one",
+  "en": "{{count}} match",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>matches_other",
+  "en": "{{count}} matches",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>groupCount_one",
+  "en": "{{count}} connection",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>groupCount_other",
+  "en": "{{count}} connections",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "connections~>addMcp",
+  "en": "Add an MCP",
+  "cls": "i18next"
+ },
+ {
+  "ns": "bots",
+  "key": "pinnedVersionLabel",
+  "en": "v{{number}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>column~>impact",
+  "en": "Impact",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>column~>lastSeen",
+  "en": "Last seen",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>column~>obstacle",
+  "en": "Blocker",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>emptyDescription~>blocked",
+  "en": "Blockers appear here when something only your team can fix stops a Devin session.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>emptyDescription~>slowed",
+  "en": "Blockers appear here when something only your team can fix makes Devin work around it.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>kpi~>atLeast",
+  "en": "{{value}}+",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>kpi~>impact~>blocked",
+  "en": "Sessions blocked",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>kpi~>impact~>slowed",
+  "en": "ACUs wasted",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>kpi~>impactTooltip~>blocked",
+  "en": "Sessions that couldn't finish because of these blockers, counted once per blocker they hit.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>kpi~>impactTooltip~>slowed",
+  "en": "Estimated ACUs Devin spent working around these blockers in sessions that still finished.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>kpi~>topCategory",
+  "en": "Top category",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>kpi~>topCategoryTooltip~>blocked",
+  "en": "The category that blocked the most sessions.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>kpi~>topCategoryTooltip~>slowed",
+  "en": "The category responsible for the most ACUs wasted.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>kpi~>topCategoryTooltipTruncated",
+  "en": "Ranked from the {{limit}} highest-impact blockers loaded, not the full account.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>listDescription~>blocked",
+  "en": "Ranked by sessions blocked. Select a row to see every session it showed up in",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>listDescription~>slowed",
+  "en": "Ranked by ACUs wasted. Select a row to see every session it showed up in",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>categoryFilterLabel",
+  "en": "Filter blockers by category",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>blockedOn~>credentials",
+  "en": "Credentials",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>blockedOn~>environment",
+  "en": "Environment",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>blockedOn~>external_service",
+  "en": "External service",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>blockedOn~>instructions",
+  "en": "Instructions",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>blockedOn~>permissions",
+  "en": "Permissions",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>blockedOn~>tests",
+  "en": "Tests",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>blockedOn~>uncategorized",
+  "en": "Uncategorized",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>trend~>description~>blocked",
+  "en": "Sessions blocked per UTC day over the last {{days}} days, by category",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>trend~>description~>slowed",
+  "en": "ACUs wasted per UTC day over the last {{days}} days, by category",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>trend~>empty~>blocked",
+  "en": "No blocked sessions in the last {{days}} days",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>trend~>empty~>slowed",
+  "en": "No measured wasted ACUs in the last {{days}} days",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>impact~>blocked_one",
+  "en": "{{value}} session",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>impact~>blocked_other",
+  "en": "{{value}} sessions",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>impact~>slowed",
+  "en": "{{value}} ACUs",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>severity~>blocked",
+  "en": "Blocked",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>severity~>slowed",
+  "en": "Slowed",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>severityLabel",
+  "en": "Blocker severity",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>windowDays",
+  "en": "{{days}}d",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>windowFilterLabel",
+  "en": "Time range",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>occurrences~>empty",
+  "en": "No sessions in this time range",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>occurrences~>error",
+  "en": "Couldn't load sessions.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>occurrences~>loadMore",
+  "en": "Load more",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>occurrences~>severity~>blocked",
+  "en": "Blocked",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>occurrences~>severity~>slowed",
+  "en": "Slowed",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>occurrences~>title_one",
+  "en": "{{count}} session",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>occurrences~>title_other",
+  "en": "{{count}} sessions",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerGroups~>occurrences~>untitled",
+  "en": "Untitled session",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "blockerReporterWithOthers",
+  "en": "{{name}} +{{count}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>argueLoop~>label",
+  "en": "Disagreement loops",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>argueLoop~>recommendation",
+  "en": "When a back-and-forth stalls, restate the requirements from scratch instead of arguing.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>blockedDomainLoop~>label",
+  "en": "Blocked domain retries",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>blockedDomainLoop~>recommendation",
+  "en": "Allowlist the domains Devin needs, or tell it upfront what's unreachable.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>brokenOrStaleDrs~>label",
+  "en": "Broken or stale environment setup",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>brokenOrStaleDrs~>recommendation",
+  "en": "Refresh your repo's snapshot/setup so Devin doesn't redo environment setup each session.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>contextDumpNoTask~>label",
+  "en": "Context without a task",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>contextDumpNoTask~>recommendation",
+  "en": "State what Devin should actually do when pasting threads or docs.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>contradictoryPrompt~>label",
+  "en": "Contradictory requirements",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>contradictoryPrompt~>recommendation",
+  "en": "Double-check prompts for conflicting requirements before sending.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>emotionalVenting~>label",
+  "en": "Venting without instruction",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>emotionalVenting~>recommendation",
+  "en": "Pair frustration with a concrete instruction so Devin knows how to correct course.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>flakyCiLoop~>label",
+  "en": "Flaky CI loops",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>flakyCiLoop~>recommendation",
+  "en": "Tell Devin which CI failures are flaky/unrelated so it doesn't loop on them.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>largePr~>label",
+  "en": "Oversized PRs",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>largePr~>recommendation",
+  "en": "Split large changes into smaller stacked PRs and sessions — they review and merge faster.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>mergeConflictRot~>label",
+  "en": "Stale branch conflicts",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>mergeConflictRot~>recommendation",
+  "en": "Merge or close long-lived PRs before they rot into conflict-resolution work.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>misleadingKnowledge~>label",
+  "en": "Outdated knowledge",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>misleadingKnowledge~>recommendation",
+  "en": "Review and prune knowledge notes that no longer match your codebase.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>missingEnvContext~>label",
+  "en": "Missing environment context",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>missingEnvContext~>recommendation",
+  "en": "Specify the branch, environment, and service so Devin works on the right target.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>multitaskingInSession~>label",
+  "en": "Multiple tasks in one session",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>multitaskingInSession~>recommendation",
+  "en": "Run unrelated tasks as separate sessions so each keeps full context.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>narrowUsage~>label",
+  "en": "Narrow usage",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>narrowUsage~>recommendation",
+  "en": "Try Devin on more kinds of work — reviews, migrations, tests — to get more value.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>noPlanBeforeImpl~>description",
+  "en": "The prompt asks Devin to implement something that should be planned out first. Planning first aligns you and Devin on the spec so ACUs aren't wasted on unwanted implementation.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>noPlanBeforeImpl~>label",
+  "en": "No plan before implementation",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>noPlanBeforeImpl~>recommendation",
+  "en": "Ask Devin to confirm a plan before writing code to avoid mid-session rework.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>noRepoSpecified~>label",
+  "en": "No repository specified",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>noRepoSpecified~>recommendation",
+  "en": "Name the repository in your initial prompt so Devin starts in the right place.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>nonWorkUsage~>description",
+  "en": "The prompt is not related to work. Devin suggests clearing the prompt so usage is not spent on something that doesn't drive business value.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>nonWorkUsage~>label",
+  "en": "Non-work usage",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>nonWorkUsage~>recommendation",
+  "en": "Keep sessions focused on engineering work so your usage goes toward shipping.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>repeatedTaskNoSkill~>label",
+  "en": "Repeated tasks without a skill",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>repeatedTaskNoSkill~>recommendation",
+  "en": "Turn tasks you run repeatedly into a skill or playbook so Devin nails them first try.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>screenshotOnlyBug~>label",
+  "en": "Screenshot-only bug reports",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>screenshotOnlyBug~>recommendation",
+  "en": "Include reproduction steps and context with bug reports, not just a screenshot.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>sessionAbandonment~>label",
+  "en": "Abandoned sessions",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>sessionAbandonment~>recommendation",
+  "en": "Wrap up or terminate sessions instead of leaving Devin waiting on input.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>unsavedRepeatedCorrection~>label",
+  "en": "Repeated unsaved corrections",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coach",
+  "key": "findingTypes~>unsavedRepeatedCorrection~>recommendation",
+  "en": "When you correct Devin twice with the same fact, save it as knowledge or a skill.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coachPrecheck",
+  "key": "overkillDevinMode~>description",
+  "en": "A heavyweight model (e.g. Ultra) is selected for a task that a lighter model class can handle. Devin suggests downgrading the selected model class to save ACUs.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coachPrecheck",
+  "key": "parallelizablePrompt~>description",
+  "en": "The prompt contains independent tasks that can run at the same time. Devin suggests splitting them into parallel sessions so they finish faster.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coachPrecheck",
+  "key": "unrelatedFollowupNewSession~>description",
+  "en": "In a large session, the prompt asks for a new PR unrelated to the work done so far. Devin suggests doing it in a new session instead.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "coachPrecheck",
+  "key": "useCodeScan~>description",
+  "en": "The prompt asks Devin to find, audit, or report every instance of something across a whole codebase. Devin suggests running a Code Scan, which analyzes entire repositories in parallel and tracks each finding.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "codeScan",
+  "key": "agentSwe2",
+  "en": "SWE-2",
+  "cls": "i18next"
+ },
+ {
+  "ns": "codeScan",
+  "key": "findingTags~>labelsGroup",
+  "en": "Tags",
+  "cls": "i18next"
+ },
+ {
+  "ns": "codeScan",
+  "key": "findingTags~>groupsGroup",
+  "en": "Groups",
+  "cls": "i18next"
+ },
+ {
+  "ns": "codeScan",
+  "key": "findingTags~>label",
+  "en": "Tags",
+  "cls": "i18next"
+ },
+ {
+  "ns": "codeScan",
+  "key": "findingTags~>add",
+  "en": "Add tag",
+  "cls": "i18next"
+ },
+ {
+  "ns": "codeScan",
+  "key": "findingTags~>remove",
+  "en": "Remove tag {{label}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "codeScan",
+  "key": "findingTags~>kindValue",
+  "en": "{{kind}}: {{label}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "codeScan",
+  "key": "findingTags~>search",
+  "en": "Search or create tags",
+  "cls": "i18next"
+ },
+ {
+  "ns": "codeScan",
+  "key": "findingTags~>create",
+  "en": "Create \"{{label}}\"",
+  "cls": "i18next"
+ },
+ {
+  "ns": "codeScan",
+  "key": "findingTags~>noMatches",
+  "en": "No tags found",
+  "cls": "i18next"
+ },
+ {
+  "ns": "codeScan",
+  "key": "findingTags~>empty",
+  "en": "No tags",
+  "cls": "i18next"
+ },
+ {
+  "ns": "codeScan",
+  "key": "findingTags~>failed",
+  "en": "Couldn't update tags",
+  "cls": "i18next"
+ },
+ {
+  "ns": "codeScan",
+  "key": "reportHeadings~>tldr",
+  "en": "TL;DR",
+  "cls": "i18next"
+ },
+ {
+  "ns": "codeScan",
+  "key": "reportHeadings~>whatsWrong",
+  "en": "What's wrong",
+  "cls": "i18next"
+ },
+ {
+  "ns": "codeScan",
+  "key": "reportHeadings~>whoCanDoIt",
+  "en": "Who can do it",
+  "cls": "i18next"
+ },
+ {
+  "ns": "codeScan",
+  "key": "reportHeadings~>whatTheyGet",
+  "en": "What they get",
+  "cls": "i18next"
+ },
+ {
+  "ns": "codeScan",
+  "key": "reportHeadings~>howItWorks",
+  "en": "How it works",
+  "cls": "i18next"
+ },
+ {
+  "ns": "codeScan",
+  "key": "perforceChangelistNumber",
+  "en": "CL {{changelist}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "codeScanBonus",
+  "key": "carousel~>description",
+  "en": "The /scan command supports {{useCases, list(type: unit)}}.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "codeScanBonus",
+  "key": "carousel~>pause",
+  "en": "Pause animation",
+  "cls": "i18next"
+ },
+ {
+  "ns": "codeScanBonus",
+  "key": "carousel~>play",
+  "en": "Play animation",
+  "cls": "i18next"
+ },
+ {
+  "ns": "codeScanBonus",
+  "key": "carousel~>deslop",
+  "en": "Deslop",
+  "cls": "i18next"
+ },
+ {
+  "ns": "codeScanBonus",
+  "key": "carousel~>performance",
+  "en": "Performance",
+  "cls": "i18next"
+ },
+ {
+  "ns": "codeScanBonus",
+  "key": "carousel~>databaseQueries",
+  "en": "Database queries",
+  "cls": "i18next"
+ },
+ {
+  "ns": "codeScanBonus",
+  "key": "carousel~>testCoverage",
+  "en": "Test coverage",
+  "cls": "i18next"
+ },
+ {
+  "ns": "codeScanBonus",
+  "key": "carousel~>deadCode",
+  "en": "Dead code",
+  "cls": "i18next"
+ },
+ {
+  "ns": "codeScanBonus",
+  "key": "carousel~>codeQuality",
+  "en": "Code quality",
+  "cls": "i18next"
+ },
+ {
+  "ns": "codeScanBonus",
+  "key": "carousel~>telemetry",
+  "en": "Telemetry",
+  "cls": "i18next"
+ },
+ {
+  "ns": "codeScanBonus",
+  "key": "carousel~>accessibility",
+  "en": "Accessibility",
+  "cls": "i18next"
+ },
+ {
+  "ns": "codeScanBonus",
+  "key": "carousel~>compliance",
+  "en": "Compliance",
+  "cls": "i18next"
+ },
+ {
+  "ns": "codeScanBonus",
+  "key": "carousel~>migrationDocs",
+  "en": "Migration docs",
+  "cls": "i18next"
+ },
+ {
+  "ns": "eventRenderer",
+  "key": "eventTimeline~>acu",
+  "en": "ACU",
+  "cls": "i18next"
+ },
+ {
+  "ns": "commandPalette",
+  "key": "bots",
+  "en": "{{botNamePlural}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "commandPalette",
+  "key": "wdw",
+  "en": "WDW",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "cards~>filter",
+  "en": "Filter systems",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "cards~>filters~>all",
+  "en": "All systems",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "cards~>filters~>deviations",
+  "en": "With deviations",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "cards~>filters~>unscanned",
+  "en": "Not scanned",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "cards~>search",
+  "en": "Search systems",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "cards~>noMatches",
+  "en": "No systems match these filters.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "cards~>openDeviations",
+  "en": "Open deviations",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "cards~>controls_one",
+  "en": "{{count}} control",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "cards~>controls_other",
+  "en": "{{count}} controls",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "cards~>noRepositories",
+  "en": "No repositories scanned",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "cards~>partialScans",
+  "en": "Some scans have no results yet",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "ledger~>kinds~>all",
+  "en": "All kinds",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "evidence~>fullScreen",
+  "en": "Open full screen",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "evidence~>exitFullScreen",
+  "en": "Exit full screen",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "evidence~>scope",
+  "en": "Scan scope",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "evidence~>statusDetails",
+  "en": "Status details",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "evidence~>findingUnavailable",
+  "en": "This finding is unavailable for this control in the current scans.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "evidence~>outcomeRow~>noSurface~>detail",
+  "en": "A current scan of this profile declared that none of the sources it scanned can speak to this control, and no current scan recorded a search for it. This says nothing about whether the control is met.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "evidence~>outcomeRow~>noSurface~>next",
+  "en": "Check other sources for policies, procedures, training records, or operational configuration relevant to this control. Within the current scan scope, no source was searched for it.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "evidence~>outcomeRow~>noEvidence~>detail",
+  "en": "The current scans searched their sources for this control, and it currently has no open evidence or deviations. Having no open findings is not evidence that the control is met; the matchers may also have missed evidence kept in another form.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "evidence~>outcomeRow~>noEvidence~>next",
+  "en": "Check whether the control is implemented or documented outside the searched sources, and add that evidence alongside the scans.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "evidence~>outcomeRow~>notSearched~>detail",
+  "en": "The current scans have no recorded search for this criterion. Older scans may not include search details.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "evidence~>outcomeRow~>notSearched~>next",
+  "en": "Run a new scan to check this criterion.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "evidence~>outcomeRow~>noScans~>detail",
+  "en": "No completed scan results are loaded for this profile, so nothing is known about this control from the repositories.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "evidence~>outcomeRow~>noScans~>next",
+  "en": "Run a new scan of the system's repositories to search for this control.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "detail~>systemDetails",
+  "en": "System details",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "detail~>outcomes~>no-evidence",
+  "en": "No evidence",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "detail~>outcomes~>no-surface",
+  "en": "Outside scan scope",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "detail~>notSearchedCount",
+  "en": "{{count}} not searched",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "detail~>id",
+  "en": "ID",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "summary~>title",
+  "en": "Summary",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "summary~>generate",
+  "en": "Generate summary",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "summary~>regenerate",
+  "en": "Regenerate",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "summary~>generating",
+  "en": "Writing summary...",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "summary~>help",
+  "en": "A cited write-up of the findings below to review and paste into audit documentation. Not a compliance determination.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "summary~>copy",
+  "en": "Copy summary",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "summary~>failed",
+  "en": "The summary could not be generated. Try again.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "guidance~>title",
+  "en": "Guidance for Devin",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "guidance~>placeholder",
+  "en": "Where to look, what's needed, or why evidence was rejected.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "guidance~>help",
+  "en": "Applies to future scans of every repository using this catalog. Scan new commits only looks at new commits; use Full rescan to re-evaluate this control everywhere.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "guidance~>save",
+  "en": "Save",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "guidance~>clear",
+  "en": "Clear guidance",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "guidance~>saved",
+  "en": "Guidance saved",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "guidance~>cleared",
+  "en": "Guidance cleared",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "guidance~>nextScan",
+  "en": "Takes effect on the next scan.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "guidance~>saveFailed",
+  "en": "Guidance could not be saved. Try again.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "guidance~>indicator",
+  "en": "Guidance",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "guidance~>indicatorTitle",
+  "en": "This control has guidance for Devin",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "scanHistory~>profileEmpty",
+  "en": "No scans yet for this scan profile.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "runAction~>respond",
+  "en": "Respond",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "runAction~>respondTooltip",
+  "en": "Devin is waiting for your input in the scan session. Reply there to continue the scan.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "runAction~>groupFailed_one",
+  "en": "{{failed}} of {{count}} run failed to start",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "runAction~>groupFailed_other",
+  "en": "{{failed}} of {{count}} runs failed to start",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "systemActions~>label",
+  "en": "Actions for {{name}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "systemActions~>archive",
+  "en": "Archive system",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "systemActions~>archiveTitle",
+  "en": "Archive {{name}}?",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "systemActions~>archiveDescription_one",
+  "en": "Archives its {{count}} catalog and removes the system from Compliance. Existing scans and findings are kept.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "systemActions~>archiveDescription_other",
+  "en": "Archives all {{count}} of its catalogs and removes the system from Compliance. Existing scans and findings are kept.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "systemActions~>archived",
+  "en": "{{name}} archived",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "systemActions~>archiveFailed_one",
+  "en": "{{failed}} of {{count}} catalog could not be archived",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "systemActions~>archiveFailed_other",
+  "en": "{{failed}} of {{count}} catalogs could not be archived",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "systemActions~>rename",
+  "en": "Rename system",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "systemActions~>renameTitle",
+  "en": "Rename {{name}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "systemActions~>renameDescription_one",
+  "en": "Updates the system on its {{count}} catalog.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "systemActions~>renameDescription_other",
+  "en": "Updates the system on all {{count}} of its catalogs.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "systemActions~>slugHint",
+  "en": "Changing the slug moves the system to a new URL.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "systemActions~>slugTaken",
+  "en": "Another system already uses this slug.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "systemActions~>renamed",
+  "en": "Renamed to {{name}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "systemActions~>renameFailed_one",
+  "en": "{{failed}} of {{count}} catalog could not be renamed and stays under the old system",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "systemActions~>renameFailed_other",
+  "en": "{{failed}} of {{count}} catalogs could not be renamed and stay under the old system",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "systemActions~>accountSharedBlocked",
+  "en": "Some catalogs are shared across the enterprise and can only be changed by an enterprise admin",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "systemActions~>exportCsv",
+  "en": "Export CSV",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "systemActions~>exportCsvDisabled",
+  "en": "Available once a scan of this system has completed",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "systemActions~>exporting",
+  "en": "Exporting CSV…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "systemActions~>exported",
+  "en": "CSV download started",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "systemActions~>exportFailed",
+  "en": "The CSV could not be exported",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "systemGuidance~>menu",
+  "en": "Guidance for Devin",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "systemGuidance~>title",
+  "en": "Guidance for {{name}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "systemGuidance~>description",
+  "en": "Applies to every scan of this system. Steers where Devin looks and how it writes findings, never a control's state.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "systemGuidance~>label",
+  "en": "Guidance",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "systemGuidance~>placeholder",
+  "en": "e.g. Ignore apps/legacy/**. Keep observation descriptions to one sentence. Deprioritize the PE family.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "systemGuidance~>partial",
+  "en": "Saved on {{saved}} of {{count}} scan profiles. Save to apply to all.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "systemGuidance~>save",
+  "en": "Save",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "systemGuidance~>saved",
+  "en": "System guidance saved",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "systemGuidance~>cleared",
+  "en": "System guidance cleared",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "systemGuidance~>nextScan",
+  "en": "Takes effect on the next scan.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "systemGuidance~>saveFailed_one",
+  "en": "{{failed}} of {{count}} scan profile could not be updated",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "systemGuidance~>saveFailed_other",
+  "en": "{{failed}} of {{count}} scan profiles could not be updated",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "usage~>latestFull",
+  "en": "Latest full scans: {{usage}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "usage~>latestRun",
+  "en": "Latest run usage",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "usage~>unavailable",
+  "en": "Usage unavailable",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "usage~>loadError",
+  "en": "Could not load usage",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "usage~>loading",
+  "en": "Loading usage…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "usage~>fullScope",
+  "en": "Total ACUs of the latest full scan per catalog, excluding reruns and imported evidence.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "compliance",
+  "key": "usage~>runScope",
+  "en": "ACUs used by the latest run. See Scan history for earlier runs.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>current~>month",
+  "en": "Current month",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>current~>quarter",
+  "en": "Current quarter",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>current~>halfYear",
+  "en": "Current half-year",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>current~>year",
+  "en": "Current year",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>current~>cycle",
+  "en": "Current cycle",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>previous~>month",
+  "en": "Previous month",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>previous~>quarter",
+  "en": "Previous quarter",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>previous~>halfYear",
+  "en": "Previous half-year",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>previous~>year",
+  "en": "Previous year",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>previous~>cycle",
+  "en": "Previous cycle",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>currentBilling~>month",
+  "en": "Current billing month",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>currentBilling~>quarter",
+  "en": "Current billing quarter",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>currentBilling~>halfYear",
+  "en": "Current billing half-year",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>currentBilling~>year",
+  "en": "Current billing year",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>currentBilling~>cycle",
+  "en": "Current billing cycle",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>currentDates~>month",
+  "en": "Current month dates",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>currentDates~>quarter",
+  "en": "Current quarter dates",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>currentDates~>halfYear",
+  "en": "Current half-year dates",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>currentDates~>year",
+  "en": "Current year dates",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>currentDates~>cycle",
+  "en": "Current cycle dates",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>historical~>month",
+  "en": "Historical months",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>historical~>quarter",
+  "en": "Historical quarters",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>historical~>halfYear",
+  "en": "Historical half-years",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>historical~>year",
+  "en": "Historical years",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>historical~>cycle",
+  "en": "Historical cycles",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>capacityShare~>month",
+  "en": "{{percent}}% of current month capacity",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>capacityShare~>quarter",
+  "en": "{{percent}}% of current quarter capacity",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>capacityShare~>halfYear",
+  "en": "{{percent}}% of current half-year capacity",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>capacityShare~>year",
+  "en": "{{percent}}% of current year capacity",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>capacityShare~>cycle",
+  "en": "{{percent}}% of current cycle capacity",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>reviewJobs~>month",
+  "en": "PR review jobs this month ({{range}})",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>reviewJobs~>quarter",
+  "en": "PR review jobs this quarter ({{range}})",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>reviewJobs~>halfYear",
+  "en": "PR review jobs this half-year ({{range}})",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>reviewJobs~>year",
+  "en": "PR review jobs this year ({{range}})",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>reviewJobs~>cycle",
+  "en": "PR review jobs this cycle ({{range}})",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>topRepos~>month",
+  "en": "Top {{topN}} repositories by {{noun}} this month ({{range}}). Remaining repositories are grouped into Other.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>topRepos~>quarter",
+  "en": "Top {{topN}} repositories by {{noun}} this quarter ({{range}}). Remaining repositories are grouped into Other.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>topRepos~>halfYear",
+  "en": "Top {{topN}} repositories by {{noun}} this half-year ({{range}}). Remaining repositories are grouped into Other.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>topRepos~>year",
+  "en": "Top {{topN}} repositories by {{noun}} this year ({{range}}). Remaining repositories are grouped into Other.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>topRepos~>cycle",
+  "en": "Top {{topN}} repositories by {{noun}} this cycle ({{range}}). Remaining repositories are grouped into Other.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>crossUnitTitle~>month",
+  "en": "This date range spans billing months measured in different units",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>crossUnitTitle~>quarter",
+  "en": "This date range spans billing quarters measured in different units",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>crossUnitTitle~>halfYear",
+  "en": "This date range spans billing half-years measured in different units",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>crossUnitTitle~>year",
+  "en": "This date range spans billing years measured in different units",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>crossUnitTitle~>cycle",
+  "en": "This date range spans billing cycles measured in different units",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>crossUnitDescription~>month",
+  "en": "ACU and dollar usage can't be combined. Choose a range within a single billing month.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>crossUnitDescription~>quarter",
+  "en": "ACU and dollar usage can't be combined. Choose a range within a single billing quarter.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>crossUnitDescription~>halfYear",
+  "en": "ACU and dollar usage can't be combined. Choose a range within a single billing half-year.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>crossUnitDescription~>year",
+  "en": "ACU and dollar usage can't be combined. Choose a range within a single billing year.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cyclePeriod~>crossUnitDescription~>cycle",
+  "en": "ACU and dollar usage can't be combined. Choose a range within a single billing cycle.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cycleLegend~>beforeLast~>cycle",
+  "en": "Cycle before last",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cycleLegend~>beforeLast~>halfYear",
+  "en": "Half-year before last",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cycleLegend~>beforeLast~>month",
+  "en": "Month before last",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cycleLegend~>beforeLast~>quarter",
+  "en": "Quarter before last",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cycleLegend~>beforeLast~>year",
+  "en": "Year before last",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cycleLegend~>current~>cycle",
+  "en": "Current Cycle",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cycleLegend~>current~>halfYear",
+  "en": "Current Half-year",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cycleLegend~>current~>month",
+  "en": "Current Month",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cycleLegend~>current~>quarter",
+  "en": "Current Quarter",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cycleLegend~>current~>year",
+  "en": "Current Year",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cycleLegend~>indexed~>cycle",
+  "en": "Cycle {{index}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cycleLegend~>indexed~>halfYear",
+  "en": "Half-year {{index}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cycleLegend~>indexed~>month",
+  "en": "Month {{index}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cycleLegend~>indexed~>quarter",
+  "en": "Quarter {{index}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cycleLegend~>indexed~>year",
+  "en": "Year {{index}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cycleLegend~>previous~>cycle",
+  "en": "Previous Cycle",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cycleLegend~>previous~>halfYear",
+  "en": "Previous Half-year",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cycleLegend~>previous~>month",
+  "en": "Previous Month",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cycleLegend~>previous~>quarter",
+  "en": "Previous Quarter",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cycleLegend~>previous~>year",
+  "en": "Previous Year",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "spendLimitDialog~>description_one",
+  "en": "Set the max amount the selected organization can spend per month",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "spendLimitDialog~>description_other",
+  "en": "Set the max amount the {{count}} selected organizations can spend per month",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "spendLimitDialog~>errorToast_one",
+  "en": "Failed to update spend limit for {{count}} organization",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "spendLimitDialog~>errorToast_other",
+  "en": "Failed to update spend limit for {{count}} organizations",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "spendLimitDialog~>loadingToast_one",
+  "en": "Updating spend limit for {{count}} organization...",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "spendLimitDialog~>loadingToast_other",
+  "en": "Updating spend limit for {{count}} organizations...",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "spendLimitDialog~>successToast_one",
+  "en": "Successfully updated spend limit for {{count}} organization",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "spendLimitDialog~>successToast_other",
+  "en": "Successfully updated spend limit for {{count}} organizations",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "spendLimitDialog~>title",
+  "en": "Update spend limit",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "dollarLimitInput~>cannotBeNegative",
+  "en": "Dollar limits cannot be negative",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "dollarLimitInput~>invalidAmount",
+  "en": "Enter a dollar amount with at most two decimal places",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "dollarLimitInput~>tooLarge",
+  "en": "Enter a smaller dollar amount",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "acuLimitScope~>cloudFieldDescription",
+  "en": "Counts Devin sessions and Devin Review only, not Devin Desktop or Terminal CLI",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "acuLimitScope~>combinedFieldDescription",
+  "en": "Counts usage across Devin sessions, Devin Review, Devin Desktop, and Terminal CLI",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "acuLimitScope~>combinedSpendLabel",
+  "en": "Monthly spend limit",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cycleCapacity~>tooltip_cloud",
+  "en": "Per-org cloud ACU limit for the current monthly window. Applies to Devin sessions and Devin Review only; Devin Desktop and Terminal CLI usage is not counted.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "cycleCapacity~>tooltip_combined",
+  "en": "Per-org ACU limit for the current monthly window across all products.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "monthlyThreshold~>cancel",
+  "en": "Cancel",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "monthlyThreshold~>current",
+  "en": "Current threshold: {{amount}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "monthlyThreshold~>description_acus",
+  "en": "Tracks pacing within each month of your billing cycle. Leave empty to disable",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "monthlyThreshold~>description_dollars",
+  "en": "Tracks pacing within each month of your billing cycle. Leave empty to disable",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "monthlyThreshold~>disabledToast",
+  "en": "Monthly threshold disabled",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "monthlyThreshold~>errorToast",
+  "en": "Failed to update monthly threshold",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "monthlyThreshold~>invalid_acus",
+  "en": "Please enter a valid non-negative whole number",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "monthlyThreshold~>invalid_dollars",
+  "en": "Please enter a valid non-negative amount (up to 2 decimals)",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "monthlyThreshold~>loadError",
+  "en": "Couldn't load the current threshold. Close this dialog and try again",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "monthlyThreshold~>label_acus",
+  "en": "Monthly ACU threshold",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "monthlyThreshold~>label_dollars",
+  "en": "Monthly dollar threshold",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "monthlyThreshold~>none",
+  "en": "No threshold currently set",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "monthlyThreshold~>placeholder",
+  "en": "No threshold set",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "monthlyThreshold~>save",
+  "en": "Save",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "monthlyThreshold~>saving",
+  "en": "Saving...",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "monthlyThreshold~>setToast",
+  "en": "Monthly threshold set to {{amount}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "monthlyThreshold~>title",
+  "en": "Monthly warning threshold",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "personal~>byProductTitle~>month",
+  "en": "ACUs by product this month",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "personal~>byProductTitle~>quarter",
+  "en": "ACUs by product this quarter",
+  "cls": "i18next"
+ },
+ {
+  "ns": "consumption",
+  "key": "personal~>byProductTitle~>halfYear",
+  "en": "ACUs by product this half-year",
+  "cls": "i18next"
+ }
+]

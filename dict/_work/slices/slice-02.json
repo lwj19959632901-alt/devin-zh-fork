@@ -1,0 +1,3146 @@
+[
+ {
+  "ns": "boards",
+  "key": "tagEditor~>searchIcons",
+  "en": "Search icons",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagEditor~>noIconsFound",
+  "en": "No icons found",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagEditor~>clearIcon",
+  "en": "Clear icon",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagEditor~>noIconFallback",
+  "en": "Without an icon this value renders as a pill.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagEditor~>shortLabel",
+  "en": "Short label",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagEditor~>shortLabelCount",
+  "en": "{{count}}/{{max}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagEditor~>shortLabelTooLong",
+  "en": "Use at most {{max}} characters.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagEditor~>shortLabelHint",
+  "en": "Shown on pills. Derived from the name unless you change it.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagEditor~>shortLabelCollision",
+  "en": "Another {{key}} value also shortens to “{{shortLabel}}”.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagColor~>custom",
+  "en": "Custom color",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagColor~>wheel",
+  "en": "Pick a color",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagColor~>hex",
+  "en": "Hex color",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "sessionPane~>openTicket",
+  "en": "Open ticket {{ticket}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "sessionPane~>ticket",
+  "en": "Ticket",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "sessionPane~>untitledTicket",
+  "en": "Untitled ticket",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "sessionTab~>backToBoard",
+  "en": "Back to board",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "sessionTab~>boardsLoadFailed",
+  "en": "Couldn't load boards",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "sessionTab~>clearFilters",
+  "en": "Clear filters",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "sessionTab~>loadFailed",
+  "en": "Couldn't load this board",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "sessionTab~>noBoardLinked",
+  "en": "No board linked — tell your Devin to create one",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "sessionTab~>noPlanLinked",
+  "en": "This session does not manage a migration plan",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "sessionTab~>noMatchingTickets",
+  "en": "No tickets match the current filters",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "sessionTab~>openTicket",
+  "en": "Open ticket",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "sessionTab~>retry",
+  "en": "Retry",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "sessionTab~>settings",
+  "en": "Board settings",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "sessionTab~>switchBoard",
+  "en": "Switch board",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "trash~>title",
+  "en": "Trash",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "trash~>description",
+  "en": "Deleted tickets keep their content and history. Restore a ticket to return it to the board.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "trash~>empty",
+  "en": "No tickets in trash",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "trash~>loadError",
+  "en": "Failed to load trash",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "trash~>loading",
+  "en": "Loading trash…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "trash~>retry",
+  "en": "Try again",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "trash~>restore",
+  "en": "Restore",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "trash~>restoring",
+  "en": "Restoring…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "trash~>restored",
+  "en": "Ticket restored",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "trash~>restoreError",
+  "en": "Failed to restore ticket",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "trash~>deleteTitle",
+  "en": "Move ticket to trash?",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "trash~>deleteDescription",
+  "en": "“{{title}}” will be moved to trash. You can restore it later.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "trash~>delete",
+  "en": "Move to trash",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "trash~>deleted",
+  "en": "Ticket moved to trash",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "trash~>deleteError",
+  "en": "Failed to move ticket to trash",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "trash~>undo",
+  "en": "Undo",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "trash~>untitled",
+  "en": "Untitled ticket",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "trash~>limitNotice",
+  "en": "Showing the latest 500 deleted tickets. Restore tickets to see older ones.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "trash~>statusDeleteDescription",
+  "en": "Any tickets in this status, including trash, will move to the selected status. Deleting a status cannot be undone.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "trash~>moveTicketsTo",
+  "en": "Move tickets to",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "trash~>activityDeleted",
+  "en": "moved the ticket to trash",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "trash~>activityRestored",
+  "en": "restored the ticket",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>view~>overview",
+  "en": "Overview",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>view~>issues",
+  "en": "Issues",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>view~>list",
+  "en": "List",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>view~>board",
+  "en": "Board",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>view~>aria",
+  "en": "Board view",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>view~>layoutAria",
+  "en": "Issues layout",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>drafting",
+  "en": "Devin is drafting the plan",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>noPlanFile",
+  "en": "This board has no plan file",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>loadError",
+  "en": "Couldn't load the plan",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>retry",
+  "en": "Retry",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>approvedBy",
+  "en": "Approved by {{name}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>notice~>decisionRemoved",
+  "en": "This decision was removed from the plan",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>notice~>optionRemoved",
+  "en": "Option \"{{option}}\" is no longer available on this decision",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>notice~>gateRemoved",
+  "en": "This gate was removed from the plan",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>notice~>blockerRemoved",
+  "en": "This blocker was removed",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>notice~>alreadyApproved",
+  "en": "Someone already approved this plan",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>notice~>approvalBlocked_one",
+  "en": "The plan has {{count}} open item again — resolve it to approve",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>notice~>approvalBlocked_other",
+  "en": "The plan has {{count}} open items again — resolve them to approve",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>notice~>failed",
+  "en": "Your change couldn't be saved",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>notice~>dismiss",
+  "en": "Dismiss",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>phaseLabel",
+  "en": "Phase {{n}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>decision",
+  "en": "decision",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>access",
+  "en": "Access",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>blocker",
+  "en": "Blocker",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>exitCriteria",
+  "en": "Exit criteria",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>decisionOpen",
+  "en": "Open decision",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>decisionPicked",
+  "en": "Decided",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>blockerOpen",
+  "en": "Open",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>blockerCleared",
+  "en": "Cleared",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>dismissBlocker",
+  "en": "Dismiss",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>recheck",
+  "en": "Re-check",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>rechecking",
+  "en": "Checking",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>checkRunning",
+  "en": "Checking…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>checkPassed",
+  "en": "Check passed",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>checkFailed",
+  "en": "Check failed",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>checkErrored",
+  "en": "Check errored",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>checkNotRun",
+  "en": "Not checked",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>recheckFailed",
+  "en": "Re-check did not run",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>clearReference",
+  "en": "Clear plan reference",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>counter~>gates",
+  "en": "{{done}} / {{total}} gates",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>approve~>button",
+  "en": "Approve plan",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>approve~>beforeApproval",
+  "en": "Before approval",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>approve~>notDrafted",
+  "en": "Devin hasn't drafted the plan yet.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>approve~>dialogTitle",
+  "en": "Approve this plan?",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>approve~>dialogDescription",
+  "en": "Approving creates a ticket per step. You can keep changing the plan afterwards.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>approve~>cancel",
+  "en": "Cancel",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>approve~>confirm",
+  "en": "Approve",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>tour",
+  "en": "Tour",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>details",
+  "en": "Details",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>narrationLabel",
+  "en": "Plan narration",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>walkthroughProgress",
+  "en": "Walkthrough progress",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>planProgress",
+  "en": "Plan progress",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>prev",
+  "en": "Prev",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>next",
+  "en": "Next",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>pause",
+  "en": "Pause",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>autoPlay",
+  "en": "Autoplay",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>restart",
+  "en": "Restart tour",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>resumeTour",
+  "en": "Resume tour",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>backToTour",
+  "en": "back to the tour",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>exploreHint",
+  "en": "Click a phase or a box to see its details.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>escHint",
+  "en": "back to overview",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>stopOf",
+  "en": "Stop {{n}} of {{total}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>inputsResolved",
+  "en": "{{done}} of {{total}} inputs resolved",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>stepsDone",
+  "en": "{{done}} of {{total}} steps done",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>approvedNoTickets",
+  "en": "Approved · no tickets yet",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>untitled",
+  "en": "Untitled migration plan",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>overview",
+  "en": "Overview",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>statPhases",
+  "en": "Phases",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>statSteps",
+  "en": "Steps",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>statCriteriaMet",
+  "en": "Exit criteria met",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>needsInput",
+  "en": "Needs input",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>needsInputCount",
+  "en": "Needs input · {{count}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>intro",
+  "en": "Step through each phase in order, stopping at everything that still needs your input.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>draftingPhase",
+  "en": "Devin is drafting phase {{n}}…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>introEmpty",
+  "en": "Devin hasn't written any phases yet. They appear here as the plan takes shape.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>noPhases",
+  "en": "No phases yet",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>noPhasesHint",
+  "en": "Phases and steps appear here once Devin writes them into the plan.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>noSteps",
+  "en": "Steps not yet defined",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>noStepsPendingInput",
+  "en": "Steps not yet defined — waiting on the input above",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>legendCrossPhase",
+  "en": "Depends on an earlier phase",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>legendCriteria",
+  "en": "Exit criteria met",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>legendTickets",
+  "en": "Ticket progress",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>decisionNeeded",
+  "en": "Decision needed",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>accessNeeded",
+  "en": "Access needed",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>actionNeeded",
+  "en": "Action needed",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>decidedLabel",
+  "en": "Decided: {{label}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>stepNeedsInput",
+  "en": "{{step}} — needs input",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>awaitingInput",
+  "en": "Awaiting input",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>stepAwaitingInput",
+  "en": "{{step}} — awaiting input",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>criteriaMet_one",
+  "en": "{{met}} of {{count}} exit criterion met",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>criteriaMet_other",
+  "en": "{{met}} of {{count}} exit criteria met",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>criteriaFor",
+  "en": "Exit criteria for {{title}}: {{summary}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>exitPill",
+  "en": "Exit · {{met}}/{{total}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>allMet_one",
+  "en": "{{count}} criterion met",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>allMet_other",
+  "en": "All {{count}} criteria met",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>someMet",
+  "en": "{{met}} of {{total}} met",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>criteriaAllMetPhase",
+  "en": "Every exit criterion is met, so this phase can be closed out.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>criteriaOpenPhase",
+  "en": "This phase is finished only when every criterion below is met.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>criteriaAllMetStep",
+  "en": "Every exit criterion is met, so this step can be closed out.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>criteriaOpenStep",
+  "en": "This step is finished only when every criterion below is met.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>stepCriteriaInPhase",
+  "en": "Step criteria in this phase",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>stepCriteriaKicker",
+  "en": "Step exit criteria",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>checkpointKicker",
+  "en": "Phase {{n}} · exit checkpoint",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>backToPhase",
+  "en": "Back to phase {{n}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>backToStep",
+  "en": "Back to step",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>phaseContext",
+  "en": "Phase {{n}} · {{title}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>stepContext",
+  "en": "Step · {{title}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>steps_one",
+  "en": "{{count}} step",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>steps_other",
+  "en": "{{count}} steps",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>stepsCount",
+  "en": "Steps · {{count}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>stepsHeading",
+  "en": "Steps",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>clearedBlockers",
+  "en": "Cleared",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>after",
+  "en": "After",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>blocks",
+  "en": "Blocks",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>tickets",
+  "en": "Tickets",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>discussion",
+  "en": "Discussion",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>wrapUp",
+  "en": "Wrap-up",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>wrapUpNeedsInput",
+  "en": "Waiting on your input",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>wrapUpProgress",
+  "en": "Work is under way",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>wrapUpApproved",
+  "en": "Approved",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>wrapUpReady",
+  "en": "Ready for approval",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>wrapUpAllAnswered",
+  "en": "Everything that needed input has been answered.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>wrapUpRemaining",
+  "en": "{{remaining}} of {{total}} items still need input.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>exitCheckpoints",
+  "en": "Exit checkpoints",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>walkthrough~>phaseProgress",
+  "en": "{{phase}} progress",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>blockerClearedByCheck",
+  "en": "cleared by passing check",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>status~>drafting",
+  "en": "Drafting",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>status~>approved",
+  "en": "Approved",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>status~>inProgress",
+  "en": "In progress",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>status~>progress",
+  "en": "{{done}}/{{total}} done",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "plan~>status~>done",
+  "en": "Done",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "resourceUrl",
+  "en": "URL",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "resourceUrlPlaceholder",
+  "en": "https://example.com",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "sortableList~>dragToReorder",
+  "en": "Drag to reorder",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "sortableList~>reorder",
+  "en": "Reorder {{label}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "statusEditor~>statuses",
+  "en": "Statuses",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "statusEditor~>addStatus",
+  "en": "Add status",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "statusEditor~>adding",
+  "en": "Adding...",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "statusEditor~>edit",
+  "en": "Edit {{label}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "statusEditor~>default",
+  "en": "Default",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "statusEditor~>name",
+  "en": "Name",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "statusEditor~>namePlaceholder",
+  "en": "In review",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "statusEditor~>duplicateName",
+  "en": "A status with this name already exists.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "statusEditor~>category",
+  "en": "Category",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "statusEditor~>undeletable",
+  "en": "This is the {{reason}}.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "statusEditor~>fixed",
+  "en": "(fixed)",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "statusEditor~>color",
+  "en": "Color",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "statusEditor~>defaultForNewTickets",
+  "en": "Default status for new tickets",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "statusEditor~>setDefaultForNewTickets",
+  "en": "Set as default for new tickets",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "statusEditor~>ticketCount_one",
+  "en": "{{count}} ticket",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "statusEditor~>ticketCount_other",
+  "en": "{{count}} tickets",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "ticketDate~>created",
+  "en": "Created {{date}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "ticketDate~>updated",
+  "en": "Updated {{date}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "ticketDisplay~>showOnTickets",
+  "en": "Show on tickets",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "ticketDisplay~>showAll",
+  "en": "Show all",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagKeyList~>label",
+  "en": "Tag keys",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagKeyList~>addKey",
+  "en": "Add key",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagKeyList~>edit",
+  "en": "Edit {{name}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagKeyList~>systemKeyTooltip",
+  "en": "System key: cannot be renamed or deleted",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagKeyList~>systemKey",
+  "en": "System key",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagKeyList~>keyNameTaken",
+  "en": "A key with this name already exists.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagKeyList~>systemKeyRename",
+  "en": "System keys cannot be renamed.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagKeyList~>defaultColorHint",
+  "en": "Used for new values of this key.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagKeyList~>useBoardDefault",
+  "en": "Use board default",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagKeyList~>defaultValueColor",
+  "en": "Default value color",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagKeyList~>fixedForSystemKeys",
+  "en": "Fixed for system keys.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagKeyList~>onePerTicketHint",
+  "en": "Tickets can have at most one value of this key.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagKeyList~>onePerTicketAria",
+  "en": "One {{name}} value per ticket",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagKeyList~>adding",
+  "en": "Adding...",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagValueList~>label",
+  "en": "{{key}} values",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagValueList~>noValues",
+  "en": "No values yet.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagValueList~>addValue",
+  "en": "Add value",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagValueList~>edit",
+  "en": "Edit {{name}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagValueList~>system",
+  "en": "System",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagValueList~>hasLink",
+  "en": "Has link",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagValueList~>valueNameTaken",
+  "en": "A value with this name already exists for {{key}}.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagValueList~>useKeyDefault",
+  "en": "Use key default",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagValueList~>linkHint",
+  "en": "Pills with this value open the link.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagValueList~>linkInvalid",
+  "en": "Enter an http or https URL.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagValueList~>highlightHint",
+  "en": "Tint tickets with this value on the board.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagValueList~>highlight",
+  "en": "Highlight",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagValueList~>highlightAria",
+  "en": "Highlight tickets tagged {{name}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagValueList~>systemValuesUndeletable",
+  "en": "System values cannot be deleted.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagValueList~>adding",
+  "en": "Adding...",
+  "cls": "i18next"
+ },
+ {
+  "ns": "campaigns",
+  "key": "panel~>budget~>acu",
+  "en": "{{value}} ACU",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "usagePolicyAccess~>title",
+  "en": "Usage policy access",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "usagePolicyAccess~>description",
+  "en": "Sets what the customer can do with usage policies. Default means write.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "usagePolicyAccess~>customerLabel",
+  "en": "Customer access",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "usagePolicyAccess~>cognitionLabel",
+  "en": "Cognition access",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "usagePolicyAccess~>cognitionReadOnly",
+  "en": "Set by DB only",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "usagePolicyAccess~>default",
+  "en": "Default (write)",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "usagePolicyAccess~>write",
+  "en": "Write",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "usagePolicyAccess~>read",
+  "en": "Read",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "usagePolicyAccess~>hidden",
+  "en": "Hidden",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "usagePolicyAccess~>saveError",
+  "en": "Could not save usage policy access.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "usagePolicyAccess~>adminHidden",
+  "en": "Usage policies are hidden from Cognition staff for this enterprise.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "usagePolicyAccess~>adminRead",
+  "en": "Cognition can read usage policies. Editing is turned off.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "orgMembers~>orgRoleTooltip",
+  "en": "Role in this organization",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "orgMembers~>enterpriseMember",
+  "en": "Enterprise",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "orgMembers~>enterpriseMemberTooltip",
+  "en": "Enterprise-level member. This is separate from the role in this organization.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "orgMembers~>enterpriseRoleNames",
+  "en": "{{roles, list}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "orgMembers~>enterpriseRoleTooltip",
+  "en": "Enterprise-level role: {{roles, list}}. This is separate from the role in this organization.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "notificationLab~>loading",
+  "en": "Loading…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "notificationLab~>loadFailed",
+  "en": "Failed to load notification types.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "notificationLab~>title",
+  "en": "Notification lab",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "notificationLab~>description",
+  "en": "Preview a notification type, or send one to your own inbox. Lab sends never affect real notifications.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "notificationLab~>type",
+  "en": "Type",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "notificationLab~>locale",
+  "en": "Locale",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "notificationLab~>payload",
+  "en": "Payload",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "notificationLab~>invalidJson",
+  "en": "Payload is not valid JSON",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "notificationLab~>payloadNotObject",
+  "en": "Payload must be a JSON object",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "notificationLab~>preview",
+  "en": "Preview",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "notificationLab~>send",
+  "en": "Send to me",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "notificationLab~>clear",
+  "en": "Clear my lab notifications",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "notificationLab~>previewFailed",
+  "en": "Preview failed. Check the payload matches the type.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "notificationLab~>sent",
+  "en": "Sent to your inbox",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "notificationLab~>suppressedByPreference",
+  "en": "Not sent: you have this notification type turned off in Settings → Notifications",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "notificationLab~>unknownOutcome",
+  "en": "Outcome: {{outcome}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "notificationLab~>sendFailed",
+  "en": "Send failed",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "notificationLab~>cleared_one",
+  "en": "Cleared {{count}} lab notification",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "notificationLab~>cleared_other",
+  "en": "Cleared {{count}} lab notifications",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "notificationLab~>clearFailed",
+  "en": "Clear failed",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "lifeguardEvals~>tabs~>runs",
+  "en": "Runs",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "lifeguardEvals~>tabs~>performance",
+  "en": "Performance",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "lifeguardEvals~>performance~>loading",
+  "en": "Loading runs…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "lifeguardEvals~>performance~>loadFailed",
+  "en": "Failed to load runs: {{message}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "lifeguardEvals~>performance~>noRuns",
+  "en": "No succeeded runs with aggregate metrics yet.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "lifeguardEvals~>performance~>title",
+  "en": "{{metric}} vs. cost per run — latest run per model routing group",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "lifeguardEvals~>performance~>description",
+  "en": "Each point is the most recent succeeded run for a routing group (the eval's <code>--model</code> argument). Lines connect a model's visible thinking levels. By default, all levels of models on the recall vs. cost Pareto frontier are selected; toggle models or runs to compare others.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "lifeguardEvals~>performance~>scoreLabel",
+  "en": "Score",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "lifeguardEvals~>performance~>noMetric",
+  "en": "None of the latest runs recorded {{metric}}.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "lifeguardEvals~>performance~>metrics~>recall",
+  "en": "Recall",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "lifeguardEvals~>performance~>metrics~>f1",
+  "en": "F1",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "lifeguardEvals~>performance~>metrics~>avgTurns",
+  "en": "Avg turns",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "lifeguardEvals~>performance~>costPerRun",
+  "en": "Cost per run",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "lifeguardEvals~>performance~>costAxis",
+  "en": "Cost per run (list price USD)",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "lifeguardEvals~>performance~>costPerRunShort",
+  "en": "Cost / run",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "lifeguardEvals~>performance~>avgBugsPerRun",
+  "en": "Avg bugs / run",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "lifeguardEvals~>performance~>modelRuns",
+  "en": "Model runs",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "lifeguardEvals~>performance~>showGroup",
+  "en": "Show {{group}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "lifeguardEvals~>performance~>showAllLevels",
+  "en": "Show all {{group}} levels",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "lifeguardEvals~>performance~>levels_one",
+  "en": "{{count}} level",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "lifeguardEvals~>performance~>levels_other",
+  "en": "{{count}} levels",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "lifeguardEvals~>performance~>openRun",
+  "en": "Open run",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "lifeguardEvals~>performance~>avgWallTime",
+  "en": "Time: {{value}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "lifeguardEvals~>performance~>turns",
+  "en": "{{value}} turns",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "lifeguardEvals~>performance~>bugsPerRun",
+  "en": "{{value}} bugs / run",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "lifeguardEvals~>performance~>zoomHint",
+  "en": "Drag to zoom into a region · double-click the chart to reset",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "lifeguardEvals~>performance~>resetZoom",
+  "en": "Reset zoom",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "teamsGraphSubscriptions~>status~>created",
+  "en": "Fixed",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "teamsGraphSubscriptions~>status~>unsupported",
+  "en": "Unsupported (private/shared channel)",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "teamsGraphSubscriptions~>status~>noConnection",
+  "en": "Orphaned (no Teams connection)",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "teamsGraphSubscriptions~>status~>forbidden",
+  "en": "Graph denied access",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "teamsGraphSubscriptions~>status~>notFound",
+  "en": "Team or channel deleted",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "teamsGraphSubscriptions~>status~>failed",
+  "en": "Failed, retry",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "teamsGraphSubscriptions~>hint~>noConnection",
+  "en": "Expected after a Teams disconnect: the automations stayed but the account's Teams connection is gone. Nothing to retry; reconnect Teams or delete the automations.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "teamsGraphSubscriptions~>hint~>forbidden",
+  "en": "Add the Devin app to the team, or ask the tenant's Microsoft 365 admin to allow resource-specific consent (RSC), then retry.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "teamsGraphSubscriptions~>hint~>notFound",
+  "en": "Microsoft Graph can't find this team or channel; it was likely deleted. Nothing to retry; delete the automations or point them at another channel.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "teamsGraphSubscriptions~>hint~>failed",
+  "en": "Microsoft Graph or chat-manager error. Retry; if it keeps failing, check chat-manager logs for this channel.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "teamsGraphSubscriptions~>hint~>unsupported",
+  "en": "Private and shared channels can't have Graph subscriptions.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "teamsGraphSubscriptions~>toast~>nothingToFix",
+  "en": "Nothing to fix",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "teamsGraphSubscriptions~>toast~>nothingToFixDescription",
+  "en": "The server re-check found no channels without a subscription.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "teamsGraphSubscriptions~>toast~>created_one",
+  "en": "Created {{count}} Graph subscription",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "teamsGraphSubscriptions~>toast~>created_other",
+  "en": "Created {{count}} Graph subscriptions",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "teamsGraphSubscriptions~>toast~>notFixed",
+  "en": "{{notFixed}} of {{total}} channels not fixed",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "teamsGraphSubscriptions~>toast~>noConnectionSummary_one",
+  "en": "Orphaned ({{count}}): no Teams connection, expected after a disconnect.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "teamsGraphSubscriptions~>toast~>noConnectionSummary_other",
+  "en": "Orphaned ({{count}}): no Teams connection, expected after a disconnect.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "teamsGraphSubscriptions~>toast~>orphaned_one",
+  "en": "{{count}} orphaned channel: no Teams connection",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "teamsGraphSubscriptions~>toast~>orphaned_other",
+  "en": "{{count}} orphaned channels: no Teams connection",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "teamsGraphSubscriptions~>toast~>orphanedDescription",
+  "en": "Expected after a Teams disconnect; nothing to retry.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "teamsGraphSubscriptions~>toast~>forbiddenSummary_one",
+  "en": "Graph denied access ({{count}}): add the Devin app to the team or allow RSC.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "teamsGraphSubscriptions~>toast~>forbiddenSummary_other",
+  "en": "Graph denied access ({{count}}): add the Devin app to the team or allow RSC.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "teamsGraphSubscriptions~>toast~>notFoundSummary_one",
+  "en": "Team or channel deleted ({{count}}): delete or repoint the automations.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "teamsGraphSubscriptions~>toast~>notFoundSummary_other",
+  "en": "Team or channel deleted ({{count}}): delete or repoint the automations.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "teamsGraphSubscriptions~>toast~>failedSummary_one",
+  "en": "Failed ({{count}}): retry; check chat-manager logs.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "teamsGraphSubscriptions~>toast~>failedSummary_other",
+  "en": "Failed ({{count}}): retry; check chat-manager logs.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "teamsGraphSubscriptions~>toast~>unsupportedSummary_one",
+  "en": "Unsupported ({{count}}): private or shared channel.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "teamsGraphSubscriptions~>toast~>unsupportedSummary_other",
+  "en": "Unsupported ({{count}}): private or shared channel.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>accountLabel",
+  "en": "Account",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>accountPlaceholder",
+  "en": "Select an account",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>columns~>eventCount",
+  "en": "Events",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>columns~>floor",
+  "en": "Floor",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>columns~>observedAt",
+  "en": "Observed at",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>columns~>points",
+  "en": "Points",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>columns~>queryKey",
+  "en": "Query key",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>columns~>reasons",
+  "en": "Reasons",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>columns~>signalType",
+  "en": "Signal",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>columns~>source",
+  "en": "Source",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>contributions",
+  "en": "Contributing signals",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>dialog~>cancel",
+  "en": "Cancel",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>dialog~>description",
+  "en": "Records a manual trust event for this user in {{account}}. The verdict and percent are stored exactly as entered.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>dialog~>percent",
+  "en": "Percent",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>dialog~>reason",
+  "en": "Reason",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>dialog~>reasonPlaceholder",
+  "en": "Optional",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>dialog~>submit",
+  "en": "Set trust",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>dialog~>title",
+  "en": "Set trust",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>dialog~>trusted",
+  "en": "Trusted",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>dialog~>untrusted",
+  "en": "Untrusted",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>dialog~>verdict",
+  "en": "Verdict",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>events_one",
+  "en": "{{count}} raw event",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>events_other",
+  "en": "{{count}} raw events",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>levels~>elevated",
+  "en": "Elevated",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>levels~>high",
+  "en": "High",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>levels~>none",
+  "en": "None",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>loadError",
+  "en": "Failed to load trust assessment: {{message}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>loading",
+  "en": "Loading trust assessment...",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>noMemberships",
+  "en": "This user has no account memberships.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>noReasons",
+  "en": "No reasons",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>noSignals",
+  "en": "No trust signals recorded for this account.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>queryKeys",
+  "en": "Query keys",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>reasons",
+  "en": "Reasons",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>score",
+  "en": "Score",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>setError",
+  "en": "Failed to set trust",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>setSuccess",
+  "en": "Trust updated",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>setTrust",
+  "en": "Set trust",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>signalJson",
+  "en": "Signal JSON",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>suspicionLevel",
+  "en": "Suspicion level",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "userTrust~>tab",
+  "en": "Trust",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "billingPhases~>dollarPhaseRepricingHelp",
+  "en": "On a dollars phase the in-commit ACU price also converts Devin and Review ACUs to dollars, so changing it re-prices that phase's history. Platform fee changes apply to new Desktop/CLI usage only.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "billingPhases~>phaseEditRuleHelp",
+  "en": "Desktop/CLI reads phase pricing through a 5-minute cache, so save boundary and pricing-model changes at least 5 minutes before they take effect. Desktop/CLI usage is billed in the model of the phase in effect when the request started; switching a past period between ACUs and dollars does not re-bill usage already recorded in it.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>title",
+  "en": "Sponsored events",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>navLabel",
+  "en": "Sponsored events",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>actions~>cancel",
+  "en": "Cancel",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>list~>loading",
+  "en": "Loading sponsored events",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>list~>loadFailed",
+  "en": "Failed to load sponsored events: {{message}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>list~>emptyTitle",
+  "en": "No sponsored events yet",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>list~>emptyDescription",
+  "en": "Create an event to give hackathon teams their own organization with a sponsored budget.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>list~>columns~>name",
+  "en": "Name",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>list~>columns~>teams",
+  "en": "Teams",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>list~>columns~>teamBudget",
+  "en": "Budget per team",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>list~>columns~>acuLimit",
+  "en": "ACU cap per session",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>list~>columns~>createdAt",
+  "en": "Created",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>create~>button",
+  "en": "New event",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>create~>title",
+  "en": "New sponsored event",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>create~>description",
+  "en": "Each team added to this event gets its own free organization, a one-time sponsored budget, and a per-session ACU cap. These cannot be changed after the event is created.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>create~>nameLabel",
+  "en": "Name",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>create~>namePlaceholder",
+  "en": "HackMIT 2026",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>create~>budgetLabel",
+  "en": "Budget per team (USD)",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>create~>budgetHint",
+  "en": "From $0 to ${{max}} per team, granted once when the team is added.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>create~>acuLimitLabel",
+  "en": "ACU cap per session",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>create~>acuLimitHint",
+  "en": "Whole number from 1 to {{max}}.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>create~>submit",
+  "en": "Create event",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>create~>success",
+  "en": "Sponsored event created",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>detail~>loading",
+  "en": "Loading sponsored event",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>detail~>loadFailed",
+  "en": "Failed to load sponsored event: {{message}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>detail~>notFound",
+  "en": "Sponsored event not found.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>detail~>teamBudget",
+  "en": "Budget per team",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>detail~>acuLimit",
+  "en": "ACU cap per session",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>detail~>teams",
+  "en": "Teams",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>detail~>createdAt",
+  "en": "Created",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>detail~>revoked",
+  "en": "Revoked",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>addTeam~>button",
+  "en": "Add team",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>addTeam~>title",
+  "en": "Add team",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>addTeam~>description",
+  "en": "Creates a free organization for the team, adds the participants as owners, and grants the event budget. Adding an existing team again only adds the new participants.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>addTeam~>lockedTitle",
+  "en": "Add members to {{team}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>addTeam~>lockedDescription",
+  "en": "Add participants to this existing team. Existing members will be skipped.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>addTeam~>nameLabel",
+  "en": "Team name",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>addTeam~>emailsLabel",
+  "en": "Participant emails",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>addTeam~>emailsPlaceholder",
+  "en": "one@example.com, two@example.com",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>addTeam~>emailsHint_one",
+  "en": "{{count}} email",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>addTeam~>emailsHint_other",
+  "en": "{{count}} emails",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>addTeam~>tooManyEmails",
+  "en": "A team can have at most {{max}} participants.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>addTeam~>invalidEmail",
+  "en": "\"{{email}}\" is not a valid email.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>addTeam~>existingTeam",
+  "en": "\"{{team}}\" already exists in this event. New participants will be added to its organization; existing ones are skipped.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>addTeam~>submit",
+  "en": "Add team",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>addTeam~>submitExisting",
+  "en": "Add participants",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>addTeam~>success",
+  "en": "Team saved: {{added}} added, {{existing}} already members",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>import~>title",
+  "en": "Import teams from CSV",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>import~>description",
+  "en": "Export a Google Forms response sheet with Team Name and Member N Email columns. Imports run on the server, so you can close this tab. Re-running is safe.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>import~>chooseFile",
+  "en": "Choose CSV",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>import~>clear",
+  "en": "Clear",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>import~>readFailed",
+  "en": "Could not read that file.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>import~>preview",
+  "en": "{{file}}: {{teams}} teams, {{members}} participants",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>import~>start_one",
+  "en": "Add {{count}} team",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>import~>start_other",
+  "en": "Add {{count}} teams",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>import~>columns~>team",
+  "en": "Team",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>import~>columns~>members",
+  "en": "Members",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>import~>columns~>emails",
+  "en": "Emails",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>import~>columns~>lines",
+  "en": "CSV lines",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>import~>problems_one",
+  "en": "{{count}} row was skipped:",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>import~>problems_other",
+  "en": "{{count}} rows were skipped:",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>import~>moreProblems_one",
+  "en": "and {{count}} more",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>import~>moreProblems_other",
+  "en": "and {{count}} more",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>import~>problemCodes~>team_name_required",
+  "en": "Line {{line}}: missing team name",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>import~>problemCodes~>team_name_too_long",
+  "en": "Line {{line}}: team name is longer than {{max}} characters",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>import~>problemCodes~>emails_required",
+  "en": "Line {{line}}: no emails",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>import~>problemCodes~>invalid_email",
+  "en": "Line {{line}}: \"{{value}}\" is not a valid email",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>import~>problemCodes~>too_many_members",
+  "en": "Line {{line}}: team \"{{value}}\" has too many participants",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>import~>problemCodes~>missing_columns",
+  "en": "Line {{line}}: missing Team Name or Member N Email columns",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>import~>tooManyTeams",
+  "en": "This file contains more than {{max}} teams.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>jobs~>title",
+  "en": "Import runs",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>jobs~>kind~>import",
+  "en": "Import",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>jobs~>kind~>revoke",
+  "en": "Revoke",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>jobs~>status~>running",
+  "en": "Running",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>jobs~>status~>done",
+  "en": "Done",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>jobs~>status~>failed",
+  "en": "Failed",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>jobs~>summary",
+  "en": "{{done}} of {{total}} teams, {{failed}} failed",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>jobs~>loadFailed",
+  "en": "Failed to load sponsored event jobs: {{message}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>jobs~>runAgain",
+  "en": "Run again",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>jobs~>showAll",
+  "en": "Show all",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>jobs~>showFailedOnly",
+  "en": "Show failed only",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>jobs~>previousRuns",
+  "en": "Previous runs ({{count}})",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>jobs~>columns~>team",
+  "en": "Team",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>jobs~>columns~>status",
+  "en": "Status",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>jobs~>columns~>result",
+  "en": "Result",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>jobs~>noError",
+  "en": "No error",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>revoke~>button",
+  "en": "Revoke all",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>revoke~>title",
+  "en": "Revoke all sponsored credit?",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>revoke~>description",
+  "en": "This reclaims unspent sponsored credit from every team. Organizations, members, and sessions stay in place. New teams cannot be added afterwards.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>revoke~>confirm",
+  "en": "Revoke all",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>revoke~>badge",
+  "en": "Revoked {{date}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>teams~>title",
+  "en": "Teams",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>teams~>addMembers",
+  "en": "Add members",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>teams~>empty",
+  "en": "No teams yet. Add a team or import a CSV.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>teams~>totals_one",
+  "en": "Total ({{count}} team)",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>teams~>totals_other",
+  "en": "Total ({{count}} teams)",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>teams~>columns~>team",
+  "en": "Team",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>teams~>columns~>organization",
+  "en": "Organization",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>teams~>columns~>members",
+  "en": "Members",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>teams~>columns~>granted",
+  "en": "Granted",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>teams~>columns~>balance",
+  "en": "Balance",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>teams~>columns~>revoked",
+  "en": "Revoked",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>teams~>columns~>createdAt",
+  "en": "Created",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>teams~>searchPlaceholder",
+  "en": "Search teams",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>teams~>noMatches",
+  "en": "No teams match \"{{query}}\"",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>errors~>generic",
+  "en": "Something went wrong",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>errors~>event_not_found",
+  "en": "Sponsored event not found",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>errors~>name_required",
+  "en": "Name is required",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>errors~>team_name_required",
+  "en": "Team name is required",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>errors~>invalid_email",
+  "en": "One of the emails is not a valid address",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>errors~>emails_required",
+  "en": "Enter at least one email",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>errors~>too_many_members",
+  "en": "The team would exceed the participant limit",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>errors~>job_running",
+  "en": "Another sponsored-event job is already running",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>errors~>event_revoked",
+  "en": "This sponsored event has been revoked",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>errors~>job_not_import",
+  "en": "This job is not an import",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "sponsoredEvents~>errors~>missing_columns",
+  "en": "The CSV is missing required columns",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "startupProgram~>columnStatus",
+  "en": "Status",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "startupProgram~>columnMatchingGrants",
+  "en": "Matching grants",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "startupProgram~>columnFreeCreditsUsed",
+  "en": "Free credits used",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "startupProgram~>columnEnrolled",
+  "en": "Enrolled",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "startupProgram~>orgLogoAlt",
+  "en": "{{name}} logo",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "startupProgram~>summaryTotal",
+  "en": "Total: {{count}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "startupProgram~>summaryActive",
+  "en": "Active: {{count}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "startupProgram~>summaryPaused",
+  "en": "Paused: {{count}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "startupProgram~>summaryEnded",
+  "en": "Ended: {{count}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "startupProgram~>summaryChurned",
+  "en": "Churned: {{count}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "startupProgram~>enrolled",
+  "en": "Account enrolled in startup program",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "startupProgram~>enrollFailed",
+  "en": "Failed to enroll: {{message}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "startupProgram~>statusUpdated",
+  "en": "Startup program status updated",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "startupProgram~>statusUpdateFailed",
+  "en": "Failed to update status: {{message}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "startupProgram~>statusActive",
+  "en": "active",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "startupProgram~>statusPaused",
+  "en": "paused",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "startupProgram~>statusEnded",
+  "en": "ended",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "startupProgram~>statusChurned",
+  "en": "churned",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "startupProgram~>pageTitle",
+  "en": "Startup program",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "startupProgram~>enrollments",
+  "en": "Enrollments",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "startupProgram~>invites",
+  "en": "Invites",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "startupProgram~>searchPlaceholder",
+  "en": "Search by org name...",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "startupProgram~>searchAriaLabel",
+  "en": "Search enrollments",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "startupProgram~>loadError",
+  "en": "Error loading enrollments",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "startupProgram~>filter",
+  "en": "Filter",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "startupProgram~>clearAll",
+  "en": "Clear all",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "startupProgram~>noMatches",
+  "en": "No enrollments found matching your search.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "admin",
+  "key": "startupProgram~>noEnrollments",
+  "en": "No enrollments found.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "modelSelect",
+  "key": "costTagApiLabel",
+  "en": "API",
+  "cls": "i18next"
+ },
+ {
+  "ns": "analyticsRevamp",
+  "key": "userData~>membersHidden",
+  "en": "Per-user data is hidden for this account.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "analyticsRevamp",
+  "key": "userData~>groupLabel",
+  "en": "Privacy",
+  "cls": "i18next"
+ },
+ {
+  "ns": "analyticsRevamp",
+  "key": "userData~>appliesToSubOrgs",
+  "en": "Also applies to all sub-orgs.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "analyticsRevamp",
+  "key": "queryError~>message",
+  "en": "This data couldn't be loaded.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "analyticsRevamp",
+  "key": "queryError~>short",
+  "en": "Couldn't load",
+  "cls": "i18next"
+ },
+ {
+  "ns": "analyticsRevamp",
+  "key": "queryError~>retry",
+  "en": "Retry",
+  "cls": "i18next"
+ },
+ {
+  "ns": "analyticsRevamp",
+  "key": "queryDenied~>message",
+  "en": "You do not have permission to view ACU and consumption data.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "analyticsRevamp",
+  "key": "queryDenied~>short",
+  "en": "No access",
+  "cls": "i18next"
+ },
+ {
+  "ns": "analyticsRevamp",
+  "key": "cloud~>productivityNotFinal_mergedPrs",
+  "en": "Productivity metrics for the last 28 days aren't final yet. Merged PRs keep updating as PRs land.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "analyticsRevamp",
+  "key": "cloud~>acusChartDescription_category",
+  "en": "ACUs consumed each day, by session category",
+  "cls": "i18next"
+ },
+ {
+  "ns": "analyticsRevamp",
+  "key": "cloud~>acusChartDescription_size",
+  "en": "ACUs consumed each day, by session size",
+  "cls": "i18next"
+ }
+]

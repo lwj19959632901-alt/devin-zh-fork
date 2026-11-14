@@ -1,0 +1,3146 @@
+[
+ {
+  "ns": "blueprintFailures",
+  "key": "bucket~>auto",
+  "en": "Devin to fix",
+  "cls": "i18next"
+ },
+ {
+  "ns": "blueprintFailures",
+  "key": "bucket~>human",
+  "en": "Admin to fix",
+  "cls": "i18next"
+ },
+ {
+  "ns": "blueprintFailures",
+  "key": "bucket~>unclear",
+  "en": "Needs a look",
+  "cls": "i18next"
+ },
+ {
+  "ns": "blueprintFailures",
+  "key": "humanAction~>git",
+  "en": "Check that a Git connection gives Devin access to this repository and the repositories it pulls in.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "blueprintFailures",
+  "key": "humanAction~>secret",
+  "en": "Check or update the token or secret this build needs in the blueprint's Secrets tab.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminBudgetBackfill",
+  "key": "modes~>reconcile",
+  "en": "Add missing links",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminBudgetBackfill",
+  "key": "modes~>prioritize_root",
+  "en": "Orgs without a limit on the root, empty budgets archived",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminBudgetBackfill",
+  "key": "modes~>one_to_one",
+  "en": "Each org on its own budget",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminBudgetBackfill",
+  "key": "modes~>all_to_root",
+  "en": "All orgs on the root budget, other budgets archived",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "unifiedFlags~>title",
+  "en": "Unified mode flags",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "unifiedFlags~>status~>account",
+  "en": "On for whole account",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "unifiedFlags~>status~>email_gated",
+  "en": "Email-gated",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "unifiedFlags~>status~>restricted",
+  "en": "Restricted",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "unifiedFlags~>status~>off",
+  "en": "Off",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "unifiedFlags~>disabled",
+  "en": "Disabled",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "unifiedFlags~>shared",
+  "en": "Shared with other accounts",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "unifiedFlags~>segments",
+  "en": "Uses segments",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "unifiedFlags~>notEditable",
+  "en": "Edit in Unleash",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "unifiedFlags~>searchEmails",
+  "en": "Search emails",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "unifiedFlags~>bulkEmails",
+  "en": "Emails separated by commas or spaces",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "unifiedFlags~>bulkResult",
+  "en": "Added: {{added}} · Already present: {{present}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "unifiedFlags~>removeResult",
+  "en": "Removed: {{removed}} · Not in list: {{missing}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "unifiedFlags~>dismiss",
+  "en": "Dismiss",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "unifiedFlags~>invalidEmails",
+  "en": "Invalid: {{emails, list}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "unifiedFlags~>gatedCount",
+  "en": "Email-gated · {{count}} users",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "unifiedFlags~>gatedReadOnly",
+  "en": "Email-gated (edit in Unleash)",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "unifiedFlags~>disabledIn",
+  "en": "Disabled in {{environment}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "unifiedFlags~>otherTargeting_one",
+  "en": "Other targeting: {{count}} strategy — edit in Unleash",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "unifiedFlags~>otherTargeting_other",
+  "en": "Other targeting: {{count}} strategies — edit in Unleash",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "unifiedFlags~>otherConstraints",
+  "en": "Other constraints: {{constraints, list}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "unifiedFlags~>variants",
+  "en": "Variants: {{variants, list}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "unifiedFlags~>add",
+  "en": "Add",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "unifiedFlags~>remove",
+  "en": "Remove",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "unifiedFlags~>loading",
+  "en": "Loading unified mode flags…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "unifiedFlags~>loadFailed",
+  "en": "Failed to load unified mode flags.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "unifiedFlags~>editFailed",
+  "en": "Failed to update the email.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "unifiedFlags~>confirmTitle",
+  "en": "Remove email?",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "unifiedFlags~>confirmDescription",
+  "en": "Remove {{email}} from this strategy?",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>title",
+  "en": "Rollout backfills",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>description",
+  "en": "Run the grants rollout backfills for this account as background jobs, in order, with the account's Unleash flags.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>needs",
+  "en": "Needs",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>needsNone",
+  "en": "No flags",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>flagSet",
+  "en": "{{flag}}: {{current}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>flagNeeds",
+  "en": "{{flag}}: {{current}}, needs {{required}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>runAllBlocked",
+  "en": "Run all needs {{steps, list}} unblocked first. Set the red flags for the account in Unleash.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>allTypes",
+  "en": "All types",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>someTypes_one",
+  "en": "{{count}} type",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>someTypes_other",
+  "en": "{{count}} types",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>typesLabel",
+  "en": "Resource types for org_grants",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>onlyTypes",
+  "en": "Only these types: {{types, list}}.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>step",
+  "en": "Backfill",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>lastRun",
+  "en": "Last run (7 days)",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>runAll",
+  "en": "Run all",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>run",
+  "en": "Run",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>runStep",
+  "en": "Run {{step}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>notRun",
+  "en": "No run",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>running",
+  "en": "Running",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>queued",
+  "en": "Queued",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>succeeded",
+  "en": "Succeeded {{time}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>failed",
+  "en": "Failed {{time}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>busy",
+  "en": "A backfill is queued or running. Wait for it to finish.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>loadFailed",
+  "en": "Failed to load rollout backfills.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>runFailed",
+  "en": "Failed to queue the backfill.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>confirmTitle",
+  "en": "Run {{step}}?",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>confirmTitleAll",
+  "en": "Run all rollout backfills?",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>confirmDescription",
+  "en": "Runs {{step}} for {{accountId}} in a background job. Committed batches stay if it fails.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>confirmDescriptionAll",
+  "en": "Runs all {{count}} backfills for {{accountId}} in order, one job each. The chain stops at the first failure.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>confirmDescriptionBitmaps",
+  "en": "Runs {{step}} for {{accountId}} in a background job, as one transaction. Grant changes for this account wait until it finishes, and nothing is kept if it fails.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>warnCanonicalRepos",
+  "en": "canonical_repos merges duplicate canonical repos and deletes the extras. A deleted row's DeepWiki settings are lost if the kept row has its own. This can't be undone.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>warnBitmaps",
+  "en": "bitmap_indexes and environment_bitmaps each run as one transaction, so grant changes for this account wait until each finishes.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>abort",
+  "en": "Abort",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>abortStep",
+  "en": "Abort {{step}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>abortFailed",
+  "en": "Failed to abort the backfill.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>abortConfirmTitle",
+  "en": "Abort {{step}}?",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminGovernance",
+  "key": "rollout~>abortConfirmDescription",
+  "en": "Stops {{step}} for {{accountId}} within a few seconds. Committed batches stay and the step fails, so Run all stops too.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "batch~>help",
+  "en": "Each entry has args matching the task's schema and an optional dedupe_key. Up to 100,000 entries / 64 MiB. Requests are sent in bounded batches; each 100-job chunk commits independently. Invalid entries are skipped. Keep this dialog open until finished. Arguments are not included in errors or audit logs.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "batch~>file",
+  "en": "JSON file",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "batch~>delay",
+  "en": "Delay for all entries (seconds, up to 7 days)",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "batch~>pace",
+  "en": "Pace (jobs per minute)",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "batch~>paceHelp",
+  "en": "Spreads the entries out so the backfill adds about this many jobs a minute to the queue, instead of all at once. Leave blank to enqueue every entry at the delay.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "batch~>invalidPace",
+  "en": "Enter a number of jobs per minute above zero.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "batch~>paceTooSlow",
+  "en": "At this pace the last entry would be due more than 7 days out.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "batch~>fileTooLarge",
+  "en": "The JSON file must be at most 64 MiB.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "batch~>invalidFile",
+  "en": "Upload valid JSON containing an array of 1–100,000 entries.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "batch~>reading",
+  "en": "Reading JSON…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "batch~>ready_one",
+  "en": "{{count}} entry ready",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "batch~>ready_other",
+  "en": "{{count}} entries ready",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "batch~>enqueue",
+  "en": "Enqueue batch…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "batch~>confirmTitle_one",
+  "en": "Enqueue {{count}} entry?",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "batch~>confirmTitle_other",
+  "en": "Enqueue {{count}} entries?",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "batch~>confirmDescription",
+  "en": "Run {{task}} for every valid entry. Each job uses the account from its arguments, or the system account for account-less tasks. Existing pending dedupe keys are skipped. Completed chunks cannot be undone.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "batch~>progress",
+  "en": "{{processed}} / {{total}} entries processed: {{enqueued}} enqueued, {{skipped}} deduplicated, {{failed}} errors",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "batch~>stopped",
+  "en": "Upload stopped. Some jobs in the last request may have committed without a confirmed response. Later requests were not sent. Check jobs before retrying; do not re-upload the whole file blindly.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "batch~>entryError",
+  "en": "Entry {{index}}: {{detail}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "batch~>previousErrors",
+  "en": "Previous errors",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "batch~>nextErrors",
+  "en": "Next errors",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "batch~>fileHelp",
+  "en": "A JSON array of entries shaped like the example below.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "breakGlass~>title",
+  "en": "Break-glass pause is on",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "breakGlass~>everything",
+  "en": "Every queue is paused.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "breakGlass~>queues",
+  "en": "Paused queues: {{names, list}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "breakGlass~>tasks",
+  "en": "Paused tasks and crons: {{names, list}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "breakGlass~>reason",
+  "en": "Reason: {{reason}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "breakGlass~>source",
+  "en": "Set in {{location}}, not on this page. It applies on top of the holds below. Delete the file to lift it.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "breakGlass~>unreadable",
+  "en": "The break-glass file {{location}} can't be used: {{error}}. Dispatchers and workers keep the last version they read.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "breakGlass~>checkFailed",
+  "en": "Couldn't check the break-glass pause: {{error}}. A pause may be on.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "control~>pauseOrCap",
+  "en": "Pause / cap…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "control~>pauseOrCapNamed",
+  "en": "Pause / cap {{name}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "control~>notRegisteredQueue",
+  "en": "No task or cron in this build uses this queue, so it can't be paused or capped. Lift an existing hold from Active holds.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "control~>title",
+  "en": "Pause or cap {{name}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "control~>descriptionQueue",
+  "en": "Holds back dispatch of every job on this queue. Takes effect within about a second, with no deploy. Held jobs stay queued and keep their attempts; jobs already running finish.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "control~>descriptionTask",
+  "en": "Holds back dispatch of this task's jobs. Takes effect within about a second, with no deploy. Held jobs stay queued and keep their attempts; jobs already running finish.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "control~>pause",
+  "en": "Pause dispatch",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "control~>maxInFlight",
+  "en": "Max in flight",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "control~>maxInFlightHelp",
+  "en": "The most jobs dispatched or running at once. Leave empty for no cap.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "control~>maxInFlightInvalid",
+  "en": "Enter a whole number from 1 to 1,000,000, or leave it empty.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "control~>reason",
+  "en": "Reason (shown to other operators and kept in the audit log)",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "control~>cancel",
+  "en": "Cancel",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "control~>save",
+  "en": "Save",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "control~>lift",
+  "en": "Lift hold",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "control~>saved",
+  "en": "Hold on {{name}} saved",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "control~>lifted",
+  "en": "Hold on {{name}} lifted",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "control~>paused",
+  "en": "paused",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "control~>capped",
+  "en": "max {{count}} in flight",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "control~>holdsTitle",
+  "en": "Active holds",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "control~>holdsHelp",
+  "en": "Queues, tasks and crons an operator has paused or capped. Lift a hold to resume normal dispatch.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "control~>scope",
+  "en": "Scope",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "control~>scopeQueue",
+  "en": "queue",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "control~>scopeTask",
+  "en": "task",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "control~>name",
+  "en": "Name",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "control~>hold",
+  "en": "Hold",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "control~>reasonColumn",
+  "en": "Reason",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "control~>setBy",
+  "en": "Set by",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "control~>setAt",
+  "en": "Set at",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "control~>edit",
+  "en": "Edit…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "control~>editNamed",
+  "en": "Edit {{name}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "control~>liftNamed",
+  "en": "Lift hold on {{name}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "control~>liftOnlyDescription",
+  "en": "This build has no queue, task or cron with this name, so the hold can't be changed, only lifted.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "enqueue~>action",
+  "en": "Enqueue…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "enqueue~>title",
+  "en": "Enqueue jobs",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "enqueue~>descriptionSingle",
+  "en": "Same path as app.jobs.enqueue() in code. The audit log records task, queue and account, not the arguments.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "enqueue~>modeSingle",
+  "en": "Single job",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "enqueue~>modeBatch",
+  "en": "Batch from JSON",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "enqueue~>noTasks",
+  "en": "No tasks are registered in this build (JOB_MODULES is empty).",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "enqueue~>task",
+  "en": "Task",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "enqueue~>selectTask",
+  "en": "Pick a task",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "enqueue~>searchTasks",
+  "en": "Search tasks…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "enqueue~>noMatchingTasks",
+  "en": "No task matches.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "enqueue~>accountSystem",
+  "en": "account-less (system)",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "enqueue~>accountFromArgs",
+  "en": "account from args",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "enqueue~>maxAttempts_one",
+  "en": "max {{count}} attempt",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "enqueue~>maxAttempts_other",
+  "en": "max {{count}} attempts",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "enqueue~>timeout",
+  "en": "timeout {{seconds}}s",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "enqueue~>showSchema",
+  "en": "Show args schema",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "enqueue~>hideSchema",
+  "en": "Hide args schema",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "enqueue~>args",
+  "en": "Arguments (JSON)",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "enqueue~>argsHelpFromArgs",
+  "en": "Pre-filled from the task's args model with every field named; enqueue validates against it. The job's account is taken from account_id in the arguments.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "enqueue~>argsHelpUnknown",
+  "en": "Account mode \"{{account}}\" is not known to this version of the admin UI.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "enqueue~>argsHelpSystem",
+  "en": "Pre-filled from the task's args model with every field named; enqueue validates against it. Account-less task: runs as the system account.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "enqueue~>invalidJson",
+  "en": "Invalid JSON: {{detail}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "enqueue~>dedupeKey",
+  "en": "Dedupe key",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "enqueue~>dedupeKeyHelp",
+  "en": "At most one pending job per task, account and key; a duplicate is skipped, not queued.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "enqueue~>delay",
+  "en": "Delay (seconds)",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "enqueue~>submit",
+  "en": "Enqueue…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "enqueue~>confirmTitle",
+  "en": "Enqueue {{task}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "enqueue~>confirmSystem",
+  "en": "This account-less task will run as the system account.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "enqueue~>confirmFromArgs",
+  "en": "The job runs against the account named in its arguments.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "enqueue~>confirmUnknown",
+  "en": "Account mode \"{{account}}\" is not known to this version of the admin UI. The job runs with the account rule the server applies to this mode.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "enqueue~>confirm",
+  "en": "Enqueue",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "enqueue~>close",
+  "en": "Close",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "enqueue~>deduplicated",
+  "en": "Not enqueued: a pending {{task}} job with this dedupe key already exists",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "enqueue~>enqueued",
+  "en": "Enqueued job {{jobId}} on {{queue}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "info~>open",
+  "en": "Details",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "info~>openNamed",
+  "en": "Details for {{name}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "info~>kindTask",
+  "en": "Task handler registered in the running build.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "info~>kindCron",
+  "en": "Cron registered in the running build; the dispatcher creates its job when the schedule comes due.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "info~>kindUnregistered",
+  "en": "No handler for this task in the running build; its jobs wait (or ran on an older build).",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "info~>queue",
+  "en": "Queue",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "info~>schedule",
+  "en": "Schedule",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "info~>nextRun",
+  "en": "Next run",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "info~>account",
+  "en": "Account",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "info~>accountFromArgs",
+  "en": "From account_id in the arguments",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "info~>accountSystem",
+  "en": "System (account-less)",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "info~>maxAttempts",
+  "en": "Max attempts",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "info~>timeout",
+  "en": "Timeout",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "info~>holdSetBy",
+  "en": "Set by {{by}} at {{at}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "info~>noHold",
+  "en": "None",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>action",
+  "en": "Request enqueue…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>title",
+  "en": "Request a job enqueue",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>description",
+  "en": "Only tasks marked requestable can be requested. Another jobs.request holder reviews the task and these exact arguments, and approving enqueues the job. Arguments are stored with the request but never posted to Slack or the audit log.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>noTasks",
+  "en": "No task in this build can be requested.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>reason",
+  "en": "Reason",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>reasonHelp",
+  "en": "Shown to the approver in Slack and kept in the audit log.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>submit",
+  "en": "Request…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>confirmTitle",
+  "en": "Request enqueue of {{task}}?",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>confirmDescription",
+  "en": "An approver will see the task, queue, account and reason in Slack, and these arguments on the request page. Nothing runs until they approve.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>confirm",
+  "en": "Send request",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>created",
+  "en": "Request {{requestId}} sent for approval",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>sectionTitle",
+  "en": "Enqueue requests",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>sectionHelp",
+  "en": "Requests from jobs.request holders to enqueue one job. Any jobs.request holder other than the requester approves or denies each one; approving enqueues exactly the stored arguments. Pending requests expire after 24 hours.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>filterAll",
+  "en": "All",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>filterPending",
+  "en": "Pending",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>empty",
+  "en": "No enqueue requests.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>emptyPending",
+  "en": "No pending enqueue requests.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>columnRequester",
+  "en": "Requester",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>columnTask",
+  "en": "Task",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>columnReason",
+  "en": "Reason",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>columnStatus",
+  "en": "Status",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>columnCreated",
+  "en": "Created",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>columnDecision",
+  "en": "Decision",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>reviewNamed",
+  "en": "Review request {{requestId}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>pageTitle",
+  "en": "Enqueue request",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>backToJobs",
+  "en": "All jobs",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>status~>pending",
+  "en": "pending",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>status~>approved",
+  "en": "approved",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>status~>denied",
+  "en": "denied",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>status~>expired",
+  "en": "expired",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>status~>failed",
+  "en": "enqueue failed",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>detailTask",
+  "en": "Task",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>detailQueue",
+  "en": "Queue",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>detailAccount",
+  "en": "Account",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>detailRequester",
+  "en": "Requester",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>detailReason",
+  "en": "Reason",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>detailArgs",
+  "en": "Arguments",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>detailArgsHelp",
+  "en": "As validated against the task's args model when the request was made; approving enqueues exactly these.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>detailDedupeKey",
+  "en": "Dedupe key",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>detailCreated",
+  "en": "Created",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>detailExpires",
+  "en": "Expires",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>detailDecision",
+  "en": "Decision",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>decidedBy",
+  "en": "{{status}} by {{approver}} on {{at}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>expiredAt",
+  "en": "Expired on {{at}} without a decision",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>enqueuedJob",
+  "en": "Enqueued as job {{jobId}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>deduplicatedJob",
+  "en": "Approved, but a pending job with the same dedupe key already existed; nothing new was enqueued.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>failureReason",
+  "en": "Enqueue failed: {{reason}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>ownRequest",
+  "en": "You made this request, so someone else must decide it.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>approve",
+  "en": "Approve & enqueue",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>deny",
+  "en": "Deny",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>approveTitle",
+  "en": "Approve and enqueue {{task}}?",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>approveDescription",
+  "en": "Enqueues the job with exactly the arguments shown, through the same path as a direct enqueue. Requires a recent sign-in; you may be asked to re-authenticate and then click Approve again.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>denyTitle",
+  "en": "Deny request {{requestId}}?",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>denyDescription",
+  "en": "The requester is told in Slack. Nothing is enqueued.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>approved",
+  "en": "Approved: enqueued job {{jobId}} on {{queue}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>approvedDeduplicated",
+  "en": "Approved; a pending job with this dedupe key already existed",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminJobs",
+  "key": "requests~>denied",
+  "en": "Request denied",
+  "cls": "i18next"
+ },
+ {
+  "ns": "accountTerms",
+  "key": "admin~>title",
+  "en": "Clickthrough terms",
+  "cls": "i18next"
+ },
+ {
+  "ns": "accountTerms",
+  "key": "admin~>description",
+  "en": "One account admin accepts for the whole account. Enforcement is in the webapp.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "accountTerms",
+  "key": "admin~>loading",
+  "en": "Loading terms settings…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "accountTerms",
+  "key": "admin~>loadFailed",
+  "en": "Could not load terms settings.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "accountTerms",
+  "key": "admin~>saveFailed",
+  "en": "Could not save terms settings.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "accountTerms",
+  "key": "admin~>exportFailed",
+  "en": "Could not export terms evidence. Please try again.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "accountTerms",
+  "key": "admin~>requireAcceptance",
+  "en": "Require acceptance",
+  "cls": "i18next"
+ },
+ {
+  "ns": "accountTerms",
+  "key": "admin~>blockNonAdmins",
+  "en": "Block non-admins until accepted",
+  "cls": "i18next"
+ },
+ {
+  "ns": "accountTerms",
+  "key": "admin~>termsUrl",
+  "en": "Terms URL (HTTPS)",
+  "cls": "i18next"
+ },
+ {
+  "ns": "accountTerms",
+  "key": "admin~>linkLabel",
+  "en": "Terms link label",
+  "cls": "i18next"
+ },
+ {
+  "ns": "accountTerms",
+  "key": "admin~>accepted",
+  "en": "Current terms accepted",
+  "cls": "i18next"
+ },
+ {
+  "ns": "accountTerms",
+  "key": "admin~>notAccepted",
+  "en": "Current terms not accepted",
+  "cls": "i18next"
+ },
+ {
+  "ns": "accountTerms",
+  "key": "admin~>save",
+  "en": "Save terms settings",
+  "cls": "i18next"
+ },
+ {
+  "ns": "accountTerms",
+  "key": "admin~>export",
+  "en": "Export acceptance evidence",
+  "cls": "i18next"
+ },
+ {
+  "ns": "accountTerms",
+  "key": "admin~>confirmTitle",
+  "en": "Save clickthrough terms settings?",
+  "cls": "i18next"
+ },
+ {
+  "ns": "accountTerms",
+  "key": "admin~>confirmRequired",
+  "en": "Accounts without acceptance of this terms URL and link label will be gated. Changing either requires a new acceptance.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "accountTerms",
+  "key": "admin~>confirmNotRequired",
+  "en": "Acceptance will not be required for this account. Existing evidence will be retained.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "accountTerms",
+  "key": "admin~>confirmSave",
+  "en": "Save settings",
+  "cls": "i18next"
+ },
+ {
+  "ns": "mcpConfiguration",
+  "key": "oauth",
+  "en": "OAuth",
+  "cls": "i18next"
+ },
+ {
+  "ns": "mcpConfiguration",
+  "key": "sse",
+  "en": "SSE",
+  "cls": "i18next"
+ },
+ {
+  "ns": "mcpConfiguration",
+  "key": "stdio",
+  "en": "STDIO",
+  "cls": "i18next"
+ },
+ {
+  "ns": "mcpConfiguration",
+  "key": "http",
+  "en": "HTTP",
+  "cls": "i18next"
+ },
+ {
+  "ns": "manageAccess",
+  "key": "superagent",
+  "en": "{{botName}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "manageAccess",
+  "key": "superagents",
+  "en": "{{botNamePlural}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "budgets",
+  "key": "limitUnitAcus",
+  "en": "ACUs",
+  "cls": "i18next"
+ },
+ {
+  "ns": "budgets",
+  "key": "aiGatewayAcus",
+  "en": "AI Gateway ACUs",
+  "cls": "i18next"
+ },
+ {
+  "ns": "omniTools",
+  "key": "attributedEditsFor",
+  "en": "<prefix>Attributed edits for</prefix><file>{{file}}</file>",
+  "cls": "i18next"
+ },
+ {
+  "ns": "omniTools",
+  "key": "attributingEditsFor",
+  "en": "<prefix>Attributing edits for</prefix><file>{{file}}</file>",
+  "cls": "i18next"
+ },
+ {
+  "ns": "nativeEditor",
+  "key": "openInIde",
+  "en": "IDE",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "scopeType~>organization",
+  "en": "Organization",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "scopeType~>group",
+  "en": "Group",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "scopeType~>subgroup",
+  "en": "Subgroup",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "scopeType~>project",
+  "en": "Project",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>button",
+  "en": "Transfer repositories",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>title",
+  "en": "Transfer repositories to a different connection",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>description",
+  "en": "Move repositories that this connection holds to a different connection of this account. Their permissions, grants and settings move with them.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>searchPlaceholder",
+  "en": "Search repositories of this connection…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>loading",
+  "en": "Loading repositories…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>noRepos",
+  "en": "This connection holds no repositories.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>noResults",
+  "en": "No repository of this connection matches your search.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>searchError",
+  "en": "Failed to load repositories.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>moreResults",
+  "en": "Only the first 50 repositories show. Search to find more.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>transferAll",
+  "en": "Transfer all repositories of this connection",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>transferAllHint",
+  "en": "All repositories that this connection holds are transferred. The search does not change this.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>previewProgress",
+  "en": "Checking what the transfer changes… {{done}} of {{total}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>transferProgress",
+  "en": "Transferring… {{done}} of {{total}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>allSummary_one",
+  "en": "{{count}} of {{total}} repository can be transferred.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>allSummary_other",
+  "en": "{{count}} of {{total}} repositories can be transferred.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>allLosingAccess",
+  "en": "Organizations that lose access to one or more repositories, because they reach them only through a prefix permission on this connection: {{orgs}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>allMerges_one",
+  "en": "{{count}} repository already has an entry on the target connection. The two entries become one.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>allMerges_other",
+  "en": "{{count}} repositories already have an entry on the target connection. The two entries of each become one.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>previewError",
+  "en": "Failed to check the transfer. Go back and try again.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>allReindex_one",
+  "en": "The account wiki of {{count}} repository is built again.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>allReindex_other",
+  "en": "The account wikis of {{count}} repositories are built again.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>allRefused_one",
+  "en": "{{count}} repository cannot be transferred and stays on this connection:",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>allRefused_other",
+  "en": "{{count}} repositories cannot be transferred and stay on this connection:",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>selectedCount_one",
+  "en": "{{count}} repository selected",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>selectedCount_other",
+  "en": "{{count}} repositories selected",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>selectionLimit",
+  "en": "You can transfer a maximum of {{max}} repositories at a time.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>targetLabel",
+  "en": "Transfer to",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>targetPlaceholder",
+  "en": "Select a connection",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>noTargets",
+  "en": "No other connection of the same host is available.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>unnamedConnection",
+  "en": "Connection with no name",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>previewLoading",
+  "en": "Checking what the transfer changes…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>previewTitle",
+  "en": "What the transfer to {{connection}} changes",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>cannotTransfer",
+  "en": "Cannot be transferred: {{reason}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>movedPermissions",
+  "en": "Permissions that move: {{orgs}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>noMovedPermissions",
+  "en": "No organization permission moves.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>losingAccess",
+  "en": "Organizations that lose access, because they reach the repository only through a prefix permission on this connection: {{orgs}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>providerGrantsRemoved_one",
+  "en": "{{count}} grant from the team sync of this connection is removed. The team sync of the target connection adds its own.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>providerGrantsRemoved_other",
+  "en": "{{count}} grants from the team sync of this connection are removed. The team sync of the target connection adds its own.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>merges",
+  "en": "The target connection already has an entry for this repository. The two entries become one.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>reindex",
+  "en": "The account wiki of this repository is built again.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>back",
+  "en": "Back",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>confirm_one",
+  "en": "Transfer {{count}} repository",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>confirm_other",
+  "en": "Transfer {{count}} repositories",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>confirmPending",
+  "en": "Transfer",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>transferring",
+  "en": "Transferring…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>success_one",
+  "en": "{{count}} repository transferred to {{connection}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>success_other",
+  "en": "{{count}} repositories transferred to {{connection}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>failure",
+  "en": "Failed to transfer the repository",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>partialFailure_one",
+  "en": "{{count}} repository was not transferred: {{reason}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "transferRepo~>partialFailure_other",
+  "en": "{{count}} repositories were not transferred: {{reason}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "authTypeOAuth",
+  "en": "OAuth",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "manuallyAddRepo~>title",
+  "en": "Manually add repository (advanced)",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "manuallyAddRepo~>description",
+  "en": "For repositories that weren't detected automatically",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "manuallyAddRepo~>pathRequired",
+  "en": "Please enter a repository path to continue",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "manuallyAddRepo~>pathFormat",
+  "en": "Please enter the full path, e.g. {{example}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "manuallyAddRepo~>added",
+  "en": "Repository added successfully",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "manuallyAddRepo~>addFailed",
+  "en": "Failed to manually add repository",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "manuallyAddRepo~>addFailedWithReason",
+  "en": "Failed to manually add repository: {{message}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "viewAllRepos~>lastFetchFailed",
+  "en": "The last attempt to fetch the list of repositories associated with this Git provider failed. Please double check your Git provider / integration settings and try again.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "viewAllRepos~>updating",
+  "en": "Updating repo list…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "viewAllRepos~>refetch",
+  "en": "Refetch repo list",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "viewAllRepos~>noMatch",
+  "en": "No repositories found matching your search.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "viewAllRepos~>noRepos",
+  "en": "No repositories available.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "viewAllRepos~>updateFailed",
+  "en": "Failed to update list of repos",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "viewAllRepos~>updated",
+  "en": "List of repos successfully updated",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "viewAllRepos~>lastFetched",
+  "en": "Last fetched: {{time}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "viewAllRepos~>justNow",
+  "en": "just now",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "viewAllRepos~>minutesAgo_one",
+  "en": "{{count}} minute ago",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "viewAllRepos~>minutesAgo_other",
+  "en": "{{count}} minutes ago",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "viewAllRepos~>hoursAgo_one",
+  "en": "{{count}} hour ago",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "viewAllRepos~>hoursAgo_other",
+  "en": "{{count}} hours ago",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "viewAllRepos~>daysAgo_one",
+  "en": "{{count}} day ago",
+  "cls": "i18next"
+ },
+ {
+  "ns": "gitPermissions",
+  "key": "viewAllRepos~>daysAgo_other",
+  "en": "{{count}} days ago",
+  "cls": "i18next"
+ },
+ {
+  "ns": "noDevinAccount",
+  "key": "description",
+  "en": "This Windsurf account has no Devin account, so Devin Cloud sessions and organizations are not available here. Devin Local, Tab, and the editor work in the IDE view.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "windowChrome",
+  "key": "ideMode",
+  "en": "IDE",
+  "cls": "i18next"
+ },
+ {
+  "ns": "windowChrome",
+  "key": "openSessionEditorWindow",
+  "en": "IDE",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "folders~>new",
+  "en": "New folder",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "folders~>newTitle",
+  "en": "New folder",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "folders~>newDescription",
+  "en": "Use / for a folder inside another. The folder is kept once a skill is moved into it.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "folders~>create",
+  "en": "Create",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "folders~>rename",
+  "en": "Rename",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "folders~>renameTitle",
+  "en": "Rename folder",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "folders~>renameDescription",
+  "en": "Every skill in the folder moves with it.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "folders~>mergeDescription",
+  "en": "{{name}} already exists. The two folders will be merged.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "folders~>delete",
+  "en": "Delete",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "folders~>deleteTitle",
+  "en": "Delete {{name}}?",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "folders~>deleteDescription_one",
+  "en": "The folder and its {{count}} skill are deleted, including any subfolders. This can't be undone.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "folders~>deleteDescription_other",
+  "en": "The folder and its {{count}} skills are deleted, including any subfolders. This can't be undone.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "folders~>deleteDescription_zero",
+  "en": "The folder is empty.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "folders~>move",
+  "en": "Move",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "folders~>moveAction",
+  "en": "Move to folder",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "folders~>moveActionFor",
+  "en": "Move {{name}} to a folder",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "folders~>moveTitle",
+  "en": "Move {{name}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "folders~>moveDescription",
+  "en": "Choose the folder this skill is filed under.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "folders~>folderLabel",
+  "en": "Folder",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "folders~>pathLabel",
+  "en": "Folder name",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "folders~>pathPlaceholder",
+  "en": "Team/Runbooks",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "folders~>nameRequired",
+  "en": "Enter a folder name.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "folders~>alreadyExists",
+  "en": "A folder with this name already exists.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "folders~>intoItself",
+  "en": "A folder can't be moved into itself.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "folders~>actionsFor",
+  "en": "Actions for {{name}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "folders~>empty",
+  "en": "No skills yet",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "folders~>updateFailed",
+  "en": "Couldn't update the folders. Try again.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>platforms",
+  "en": "Platforms",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>cloudOnly",
+  "en": "Cloud only",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>localOnly",
+  "en": "Local only",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>backToPluginLabel",
+  "en": "Back to {{name}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>folderItemCount_one",
+  "en": "{{count}} skill",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>folderItemCount_other",
+  "en": "{{count}} skills",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>knowledgeFoldersHint",
+  "en": "Skills migrated from Knowledge notes",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>unfiledFolder",
+  "en": "Unfiled",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>viewingLayer",
+  "en": "{{layer}} (viewing)",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>repoCount_one",
+  "en": "{{count}} repository",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>repoCount_other",
+  "en": "{{count}} repositories",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>packaging",
+  "en": "Packaging",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>skillsRepo",
+  "en": "Skills repo",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>marketplacePlugin",
+  "en": "Marketplace plugin",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>contentsWithheldTitle",
+  "en": "Not permitted to view",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>reposWithheldHint",
+  "en": "This plugin comes from a repository you can't access in this view.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>reposWithheldHintOrg",
+  "en": "{{org}} can't access a repository that {{layer}} come from, so they're hidden here.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>personalSourceRuntimeHint",
+  "en": "This plugin couldn't be indexed, but Devin may still be able to load it in sessions.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>uninstallPersonal",
+  "en": "Uninstall personal",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>uninstallPersonalDescription",
+  "en": "Removes your own install of {{name}}. It stays installed at {{layer}}.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>uninstallFrom",
+  "en": "Uninstall from {{layer}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>uninstallFromDescription",
+  "en": "Removes {{name}} from {{layer}}. Its skills, rules, hooks, and MCP servers will no longer apply there.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>removePersonal",
+  "en": "Remove personal",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>removeFrom",
+  "en": "Remove from {{layer}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>dependencies",
+  "en": "Dependencies",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>required",
+  "en": "Required",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>optional",
+  "en": "Optional",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>view",
+  "en": "View",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>open",
+  "en": "Open",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>openLink",
+  "en": "Open {{label}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>website",
+  "en": "Website",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>repository",
+  "en": "Repository",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>privacyPolicy",
+  "en": "Privacy policy",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>termsOfService",
+  "en": "Terms of service",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>license",
+  "en": "License",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>capabilities",
+  "en": "Capabilities",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>developer",
+  "en": "Developer",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>category",
+  "en": "Category",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>version",
+  "en": "Version",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>notIndexedInstalled",
+  "en": "Devin has not indexed this plugin's contents yet. Its skills, MCPs, and other contents appear here after the next index run.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "sheet~>notIndexedInstall",
+  "en": "Install this plugin to see its skills, MCPs, and other contents once it has been indexed.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "manifestDialog~>userTitle",
+  "en": "Your plugin manifest",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "manifestDialog~>userWho",
+  "en": "you",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "manifestDialog~>orgTitle",
+  "en": "Organization plugin manifest",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "manifestDialog~>orgWho",
+  "en": "everyone in this organization",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "manifestDialog~>accountTitle",
+  "en": "Enterprise plugin manifest",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "manifestDialog~>accountWho",
+  "en": "every organization in this enterprise",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "manifestDialog~>description",
+  "en": "Three lists decide which plugins {{who}} get. <chip>requiredPlugins</chip> installs them, <chip>optionalPlugins</chip> offers them without installing, and <chip>forbiddenPlugins</chip> blocks them — that one also takes a glob, like <chip>acme/*</chip>. <docsLink>See the manifest format</docsLink>",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginMarketplace",
+  "key": "manifestDialog~>saved",
+  "en": "Manifest saved",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginInstallWarning",
+  "key": "mcp~>sharedOAuthAccount",
+  "en": "Anyone with access to this MCP in Unified mode will use <strong>the same server connection, sharing a single authentication state for all actions.</strong> <u>We strongly recommend using a service account</u> when Devin prompts you to visit a URL to connect your {{name}} account.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginInstallWarning",
+  "key": "mcp~>userOAuthAccount",
+  "en": "Each person with access to this MCP authenticates individually with their own personal access token for {{name}}. Other users can still interact with your sessions, so this should not be treated as a security boundary.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "pluginContents",
+  "key": "namePlaceholder",
+  "en": "Acme Tools",
+  "cls": "i18next"
+ },
+ {
+  "ns": "customizeMcp",
+  "key": "summaryUrl",
+  "en": "URL",
+  "cls": "i18next"
+ },
+ {
+  "ns": "customizeIntro",
+  "key": "illustration~>datadogDescription",
+  "en": "Monitoring, metrics, logs and traces",
+  "cls": "i18next"
+ },
+ {
+  "ns": "customizeIntro",
+  "key": "illustration~>figmaDescription",
+  "en": "Figma files, components and comments",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "perforceTitle",
+  "en": "Perforce",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>title",
+  "en": "Git routing",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>description",
+  "en": "How this enterprise's VMs reach its git hosts. Hover a value for its raw details.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>howItWorks",
+  "en": "How git routing works",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>howItWorksHypervisor",
+  "en": "A clone or git provider API call from a VM first reaches the gitproxy on the tenant's hypervisor. The tenant's git traffic setting decides whether gitproxy fetches from the host directly, through an HTTP proxy, or hands the request to git-manager.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>howItWorksGitManager",
+  "en": "git-manager reaches each host through the tenant's FRP tunnel, then the connection's extra proxies (or the tenant's TENANT_EXTRA_PROXIES when the connection has none). Gateway hostnames go through the proxy routing hop on the tenant's hypervisors ({{proxyrouter}}), which forwards to the gateway.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>loading",
+  "en": "Loading…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>loadFailed",
+  "en": "Failed to load git routing: {{error}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>tenantsTitle",
+  "en": "Tenants",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>tenantsDescription",
+  "en": "Where this enterprise's VMs run, and how each tenant sends git traffic.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>connectionsTitle",
+  "en": "Git connections",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>connectionsDescription",
+  "en": "The git hosts this enterprise connects to, and the route git-manager takes to reach each one.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>gatewaysTitle",
+  "en": "Gateways",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>gatewaysDescription",
+  "en": "Devin Gateways enrolled for this account. Git connections to a routed hostname go through the gateway.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>colTenant",
+  "en": "Tenant",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>colGitTraffic",
+  "en": "Git traffic",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>colGitProxy",
+  "en": "Git proxy",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>colPerforceProxy",
+  "en": "Perforce proxy",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>colHost",
+  "en": "Host",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>colRoute",
+  "en": "Route",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>colGateway",
+  "en": "Gateway",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>colHostnames",
+  "en": "Routed hostnames",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>colLastConnected",
+  "en": "Last connected",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>on",
+  "en": "On",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>off",
+  "en": "Off",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>modeDirect",
+  "en": "Direct",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>modeDirectHint",
+  "en": "The tenant's hypervisors fetch from the git host directly.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>modeHttpProxy",
+  "en": "Through HTTP proxy {{host}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>modeHttpProxyUnknown",
+  "en": "Through an HTTP proxy",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>modeHttpProxyHint",
+  "en": "The tenant's hypervisors fetch through the HTTP proxy set in the tenant's gitproxy config.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>modeGitManager",
+  "en": "Through git-manager",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>modeGitManagerHint",
+  "en": "The tenant's hypervisors hand requests to git-manager, which uses each connection's route (see Git connections).",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>routeDirect",
+  "en": "Direct from Devin",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>routeDirectHint",
+  "en": "git-manager connects to the host itself, without going through a tenant.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>routeTenant",
+  "en": "Through tenant {{tenant}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>routeTenantProxyrouter",
+  "en": "Through tenant {{tenant}}, then its proxy routing rules",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>routeTenantProxies",
+  "en": "Through tenant {{tenant}}, then {{proxies}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>routeGateway",
+  "en": "Through gateway {{gateway}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>warnings_one",
+  "en": "{{count}} warning",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>warnings_other",
+  "en": "{{count}} warnings",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>unknownTenant",
+  "en": "Unknown tenant",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>rawValues",
+  "en": "Raw values",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>noTenants",
+  "en": "No tenants found for this enterprise",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>noConnections",
+  "en": "No git connections for this account",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>noGateways",
+  "en": "No gateways enrolled for this account",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>p4proxyToggleAriaLabel",
+  "en": "Toggle the Perforce proxy (p4proxy) for {{tenant}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>p4proxyConfirmTitle",
+  "en": "Confirm Perforce proxy change",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>p4proxyConfirmEnable",
+  "en": "You are about to enable the p4proxy (Perforce) sidecar on the hypervisors of tenant <bold>{{tenant}}</bold>. Hypervisors pick this up within about a minute. The perforce-connections Unleash flag must also be on for the enterprise.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>p4proxyConfirmDisable",
+  "en": "You are about to disable the p4proxy (Perforce) sidecar on the hypervisors of tenant <bold>{{tenant}}</bold>. Hypervisors pick this up within about a minute and running Perforce sessions on this tenant will lose access.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>p4proxyEnabled",
+  "en": "Perforce proxy enabled for {{tenant}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>p4proxyDisabled",
+  "en": "Perforce proxy disabled for {{tenant}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "enterpriseNetworking",
+  "key": "git~>p4proxyUpdateFailed",
+  "en": "Failed to update the Perforce proxy for {{tenant}}: {{error}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "settingsForm~>name",
+  "en": "Name",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "settingsForm~>type",
+  "en": "Type",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "settingsForm~>customFieldEmptyHint",
+  "en": "Ticket values are empty until set",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "settingsForm~>keyNamePlaceholder",
+  "en": "phase",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "settingsForm~>keyNameTaken",
+  "en": "A key with this name already exists",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "settingsForm~>defaultColor",
+  "en": "Default color",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "settingsForm~>defaultColorHint",
+  "en": "Used for new values of this key",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "settingsForm~>color",
+  "en": "Color",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "settingsForm~>onePerTicket",
+  "en": "One per ticket",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "settingsForm~>onePerTicketHint",
+  "en": "Tickets can have at most one value of this key",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "settingsForm~>valueNameTaken",
+  "en": "A value with this name already exists for {{key}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "settingsForm~>link",
+  "en": "Link",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "settingsForm~>linkHint",
+  "en": "Pills with this value open the link",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "settingsForm~>linkPlaceholder",
+  "en": "https://example.com",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "settingsForm~>linkInvalid",
+  "en": "Enter an http or https URL",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "triage~>occurrences",
+  "en": "Occurrences",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "triage~>filedBy",
+  "en": "Filed by {{name}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "triage~>automation",
+  "en": "automation",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagPicker~>configure",
+  "en": "Configure tags…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "prState~>title",
+  "en": "PR state",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "prState~>is",
+  "en": "PR state is {{value}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "prState~>anyOf",
+  "en": "PR state is any of {{count}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "prState~>remove",
+  "en": "Remove PR state filter",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "prState~>awaitingReview",
+  "en": "Awaiting review",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "prState~>approved",
+  "en": "Approved",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "prState~>changesRequested",
+  "en": "Changes requested",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "prState~>waitingCi",
+  "en": "Waiting for CI",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "prState~>queued",
+  "en": "In merge queue",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "prState~>draft",
+  "en": "Draft",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "prState~>merged",
+  "en": "Merged",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "prState~>closed",
+  "en": "Closed",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "prState~>none",
+  "en": "No PR",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "moreTags",
+  "en": "+{{count}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagEditor~>display",
+  "en": "Display",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagEditor~>pill",
+  "en": "Pill",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagEditor~>icon",
+  "en": "Icon",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagEditor~>iconLabel",
+  "en": "Icon",
+  "cls": "i18next"
+ },
+ {
+  "ns": "boards",
+  "key": "tagEditor~>iconFor",
+  "en": "Icon for {{label}}",
+  "cls": "i18next"
+ }
+]

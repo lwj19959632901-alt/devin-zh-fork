@@ -1,15 +1,16 @@
 {
  "schema": "devin-zh-dict-manifest/v1",
- "generatedAt": "2026-11-14T05:30:34.902Z",
+ "generatedAt": "2026-11-14T11:26:04.948Z",
  "model": "spark-x2.6",
- "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)",
+ "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash,mt-scnet-max)",
  "provenanceSources": [
   "manual-termfix-20261114",
   "manual-termfix2",
-  "mt-glm-5.3-flash"
+  "mt-glm-5.3-flash",
+  "mt-scnet-max"
  ],
  "tools": {
-  "lane": "provenance=mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash)（由外部 jsonl 提供，未记录具体命令）",
+  "lane": "provenance=mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash,mt-scnet-max)（由外部 jsonl 提供，未记录具体命令）",
   "gaps": "tools/derive-gaps.mjs",
   "filler": "tools/shard-fill.mjs",
   "merger": "tools/merge-fills.mjs",
@@ -32,8 +33,8 @@
    }
   },
   "report.json": {
-   "sha256": "5735bbbf3d87faa99e41ee8af4f19f84d74367f49542abb356a8fdcd5f4c0b2a",
-   "bytes": 26996,
+   "sha256": "b0870d9bd1c0e2c0f7509f2539068437b0ff6799ae861aa9c8a2a994e644624b",
+   "bytes": 27100,
    "totals": {
     "translation": 11230,
     "review": 468,
@@ -45,23 +46,23 @@
    "droppedTotal": 8794
   },
   "plural-report.json": {
-   "sha256": "fbd4746c3bfdba52b09bc6349ce884880009151837a65fa532031c8763046755",
-   "bytes": 2233
+   "sha256": "7d023768f0f6852aa5ca8260a8d1df9c1a8803d8bf1043ecc8f0abcd68da921a",
+   "bytes": 2435
   }
  },
  "counts": {
-  "filled": 11640,
+  "filled": 17534,
   "byClass": {
-   "i18next": 5272,
-   "review": 310,
+   "i18next": 11021,
+   "review": 455,
    "pack-A": 2251,
    "pack-B": 3807,
    "unknown": 0
   },
-  "okRecords": 15814,
-  "distinctKeys": 11644,
-  "duplicates": 2181,
-  "conflicts": 1865,
+  "okRecords": 21758,
+  "distinctKeys": 17561,
+  "duplicates": 2180,
+  "conflicts": 1884,
   "conflictSamples": [
    {
     "key": "i18next|artifactShares|yourEnterprise",
@@ -188,10 +189,11 @@
   "sourceChangedSamples": [],
   "sourceMissing": 172,
   "sourceHashMismatch": 0,
-  "fallback": 3,
-  "validationDropped": 4,
+  "fallback": 2,
+  "validationDropped": 27,
   "validationDroppedByReason": {
-   "identity": 4
+   "identity": 26,
+   "brand-swapped": 1
   },
   "validationSamples": [
    {
@@ -209,28 +211,51 @@
    {
     "key": "i18next|quotePill|openQuote",
     "reason": "identity"
+   },
+   {
+    "key": "i18next|noDevinAccount|description",
+    "reason": "brand-swapped"
+   },
+   {
+    "key": "i18next|analyticsRevamp|cloud~>keys~>wiki",
+    "reason": "identity"
+   },
+   {
+    "key": "i18next|analyticsRevamp|local~>billingProducts~>ai_gateway",
+    "reason": "identity"
+   },
+   {
+    "key": "i18next|devinActivityStatus|queuedStatus",
+    "reason": "identity"
+   },
+   {
+    "key": "i18next|inbox|context~>pr",
+    "reason": "identity"
+   },
+   {
+    "key": "i18next|settings|managedWebhookColumnName",
+    "reason": "identity"
    }
   ],
-  "rejected": 297,
+  "rejected": 276,
   "rejectedRecordsRaw": 809,
   "rejectedByClass": {
-   "i18next": 213,
+   "i18next": 193,
    "pack-A": 35,
    "pack-B": 40,
-   "review": 9
+   "review": 8
   },
   "rejectedByReason": {
-   "identity": 287,
-   "no-cjk": 4,
+   "identity": 270,
+   "no-cjk": 3,
    "brand-swapped": 1,
-   "placeholder-mismatch": 2,
-   "identifier-changed": 3
+   "identifier-changed": 2
   },
   "brandRejected": 1,
-  "remaining": 6430,
+  "remaining": 536,
   "remainingByClass": {
-   "i18next": 6106,
-   "review": 158,
+   "i18next": 357,
+   "review": 13,
    "pack-A": 21,
    "pack-B": 145
   }
@@ -557,6 +582,743 @@
     "mtime": "2026-11-14T04:49:56.006Z"
    },
    {
+    "file": "fill-rest-01-1.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 23328,
+    "rows": 100,
+    "okRecords": 100,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:17:53.544Z"
+   },
+   {
+    "file": "fill-rest-01-2.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 22362,
+    "rows": 100,
+    "okRecords": 100,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:17:53.544Z"
+   },
+   {
+    "file": "fill-rest-01-3.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 21907,
+    "rows": 100,
+    "okRecords": 100,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:17:53.549Z"
+   },
+   {
+    "file": "fill-rest-01-4.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 21953,
+    "rows": 100,
+    "okRecords": 100,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:17:53.549Z"
+   },
+   {
+    "file": "fill-rest-01-5.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 23328,
+    "rows": 100,
+    "okRecords": 100,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:17:53.549Z"
+   },
+   {
+    "file": "fill-rest-01-6.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 922,
+    "rows": 6,
+    "okRecords": 6,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:17:53.553Z"
+   },
+   {
+    "file": "fill-rest-02-1.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 18486,
+    "rows": 100,
+    "okRecords": 100,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:21:43.327Z"
+   },
+   {
+    "file": "fill-rest-02-2.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 19365,
+    "rows": 100,
+    "okRecords": 100,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:21:43.329Z"
+   },
+   {
+    "file": "fill-rest-02-3.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 21154,
+    "rows": 100,
+    "okRecords": 100,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:21:43.330Z"
+   },
+   {
+    "file": "fill-rest-02-4.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 22001,
+    "rows": 100,
+    "okRecords": 100,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:21:43.332Z"
+   },
+   {
+    "file": "fill-rest-02-5.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 20432,
+    "rows": 100,
+    "okRecords": 100,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:21:43.334Z"
+   },
+   {
+    "file": "fill-rest-02-6.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 3143,
+    "rows": 15,
+    "okRecords": 15,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:21:43.357Z"
+   },
+   {
+    "file": "fill-rest-03-1.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 20214,
+    "rows": 89,
+    "okRecords": 89,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:19:24.150Z"
+   },
+   {
+    "file": "fill-rest-03-2.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 22883,
+    "rows": 100,
+    "okRecords": 100,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:25:12.106Z"
+   },
+   {
+    "file": "fill-rest-03-3.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 19311,
+    "rows": 96,
+    "okRecords": 96,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:25:12.561Z"
+   },
+   {
+    "file": "fill-rest-03-4.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 22906,
+    "rows": 99,
+    "okRecords": 99,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:22:54.208Z"
+   },
+   {
+    "file": "fill-rest-03-5.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 18742,
+    "rows": 87,
+    "okRecords": 87,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:23:57.442Z"
+   },
+   {
+    "file": "fill-rest-03-6.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 5346,
+    "rows": 16,
+    "okRecords": 16,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:24:31.026Z"
+   },
+   {
+    "file": "fill-rest-04-1.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 17479,
+    "rows": 84,
+    "okRecords": 84,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:21:05.013Z"
+   },
+   {
+    "file": "fill-rest-04-2.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 18396,
+    "rows": 84,
+    "okRecords": 84,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:21:05.015Z"
+   },
+   {
+    "file": "fill-rest-04-3.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 18092,
+    "rows": 84,
+    "okRecords": 84,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:21:05.015Z"
+   },
+   {
+    "file": "fill-rest-04-4.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 19628,
+    "rows": 84,
+    "okRecords": 84,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:21:05.021Z"
+   },
+   {
+    "file": "fill-rest-04-5.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 17418,
+    "rows": 84,
+    "okRecords": 84,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:21:05.025Z"
+   },
+   {
+    "file": "fill-rest-04-6.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 17461,
+    "rows": 82,
+    "okRecords": 82,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:21:05.028Z"
+   },
+   {
+    "file": "fill-rest-05-1.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 17717,
+    "rows": 96,
+    "okRecords": 96,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:22:16.896Z"
+   },
+   {
+    "file": "fill-rest-05-2.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 19272,
+    "rows": 96,
+    "okRecords": 96,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:22:16.899Z"
+   },
+   {
+    "file": "fill-rest-05-3.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 22015,
+    "rows": 96,
+    "okRecords": 96,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:22:16.902Z"
+   },
+   {
+    "file": "fill-rest-05-4.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 22493,
+    "rows": 96,
+    "okRecords": 96,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:22:16.906Z"
+   },
+   {
+    "file": "fill-rest-05-5.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 22482,
+    "rows": 95,
+    "okRecords": 95,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:22:16.909Z"
+   },
+   {
+    "file": "fill-rest-06-1.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 19711,
+    "rows": 91,
+    "okRecords": 91,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:19:39.293Z"
+   },
+   {
+    "file": "fill-rest-06-2.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 18020,
+    "rows": 98,
+    "okRecords": 98,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:20:01.591Z"
+   },
+   {
+    "file": "fill-rest-06-3.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 25125,
+    "rows": 99,
+    "okRecords": 99,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:21:14.806Z"
+   },
+   {
+    "file": "fill-rest-06-4.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 28254,
+    "rows": 99,
+    "okRecords": 99,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:21:50.059Z"
+   },
+   {
+    "file": "fill-rest-06-5.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 28161,
+    "rows": 100,
+    "okRecords": 100,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:22:26.134Z"
+   },
+   {
+    "file": "fill-rest-06-6.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 5540,
+    "rows": 22,
+    "okRecords": 22,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:22:50.611Z"
+   },
+   {
+    "file": "fill-rest-07-1.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 23542,
+    "rows": 100,
+    "okRecords": 100,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:21:17.050Z"
+   },
+   {
+    "file": "fill-rest-07-2.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 24562,
+    "rows": 100,
+    "okRecords": 100,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:21:17.053Z"
+   },
+   {
+    "file": "fill-rest-07-3.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 24213,
+    "rows": 100,
+    "okRecords": 100,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:21:17.058Z"
+   },
+   {
+    "file": "fill-rest-07-4.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 20164,
+    "rows": 100,
+    "okRecords": 100,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:21:17.060Z"
+   },
+   {
+    "file": "fill-rest-07-5.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 20031,
+    "rows": 100,
+    "okRecords": 100,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:21:17.064Z"
+   },
+   {
+    "file": "fill-rest-08-1.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 19639,
+    "rows": 91,
+    "okRecords": 91,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:23:40.717Z"
+   },
+   {
+    "file": "fill-rest-08-2.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 21776,
+    "rows": 77,
+    "okRecords": 77,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:23:40.720Z"
+   },
+   {
+    "file": "fill-rest-08-3.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 21924,
+    "rows": 99,
+    "okRecords": 99,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:23:40.722Z"
+   },
+   {
+    "file": "fill-rest-08-4.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 19843,
+    "rows": 99,
+    "okRecords": 99,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:23:40.723Z"
+   },
+   {
+    "file": "fill-rest-08-5.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 20893,
+    "rows": 95,
+    "okRecords": 95,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:23:40.725Z"
+   },
+   {
+    "file": "fill-rest-08-6.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 5634,
+    "rows": 24,
+    "okRecords": 24,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:23:40.726Z"
+   },
+   {
+    "file": "fill-rest-09-1.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 27525,
+    "rows": 100,
+    "okRecords": 100,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:20:49.738Z"
+   },
+   {
+    "file": "fill-rest-09-2.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 25330,
+    "rows": 100,
+    "okRecords": 100,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:20:49.741Z"
+   },
+   {
+    "file": "fill-rest-09-3.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 21726,
+    "rows": 100,
+    "okRecords": 100,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:20:49.743Z"
+   },
+   {
+    "file": "fill-rest-09-4.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 21687,
+    "rows": 100,
+    "okRecords": 100,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:20:49.745Z"
+   },
+   {
+    "file": "fill-rest-09-5.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 20813,
+    "rows": 93,
+    "okRecords": 93,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:20:49.747Z"
+   },
+   {
+    "file": "fill-rest-10-1.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 18960,
+    "rows": 100,
+    "okRecords": 100,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:21:26.210Z"
+   },
+   {
+    "file": "fill-rest-10-2.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 22711,
+    "rows": 100,
+    "okRecords": 100,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:21:26.222Z"
+   },
+   {
+    "file": "fill-rest-10-3.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 18851,
+    "rows": 100,
+    "okRecords": 100,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:21:26.234Z"
+   },
+   {
+    "file": "fill-rest-10-4.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 18041,
+    "rows": 100,
+    "okRecords": 100,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:21:26.239Z"
+   },
+   {
+    "file": "fill-rest-10-5.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 13220,
+    "rows": 67,
+    "okRecords": 67,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:21:26.244Z"
+   },
+   {
+    "file": "fill-rest-11-1.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 22351,
+    "rows": 100,
+    "okRecords": 100,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:20:47.930Z"
+   },
+   {
+    "file": "fill-rest-11-2.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 22188,
+    "rows": 97,
+    "okRecords": 97,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:20:47.936Z"
+   },
+   {
+    "file": "fill-rest-11-3.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 25229,
+    "rows": 100,
+    "okRecords": 100,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:20:47.938Z"
+   },
+   {
+    "file": "fill-rest-11-4.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 24013,
+    "rows": 100,
+    "okRecords": 100,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:20:47.944Z"
+   },
+   {
+    "file": "fill-rest-11-5.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 21933,
+    "rows": 97,
+    "okRecords": 97,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:20:47.947Z"
+   },
+   {
+    "file": "fill-rest-11-6.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 5107,
+    "rows": 24,
+    "okRecords": 24,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:20:47.960Z"
+   },
+   {
+    "file": "fill-rest-12-1.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 28067,
+    "rows": 98,
+    "okRecords": 98,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:22:13.909Z"
+   },
+   {
+    "file": "fill-rest-12-2.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 19600,
+    "rows": 95,
+    "okRecords": 95,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:22:13.939Z"
+   },
+   {
+    "file": "fill-rest-12-3.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 19463,
+    "rows": 102,
+    "okRecords": 102,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:22:13.942Z"
+   },
+   {
+    "file": "fill-rest-12-4.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 18271,
+    "rows": 95,
+    "okRecords": 95,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:22:13.943Z"
+   },
+   {
+    "file": "fill-rest-12-5.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 20270,
+    "rows": 93,
+    "okRecords": 93,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T11:22:13.946Z"
+   },
+   {
     "file": "fill-termfix-1794590258009-17740.jsonl",
     "kind": "fill",
     "machine": "main",
@@ -582,9 +1344,9 @@
   "targets": [],
   "byMachine": {
    "main": {
-    "okRecords": 15814,
-    "keys": 11644,
-    "rejectedRecords": 297,
+    "okRecords": 21758,
+    "keys": 17561,
+    "rejectedRecords": 276,
     "files": [
      "fill-1794564209416-2908.jsonl",
      "fill-1794564296395-26640.jsonl",
@@ -616,7 +1378,74 @@
      "fill-glm53f2-2.jsonl",
      "fill-glm53f2-3.jsonl",
      "fill-glm53f2-4.jsonl",
-     "fill-termfix2-1794634217986.jsonl"
+     "fill-termfix2-1794634217986.jsonl",
+     "fill-rest-01-1.jsonl",
+     "fill-rest-01-2.jsonl",
+     "fill-rest-01-3.jsonl",
+     "fill-rest-01-4.jsonl",
+     "fill-rest-01-5.jsonl",
+     "fill-rest-01-6.jsonl",
+     "fill-rest-03-1.jsonl",
+     "fill-rest-06-1.jsonl",
+     "fill-rest-06-2.jsonl",
+     "fill-rest-11-1.jsonl",
+     "fill-rest-11-2.jsonl",
+     "fill-rest-11-3.jsonl",
+     "fill-rest-11-4.jsonl",
+     "fill-rest-11-5.jsonl",
+     "fill-rest-11-6.jsonl",
+     "fill-rest-09-1.jsonl",
+     "fill-rest-09-2.jsonl",
+     "fill-rest-09-3.jsonl",
+     "fill-rest-09-4.jsonl",
+     "fill-rest-09-5.jsonl",
+     "fill-rest-04-1.jsonl",
+     "fill-rest-04-2.jsonl",
+     "fill-rest-04-3.jsonl",
+     "fill-rest-04-4.jsonl",
+     "fill-rest-04-5.jsonl",
+     "fill-rest-04-6.jsonl",
+     "fill-rest-06-3.jsonl",
+     "fill-rest-07-1.jsonl",
+     "fill-rest-07-2.jsonl",
+     "fill-rest-07-3.jsonl",
+     "fill-rest-07-4.jsonl",
+     "fill-rest-07-5.jsonl",
+     "fill-rest-10-1.jsonl",
+     "fill-rest-10-2.jsonl",
+     "fill-rest-10-3.jsonl",
+     "fill-rest-10-4.jsonl",
+     "fill-rest-10-5.jsonl",
+     "fill-rest-02-1.jsonl",
+     "fill-rest-02-2.jsonl",
+     "fill-rest-02-3.jsonl",
+     "fill-rest-02-4.jsonl",
+     "fill-rest-02-5.jsonl",
+     "fill-rest-02-6.jsonl",
+     "fill-rest-06-4.jsonl",
+     "fill-rest-12-1.jsonl",
+     "fill-rest-12-2.jsonl",
+     "fill-rest-12-3.jsonl",
+     "fill-rest-12-4.jsonl",
+     "fill-rest-12-5.jsonl",
+     "fill-rest-05-1.jsonl",
+     "fill-rest-05-2.jsonl",
+     "fill-rest-05-3.jsonl",
+     "fill-rest-05-4.jsonl",
+     "fill-rest-05-5.jsonl",
+     "fill-rest-06-5.jsonl",
+     "fill-rest-06-6.jsonl",
+     "fill-rest-03-4.jsonl",
+     "fill-rest-08-1.jsonl",
+     "fill-rest-08-2.jsonl",
+     "fill-rest-08-3.jsonl",
+     "fill-rest-08-4.jsonl",
+     "fill-rest-08-5.jsonl",
+     "fill-rest-08-6.jsonl",
+     "fill-rest-03-5.jsonl",
+     "fill-rest-03-6.jsonl",
+     "fill-rest-03-2.jsonl",
+     "fill-rest-03-3.jsonl"
     ]
    }
   },
@@ -905,28 +1734,28 @@
  },
  "files": {
   "zh.fill.translation.json": {
-   "sha256": "9211456fa8596dac34d4601864e510b5fee6b7cbf707a281b052965aba69cf47",
-   "bytes": 1780471,
+   "sha256": "090849bc4949319d980bfd552ea6bdc17ed91b53e3d81373376d06d32879f0c0",
+   "bytes": 3444213,
    "role": "mt-fill"
   },
   "zh.fill.review.json": {
-   "sha256": "9fd61d409ff019dc651ad290f78297673f9961d4cc80d19bf7faafac120ca964",
-   "bytes": 103385,
+   "sha256": "941033f712b67ef8205ef7da3fa6c0022e1af90ed7559600b164c383ce972a9c",
+   "bytes": 145753,
    "role": "mt-fill"
   },
   "langpack.fill.json": {
-   "sha256": "af2263a0c3839ff1d6d7f8d7d692663d697a747ae793f55d63d4e68d31135195",
-   "bytes": 2283376,
+   "sha256": "d1304d1e2af58d5f0431c314882fc3ad7af89e504683edca2d442bfb940e5e7e",
+   "bytes": 2360570,
    "role": "mt-fill"
   },
   "webapp.translation.json": {
-   "sha256": "7c4a16faf18eac38d9d0719b05cfc449b47be8561727f8def8dbcb9bc090030f",
-   "bytes": 978910,
+   "sha256": "8cda8978577e8532401218c9ff3557f63f1a26eb70f0d8f61657710e0a337959",
+   "bytes": 1363789,
    "role": "dict"
   },
   "webapp.review.json": {
-   "sha256": "3cd31ca92a49f621e48327e356db4deedd7ff2e45d2e43d0b351d73b6be75341",
-   "bytes": 53858,
+   "sha256": "9d3b5a6de717bbf7eb541b1fbf046d91b03ef8eab23f44e741fb3ce2c64d252d",
+   "bytes": 61874,
    "role": "dict"
   },
   "nls.devin.json": {
@@ -940,12 +1769,12 @@
    "role": "dict"
   },
   "dom.json": {
-   "sha256": "7f6a3b646955db5c2763370c0315ff1b025d4b86c5b267f163c1dab80f1f99af",
-   "bytes": 1323322,
+   "sha256": "1959cb00ff2ad7c14c866cf460fb33fe6ae6266a7bd7a813375ebcd47bb7732f",
+   "bytes": 1323420,
    "role": "dict"
   },
   "mt-queue.json": {
-   "sha256": "2f18507b4ca2b8d10b9c85b448304e4b79f9e400130d072fcb70614b3ee454ce",
+   "sha256": "48efce5c077162929bda5d97e648a6e5bf4f48b59383584013e2c542c4b42cfb",
    "bytes": 3632179,
    "role": "dict"
   },
@@ -955,13 +1784,13 @@
    "role": "dict"
   },
   "report.json": {
-   "sha256": "5735bbbf3d87faa99e41ee8af4f19f84d74367f49542abb356a8fdcd5f4c0b2a",
-   "bytes": 26996,
+   "sha256": "b0870d9bd1c0e2c0f7509f2539068437b0ff6799ae861aa9c8a2a994e644624b",
+   "bytes": 27100,
    "role": "dict"
   },
   "plural-report.json": {
-   "sha256": "fbd4746c3bfdba52b09bc6349ce884880009151837a65fa532031c8763046755",
-   "bytes": 2233,
+   "sha256": "7d023768f0f6852aa5ca8260a8d1df9c1a8803d8bf1043ecc8f0abcd68da921a",
+   "bytes": 2435,
    "role": "dict"
   },
   "dropped-keys.json": {
@@ -973,11 +1802,11 @@
  "fills": {
   "translation": {
    "name": "zh.fill.translation.json",
-   "entries": 5272
+   "entries": 11021
   },
   "review": {
    "name": "zh.fill.review.json",
-   "entries": 310
+   "entries": 455
   },
   "langpack": {
    "name": "langpack.fill.json",

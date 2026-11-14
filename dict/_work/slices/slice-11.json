@@ -1,0 +1,3146 @@
+[
+ {
+  "ns": "workspace",
+  "key": "explorer~>download",
+  "en": "Download",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "explorer~>upload",
+  "en": "Upload…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "explorer~>copyPath",
+  "en": "Copy Path",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "explorer~>copyRelativePath",
+  "en": "Copy Relative Path",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "explorer~>rename",
+  "en": "Rename…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "explorer~>openAsWorkspaceRoot",
+  "en": "Open as Workspace Root",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "explorer~>resetWorkspaceRoot",
+  "en": "Reset Workspace Root",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "explorer~>showAllRepositories",
+  "en": "Show all repositories",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "explorer~>branches",
+  "en": "Branches",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "explorer~>openAll",
+  "en": "Open all",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "explorer~>openRepository",
+  "en": "Open repository",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "explorer~>openWorktree",
+  "en": "Open worktree",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "explorer~>branchChanges",
+  "en": "Branch changes",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "explorer~>comparedWith",
+  "en": "{{branch}} compared with {{baseRef}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "explorer~>repository",
+  "en": "Repository",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "explorer~>failedToFindRepositories",
+  "en": "Failed to find workspace repositories",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "explorer~>failedToLoadBranchChanges",
+  "en": "Failed to load branch changes",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "explorer~>failedToLoadFiles",
+  "en": "Failed to load workspace files",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "explorer~>devinAsleep",
+  "en": "Devin is asleep",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "explorer~>sessionEnded",
+  "en": "This session has ended",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "explorer~>devinWaking",
+  "en": "Devin is waking up",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "explorer~>couldNotConnect",
+  "en": "Couldn't connect to Devin's computer",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "explorer~>connecting",
+  "en": "Connecting to Devin's computer",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "explorer~>noRepositories",
+  "en": "No Git repositories found",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "explorer~>noBranchChanges",
+  "en": "No branch changes found",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "explorer~>search~>failed",
+  "en": "Search failed.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "explorer~>search~>searching",
+  "en": "Searching…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "explorer~>search~>noResults",
+  "en": "No results found.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "explorer~>search~>fileCount_one",
+  "en": "{{count}} file",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "explorer~>search~>fileCount_other",
+  "en": "{{count}} files",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "explorer~>search~>resultCount_one",
+  "en": "{{count}} result in {{files}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "explorer~>search~>resultCount_other",
+  "en": "{{count}} results in {{files}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "explorer~>search~>resultCountCapped",
+  "en": "More than {{count}} results in {{files}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "explorer~>search~>hitLabel",
+  "en": "{{text}}, {{path}} line {{line}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "diffLanguage~>definitionCount_one",
+  "en": "{{count}} definition. Click to open it.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "diffLanguage~>definitionCount_other",
+  "en": "{{count}} definitions. Click to choose one.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "diffLanguage~>definitionChoices_one",
+  "en": "{{count}} definition",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "diffLanguage~>definitionChoices_other",
+  "en": "{{count}} definitions",
+  "cls": "i18next"
+ },
+ {
+  "ns": "workspace",
+  "key": "diffLanguage~>loadingProject",
+  "en": "Loading code intelligence…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "mergeManager~>title",
+  "en": "Autoapprover rules",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "mergeManager~>help",
+  "en": "Choose which pull requests Autoapprover evaluates. It runs on every push.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "mergeManager~>empty",
+  "en": "No Autoapprover rules yet",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "mergeManager~>emptyDescription",
+  "en": "Rules choose which pull requests Autoapprover evaluates and approves on your behalf.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "mergeManager~>addRule",
+  "en": "Add Autoapprover rule",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "mergeManager~>deleteRuleDescription",
+  "en": "Autoapprover will no longer run on pull requests matched only by this rule.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "mergeManager~>exclusionsTitle",
+  "en": "Autoapprover exclusions",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "mergeManager~>exclusionsHelp",
+  "en": "Autoapprover never runs on PRs that match an exclusion, even if a rule enrolls them. Automatic review is not affected.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "mergeManager~>addExclusion",
+  "en": "Add Autoapprover exclusion",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "mergeManager~>deleteExclusionDescription",
+  "en": "Autoapprover may run on pull requests matched by this exclusion after it is deleted.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "reviewer~>title",
+  "en": "Rules",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "reviewer~>help",
+  "en": "Choose which pull requests this reviewer checks.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "reviewer~>empty",
+  "en": "No rules yet",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "reviewer~>emptyDescription",
+  "en": "This reviewer does not run on any pull request.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "reviewer~>runWithReview",
+  "en": "Run with Devin Review",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "reviewer~>runWithReviewDescription",
+  "en": "Always run this custom reviewer when Devin Review runs.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "reviewer~>addRule",
+  "en": "Add reviewer rule",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "reviewer~>deleteRuleDescription",
+  "en": "This reviewer will no longer run on pull requests matched only by this rule.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "reviewer~>exclusionsTitle",
+  "en": "Exclusions",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "reviewer~>exclusionsHelp",
+  "en": "This reviewer never runs on PRs that match an exclusion, even if a rule enrolls them. Automatic review and other reviewers are not affected.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "reviewer~>addExclusion",
+  "en": "Add reviewer exclusion",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "reviewer~>deleteExclusionDescription",
+  "en": "This reviewer may run on pull requests matched by this exclusion after it is deleted.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "groups~>exclusions",
+  "en": "Exclusions",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "groups~>triggers",
+  "en": "Triggers",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "groups~>mergeManager",
+  "en": "Autoapprover rules",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "groups~>mergeManagerExclusions",
+  "en": "Autoapprover exclusions",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "groups~>reviewer",
+  "en": "Reviewer rules",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "groups~>reviewerExclusions",
+  "en": "Reviewer exclusions",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "groupCount~>repositories_one",
+  "en": "{{count}} repository",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "groupCount~>repositories_other",
+  "en": "{{count}} repositories",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "groupCount~>users_one",
+  "en": "{{count}} user",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "groupCount~>users_other",
+  "en": "{{count}} users",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "groupCount~>advanced_one",
+  "en": "{{count}} advanced rule",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "groupCount~>advanced_other",
+  "en": "{{count}} advanced rules",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "excludedGroupCount~>repositories_one",
+  "en": "{{count}} excluded repository",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "excludedGroupCount~>repositories_other",
+  "en": "{{count}} excluded repositories",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "excludedGroupCount~>users_one",
+  "en": "{{count}} excluded user",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "excludedGroupCount~>users_other",
+  "en": "{{count}} excluded users",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "excludedGroupCount~>advanced_one",
+  "en": "{{count}} advanced exclusion",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "excludedGroupCount~>advanced_other",
+  "en": "{{count}} advanced exclusions",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "capability~>available",
+  "en": "You can edit this scope.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "capability~>readonly",
+  "en": "View only. Ask a Devin admin to change it.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "capability~>inaccessible",
+  "en": "Its {{provider}} connection was removed, so no webhooks arrive. Ask a Devin admin to reconnect {{provider}} and add this rule again.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "capability~>inaccessible_admin",
+  "en": "Its {{provider}} connection was removed, so no webhooks arrive. Remove this rule, reconnect {{provider}}, and add it again.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "capability~>github_pat_unsupported",
+  "en": "Connected with a personal access token, which sends no webhooks. Ask a Devin admin to install the GitHub App.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "capability~>github_pat_unsupported_admin",
+  "en": "Connected with a personal access token, which sends no webhooks. Install the GitHub App.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "capability~>relink_required",
+  "en": "The GitHub App is no longer installed, so {{provider}} sends no webhooks. Ask a Devin admin to reconnect {{provider}}.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "capability~>relink_required_admin",
+  "en": "The GitHub App is no longer installed, so {{provider}} sends no webhooks.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "capability~>unsupported",
+  "en": "Devin doesn't receive pull request webhooks from {{provider}} yet.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "capability~>prefix_disabled",
+  "en": "Prefix rules aren't enabled for your account. View only.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "capability~>broader_grant_required",
+  "en": "You don't have access to {{target}} in Devin. Ask a Devin admin.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "capability~>broader_grant_required_admin",
+  "en": "You don't have access to {{target}} in Devin.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "capability~>personalAdvanced",
+  "en": "Only account administrators can change the filters on a personal scope. You can still change when it reviews or remove it.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "shortFields~>author",
+  "en": "author",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "shortFields~>reviewer",
+  "en": "reviewer",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "shortFields~>label",
+  "en": "label",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "shortFields~>author_type",
+  "en": "author type",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "shortFields~>originated_by",
+  "en": "originated by Devin",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "shortFields~>not_originated_by",
+  "en": "not originated by Devin",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "shortFields~>repository",
+  "en": "repo",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "shortFields~>title",
+  "en": "title",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "shortFields~>source_branch",
+  "en": "source branch",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "shortFields~>target_branch",
+  "en": "target branch",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "shortFields~>changed_file",
+  "en": "files",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "shortFields~>line_diff",
+  "en": "size",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "access~>permission_required",
+  "en": "You do not have permission to manage automatic review.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "add~>advanced",
+  "en": "Add advanced rule",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "addKind~>account~>label",
+  "en": "Entire account",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "addKind~>account~>description",
+  "en": "Every repository on every connection.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "addKind~>organization~>description",
+  "en": "Every repository in one organization.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "addKind~>prefix~>label",
+  "en": "Add GitHub repository prefix",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "addKind~>prefix~>description",
+  "en": "GitHub repositories whose path starts with a prefix.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "addKind~>repository~>label",
+  "en": "Add single repository",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "addKind~>repository~>description",
+  "en": "One repository.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "addKind~>user~>description",
+  "en": "Every pull request one account member authors.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "scopeKind~>account",
+  "en": "All repositories",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "scopeKind~>organization",
+  "en": "Organization",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "scopeKind~>prefix",
+  "en": "Repository prefix",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "scopeKind~>repository",
+  "en": "Repository",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "scopeKind~>user",
+  "en": "Member",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "cardTargetType~>ariaLabelWithValue",
+  "en": "Target type: {{type}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "cardTargetType~>repository",
+  "en": "Repository",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "cardTargetType~>organization",
+  "en": "Organization",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "cardTargetType~>prefix",
+  "en": "Repository prefix",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "cardTargetType~>member",
+  "en": "Member",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "targetsList",
+  "en": "{{targets, list(type: unit)}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "addNamespace~>github~>label",
+  "en": "Add GitHub organization",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "addNamespace~>github~>description",
+  "en": "Every repository in one GitHub organization.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "addNamespace~>gitlab~>label",
+  "en": "Add GitLab group",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "addNamespace~>gitlab~>description",
+  "en": "Every repository in one GitLab group.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "addNamespace~>bitbucket~>label",
+  "en": "Add Bitbucket workspace",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "addNamespace~>bitbucket~>description",
+  "en": "Every repository in one Bitbucket workspace.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "addNamespace~>azure_devops~>label",
+  "en": "Add Azure DevOps project",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "addNamespace~>azure_devops~>description",
+  "en": "Every repository in one Azure DevOps project.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "addNamespace~>bitbucket_data_center~>label",
+  "en": "Add Bitbucket project",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "addNamespace~>bitbucket_data_center~>description",
+  "en": "Every repository in one Bitbucket project.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "addNamespace~>p4~>label",
+  "en": "Add Perforce depot",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "addNamespace~>p4~>description",
+  "en": "Every path in one Perforce depot.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "addNamespace~>gerrit~>label",
+  "en": "Add Gerrit parent project",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "addNamespace~>gerrit~>description",
+  "en": "Every project under one Gerrit parent project.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "entity~>prefix",
+  "en": "repository prefix",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "entity~>repository",
+  "en": "repository",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "entity~>user",
+  "en": "member",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "scopeKindDescription~>account",
+  "en": "Every pull request in this Devin account's linked repositories.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "scopeKindDescription~>prefix",
+  "en": "Repositories whose path starts with a prefix.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "scopeKindDescription~>repository",
+  "en": "One repository.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "scopeKindDescription~>user",
+  "en": "Every pull request one account member authors.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "namespaceKind~>github~>label",
+  "en": "GitHub organization",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "namespaceKind~>github~>description",
+  "en": "Every repository in this GitHub organization.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "namespaceKind~>gitlab~>label",
+  "en": "GitLab group",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "namespaceKind~>gitlab~>description",
+  "en": "Every repository in this GitLab group.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "namespaceKind~>bitbucket~>label",
+  "en": "Bitbucket workspace",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "namespaceKind~>bitbucket~>description",
+  "en": "Every repository in this Bitbucket workspace.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "namespaceKind~>azure_devops~>label",
+  "en": "Azure DevOps project",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "namespaceKind~>azure_devops~>description",
+  "en": "Every repository in this Azure DevOps project.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "namespaceKind~>bitbucket_data_center~>label",
+  "en": "Bitbucket project",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "namespaceKind~>bitbucket_data_center~>description",
+  "en": "Every repository in this Bitbucket project.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "namespaceKind~>p4~>label",
+  "en": "Perforce depot",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "namespaceKind~>p4~>description",
+  "en": "Every path in this Perforce depot.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "namespaceKind~>gerrit~>label",
+  "en": "Gerrit parent project",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "namespaceKind~>gerrit~>description",
+  "en": "Every project under this Gerrit parent project.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "warning~>github_pat~>admin",
+  "en": "Connected with a personal access token, which sends no webhooks.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "warning~>github_pat~>nonAdmin",
+  "en": "Connected with a personal access token, which sends no webhooks. Ask a Devin admin to install the GitHub App.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "warning~>relink_required~>admin",
+  "en": "The GitHub App is no longer installed, so {{provider}} sends no webhooks.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "warning~>relink_required~>nonAdmin",
+  "en": "The GitHub App is no longer installed, so {{provider}} sends no webhooks. Ask a Devin admin to reconnect {{provider}}.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "warning~>unavailable~>admin",
+  "en": "Devin doesn't receive pull request webhooks from {{provider}} yet.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "warning~>unavailable~>nonAdmin",
+  "en": "Devin doesn't receive pull request webhooks from {{provider}} yet.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "warning~>missing~>admin",
+  "en": "Its {{provider}} connection was removed, so no webhooks arrive. Remove this rule, reconnect {{provider}}, and add it again.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "warning~>missing~>nonAdmin",
+  "en": "Its {{provider}} connection was removed, so no webhooks arrive. Ask a Devin admin to reconnect {{provider}} and add this rule again.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "scopedTriggers",
+  "key": "target~>organization",
+  "en": "all of {{name}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "autoreviewTriggers",
+  "key": "userScopeDevin",
+  "en": "Devin",
+  "cls": "i18next"
+ },
+ {
+  "ns": "autoreviewTriggers",
+  "key": "effort~>with",
+  "en": "with",
+  "cls": "i18next"
+ },
+ {
+  "ns": "autoreviewTriggers",
+  "key": "effort~>normal",
+  "en": "Normal effort",
+  "cls": "i18next"
+ },
+ {
+  "ns": "autoreviewTriggers",
+  "key": "effort~>ultra",
+  "en": "Ultra effort",
+  "cls": "i18next"
+ },
+ {
+  "ns": "autoreviewTriggers",
+  "key": "effort~>default",
+  "en": "Organization default",
+  "cls": "i18next"
+ },
+ {
+  "ns": "autoreviewTriggers",
+  "key": "effort~>defaultWithLevel",
+  "en": "Organization default ({{level}})",
+  "cls": "i18next"
+ },
+ {
+  "ns": "autoreviewTriggers",
+  "key": "effort~>defaultDescription",
+  "en": "Uses the default effort level from Review settings.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "autoreviewTriggers",
+  "key": "effort~>normalDescription",
+  "en": "An in-depth review with great price-performance.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "autoreviewTriggers",
+  "key": "effort~>ultraDescription",
+  "en": "A very thorough review at a higher cost.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "autoreviewTriggers",
+  "key": "cadence~>everyPushPermissionRequired",
+  "en": "You don’t have permission to review on every push. Contact your enterprise admin to request access.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "autoreviewTriggers",
+  "key": "cadence~>wheneverReviewRunsDescription",
+  "en": "Joins every review of a matching PR, however that review was started",
+  "cls": "i18next"
+ },
+ {
+  "ns": "autoreviewTriggers",
+  "key": "start~>prReadyDescription",
+  "en": "The PR is opened in a ready to review state or is marked as ready to review.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "autoreviewTriggers",
+  "key": "authorTypes~>devin",
+  "en": "Devin",
+  "cls": "i18next"
+ },
+ {
+  "ns": "autoreviewTriggers",
+  "key": "fields~>originated_by",
+  "en": "Originated by Devin",
+  "cls": "i18next"
+ },
+ {
+  "ns": "autoreviewTriggers",
+  "key": "fields~>not_originated_by",
+  "en": "Not originated by Devin",
+  "cls": "i18next"
+ },
+ {
+  "ns": "taskTracker",
+  "key": "status~>canceled",
+  "en": "Canceled",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "mode~>shadow",
+  "en": "Shadow",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "mode~>enforce",
+  "en": "Enforce",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "modeDescription~>enforcePending",
+  "en": "Switching to enforce: writing repository grants. This can take a few minutes.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "modeDescription~>shadow",
+  "en": "Computes what would change without writing any repository grants.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "modeDescription~>enforce",
+  "en": "Adds and removes repository grants to match GitHub. Changing mode makes the next pass re-list everything.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "status~>idle",
+  "en": "Idle",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "status~>running",
+  "en": "Running",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "status~>paused",
+  "en": "Paused",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "status~>suspended",
+  "en": "Suspended",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "status~>error",
+  "en": "Error",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "statusDescription~>running",
+  "en": "A sync pass is in progress.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "statusDescription~>paused",
+  "en": "The last pass hit its call budget and resumes on the next scheduled run.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "statusDescription~>suspended",
+  "en": "The GitHub App installation is suspended. Nothing runs until it is unsuspended on GitHub. If it already is, Sync now checks the installation again.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "errorSummary~>unauthorized",
+  "en": "The provider rejected this connection's credentials. Check that its token has not expired or been revoked.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "errorSummary~>forbidden",
+  "en": "The provider refused the request. Check that this connection's token still has the access sync needs.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "health~>title",
+  "en": "Installation health",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "health~>checked",
+  "en": "Checked",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "health~>description",
+  "en": "Whether the GitHub App installation has the permissions and events team sync needs.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "health~>notCheckedTitle",
+  "en": "Not checked yet",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "health~>notChecked",
+  "en": "Permissions are checked at the start of every sync. Run a sync to check them now.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "health~>pending",
+  "en": "Pending",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "health~>accepted",
+  "en": "Permissions accepted",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "health~>missingTitle",
+  "en": "Permissions or events missing",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "health~>missingPermissions",
+  "en": "Missing permissions: {{list}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "health~>missingEvents",
+  "en": "Missing events: {{list}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "health~>actionNeeded",
+  "en": "Action needed",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "health~>suspended",
+  "en": "Installation suspended since",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "health~>reviewAndAccept",
+  "en": "Review and accept on GitHub",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "health~>openInstallation",
+  "en": "Open installation on GitHub",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "health~>editAppPermissions",
+  "en": "Edit App permissions",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "health~>gerritTitle",
+  "en": "Service account health",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "health~>gerritDescription",
+  "en": "Whether the Gerrit service account can read project access rules. It needs read on refs/meta/config (or Administrate Server); without it every project looks empty to sync.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "health~>gerritAccepted",
+  "en": "Access rules readable",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "health~>gerritMissingTitle",
+  "en": "Access rules not readable",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "health~>gerritMissingCapabilities",
+  "en": "Missing: {{list}}. In Gerrit, grant the service account Read on refs/meta/config in All-Projects (or the Administrate Server capability), then run a sync.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "stats~>title",
+  "en": "Last pass",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "stats~>teamsSeen",
+  "en": "Teams seen",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "stats~>reposSeen",
+  "en": "Repositories seen",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "stats~>grantsAdded",
+  "en": "Grants added",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "stats~>grantsRemoved",
+  "en": "Grants removed",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "stats~>unmatchedUsers",
+  "en": "Unmatched users",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "stats~>unmatchedRepos",
+  "en": "Unmatched repositories",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "stats~>warnings_one",
+  "en": "{{count}} warning",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "stats~>warnings_other",
+  "en": "{{count}} warnings",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "manual~>title",
+  "en": "Manual sync",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "manual~>syncNow",
+  "en": "Sync now",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "manual~>syncNowDescription",
+  "en": "Run a full pass now instead of waiting for the next scheduled run.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "manual~>refreshOrgAccess",
+  "en": "Refresh org access",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "manual~>refreshOrgAccessDescription",
+  "en": "Re-list organization owners, the default repository permission and organization roles only.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "manual~>refresh",
+  "en": "Refresh",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "runs~>title",
+  "en": "Run history",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "runs~>description",
+  "en": "Recent sync passes and org access refreshes, newest first.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "runs~>empty",
+  "en": "No runs yet.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "runs~>loadFailed",
+  "en": "Couldn't load run history.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "runs~>loadMore",
+  "en": "Load more",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "runs~>run",
+  "en": "Run",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "runs~>statusColumn",
+  "en": "Status",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "runs~>started",
+  "en": "Started",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "runs~>duration",
+  "en": "Duration",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "runs~>paidCalls",
+  "en": "Calls",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "runs~>grants",
+  "en": "Grants",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "runs~>details",
+  "en": "Details",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "runs~>detailsMeta",
+  "en": "{{mode}} mode · generation {{generation}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "runs~>kindFull",
+  "en": "Full pass",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "runs~>kindOrgAccess",
+  "en": "Org access refresh",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "runs~>pausedResumes",
+  "en": "This is not a failure: sync continues on a later run.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "runs~>trigger~>scheduled",
+  "en": "Scheduled",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "runs~>trigger~>manual",
+  "en": "Manual",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "runs~>trigger~>webhook",
+  "en": "Webhook",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "runs~>trigger~>org_access_refresh",
+  "en": "Org access refresh",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "runs~>status~>queued",
+  "en": "Queued",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "runs~>status~>busy",
+  "en": "Skipped: sync in progress",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "runs~>status~>disabled",
+  "en": "Skipped: sync off",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "runs~>status~>suspended",
+  "en": "Skipped: installation suspended",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "runs~>status~>running",
+  "en": "Running",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "runs~>status~>completed",
+  "en": "Completed",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "runs~>status~>paused",
+  "en": "Paused",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "runs~>status~>superseded",
+  "en": "Superseded",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "runs~>status~>error",
+  "en": "Error",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "runs~>status~>cancelled",
+  "en": "Cancelled",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "confirmEnforce~>title",
+  "en": "Enforce team sync?",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "confirmEnforce~>sourceOfTruth",
+  "en": "GitHub becomes the source of truth for repository access on this connection. Devin records the access GitHub teams, collaborators and organization roles give, and adds and removes those records to match GitHub.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "confirmEnforce~>existingAccess",
+  "en": "Existing access in Devin is not removed: manual repository grants, legacy sync rows and GitPermission filings keep granting access until an enterprise admin removes Devin-side repo access on this connection. A provider block is the exception: the access it denies ends as soon as the connection enforces.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "confirmEnforce~>exit",
+  "en": "Taking this connection out of enforce afterwards needs enterprise-admin authority and permission to create repository permissions on this account (git_permission.create).",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "confirmEnforce~>fullRelist",
+  "en": "The next pass re-lists everything from GitHub.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "confirmEnforce~>confirm",
+  "en": "Enforce",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "confirmDisable~>title",
+  "en": "Turn off team sync?",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "confirmDisable~>description",
+  "en": "Devin stops syncing this connection with GitHub. Grants already created by sync are left as they are until sync is turned back on.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "confirmDisable~>confirm",
+  "en": "Turn off",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "gitlab~>title",
+  "en": "GitLab member sync",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "gitlab~>description",
+  "en": "Mirror the members of each GitLab project this connection can read, including inherited group members, into repository access in Devin.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "gitlab~>enable",
+  "en": "Sync with GitLab",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "gitlab~>modeDescriptionEnforce",
+  "en": "Adds and removes repository grants to match GitLab. Changing mode makes the next pass re-list everything.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "gitlab~>confirmEnforceSourceOfTruth",
+  "en": "GitLab becomes the source of truth for repository access on this connection. Devin records the access GitLab project and group memberships give, and adds and removes those records to match GitLab.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "gitlab~>confirmEnforceFullRelist",
+  "en": "The next pass re-lists everything from GitLab.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "gitlab~>confirmDisableDescription",
+  "en": "Devin stops syncing this connection with GitLab. Grants already created by sync are left as they are until sync is turned back on.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "gerrit~>title",
+  "en": "Gerrit group sync",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "gerrit~>description",
+  "en": "Mirror the access each Gerrit project's rules, including inherited ones, give to Gerrit groups into repository access in Devin. Members are matched by their preferred email. Groups from an external identity backend (such as LDAP) cannot be listed over REST and are skipped with a warning unless mirrored into a Gerrit group.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "gerrit~>enable",
+  "en": "Sync with Gerrit",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "gerrit~>modeDescriptionEnforce",
+  "en": "Adds and removes repository grants to match Gerrit. Changing mode makes the next pass re-list everything.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "gerrit~>confirmEnforceSourceOfTruth",
+  "en": "Gerrit becomes the source of truth for repository access on this connection. Devin records the access Gerrit project rules and group memberships give, and adds and removes those records to match Gerrit.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "gerrit~>confirmEnforceFullRelist",
+  "en": "The next pass re-lists everything from Gerrit.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "gerrit~>confirmDisableDescription",
+  "en": "Devin stops syncing this connection with Gerrit. Grants already created by sync are left as they are until sync is turned back on.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "myRepoAccess~>action",
+  "en": "Sync repository access",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "myRepoAccess~>failed",
+  "en": "Couldn't sync your repository access from GitLab. Try again.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerTeamSync",
+  "key": "myRepoAccess~>started",
+  "en": "Repository access sync started. This can take a few minutes.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>action",
+  "en": "Shadow report",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>hint_one",
+  "en": "{{count}} connection is in shadow mode. See who gains access at enforce and whose access the provider does not back.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>hint_other",
+  "en": "{{count}} connections are in shadow mode. See who gains access at enforce and whose access the provider does not back.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>title",
+  "en": "Shadow report",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>description",
+  "en": "Per user and repository, what enforcing the shadow connections would change, derived from the last completed shadow pass. Gains apply at enforce. Losses and downgrades are access the provider does not back, kept at enforce and removed only by a later purge, except where a provider block applies: blocked access ends at enforce. Today's access is the repository access granted in Devin, the same baseline the removal preview uses.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>loadFailed",
+  "en": "Could not compute the report.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>downloadFailed",
+  "en": "Could not download the report.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>forbidden",
+  "en": "The report needs enterprise-admin authority and permission to create repository permissions on this account.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>usersGaining",
+  "en": "Users gaining",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>usersLosing",
+  "en": "Users losing",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>usersDowngraded",
+  "en": "Users losing write",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>usersWithoutIdentity",
+  "en": "Not linked to the provider",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>usersBlocked",
+  "en": "Blocked at enforce",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>blockedAtEnforce",
+  "en": "blocked at enforce",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>repos",
+  "en": "Repositories affected",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>connectionMeta",
+  "en": "{{connection}}: {{repos}} repositories ({{notInDevin}} not in Devin yet), {{unmatched}} provider users with no Devin account",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>noneCovered",
+  "en": "No connection is in shadow mode with a completed pass.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>notCoveredTitle",
+  "en": "Not compared",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>noIdentity",
+  "en": "no linked identity",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>notInDevin",
+  "en": "not in Devin yet",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>empty",
+  "en": "No change: the provider backs exactly the access these users hold today.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>usersTable",
+  "en": "Users affected",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>rowsTable",
+  "en": "Access changes",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>partial",
+  "en": "Showing {{shown}} of {{total}} rows. Download the CSV for the full report.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>partialUsers",
+  "en": "Showing {{shown}} of {{total}} users.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>kinds~>lose",
+  "en": "Loses",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>kinds~>downgrade",
+  "en": "Loses write",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>kinds~>gain",
+  "en": "Gains",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>tiers~>none",
+  "en": "none",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>tiers~>read",
+  "en": "read",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>tiers~>write",
+  "en": "write",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>reasons~>enforcing",
+  "en": "already enforcing",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>reasons~>no_completed_pass",
+  "en": "no completed pass yet",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>reasons~>unknown",
+  "en": "not compared",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>columns~>kind",
+  "en": "Change",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>columns~>user",
+  "en": "User",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>columns~>repo",
+  "en": "Repository",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>columns~>access",
+  "en": "Access",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "shadowDiff~>columns~>via",
+  "en": "Provider source",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "mode~>off",
+  "en": "Off",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "mode~>shadow",
+  "en": "Shadow",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "mode~>enforce",
+  "en": "Enforce",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "modeDescription~>off",
+  "en": "Each connection's own Team sync settings apply.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "modeDescription~>shadow",
+  "en": "Every supported connection syncs in shadow: the provider is listed and compared, and repository access in Devin does not change.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "modeDescription~>enforce",
+  "en": "Every supported connection syncs, and each switches to enforce on its own once nothing blocks it. Access already granted in Devin stays until an enterprise admin removes it, except repository access the provider blocks, which ends at enforce. Turning this on or lowering it needs enterprise-admin authority and permission to create repository permissions.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "confirmEnforce~>title",
+  "en": "Enforce team sync on every connection?",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "confirmEnforce~>sourceOfTruth",
+  "en": "The provider becomes the source of truth for repository access on synced connections. Each connection switches to enforce on its own once nothing blocks it; from then on Devin records the access the provider gives, and adds and removes those records to match it.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "confirmEnforce~>existingAccess",
+  "en": "Existing access in Devin is not removed: manual repository grants, legacy sync rows and GitPermission filings keep granting access until an enterprise admin removes Devin-side repo access on each connection. A provider block is the exception: the access it denies ends as soon as the connection enforces.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "confirmEnforce~>exit",
+  "en": "Lowering this setting afterwards needs enterprise-admin authority and permission to create repository permissions on this account (git_permission.create).",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "confirmEnforce~>confirm",
+  "en": "Enforce",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "blockers~>policy_not_enforce",
+  "en": "Set the sync mode to Enforce first.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "blockers~>sync_disabled",
+  "en": "Team sync is off on this connection.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "blockers~>installation_suspended",
+  "en": "The GitHub App installation is suspended.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "blockers~>installation_not_checked",
+  "en": "The GitHub App's permissions have not been checked yet.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "blockers~>missing_permissions",
+  "en": "The GitHub App is missing permissions.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "blockers~>missing_events",
+  "en": "The GitHub App is not subscribed to every required webhook event.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "blockers~>no_completed_pass",
+  "en": "No full sync pass has completed yet.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "blockers~>pass_in_progress",
+  "en": "A full sync pass is still in progress.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "blockers~>pass_stale",
+  "en": "The last completed full sync pass is older than 48 hours.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "blockers~>unknown",
+  "en": "Blocked: {{code}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>title",
+  "en": "Remove Devin-side repo access",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>action",
+  "en": "Remove Devin-side repo access",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>actionFor",
+  "en": "Remove Devin-side repo access on {{connection}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>description",
+  "en": "Repository access granted in Devin that the provider does not grant on enforcing connections. Preview who would lose access before an enterprise admin removes it.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>previewMeta_one",
+  "en": "Preview {{previewId}} · {{count}} connection",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>previewMeta_other",
+  "en": "Preview {{previewId}} · {{count}} connections",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>previewFailed",
+  "en": "Could not compute the preview.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>downloadFailed",
+  "en": "Could not download the preview.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>forbidden",
+  "en": "Removing access needs enterprise-admin authority and permission to create repository permissions on this account.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>rows",
+  "en": "Rows",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>users",
+  "en": "Users losing access",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>usersLosingWrite",
+  "en": "Users losing write",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>repos",
+  "en": "Repositories",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>blockersCount",
+  "en": "Blockers",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>blockersTitle",
+  "en": "Normalize these before removal can run",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>empty",
+  "en": "Nothing to remove: every human repo access on these connections comes from the provider.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>partial",
+  "en": "Showing {{shown}} of {{total}} rows. Download the CSV for the full preview.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>moreUsers",
+  "en": "+{{count}} more",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>writeOnly",
+  "en": "write only: {{users}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>everyone",
+  "en": "Everyone in the account",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>download",
+  "en": "Download CSV",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>close",
+  "en": "Close",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>back",
+  "en": "Back",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>remove",
+  "en": "Remove access…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>confirmAction",
+  "en": "Remove access",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>confirmSummary",
+  "en": "Removes {{rows}} rows on {{connections}} connection(s): {{users}} users lose access to at least one repository in Devin and {{usersLosingWrite}} keep read but lose write. This cannot be undone.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>confirmPreviewId",
+  "en": "Preview {{previewId}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>confirmTyped",
+  "en": "Type {{word}} to confirm",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>executeFailed",
+  "en": "Could not remove access.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>executed_one",
+  "en": "Removed {{count}} row. Access bitmaps are rebuilt.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>executed_other",
+  "en": "Removed {{count}} rows. Access bitmaps are rebuilt.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>alreadyExecuted",
+  "en": "This preview was already executed on {{executedAt}}; nothing more was removed.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>nothingToRemove",
+  "en": "Nothing was left to remove.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>clearGitPermissions",
+  "en": "Clear these GitPermissions first:",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>auditLog",
+  "en": "Audit log {{auditLogId}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>loadFresh",
+  "en": "Load fresh preview",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>refused~>preview_stale",
+  "en": "The connections changed since this preview was computed. Nothing was removed. Review the fresh preview before trying again.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>refused~>blocked",
+  "en": "Nothing was removed. Normalize these first:",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>refused~>sync_running",
+  "en": "A sync pass is running on one of these connections. Nothing was removed; try again once it finishes.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>refused~>preview_truncated",
+  "en": "This preview is truncated, so it cannot be executed. Narrow the scope to one connection.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>columns~>kind",
+  "en": "Kind",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>columns~>principal",
+  "en": "Principal",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>columns~>resource",
+  "en": "Resource",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>columns~>wouldLose",
+  "en": "Would lose access",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>kinds~>repo_edge",
+  "en": "Repository grant",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>kinds~>prefix_edge",
+  "en": "Prefix grant",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>kinds~>wildcard_edge",
+  "en": "Wildcard grant",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>kinds~>folder_edge",
+  "en": "Folder grant",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>kinds~>folder_filing",
+  "en": "Folder filing",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>blockers~>mixed_action_edge",
+  "en": "Grant also carries non-repository access",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>blockers~>mixed_folder_edge",
+  "en": "Folder grant also reaches out-of-scope resources",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>blockers~>wildcard_repo_edge",
+  "en": "Wildcard grant covers unsupported connections",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>blockers~>unknown_sync_owner",
+  "en": "Sync-owned grant with no known provider owner",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>blockers~>recreatable_git_permission_filing",
+  "en": "Filing would be recreated by a GitPermission",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>blockers~>provider_provenance_incomplete",
+  "en": "No completed full pass on this connection yet",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>blockers~>not_enforcing",
+  "en": "Connection not enforcing",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>blockers~>sync_unhealthy",
+  "en": "Sync is paused or suspended on a connection",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>blockers~>sync_running",
+  "en": "A sync pass is running",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>cause~>connection",
+  "en": "Connection",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>cause~>folder",
+  "en": "Folder",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>cause~>writer",
+  "en": "Grant written by",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>cause~>written",
+  "en": "Written",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>cause~>outOfScope",
+  "en": "Other access on this folder",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>cause~>gitPermissions",
+  "en": "GitPermissions that file these repositories",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>cause~>writers~>role",
+  "en": "Role sync for <role></role>",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>cause~>writers~>roleInOrg",
+  "en": "Role sync for <role></role> in {{org}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>cause~>writers~>gitPermissionSync",
+  "en": "GitPermission sync",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>cause~>writers~>gitPermissionSyncInOrg",
+  "en": "GitPermission sync for {{org}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>cause~>writers~>providerSync",
+  "en": "Team sync",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>cause~>writers~>manual",
+  "en": "Manual grant",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>cause~>writers~>unknown",
+  "en": "Unknown writer ({{source}} grant held by {{principal}})",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>cause~>deletedRole",
+  "en": "deleted role {{id}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>cause~>repoSyncOff",
+  "en": "repository sync off",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>cause~>connectionProblem",
+  "en": "{{connection}}: {{problem}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>cause~>lastPass",
+  "en": "Last completed sync pass: {{time}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>cause~>noPass",
+  "en": "No completed sync pass yet",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>remediation~>disable_role_repo_sync",
+  "en": "Before purging, disable repository sync for the roles listed here by removing their repository permissions, or remove their grants on this folder.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>remediation~>remove_org_folder_repos",
+  "en": "Before purging, take this connection's repositories out of the org folder by deleting or narrowing the GitPermissions listed here. Disabling repository sync for the roles listed is not enough on its own, because they also hold non-repository access on this folder.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>remediation~>remove_out_of_scope_folder_grants",
+  "en": "Before purging, remove the other grants listed here from the folder, or move this connection's repositories out of it.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>remediation~>replace_wildcard_with_explicit_grants",
+  "en": "Before purging, replace this wildcard grant with grants on specific repositories.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>remediation~>delete_or_narrow_git_permission",
+  "en": "Before purging, delete or narrow the GitPermissions listed here so they stop filing this repository.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>remediation~>trace_sync_owner",
+  "en": "No known sync owns this grant. Use its source, principal, action and written time to trace what wrote it before purging.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>remediation~>switch_connection_to_enforce",
+  "en": "Switch this connection to enforce before purging.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>remediation~>fix_connection_health",
+  "en": "Fix the installation health shown on this connection's Team sync tab, then wait for a completed sync pass.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "providerSyncPolicy",
+  "key": "purge~>remediation~>wait_for_pass",
+  "en": "Wait for a sync pass to complete on this connection, then load a fresh preview.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "adminPlgGitlab",
+  "key": "tab",
+  "en": "GitLab",
+  "cls": "i18next"
+ },
+ {
+  "ns": "agents",
+  "key": "remoteHostFailed",
+  "en": "{{name}}: {{message}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "sessionAnalysis",
+  "key": "knowledgeInsights~>totalItems_one",
+  "en": "{{count}} total knowledge item",
+  "cls": "i18next"
+ },
+ {
+  "ns": "sessionAnalysis",
+  "key": "knowledgeInsights~>totalItems_other",
+  "en": "{{count}} total knowledge items",
+  "cls": "i18next"
+ },
+ {
+  "ns": "sessionAnalysis",
+  "key": "skillsInsights~>availableCount_one",
+  "en": "{{count}} available skill",
+  "cls": "i18next"
+ },
+ {
+  "ns": "sessionAnalysis",
+  "key": "skillsInsights~>availableCount_other",
+  "en": "{{count}} available skills",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "row~>selectAria",
+  "en": "Select {{email}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "row~>adminIssued",
+  "en": "Admin-issued",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "row~>referrerNotRecorded",
+  "en": "Referrer not recorded",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "row~>emailSentAt",
+  "en": "Sent {{date}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programPicker~>ariaLabel",
+  "en": "Promo program",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programPicker~>placeholder",
+  "en": "Select a program",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSettings~>title",
+  "en": "Program settings",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSettings~>offerLabel",
+  "en": "Plan card label",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSettings~>offerLabelHint",
+  "en": "Shown on the pricing plan cards. Leave empty for the default.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSettings~>offerTitle",
+  "en": "Invite title",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSettings~>offerDetails",
+  "en": "Invite details",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSettings~>offerDetailsHint",
+  "en": "Shown in the invite email and popup. Use {user} or {company} for the referrer.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSettings~>liveDescription",
+  "en": "Off stops new redemptions. Existing invites stay.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSettings~>saveFailed",
+  "en": "Couldn't save settings",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSummary~>ariaLabel",
+  "en": "Program summary",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSummary~>appliesTo",
+  "en": "Applies to {{plans}}",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSummary~>appliesToAll",
+  "en": "Applies to all plans",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSummary~>settings",
+  "en": "Program settings",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSummary~>recipientReward",
+  "en": "Recipient reward",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSummary~>creditedOnRedemption",
+  "en": "Credited on redemption",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSummary~>referrerReward",
+  "en": "Referrer reward",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSummary~>creditedAfterOnboarding",
+  "en": "Credited after recipient onboarding",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSummary~>window",
+  "en": "Window",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSummary~>openEnded",
+  "en": "Open-ended",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSummary~>redemptions",
+  "en": "Redemptions",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSummary~>capUsed",
+  "en": "All sources · {{pct}}% of cap used",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSummary~>acrossAllSources",
+  "en": "Across all invite sources",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSummary~>invites",
+  "en": "Invites",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSummary~>adminInvites",
+  "en": "Admin invites",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSummary~>adminIssuedAndReferrals",
+  "en": "Admin-issued and referrals",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSummary~>excludesReferrals",
+  "en": "Excludes referrals",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSummary~>countsError",
+  "en": "Couldn't load program counts.",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSummary~>countsLoading",
+  "en": "Loading program counts…",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSummary~>redemptionCapUsed",
+  "en": "Redemption cap used",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSummary~>attributesAriaLabel",
+  "en": "Program rules",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSummary~>attributes~>cardless",
+  "en": "No card",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSummary~>attributes~>redeemInPlace",
+  "en": "Paying orgs OK",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSummary~>attributes~>keepsOtherDiscount",
+  "en": "Not combinable",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSummary~>attributes~>newSubscribersOnly",
+  "en": "Free orgs only",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSummary~>attributes~>onePerOrg",
+  "en": "Once per org",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSummary~>attributes~>workEmailRequired",
+  "en": "Work email only",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSummary~>attributes~>noCoworkerReferrals",
+  "en": "No coworkers",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSummary~>attributes~>startupProgramEnrollment",
+  "en": "Joins startup program",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSummary~>state~>live",
+  "en": "Live",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSummary~>state~>inactive",
+  "en": "Inactive",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSummary~>state~>ended",
+  "en": "Ended",
+  "cls": "i18next"
+ },
+ {
+  "ns": "promoInvites",
+  "key": "programSummary~>state~>scheduled",
+  "en": "Scheduled",
+  "cls": "i18next"
+ },
+ {
+  "ns": "usageAnalytics",
+  "key": "overviewCharts~>used",
+  "en": "Used",
+  "cls": "i18next"
+ },
+ {
+  "ns": "usageAnalytics",
+  "key": "overviewCharts~>allocated",
+  "en": "Allocated",
+  "cls": "i18next"
+ },
+ {
+  "ns": "usageAnalytics",
+  "key": "overviewCharts~>overAllocation",
+  "en": "Over allocation",
+  "cls": "i18next"
+ },
+ {
+  "ns": "usageAnalytics",
+  "key": "overviewCharts~>utilization",
+  "en": "Utilization",
+  "cls": "i18next"
+ },
+ {
+  "ns": "usageAnalytics",
+  "key": "overviewCharts~>acus",
+  "en": "ACUs",
+  "cls": "i18next"
+ },
+ {
+  "ns": "usageAnalytics",
+  "key": "overviewCharts~>mergedPrs",
+  "en": "Merged PRs",
+  "cls": "i18next"
+ },
+ {
+  "ns": "usageAnalytics",
+  "key": "overviewCharts~>acusPerMergedPr",
+  "en": "ACUs / merged PR",
+  "cls": "i18next"
+ },
+ {
+  "ns": "usageAnalytics",
+  "key": "overviewCharts~>allocationTitle",
+  "en": "Allocation vs usage by LOB",
+  "cls": "i18next"
+ },
+ {
+  "ns": "usageAnalytics",
+  "key": "overviewCharts~>allocationSubtitle",
+  "en": "Each bar is the LOB's assigned ACUs for the selected period, filled by what it consumed",
+  "cls": "i18next"
+ },
+ {
+  "ns": "usageAnalytics",
+  "key": "overviewCharts~>consumptionTitle",
+  "en": "Consumption vs output",
+  "cls": "i18next"
+ },
+ {
+  "ns": "usageAnalytics",
+  "key": "overviewCharts~>consumptionSubtitleWeekly",
+  "en": "Weekly session ACUs (bars) vs merged PRs (line), by session start date",
+  "cls": "i18next"
+ },
+ {
+  "ns": "usageAnalytics",
+  "key": "overviewCharts~>consumptionSubtitleDaily",
+  "en": "Daily session ACUs (bars) vs merged PRs (line), by session start date",
+  "cls": "i18next"
+ },
+ {
+  "ns": "usageAnalytics",
+  "key": "overviewCharts~>efficiencyTitle",
+  "en": "ACUs per merged PR",
+  "cls": "i18next"
+ },
+ {
+  "ns": "usageAnalytics",
+  "key": "overviewCharts~>efficiencySubtitleWeekly",
+  "en": "Weekly efficiency trend — lower is more efficient",
+  "cls": "i18next"
+ },
+ {
+  "ns": "usageAnalytics",
+  "key": "overviewCharts~>efficiencySubtitleDaily",
+  "en": "Daily efficiency trend — lower is more efficient",
+  "cls": "i18next"
+ },
+ {
+  "ns": "usageAnalytics",
+  "key": "overviewCharts~>mergeRateTitle",
+  "en": "Merge success rate",
+  "cls": "i18next"
+ },
+ {
+  "ns": "usageAnalytics",
+  "key": "overviewCharts~>mergeRateSubtitleWeekly",
+  "en": "Weekly merged PRs as a share of PRs raised in the same bucket",
+  "cls": "i18next"
+ },
+ {
+  "ns": "usageAnalytics",
+  "key": "overviewCharts~>mergeRateSubtitleDaily",
+  "en": "Daily merged PRs as a share of PRs raised in the same bucket",
+  "cls": "i18next"
+ },
+ {
+  "ns": "usageAnalytics",
+  "key": "timeGrouping~>daily",
+  "en": "Daily",
+  "cls": "i18next"
+ },
+ {
+  "ns": "usageAnalytics",
+  "key": "timeGrouping~>weekly",
+  "en": "Weekly",
+  "cls": "i18next"
+ },
+ {
+  "ns": "usageAnalytics",
+  "key": "timeGrouping~>unavailable",
+  "en": "This time grouping is not available for this date range",
+  "cls": "i18next"
+ },
+ {
+  "ns": "usageAnalytics",
+  "key": "timeGrouping~>placeholder",
+  "en": "Select grouping",
+  "cls": "i18next"
+ },
+ {
+  "ns": "usageAnalytics",
+  "key": "timeGrouping~>ariaLabel",
+  "en": "Time grouping",
+  "cls": "i18next"
+ },
+ {
+  "ns": "usageAnalytics",
+  "key": "comparisonChip~>noComparisonData",
+  "en": "{{column}} · {{range}} · no comparison data",
+  "cls": "i18next"
+ },
+ {
+  "ns": "usageAnalytics",
+  "key": "comparisonChip~>vsLastMonth",
+  "en": "{{text}} vs last month",
+  "cls": "i18next"
+ },
+ {
+  "ns": "usageAnalytics",
+  "key": "usageTable~>noData",
+  "en": "No data",
+  "cls": "i18next"
+ },
+ {
+  "ns": "usageAnalytics",
+  "key": "usageTable~>toggleBreakdown",
+  "en": "Toggle usage breakdown",
+  "cls": "i18next"
+ },
+ {
+  "ns": "usageAnalytics",
+  "key": "usageTable~>counts",
+  "en": "Counts",
+  "cls": "i18next"
+ },
+ {
+  "ns": "usageAnalytics",
+  "key": "usageTable~>percentages",
+  "en": "Percentages",
+  "cls": "i18next"
+ },
+ {
+  "ns": "usageAnalytics",
+  "key": "usageTable~>export",
+  "en": "Export",
+  "cls": "i18next"
+ },
+ {
+  "ns": "usageAnalytics",
+  "key": "usageTable~>viewOrgAnalytics",
+  "en": "Click to view this organization's analytics",
+  "cls": "i18next"
+ },
+ {
+  "ns": "usageAnalytics",
+  "key": "usageTable~>noDataForRange",
+  "en": "No data available for the selected time range",
+  "cls": "i18next"
+ },
+ {
+  "ns": "usageAnalytics",
+  "key": "hierarchyDrilldown~>noLobs",
+  "en": "No LOBs configured for this enterprise",
+  "cls": "i18next"
+ },
+ {
+  "ns": "usageAnalytics",
+  "key": "hierarchyDrilldown~>lobColumn",
+  "en": "LOB / sub-org",
+  "cls": "i18next"
+ },
+ {
+  "ns": "usageAnalytics",
+  "key": "hierarchyDrilldown~>subOrgCount",
+  "en": "{{count}} sub-orgs",
+  "cls": "i18next"
+ }
+]

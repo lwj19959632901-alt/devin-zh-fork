@@ -1,9 +1,13 @@
+{"layer":"translation","ns":"adminJobs","key":"requests~>decidedBy","en":"{{status}} by {{approver}} on {{at}}","zh":"{{status}} · {{approver}} · {{at}}","reason":"not-translated"}
 {"layer":"translation","ns":"analyticsRevamp","key":"cloud~>keys~>xs","en":"XS","zh":"XS","reason":"not-translated"}
 {"layer":"translation","ns":"analyticsRevamp","key":"cloud~>keys~>xl","en":"XL","zh":"XL","reason":"not-translated"}
 {"layer":"translation","ns":"automations","key":"securityProfileGoverns","en":"Sessions will use the governing security profile instead.","zh":"会话将改用 {{scope}} 安全配置文件。","reason":"placeholder"}
 {"layer":"translation","ns":"automations","key":"codeStep~>stateSummary","en":"{{size}} / {{max}}KB","zh":"{{size}} / {{max}}KB","reason":"not-translated"}
 {"layer":"translation","ns":"billing","key":"usageRequest~>acuAmount","en":"{{amount}} ACUs","zh":"{{amount}} ACU","reason":"not-translated"}
 {"layer":"translation","ns":"billing","key":"usageRequest~>amountOption","en":"+{{amount}} ACUs","zh":"+{{amount}} ACU","reason":"not-translated"}
+{"layer":"translation","ns":"billing","key":"autoReload~>dollarsToAcus","en":"${{dollars}} = {{acus}} ACUs","zh":"${{dollars}} = {{acus}} ACU","reason":"not-translated"}
+{"layer":"translation","ns":"billing","key":"usagePage~>enterpriseAcus","en":"Enterprise ACUs","zh":"Enterprise ACU","reason":"not-translated"}
+{"layer":"translation","ns":"billing","key":"usageRequest~>amountOptionTrigger","en":"+{{amount}} <unit>ACUs</unit>","zh":"+{{amount}} <unit>ACU</unit>","reason":"not-translated"}
 {"layer":"translation","ns":"billingTagsUi","key":"prs","en":"PRs","zh":"PR","reason":"not-translated"}
 {"layer":"translation","ns":"billingTagsUi","key":"acusValue","en":"{{value}} ACUs","zh":"{{value}} ACU","reason":"not-translated"}
 {"layer":"translation","ns":"bots","key":"settingsSlackAppInstalled","en":"DM or @-mention {{name}} in Slack","zh":"已安装","reason":"placeholder"}
@@ -14,9 +18,11 @@
 {"layer":"translation","ns":"bots","key":"toolToggleLabel","en":"Let this {{botName}} use {{name}}","zh":"允许此 Devin 使用 {{name}}","reason":"placeholder"}
 {"layer":"translation","ns":"bots","key":"toolConnectedOrgLevel","en":"Connected for the whole organization. Every {{botName}} can use it; manage it in Settings.","zh":"已为整个组织连接。所有 Devin 均可使用；可在设置中管理。","reason":"placeholder"}
 {"layer":"translation","ns":"bots","key":"noToolsConnected","en":"No apps connected yet. Add an MCP server to give this {{botName}} more tools.","zh":"尚未连接任何应用，添加 MCP 服务器以为此 Devin 提供更多工具。","reason":"placeholder"}
+{"layer":"translation","ns":"coach","key":"blockerGroups~>impact~>slowed","en":"{{value}} ACUs","zh":"{{value}} ACU","reason":"not-translated"}
 {"layer":"translation","ns":"commandPalette","key":"bots","en":"{{botNamePlural}}","zh":"Devin 实例","reason":"placeholder"}
 {"layer":"translation","ns":"commandPalette","key":"wdw","en":"WDW","zh":"WDW","reason":"not-translated"}
 {"layer":"translation","ns":"display","key":"prs","en":"PRs","zh":"PR","reason":"not-translated"}
+{"layer":"translation","ns":"inbox","key":"pr~>linkLabel","en":"Pull request #{{number}}","zh":"PR #{{number}}","reason":"not-translated"}
 {"layer":"translation","ns":"inputBox","key":"guideDevin","en":"Guide {{name}} while it works","zh":"在 Devin 工作时提供指导","reason":"placeholder"}
 {"layer":"translation","ns":"inputBox","key":"guideDevinWithQueued","en":"Guide {{name}} while it works, or press {{shortcut}} to queue","zh":"在 Devin 工作时提供指引，或按 {{shortcut}} 加入队列","reason":"placeholder"}
 {"layer":"translation","ns":"inputBox","key":"guideDevinWithQueuedRich","en":"Guide {{name}} while it works, or press <kbdShortcut/> to queue","zh":"在 Devin 工作时提供指导，或按 <kbdShortcut/> 加入队列","reason":"placeholder"}
@@ -28,6 +34,7 @@
 {"layer":"translation","ns":"pagerduty","key":"actorEmailPlaceholder","en":"devin-bot@example.com","zh":"devin-bot@example.com","reason":"not-translated"}
 {"layer":"translation","ns":"persona","key":"devinPlaceholder","en":"Ask {{name}} to build features, fix bugs, or work on your code","zh":"让 Devin 开发功能、修复 Bug 或处理代码","reason":"placeholder"}
 {"layer":"translation","ns":"pluginEditor","key":"advancedEditorHint","en":"Want to add more resources, like scripts or templates? Use the <linkTag>advanced editor</linkTag>.","zh":"想要添加更多资源（例如脚本或模板）？请使用<link>高级编辑器</link>。","reason":"tag"}
+{"layer":"translation","ns":"providerTeamSync","key":"runs~>trigger~>webhook","en":"Webhook","zh":"webhook","reason":"not-translated"}
 {"layer":"translation","ns":"resourceCollections","key":"createMcpTitle","en":"Add MCP server to {{name}}","zh":"创建 MCP 服务器","reason":"placeholder"}
 {"layer":"translation","ns":"resourceCollections","key":"createSecretTitle","en":"Add secret to {{name}}","zh":"创建机密","reason":"placeholder"}
 {"layer":"translation","ns":"sessionTabs","key":"prs","en":"PRs","zh":"PR","reason":"not-translated"}
@@ -43,6 +50,10 @@
 {"layer":"translation","ns":"settings","key":"onboardingOpGroupProgress","en":"{{done}} of {{count}}","zh":"{{done}} / {{count}}","reason":"not-translated"}
 {"layer":"translation","ns":"settings","key":"webhookResponseStatus","en":"HTTP {{status}}","zh":"HTTP {{status}}","reason":"not-translated"}
 {"layer":"translation","ns":"settings","key":"reviewScopePlaceholderRepositoryGithub","en":"acme/api","zh":"acme/api","reason":"not-translated"}
+{"layer":"translation","ns":"settings","key":"federatedAuth~>credentialCount","en":"{{shown}} of {{total}}","zh":"{{shown}}/{{total}}","reason":"not-translated"}
+{"layer":"translation","ns":"settings","key":"learningExportHeldBy","en":"{{count}} of {{total}}","zh":"{{count}}/{{total}}","reason":"not-translated"}
+{"layer":"translation","ns":"settings","key":"memberPane~>usageOfLimitDollars","en":"{{usage}} of {{limit}}","zh":"{{usage}} / {{limit}}","reason":"not-translated"}
+{"layer":"translation","ns":"settings","key":"triggerPolicyGroupWebhook","en":"Webhooks","zh":"Webhook","reason":"not-translated"}
 {"layer":"translation","ns":"sidebar","key":"personalDevin~>addBot","en":"Add {{botName}}","zh":"添加 Devin","reason":"placeholder"}
 {"layer":"translation","ns":"sidebar","key":"linux","en":"Linux","zh":"Linux","reason":"identity"}
 {"layer":"translation","ns":"sidebar","key":"macos","en":"macOS","zh":"macOS","reason":"identity"}
