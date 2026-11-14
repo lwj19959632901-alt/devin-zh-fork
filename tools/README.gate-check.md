@@ -1,6 +1,6 @@
 # README.gate-check.md
 
-`gate-check.mjs` —— 受管文件指纹预检门禁（只读 `C:/Devin`）。
+`gate-check.mjs` —— 受管文件指纹预检门禁（只读安装目录，默认 `D:\Devin\App`，回退 `C:\Devin\App`）。
 
 > **与补丁器的分工（B3）**：本工具默认读 `dict/builds.official.json`（**预检**基线）；
 > `src/cli.mjs patch` 读 `dict/builds.json`（**patch 门禁**）。同一 commit 的 `official`
@@ -70,4 +70,4 @@ node tools/gate-check.mjs --json
 # 若基线只有哈希没有 packSource.packHash → unverified（exit 5），需 --record-official --pack-vsix 补溯源
 ```
 
-离线回归见 `_test/tests/unit/gate-check-pack.test.mjs`（在 `_test/app-fixture` 副本上跑，不碰 `C:\Devin`）。
+离线回归见 `_test/tests/unit/gate-check-pack.test.mjs`（在 `_test/app-fixture` 副本上跑，不碰活体安装目录）。

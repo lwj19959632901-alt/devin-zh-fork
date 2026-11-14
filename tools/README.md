@@ -1,7 +1,7 @@
 # tools/ —— 汉化流水线的四个独立脚本
 
 四个脚本都是 **纯 ESM、Node ≥22、零第三方依赖**（`--parse` 用的 acorn 已 vendored 在 `tools/vendor/acorn/`，MIT/Apache 双许可，出处见同目录 `NOTICE.md`）。
-四者**只读 `C:/Devin`**，任何写入都落在本仓 `dict/` 与 `tools/` 下。
+四者**只读安装目录**（默认 `D:\Devin\App`，不存在时回退 `C:\Devin\App`），任何写入都落在本仓 `dict/` 与 `tools/` 下。
 
 ```
 gate-check.mjs    体检：5 个受管文件现在是什么状态（原装/已打补丁/被改坏）
