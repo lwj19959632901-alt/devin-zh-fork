@@ -4,6 +4,8 @@ import './tests/unit/util.test.mjs';
 import './tests/unit/validate.test.mjs';
 // 嵌套命名空间（~> 展平/展开）E1/E3
 import './tests/unit/nested-keys.test.mjs';
+// corrections 最高优先级覆盖（术语修正：社区/机翻旧值 → 人工确认译法）
+import './tests/unit/corrections-overlay.test.mjs';
 // behavior-check 抽样口径：嵌套 payload 叶子也要被抽到
 import './tests/unit/behavior-sampling.test.mjs';
 // dict 覆盖率分母口径（嵌套 ns 计入 total）
