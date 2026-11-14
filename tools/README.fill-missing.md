@@ -1,6 +1,6 @@
 # README.fill-missing.md
 
-`fill-missing.mjs` —— 按 `gaps.json` 分批调 `llm.mjs --cloud spark` 机翻缺口。
+`fill-missing.mjs` —— 按 `gaps.json` 分批调 llm 适配器机翻缺口。
 
 ## 用法
 
@@ -21,19 +21,25 @@ node tools/fill-missing.mjs --limit 20 --size 20      # 自测一批
 | `--limit <N>` | 本次最多处理 N 条 |
 | `--gaps <file>` / `--dict <dir>` | 默认 `dict/gaps.json` / `dict/` |
 | `--llm <file>` | 默认 `C:/Users/<user>/.zcode/skills/local-ai/llm.mjs` |
+| `--lane <label>` | 写进 manifest 的车道描述；默认按 `--llm` / `MT_MODEL` / `MT_PROVIDER` 推导 |
+| `--provenance <label>` | 写入 fill 的 provenance；默认 `mt-<model>`（spark 即 `mt-spark-x2.6`） |
+| `--model <name>` | 车道模型名；默认 `$MT_MODEL` 或 `spark-x2.6` |
 | `--timeout <ms>` | 单批总超时，默认 240000 |
 | `--idle-timeout <ms>` | **H11** 空闲看门狗，默认 90000；无任何输出即 kill |
 | `-h, --help` | 用法 |
 
 ## 车道
 
-`node <llm.mjs> chat --cloud spark "<prompt>"`；剥首行 `[cloud:…]` 横幅与 ```json 围栏；每批 20–40 条、JSON 进出；每批最多重试 3 次；连续 20 批空回答即停。
+`node <llm 适配器> chat --cloud <model> "<prompt>"`（默认 `llm.mjs` + `spark-x2.6`）。剥首行 `[cloud:…]` 横幅与 ```json 围栏；每批 20–40 条、JSON 进出。
+
+- **车道元数据如实落盘**：manifest 的 `tools.lane` / `model` / `provenance` 由 `--lane`/`--model`/`--provenance` 或 `--llm` + `MT_MODEL`/`MT_PROVIDER` 推导，shim 不会被误记成 spark。
+- **重试纪律**：空回答 / JSON 解析失败最多重试 3 次（每次失败原样打印）；适配器**非零退出**（凭据/端点错误）→ 打印完整 stderr、整批拒绝并停止后续批次，不静默重试。连续 20 批空回答即停。
 
 ## 产物
 
 | 文件 | 内容 |
 | --- | --- |
-| `dict/zh.fill.translation.json` | i18next translation 补空，value 带 `provenance:"mt-spark-x2.6"` |
+| `dict/zh.fill.translation.json` | i18next translation 补空，value 带 `provenance:"mt-<model>"`（spark 即 `mt-spark-x2.6`） |
 | `dict/zh.fill.review.json` | i18next review 补空 |
 | `dict/langpack.fill.json` | 语言包 A+B 补空 |
 | `dict/dict-manifest.json` | 文件 sha256 + 计数 + 规则 + 本次摘要 + H7/H8 审计 |

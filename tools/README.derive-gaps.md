@@ -18,18 +18,22 @@ node tools/derive-gaps.mjs --en-backup <file> # 指定英文原样 bundle
 | `--out <file>` | gaps.json 路径 |
 | `--quiet` | 静默 stderr |
 
-stdout 固定为：
+stdout 固定为（2026-11-14 嵌套展开后的实测值）：
 
 ```json
-{"translation":4796,"review":319,"langpackA":2286,"langpackB":3848,"total":11249}
+{"translation":11230,"review":468,"langpackA":2248,"langpackB":3953,"total":17899}
 ```
 
 ## 提取（硬约束）
 
 - 4 MB **按字节**分块扫描 `JSON.parse(\``；54 MB bundle 绝不整读。
-- 两个模板字面量：第一个 translation（350 ns / 15,539 串），第二个 review（48 ns / 1,147 串）。
+- 两个模板字面量：第一个 translation（350 ns / **23,551** 串，含嵌套），第二个 review（48 ns / **1,338** 串）。
+- **嵌套命名空间**（`schedules`、`botOverview` 等 20 个完全嵌套 + 92 个混合 ns）递归展开到字符串叶子，
+  键写成 `a~>b~>c`（最大深度 4）。分隔符是 `~>` 不是 `.`：词库里存在含点号的真实键
+  （`securityRedTeaming::models.default` 等），用点会误判。扁平键保持原样。
 - 字面量按字节解码 `\n \t \xNN \uXXXX \u{...}`、代理对、行继续符；跨块转义用 carry 携带。
-- 合并优先级：`klarkxy > upstream > goodway-MT`；goodway 扁平 `ns.key` 需最长 ns 前缀 + 英文逐字一致。
+- 合并优先级：`klarkxy > upstream > goodway-MT`；goodway 扁平 `ns.key` 需最长 ns 前缀 + 英文逐字一致
+  （精确未命中时回退「点 → `~>`」以命中嵌套叶子）。
 - 语言包 A/B：`A` = 模块在、缺键；`B` = 模块不在；`缺` 指没有非空字符串条目。
 
 ## 产物
@@ -47,8 +51,9 @@ stdout 固定为：
 
 ```bash
 node tools/derive-gaps.mjs
-# {"translation":4796,"review":319,"langpackA":2286,"langpackB":3848,"total":11249}
-# dropped-keys: 9914 条 / 7764 唯一 / 203 ns
+# {"translation":11230,"review":468,"langpackA":2248,"langpackB":3953,"total":17899}
+# 其中嵌套键（含 ~>）6,434 条；20 个完全嵌套 ns 贡献 547 条 gap
+# dropped-keys: 8794 条 / 203 ns
 # plural: translation families=467 halfPairs=9; review families=39 halfPairs=0
 ```
 
