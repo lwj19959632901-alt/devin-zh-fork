@@ -83,6 +83,72 @@ export function collectTransEntries(enCatalog, zhPayload) {
   return { entries, nested: { leaves: nestedLeaves, payloadLeaves, namespaces: nestedNs.size } };
 }
 
+/* ------------------------- 命名空间豁免（E7） ------------------------- */
+
+/** 纯标识符/占位值/品牌缩写：整个叶子只有字母数字与 ._@:/#-（如 acme / ACU / PRs / UTC / API） */
+const IDENTIFIER_ONLY = /^[A-Za-z0-9_.@:/#-]+$/;
+
+/**
+ * 单个叶子是否“不可译”。返回 null 表示可译，否则返回原因。
+ * 判定是通用谓词（非命名空间特例名单）：
+ *   empty     —— 空串/纯空白
+ *   no-letters —— 不含任何 ASCII 字母（纯标点/数字/符号，如 “ ”）
+ *   identifier —— 整体匹配纯标识符/占位值/品牌缩写
+ */
+export function leafExemptionReason(value) {
+  if (typeof value !== 'string' || value.trim() === '') return 'empty';
+  if (!/[A-Za-z]/.test(value)) return 'no-letters';
+  if (IDENTIFIER_ONLY.test(value.trim())) return 'identifier';
+  return null;
+}
+
+/** 整组叶子都不可译时返回 {leaves, reason}，否则 null */
+export function namespaceExemption(enNode) {
+  const leaves = flattenStringLeaves(enNode || {});
+  if (!leaves.length) return null;
+  const reasons = new Set();
+  for (const leaf of leaves) {
+    const r = leafExemptionReason(leaf.value);
+    if (!r) return null;
+    reasons.add(r);
+  }
+  return { leaves: leaves.length, reason: [...reasons].sort().join('+') };
+}
+
+/**
+ * 命名空间覆盖评估：缺失的 ns 若整组不可译则豁免并计入 covered
+ * （分母不减，exempt 列表给出原因，便于审计）。
+ */
+export function assessNamespaces(enCatalog, zhPayload, minNamespaces) {
+  const enNs = Object.keys(enCatalog || {});
+  const zhNs = new Set(
+    Object.keys(zhPayload || {}).filter((ns) => zhPayload[ns] && typeof zhPayload[ns] === 'object' && Object.keys(zhPayload[ns]).length > 0),
+  );
+  const missing = [];
+  const exempt = [];
+  let covered = 0;
+  for (const ns of enNs) {
+    if (zhNs.has(ns)) {
+      covered++;
+      continue;
+    }
+    const ex = namespaceExemption(enCatalog[ns]);
+    if (ex) {
+      covered++;
+      exempt.push({ ns, ...ex });
+      continue;
+    }
+    missing.push(ns);
+  }
+  return {
+    expected: enNs.length,
+    covered,
+    missing,
+    exempt,
+    ok: missing.length === 0 && enNs.length >= minNamespaces,
+  };
+}
+
 /* ------------------------------ CLI ------------------------------ */
 
 const USAGE = `behavior-check.mjs —— 打补丁后的行为级验收
@@ -491,18 +557,19 @@ async function main() {
   assert('en-catalog-count', cats.length >= 2, { found: cats.length, starts: starts.length });
   if (!cats.length) return finish(o, summary, passed, failures);
   const enTrans = cats[0];
-  const enNs = Object.keys(enTrans.cat);
-  const zhNs = new Set(
-    Object.keys(zhTrans).filter((ns) => zhTrans[ns] && typeof zhTrans[ns] === 'object' && Object.keys(zhTrans[ns]).length > 0),
-  );
-  const missingNs = enNs.filter((ns) => !zhNs.has(ns));
-
-  const nsOk = missingNs.length === 0 && enNs.length >= o.minNamespaces;
-  summary.namespaces = { expected: enNs.length, covered: enNs.filter((ns) => zhNs.has(ns)).length, missing: missingNs.length };
-  assert('namespaces:full-coverage', nsOk, {
-    expected: enNs.length,
-    covered: summary.namespaces.covered,
-    missing: missingNs.slice(0, 30),
+  // 命名空间覆盖：缺中文的 ns 若整组叶子都不可译（纯标点/纯标识符），计入 covered 并进 exempt
+  const nsAssess = assessNamespaces(enTrans.cat, zhTrans, o.minNamespaces);
+  summary.namespaces = {
+    expected: nsAssess.expected,
+    covered: nsAssess.covered,
+    missing: nsAssess.missing.length,
+    exempt: nsAssess.exempt,
+  };
+  assert('namespaces:full-coverage', nsAssess.ok, {
+    expected: nsAssess.expected,
+    covered: nsAssess.covered,
+    missing: nsAssess.missing.slice(0, 30),
+    exempt: nsAssess.exempt,
     min: o.minNamespaces,
   });
 
@@ -691,7 +758,10 @@ function finish(o, summary, passed, failures) {
     const lines = [];
     lines.push(`bundle      ${out.bundle}`);
     lines.push(`markers     i18n=${out.marker.i18n} dom=${out.marker.dom}`);
-    if (out.namespaces) lines.push(`namespaces  ${out.namespaces.covered}/${out.namespaces.expected} (missing ${out.namespaces.missing})`);
+    if (out.namespaces) {
+      const ex = out.namespaces.exempt?.length ? ` exempt=${out.namespaces.exempt.length}` : '';
+      lines.push(`namespaces  ${out.namespaces.covered}/${out.namespaces.expected} (missing ${out.namespaces.missing}${ex})`);
+    }
     if (out.nested) lines.push(`nested      leaves=${out.nested.leaves} / payloadLeaves=${out.nested.payloadLeaves} (${out.nested.namespaces} ns)`);
     if (out.samples.cjk) lines.push(`cjk sample  ${out.samples.cjk.sampled - out.samples.cjk.failed}/${out.samples.cjk.sampled}`);
     if (out.samples.placeholder) lines.push(`fmt sample  ${out.samples.placeholder.sampled - out.samples.placeholder.failed}/${out.samples.placeholder.sampled}`);

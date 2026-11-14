@@ -28,6 +28,9 @@ node tools/behavior-check.mjs --json --bundle dict/_work/behavior-fixture/patche
 ## 断言
 
 1. **命名空间全覆盖**：bundle 内两个 `JSON.parse(\`…\`)` en 目录（translation 350 ns）vs 注入载荷 `const P={translation:{…}}`；缺失 ns 即失败。
+   **整组不可译豁免**：缺失 ns 的每个叶子若都不可译（空串/纯标点无 ASCII 字母，或整体匹配
+   `/^[A-Za-z0-9_.@:/#-]+$/` 的纯标识符/占位值/品牌缩写，如 `acme`、`ACU`、`PRs`、`UTC`、`API`），
+   该 ns 计入 covered 并列入 `namespaces.exempt`（附 `reason`/`leaves`）；分母 `expected` 不减。
 2. **CJK 抽样 200**：`(en, zh)` 的 zh 含 CJK；纯品牌/符号白名单放过。
    **两侧目录先按 `~>` 展平再配对**（复用 `src/dict.mjs` 的 `flattenCatalog` 口径），
    嵌套命名空间（schedules/botOverview/…）的叶子也会被抽到，不再只覆盖 payload 顶层。
@@ -44,7 +47,9 @@ node tools/behavior-check.mjs --json --bundle dict/_work/behavior-fixture/patche
 ```json
 {"checks":272,"failures":0,"ok":true,
  "marker":{"i18n":true,"dom":true},
- "namespaces":{"expected":350,"covered":350,"missing":0},
+ "namespaces":{"expected":350,"covered":350,"missing":0,
+               "exempt":[{"ns":"quotePill","leaves":2,"reason":"no-letters"},
+                         {"ns":"gateway","leaves":1,"reason":"identifier"}]},
  "nested":{"leaves":1574,"payloadLeaves":16864,"namespaces":47},
  "samples":{"cjk":{"requested":200,"sampled":200,"failed":0},
             "placeholder":{"requested":50,"sampled":50,"failed":0},
