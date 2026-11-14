@@ -26,6 +26,8 @@ import './tests/unit/journal.test.mjs';
 import './tests/integration/dict-artifacts.test.mjs';
 // E2：derive-gaps 对嵌套命名空间的端到端展开（合成 app）
 import './tests/integration/derive-gaps-nested.test.mjs';
+// 语言包补丁态守卫（fail-closed + --allow-translated-pack）
+import './tests/integration/derive-gaps-pack-guard.test.mjs';
 // 外部工作流 jsonl（machine=main / 无 at / 只有 provenance）的合并口径
 import './tests/integration/merge-external-jsonl.test.mjs';
 import './tests/integration/fixture-flow.test.mjs';
