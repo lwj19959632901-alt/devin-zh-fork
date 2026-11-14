@@ -62,14 +62,15 @@ const USAGE = `derive-gaps.mjs —— 推导三线缺口
   --dict <dir>        输出目录（默认 <repo>/dict）
   --en-backup <file>  英文原样 bundle（默认 <app>/out/vs/sessions/sessions.desktop.main.js.en-backup）
   --out <file>        gaps.json 路径（默认 <dict>/gaps.json）
+  --allow-translated-pack  允许在「语言包疑似已被汉化」的补丁态下继续（默认 fail-closed）
   --quiet             不向 stderr 打进度
   -h, --help          本帮助
 
-stdout（单行 JSON）：{"translation":N,"review":N,"langpackA":N,"langpackB":N,"total":N}
-退出码：0 成功  2 用法错误  6 环境错误（缺文件/解析失败）`;
+stdout（单行 JSON）：{"translation":N,"review":N,"langpackA":N,"langpackB":N,"total":N,"packLooksPatched":false}
+退出码：0 成功  2 用法错误  6 环境错误（缺文件/解析失败/语言包疑似已汉化）`;
 
 function parseArgs(argv) {
-  const o = { app: null, dict: null, enBackup: null, out: null, quiet: false, help: false };
+  const o = { app: null, dict: null, enBackup: null, out: null, quiet: false, allowTranslatedPack: false, help: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--app') o.app = argv[++i];
@@ -80,6 +81,7 @@ function parseArgs(argv) {
     else if (a.startsWith('--en-backup=')) o.enBackup = a.slice(13);
     else if (a === '--out') o.out = argv[++i];
     else if (a.startsWith('--out=')) o.out = a.slice(6);
+    else if (a === '--allow-translated-pack') o.allowTranslatedPack = true;
     else if (a === '--quiet') o.quiet = true;
     else if (a === '-h' || a === '--help') o.help = true;
     else throw new Error(`未知参数：${a}（--help 看用法）`);
@@ -302,6 +304,71 @@ function flattenLayer(doc) {
     for (const leaf of flattenStringLeaves(node)) out.push({ ns, key: leaf.key, zh: leaf.value });
   }
   return out;
+}
+
+/* --------------------- 语言包补丁态探测（fail-closed） --------------------- */
+
+/** 纯英文短句：只含 ASCII 字母/数字与常见标点，>=3 个词（排除标识符、占位符、URL） */
+const PURE_EN_SENTENCE = /^[A-Za-z][A-Za-z0-9 ,.'!?;:()\-]*$/;
+
+/**
+ * 探测当前语言包是否已被本工具汉化（补丁态）。
+ *
+ * 补丁态下 `pack main.i18n.json` 是「官方 pack + klarkxy + 机翻」的合并结果：nls 键的覆盖率
+ * 从官方 pack 的 ~75% 跃升到 >99%，且译文几乎全含 CJK。直接用补丁态推导会让 langpackA/B
+ * 从 2,248/3,953 塌成 119/49（不报错），所以先抽样判定。
+ *
+ * 采样：nls.keys 中原文为纯英文短句的键，按 module/key 排序后等步长取 sampleSize 个；
+ * 判定：样本 >=20 时，pack 覆盖率 >= 95% 且 已覆盖样本的 CJK 比例 > 50% → 疑似补丁态。
+ * （只靠 CJK 比例无法区分：官方 zh-hans pack 已覆盖的键本来就 98% 是中文，覆盖率才是判别信号。）
+ *
+ * @param {object} p
+ * @param {object} p.contents 语言包 contents
+ * @param {Array<{module:string,key:string,en:string}>} p.flat nls.keys × nls.messages 展平
+ * @param {number} [p.sampleSize]
+ * @returns {{sampled:number,present:number,absent:number,cjk:number,coverage:number,cjkRatio:number,looksPatched:boolean,reason:string|null}}
+ */
+export function detectTranslatedPack({ contents, flat, sampleSize = 50 }) {
+  const cands = [];
+  let skipped = 0;
+  for (const e of flat || []) {
+    const en = typeof e?.en === 'string' ? e.en.trim() : '';
+    if (en.length < 8 || en.length > 120 || !PURE_EN_SENTENCE.test(en) || en.split(/\s+/).length < 3) {
+      skipped++;
+      continue;
+    }
+    cands.push(e);
+  }
+  cands.sort((a, b) => String(a.module).localeCompare(String(b.module)) || String(a.key).localeCompare(String(b.key)));
+  const step = Math.max(1, Math.floor(cands.length / sampleSize) || 1);
+  const picks = [];
+  for (let i = 0; i < cands.length && picks.length < sampleSize; i += step) picks.push(cands[i]);
+
+  let present = 0;
+  let cjk = 0;
+  for (const e of picks) {
+    const v = contents?.[e.module]?.[e.key];
+    if (typeof v !== 'string' || v.trim() === '') continue;
+    present++;
+    if (CJK.test(v)) cjk++;
+  }
+  const sampled = picks.length;
+  const coverage = sampled ? present / sampled : 0;
+  const cjkRatio = present ? cjk / present : 0;
+  const enough = sampled >= 20;
+  const looksPatched = enough && coverage >= 0.95 && cjkRatio > 0.5;
+  return {
+    sampled,
+    present,
+    absent: sampled - present,
+    cjk,
+    coverage,
+    cjkRatio,
+    looksPatched,
+    reason: looksPatched ? 'language-pack-merged' : !enough ? 'insufficient-sample' : null,
+    candidates: cands.length,
+    skipped,
+  };
 }
 
 /* ------------------------------ 校验 ------------------------------ */
@@ -687,6 +754,26 @@ export async function deriveGaps(opts = {}) {
   const klPackDoc = readMaybe(asset('klarkxy/translations/main.i18n.json'));
   const klContents = klPackDoc?.contents || klPackDoc || {};
 
+  // fail-closed：补丁态下语言包已被合并，langpackA/B 会塌陷且不报错 → 先探测再算
+  const packGuard = detectTranslatedPack({ contents, flat });
+  const packLooksPatched = !!packGuard.looksPatched;
+  if (packLooksPatched) {
+    const detail =
+      `覆盖 ${(packGuard.coverage * 100).toFixed(1)}%（${packGuard.present}/${packGuard.sampled}）、` +
+      `CJK ${(packGuard.cjkRatio * 100).toFixed(1)}%`;
+    if (!opts.allowTranslatedPack) {
+      throw new Error(
+        `当前语言包疑似已被汉化（${detail}）：langpackA/B 会在补丁态下塌陷（2,248/3,953 → 119/49）。` +
+          `请先 node bin/devin-zh.mjs --restore 再跑；确实要在补丁态取数据请加 --allow-translated-pack。`,
+      );
+    }
+    log(`! 语言包疑似已被汉化（${detail}），按 --allow-translated-pack 继续；langpackA/B 可能失真`);
+  } else if (packGuard.reason === 'insufficient-sample') {
+    log(`! 语言包补丁态探测样本不足（${packGuard.sampled} 条纯英文短句），跳过该守卫`);
+  } else {
+    log(`pack guard: 正常（覆盖 ${(packGuard.coverage * 100).toFixed(1)}%、CJK ${(packGuard.cjkRatio * 100).toFixed(1)}%，样本 ${packGuard.sampled}）`);
+  }
+
   const gapA = [];
   const gapB = [];
   const identity = [];
@@ -816,6 +903,9 @@ export async function deriveGaps(opts = {}) {
   const doc = {
     schema: 'devin-zh-gaps/v1',
     generatedAt: new Date().toISOString(),
+    // 补丁态标记：为 true 时 langpackA/B 不可信（需 --allow-translated-pack 才会走到这里）
+    packLooksPatched,
+    packGuard,
     build: { commit: product.commit ?? null, version: product.version ?? null, windsurfVersion: product.windsurfVersion ?? null },
     inputs: {
       app: appDir,
@@ -928,6 +1018,8 @@ export async function deriveGaps(opts = {}) {
       pack: doc.inputs.pack,
       sources: doc.inputs.sources,
       missingSources,
+      packLooksPatched,
+      packGuard,
     },
     catalogs: {
       ...(prev.catalogs || {}),
@@ -983,7 +1075,7 @@ export async function deriveGaps(opts = {}) {
   };
   writeJsonAtomic(reportPath, report);
   log(`-> ${reportPath}`);
-  return { doc, out, totals, droppedPath, pluralPath, reportPath };
+  return { doc, out, totals, droppedPath, pluralPath, reportPath, packLooksPatched };
 }
 
 /* ------------------------------ 审计辅助 ------------------------------ */
@@ -1079,8 +1171,8 @@ async function main() {
     return;
   }
   try {
-    const { totals } = await deriveGaps(opts);
-    console.log(JSON.stringify(totals));
+    const { totals, packLooksPatched } = await deriveGaps(opts);
+    console.log(JSON.stringify({ ...totals, packLooksPatched }));
   } catch (e) {
     console.error(`错误：${e.message}`);
     process.exit(6);
