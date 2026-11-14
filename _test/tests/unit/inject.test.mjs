@@ -114,6 +114,63 @@ test('H10：备份 key 已存在时不覆盖最早的原始值', () => {
   assert.equal(sandbox.window.__devinZhLangReset, 'pt');
 });
 
+test('E4：扁平 + 嵌套混合载荷深合并（扁平键不被破坏、嵌套叶子覆盖、未译英文保留）', () => {
+  const payload = {
+    translation: {
+      ns1: {
+        k1: '新建会话', // 覆盖面：字符串覆盖
+        nested: { banner: '横幅' }, // 嵌套路径：bannerBody 覆盖，other 保留
+        replaced: { deep: '对象覆盖字符串' }, // en 是字符串，payload 是对象 → 整体覆盖
+      },
+    },
+    review: { rev1: { r1: '建议已就绪' } },
+  };
+  const scaffold = buildScaffold({ resVar: 'm', payload });
+  const src = scaffold.slice('resources:'.length).replace(/,$/, '');
+  const en = {
+    en: {
+      translation: {
+        ns1: { k1: 'Create a session', k2: 'Keep me', nested: { banner: 'English banner', other: 'Keep nested' }, replaced: 'English string' },
+      },
+      review: { rev1: { r1: 'Suggested changes are ready', r2: 'Keep review' } },
+    },
+  };
+  const sandbox = { localStorage: { getItem: () => null, setItem: () => {} }, window: {} };
+  const r = vm.runInNewContext(`(function(){ const m=${JSON.stringify(en)}; return (${src}); })()`, sandbox);
+  // 扁平行为不变：命中键覆盖、未命中键保留
+  assert.equal(r.en.translation.ns1.k1, '新建会话');
+  assert.equal(r.en.translation.ns1.k2, 'Keep me');
+  assert.equal(r.en.review.rev1.r1, '建议已就绪');
+  assert.equal(r.en.review.rev1.r2, 'Keep review');
+  // 嵌套：叶子覆盖、兄弟保留
+  assert.equal(r.en.translation.ns1.nested.banner, '横幅');
+  assert.equal(r.en.translation.ns1.nested.other, 'Keep nested');
+  // 字符串 ↔ 对象互转：payload 对象整体覆盖 en 字符串（跨 vm realm，浅拷贝后比较）
+  assert.deepEqual({ ...r.en.translation.ns1.replaced }, { deep: '对象覆盖字符串' });
+  // 入参目录不被就地改写（深合并返回新对象）
+  assert.equal(en.en.translation.ns1.k1, 'Create a session');
+  assert.equal(en.en.translation.ns1.nested.banner, 'English banner');
+});
+
+test('E4：深合并最大 6 层，超出层级的子树整体替换（数组当值覆盖）', () => {
+  const deepPayload = { a: { b: { c: { d: { e: { f: { g: '深层新值' } } } } } } };
+  const scaffold = buildScaffold({ resVar: 'm', payload: { translation: { ns: deepPayload, arr: [1, 2, 3] } } });
+  const src = scaffold.slice('resources:'.length).replace(/,$/, '');
+  const en = {
+    en: {
+      translation: {
+        ns: { a: { b: { c: { d: { e: { f: { g: '旧值', keep: '深兄弟' }, keepF: 'F 保留' }, keepE: 'E 保留' }, keepD: 'D 保留' }, keepC: 'C 保留' }, keepB: 'B 保留' }, keepA: 'A 保留' },
+        arr: ['old'],
+      },
+    },
+  };
+  const sandbox = { localStorage: { getItem: () => null, setItem: () => {} }, window: {} };
+  const r = vm.runInNewContext(`(function(){ const m=${JSON.stringify(en)}; return (${src}); })()`, sandbox);
+  assert.equal(r.en.translation.ns.a.b.c.d.e.f.g, '深层新值');
+  assert.equal(r.en.translation.arr[0], 1, '数组当值覆盖');
+  assert.equal(r.en.translation.ns.keepA, 'A 保留', '浅层未覆盖键保留');
+});
+
 /* ------------------------------ DOM 运行时 ------------------------------ */
 
 class FakeText {

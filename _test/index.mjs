@@ -2,6 +2,8 @@
 // 导入顺序：单元 → 集成（fixture 主流程 → 门禁/逃生阀 → 词库产物 H6/H7）。
 import './tests/unit/util.test.mjs';
 import './tests/unit/validate.test.mjs';
+// 嵌套命名空间（~> 展平/展开）E1/E3
+import './tests/unit/nested-keys.test.mjs';
 import './tests/unit/inject.test.mjs';
 import './tests/unit/dom-templates.test.mjs';
 // P0 残留（08-final-home.png）：数值槽位规则（运行时不塞「个」+ 构建期专有名词量词模板摘除）
@@ -16,6 +18,8 @@ import './tests/unit/gate-check-pack.test.mjs';
 import './tests/unit/dom-rebuild.test.mjs';
 import './tests/unit/journal.test.mjs';
 import './tests/integration/dict-artifacts.test.mjs';
+// E2：derive-gaps 对嵌套命名空间的端到端展开（合成 app）
+import './tests/integration/derive-gaps-nested.test.mjs';
 import './tests/integration/fixture-flow.test.mjs';
 import './tests/integration/gates.test.mjs';
 import './tests/integration/official-verify.test.mjs';
