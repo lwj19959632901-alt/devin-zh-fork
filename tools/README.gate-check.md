@@ -20,7 +20,7 @@ node tools/gate-check.mjs --record-official --pack-vsix MS-CEINTL...vsix
 | 选项 | 说明 |
 | --- | --- |
 | `--json` | 输出 `{commit, verdict, officialRecorded, checks}`（另有 `livePackSource` / `baselinePackSource` / `resolvedPack` / `baselineDrift` / `checksumsSelf` / `parse`） |
-| `--app <dir>` | 安装目录，默认 `C:\Devin\App\resources\app` |
+| `--app <dir>` | 安装目录，默认 `D:\Devin\App\resources\app`（不存在时回退 C） |
 | `--baseline <file>` | 预检基线，默认 `dict/builds.official.json`；不存在 → `officialRecorded=false` |
 | `--src-builds <file>` | patch 门禁表，默认 `dict/builds.json`；用于 baseline-drift 交叉核对 |
 | `--record-official` | 把实测 SHA-256 写入基线；仅 `verdict=pristine` 允许，否则 exit 7 |

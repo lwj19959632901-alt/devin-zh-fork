@@ -33,7 +33,7 @@ node tools/gate-check.mjs --record-official   # 仅 verdict=pristine 时允许
 | 选项 | 说明 |
 | --- | --- |
 | `--json` | 输出 `{commit, verdict, officialRecorded, checks}`（另有 version/basis/packSource 等字段） |
-| `--app <dir>` | 安装目录，默认 `C:\Devin\App\resources\app` |
+| `--app <dir>` | 安装目录，默认 `D:\Devin\App\resources\app`（不存在时回退 C） |
 | `--baseline <file>` | 官方基线，默认 `dict/builds.official.json`；不存在 → `officialRecorded=false` |
 | `--record-official` | 把本次实测哈希写入基线；**只在 `verdict=pristine` 时允许**，否则退出码 5 |
 | `--all-checksums` | 额外核验 product.json 全部 12 条 checksums（默认只核验受管文件里被覆盖的） |
@@ -246,7 +246,7 @@ node tools/behavior-check.mjs --bundle <file>        # 人读表格
 | 选项 | 说明 |
 | --- | --- |
 | `--json` | stdout 只输出 `{checks, failures, …}` |
-| `--bundle <file>` | 默认 `C:\Devin\App\resources\app\out\vs\sessions\sessions.desktop.main.js` |
+| `--bundle <file>` | 默认 `<app>\out\vs\sessions\sessions.desktop.main.js`（app 默认 D:\Devin\App\resources\app） |
 | `--app <dir>` | 只用于推导默认 bundle 路径 |
 | `--min-namespaces N` | 命名空间下限，默认 350（fixture 可调小） |
 | `--cjk-sample N` | CJK 抽样条数，默认 200 |
