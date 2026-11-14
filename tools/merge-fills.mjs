@@ -497,10 +497,14 @@ function main() {
   const modelValues = uniq(merged.map((e) => e.model));
   const provValues = uniq(merged.map((e) => e.provenance));
   const pickOne = (list, fallback) => (list.length === 1 ? list[0] : list.length ? `mixed(${list.join(',')})` : fallback);
+  const provenance = o.provenance || pickOne(provValues, PROVENANCE);
+  // 外部工作流产出的 jsonl 常只写 provenance（没有 model/lane 字段）：从 mt-<model> 反推，
+  // 反推不出就明确说「由外部 jsonl 提供」，绝不回落到 spark 的假 lane。
+  const modelFromProv = /^mt-(.+)$/.exec(provValues.length === 1 ? provValues[0] : '');
   const laneMeta = {
-    provenance: o.provenance || pickOne(provValues, PROVENANCE),
-    model: o.model || pickOne(modelValues, MODEL),
-    lane: o.lane || pickOne(laneValues, `node ${DEFAULT_LLM} chat --cloud spark "<prompt>"`),
+    provenance,
+    model: o.model || pickOne(modelValues, modelFromProv ? modelFromProv[1] : MODEL),
+    lane: o.lane || pickOne(laneValues, `provenance=${provenance}（由外部 jsonl 提供，未记录具体命令）`),
     sources: { provenance: provValues, model: modelValues, lane: laneValues },
   };
 
