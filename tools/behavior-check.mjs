@@ -115,6 +115,17 @@ export function namespaceExemption(enNode) {
   return { leaves: leaves.length, reason: [...reasons].sort().join('+') };
 }
 
+/** 整条只有单位/缩写 + 占位符/标签：去掉占位符与标签后，所有词都是缩写或品牌 */
+const UNIT_TOKEN = /^[A-Z]{2,}[a-z]{0,2}$/;
+
+export function isUnitOnlyEntry(en) {
+  const str = String(en ?? '');
+  const stripped = str.replace(PLACE_RE, ' ').replace(TAG_RE, ' ');
+  if (!/[A-Za-z]/.test(stripped)) return true;
+  const tokens = stripped.split(/[^A-Za-z]+/).filter(Boolean);
+  return tokens.length > 0 && tokens.every((t) => UNIT_TOKEN.test(t) || BRAND_OK.test(t));
+}
+
 /**
  * 命名空间覆盖评估：缺失的 ns 若整组不可译则豁免并计入 covered
  * （分母不减，exempt 列表给出原因，便于审计）。
@@ -581,7 +592,15 @@ async function main() {
   transEntries.sort((a, b) => a.ns.localeCompare(b.ns) || a.key.localeCompare(b.key));
   const cjkSample = sampleEvery(transEntries, o.cjkSample);
   let cjkBad = 0;
+  let cjkExempt = 0;
+  const cjkExemptSamples = [];
   for (const e of cjkSample) {
+    // 单位/缩写 + 占位符（如 `ACUs ({{label}})`）不含可译单词，zh 无 CJK 是正常的
+    if (isUnitOnlyEntry(e.en)) {
+      cjkExempt++;
+      if (cjkExemptSamples.length < 8) cjkExemptSamples.push({ ns: e.ns, key: e.key, en: e.en.slice(0, 120), zh: e.zh.slice(0, 120) });
+      continue;
+    }
     const ok = CJK.test(e.zh) || BRAND_OK.test(e.zh.trim());
     if (!ok) cjkBad++;
     assert(`cjk:${e.ns}.${e.key}`, ok, { en: e.en.slice(0, 120), zh: e.zh.slice(0, 120) });
@@ -590,6 +609,8 @@ async function main() {
     requested: o.cjkSample,
     sampled: cjkSample.length,
     failed: cjkBad,
+    exempt: cjkExempt,
+    exemptSamples: cjkExemptSamples,
     candidates: transEntries.length,
   };
   if (cjkSample.length < o.cjkSample) {
