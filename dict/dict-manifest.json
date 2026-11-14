@@ -12,35 +12,35 @@
  },
  "gapsSource": {
   "file": "{{LOCAL_PATH}}",
-  "entries": 11249
+  "entries": 17899
  },
  "evidence": {
   "gaps.json": {
-   "sha256": "f240521efb8a24b922846209f4cbb12ea6e19647fb708de6da826307f76e863c",
-   "bytes": 3501278,
+   "sha256": "9753f1332c1fcf80661e38a90778e88012fd3378f995652e5c694150ee9d3ba7",
+   "bytes": 5217602,
    "totals": {
-    "translation": 4796,
-    "review": 319,
-    "langpackA": 2286,
-    "langpackB": 3848,
-    "total": 11249
+    "translation": 11230,
+    "review": 468,
+    "langpackA": 2248,
+    "langpackB": 3953,
+    "total": 17899
    }
   },
   "report.json": {
-   "sha256": "3d43aa61ca6e1c3bfcd2612cd5467d0dfae966d9538e2c9e0e3e6dee6e89b8c4",
-   "bytes": 18019,
+   "sha256": "3f0e55162a8673f8bcf92c97ce442c9bda5b89d2c8f9bb31a49f810f66771564",
+   "bytes": 17912,
    "totals": {
-    "translation": 4796,
-    "review": 319,
-    "langpackA": 2286,
-    "langpackB": 3848,
-    "total": 11249
+    "translation": 11230,
+    "review": 468,
+    "langpackA": 2248,
+    "langpackB": 3953,
+    "total": 17899
    },
    "pluralHalfPairs": 9,
-   "droppedTotal": 9914
+   "droppedTotal": 8794
   },
   "plural-report.json": {
-   "sha256": "1dc5cb6d1230b54790e489680e786c880d9e148f80f718cc6474e4e4e1e700c2",
+   "sha256": "c163bb725e3a09ee0b9e1cc56fba5ce34405b469ef447b68e142b95585a6a875",
    "bytes": 2152
   }
  },
@@ -662,23 +662,23 @@
    "role": "dict"
   },
   "gaps.json": {
-   "sha256": "f240521efb8a24b922846209f4cbb12ea6e19647fb708de6da826307f76e863c",
-   "bytes": 3501278,
+   "sha256": "9753f1332c1fcf80661e38a90778e88012fd3378f995652e5c694150ee9d3ba7",
+   "bytes": 5217602,
    "role": "dict"
   },
   "report.json": {
-   "sha256": "3d43aa61ca6e1c3bfcd2612cd5467d0dfae966d9538e2c9e0e3e6dee6e89b8c4",
-   "bytes": 18019,
+   "sha256": "3f0e55162a8673f8bcf92c97ce442c9bda5b89d2c8f9bb31a49f810f66771564",
+   "bytes": 17912,
    "role": "dict"
   },
   "plural-report.json": {
-   "sha256": "1dc5cb6d1230b54790e489680e786c880d9e148f80f718cc6474e4e4e1e700c2",
+   "sha256": "c163bb725e3a09ee0b9e1cc56fba5ce34405b469ef447b68e142b95585a6a875",
    "bytes": 2152,
    "role": "dict"
   },
   "dropped-keys.json": {
-   "sha256": "16e15127f5a7c83d86aa020a9391a6b07f08388fe4a6e79072be3c62f227c909",
-   "bytes": 553999,
+   "sha256": "d8f212d4e8d5522ec41dcbb2995b3f39cdf0e196ebb9051ea7481511e90d13ce",
+   "bytes": 490548,
    "role": "dict"
   }
  },
