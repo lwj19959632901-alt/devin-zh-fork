@@ -2,8 +2,9 @@
 
 > 写于 2026-11-13 22:5x，供会话压缩后接续。读完这一页即可继续，无需回溯对话。
 
-## 一句话状态（2026-11-14 03:4x 更新）
-**补丁已在活体上线并验证通过**：`patch` changed=6（dictHash `df5d1ff4`，layers i18n/dom/nls 全 ok）、`--verify` RC=0（34 PASS / 0 FAIL）、实机四屏截图全中文。工作流 run `dwfrun-ecf01167` 已结束（结论见报告卡片）；后续加固走独立子代理，`node --test` 103/103。
+## 一句话状态（2026-11-14 11:3x 更新）
+**已迁移到 D 盘并全部验证通过**：`D:\Devin`（App 1.26G + UserData + extensions + codeium + devin-home），`C:\Devin` 已删除。静默卸载 → `/DIR=D:\Devin\App` 重装 → 4 个 Junction 改指 D → `devin://`/`windsurf://` 与桌面快捷方式改指 D → 重打补丁。验收：`--verify` RC=0（34 PASS）、`gate-check` = `patched`、登录态保留、界面全中文、`node --test` 124/124。补丁器默认路径改为"先查 D 再回退 C"（`src/consts.mjs`），`gate-check`/`derive-gaps`/`behavior-check` 统一走该常量。
+**已知遗留**：`behavior-check` 271 项里唯一失败＝21 个命名空间零中文（`schedules/campaigns/botOverview/rolePermissions/…`，英文键从未进 en-catalog）；补法见 `docs/known-limitations.md`（官方态下 derive-gaps→fill→merge→dict-dom→patch）。
 
 ## 当前 run（历史）
 - `dwfrun-ecf01167-4b09-4177-9057-90cf080f4749`（子代理 `account:bigmodel-start-plan/GLM-5.3-Flash$max`）已 completed
