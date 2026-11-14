@@ -105,7 +105,7 @@ export function buildScaffold({ resVar, payload }) {
     // 深合并：返回新对象（不修改入参目录），普通对象递归、字符串/数组直接覆盖，最多 6 层。
     `const mg=(t,s,d)=>{const o={};` +
     `for(const k in t)if(k!=='__proto__')o[k]=t[k];` +
-    `for(const k in s){const v=s[k],c=o[k];` +
+    `for(const k in s){const v=s[k],c=o[k];if(k==='__proto__')continue;` +
     `o[k]=(d<6&&v&&typeof v==='object'&&!Array.isArray(v)&&c&&typeof c==='object'&&!Array.isArray(c))?mg(c,v,d+1):v;}` +
     `return o;};` +
     `for(const L in P){const d=P[L];if(!d||typeof d!=='object')continue;` +
