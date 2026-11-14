@@ -17,6 +17,7 @@ import {
   punctChanges,
   brandMismatch,
 } from './util.mjs';
+import { flattenCatalog } from './dict.mjs';
 
 /**
  * 单条校验。
@@ -101,12 +102,13 @@ export function hasUntranslatedIdentifier(en, zh) {
  * 对整份 i18next 词典做校验：只保留 canonical 中存在的键；丢弃非法条目。
  * H7：unknown-key 丢弃按命名空间出清单（droppedByNs）并抽样（droppedSamples）。
  * H8：标点归一留痕（punctNormalized 计数 + punctSamples）。
- * @param {object} dict {ns:{key:zh}}
- * @param {object} canonical {ns:{key:en}}
+ * @param {object} dict {ns:{key:zh}}（嵌套命名空间的键用 `~>` 展平）
+ * @param {object} canonical {ns:{key:en}}（可以是嵌套对象；内部统一展平后比对）
  */
 export function validateI18nDict(dict, canonical, { termNormalize = true, isMt = false, label = 'i18next' } = {}) {
   const out = {};
   const rejected = [];
+  const canon = flattenCatalog(canonical);
   const stats = {
     input: 0,
     kept: 0,
@@ -122,7 +124,7 @@ export function validateI18nDict(dict, canonical, { termNormalize = true, isMt =
   for (const ns of Object.keys(dict || {})) {
     const node = dict[ns];
     if (!node || typeof node !== 'object') continue;
-    const canonNs = canonical[ns];
+    const canonNs = canon[ns];
     for (const key of Object.keys(node)) {
       stats.input++;
       const zh = node[key];

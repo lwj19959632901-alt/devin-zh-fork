@@ -1,14 +1,29 @@
 // T04：L2/L3 词库构建（klarkxy > upstream > goodway-MT > spark-MT 只补空）。
 // 产出：dict/webapp.translation.json、dict/webapp.review.json、dict/report.json（webapp 段）。
+// 嵌套命名空间（schedules/botOverview/…）在内部一律用 `~>` 展平键；注入前由
+// expandNestedKeys 展开回嵌套对象（见 src/patch.mjs）。
 import path from 'node:path';
 import { exists, readJsonIfExists, writeFileAtomicSync } from './fsx.mjs';
-import { assetPaths, loadFill, mergeLayers, fillOnlyEmpty, countEntries, countStringLeaves, stableDictHash, readAssetMap } from './dict.mjs';
+import {
+  assetPaths,
+  loadFill,
+  mergeLayers,
+  fillOnlyEmpty,
+  countEntries,
+  countStringLeaves,
+  stableDictHash,
+  readAssetMap,
+  flattenStringLeaves,
+  flattenCatalog,
+  NESTED_SEP,
+} from './dict.mjs';
 import { validateI18nDict, checkPluralPairs, coverage } from './validate.mjs';
 import { validateError } from './errors.mjs';
 
 /** goodway i18n.mt.json：{ "ns.key": { "English": "中文" } }，按 (路径, 英文) 二级定位 */
 export function convertGoodwayMt(doc, canonical) {
   const values = {};
+  const flatCanon = flattenCatalog(canonical);
   const stats = { total: 0, singlePair: 0, multiPair: 0, aligned: 0, misaligned: 0, unknownNs: 0, unknownKey: 0 };
   for (const [compound, pair] of Object.entries(doc || {})) {
     stats.total++;
@@ -20,18 +35,24 @@ export function convertGoodwayMt(doc, canonical) {
     const keys = Object.keys(pair);
     if (keys.length > 1) stats.multiPair++;
     else stats.singlePair++;
-    const canonNs = canonical[ns];
+    const canonNs = flatCanon[ns];
     if (!canonNs) {
       stats.unknownNs++;
       continue;
     }
-    const en = canonNs[key];
+    // goodway 用 `.` 当路径分隔符；精确未命中时试「点 → ~>」（嵌套 ns 的叶子）
+    let canonKey = key;
+    if (typeof canonNs[canonKey] !== 'string') {
+      const alt = key.replace(/\./g, NESTED_SEP);
+      if (typeof canonNs[alt] === 'string') canonKey = alt;
+    }
+    const en = canonNs[canonKey];
     if (typeof en !== 'string') {
       stats.unknownKey++;
       continue;
     }
     if (typeof pair[en] === 'string') {
-      (values[ns] ||= {})[key] = pair[en];
+      (values[ns] ||= {})[canonKey] = pair[en];
       stats.aligned++;
     } else {
       stats.misaligned++;
@@ -183,19 +204,12 @@ export function buildWebappDict({ paths, canonical, log, opts = {} }) {
   };
 }
 
-/** 两层结构归一：{ns:{key:zh}} 或更深嵌套 → {ns:{key:zh}} */
+/** 两层结构归一：{ns:{key:zh}} 或更深嵌套 → {ns:{key:zh}}（嵌套路径用 `~>` 连接） */
 export function flattenKlarkxy(doc) {
   const out = {};
   for (const [ns, node] of Object.entries(doc || {})) {
-    if (!node || typeof node !== 'object') continue;
-    for (const [k, v] of Object.entries(node)) {
-      if (typeof v === 'string') (out[ns] ||= {})[k] = v;
-      else if (v && typeof v === 'object') {
-        for (const [k2, v2] of Object.entries(v)) {
-          if (typeof v2 === 'string') (out[ns] ||= {})[`${k}.${k2}`] = v2;
-        }
-      }
-    }
+    if (!node || typeof node !== 'object' || Array.isArray(node)) continue;
+    for (const leaf of flattenStringLeaves(node)) (out[ns] ||= {})[leaf.key] = leaf.value;
   }
   return out;
 }

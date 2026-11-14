@@ -8,6 +8,95 @@ import { exists, readJsonIfExists, sha256FileSync } from './fsx.mjs';
 import { FILL_ALIASES } from './consts.mjs';
 import { normalizeDomKey } from './util.mjs';
 
+/* --------------------------- 嵌套键（E1） --------------------------- */
+
+/**
+ * 嵌套路径分隔符。**不能用 '.'**：现有词库里存在含点号的真实键
+ * （`securityRedTeaming::models.default` 等），用点会把扁平键误判成嵌套路径。
+ * 全库实测无键含 `~>`（en-catalog / en-review-catalog / fills / 三份社区词典）。
+ */
+export const NESTED_SEP = '~>';
+
+/**
+ * 递归取字符串叶子：{a:{b:{c:"x"}}} → [{key:"a~>b~>c", value:"x"}]。
+ * 数组与非对象/非字符串值一律不产出（数组在 i18next 目录里是值，不是命名空间）。
+ */
+export function flattenStringLeaves(node, { sep = NESTED_SEP } = {}) {
+  const out = [];
+  const walk = (obj, path) => {
+    for (const [k, v] of Object.entries(obj)) {
+      const key = path ? `${path}${sep}${k}` : k;
+      if (typeof v === 'string') out.push({ key, value: v });
+      else if (v && typeof v === 'object' && !Array.isArray(v)) walk(v, key);
+    }
+  };
+  if (node && typeof node === 'object' && !Array.isArray(node)) walk(node, '');
+  return out;
+}
+
+/** 目录 {ns:{key:en}} → 展平 {ns:{flatKey:en}}（嵌套 ns 的路径用 `~>` 连接） */
+export function flattenCatalog(catalog, opts) {
+  const out = {};
+  for (const [ns, node] of Object.entries(catalog || {})) {
+    if (!node || typeof node !== 'object' || Array.isArray(node)) continue;
+    const leaves = flattenStringLeaves(node, opts);
+    if (!leaves.length) continue;
+    out[ns] ||= {};
+    for (const { key, value } of leaves) out[ns][key] = value;
+  }
+  return out;
+}
+
+/**
+ * 展平键展开回嵌套对象：`a~>b` → {a:{b:…}}；不含分隔符的键原样扁平。
+ * 同一 ns 下扁平键与嵌套键可共存（`botOverview.search~>placeholder` + 其它扁平键）。
+ * 无法表达的组合（某段既已是字符串又要当对象，或末段已是对象）保留原扁平键并计入
+ * conflicts —— 宁可留一条 i18next 解析不到的键，也不静默丢译文。
+ * @returns {{value:object, conflicts:string[]}}
+ */
+export function expandNestedKeys(node, { sep = NESTED_SEP } = {}) {
+  const out = {};
+  const conflicts = [];
+  const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
+  for (const [key, val] of Object.entries(node || {})) {
+    if (!key.includes(sep)) {
+      // 扁平键：若已被先前的嵌套路径占用为对象，则冲突（保留嵌套结构）
+      if (isObj(out[key])) {
+        conflicts.push(key);
+        continue;
+      }
+      out[key] = val;
+      continue;
+    }
+    const parts = key.split(sep);
+    if (parts.some((p) => p === '')) {
+      conflicts.push(key);
+      out[key] = val;
+      continue;
+    }
+    let cur = out;
+    let ok = true;
+    for (let i = 0; i < parts.length - 1; i++) {
+      const p = parts[i];
+      if (!Object.hasOwn(cur, p)) cur[p] = {};
+      else if (!isObj(cur[p])) {
+        ok = false;
+        break;
+      }
+      cur = cur[p];
+    }
+    const last = parts[parts.length - 1];
+    if (ok && isObj(cur[last])) ok = false;
+    if (!ok) {
+      conflicts.push(key);
+      out[key] = val;
+      continue;
+    }
+    cur[last] = val;
+  }
+  return { value: out, conflicts };
+}
+
 /* ------------------------------ fill 读取 ------------------------------ */
 
 /**
@@ -15,7 +104,7 @@ import { normalizeDomKey } from './util.mjs';
  * 支持三种形态：
  *   1) { ns: { key: "中文" } }
  *   2) { ns: { key: { zh, provenance, batch, srcHash } } }
- *   3) 更深嵌套（剩余路径用 '.' 连接）
+ *   3) 更深嵌套（剩余路径用 `~>` 连接，与目录展平口径一致）
  */
 export function flattenFillDoc(doc) {
   const values = {};
@@ -24,7 +113,7 @@ export function flattenFillDoc(doc) {
     if (!node || typeof node !== 'object') return;
     for (const [k, v] of Object.entries(node)) {
       const ns = nsPath === null ? k : nsPath;
-      const key = nsPath === null ? null : keyPath === null ? k : `${keyPath}.${k}`;
+      const key = nsPath === null ? null : keyPath === null ? k : `${keyPath}${NESTED_SEP}${k}`;
       if (typeof v === 'string') {
         if (ns === null) continue;
         (values[ns] ||= {})[key] = v;
@@ -245,12 +334,12 @@ export function countEntries(dict) {
   return n;
 }
 
-/** 统计“字符串叶子”数（i18next 目录 15,539 的口径） */
+/** 统计“字符串叶子”数（i18next 目录 15,539 的口径；嵌套命名空间递归计数） */
 export function countStringLeaves(catalog) {
   let n = 0;
   for (const node of Object.values(catalog || {})) {
-    if (!node || typeof node !== 'object') continue;
-    for (const v of Object.values(node)) if (typeof v === 'string') n++;
+    if (!node || typeof node !== 'object' || Array.isArray(node)) continue;
+    n += flattenStringLeaves(node).length;
   }
   return n;
 }

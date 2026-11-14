@@ -33,7 +33,7 @@ import { injectBundle, appendDomRuntime, parseWithAcorn, findAnchor } from './in
 import { stageNlsMessages, stageLanguagePack } from './nls.mjs';
 import { stageProductJsonFromFiles } from './restore.mjs';
 import { clearCaches } from './cache.mjs';
-import { loadFill, stableDictHash, countEntries } from './dict.mjs';
+import { loadFill, stableDictHash, countEntries, expandNestedKeys } from './dict.mjs';
 import { findRunning } from './launch.mjs';
 import { packHashFromLanguagePacks } from './restore.mjs';
 import { recordWrite } from './lock.mjs';
@@ -377,7 +377,18 @@ export async function runPatch({ paths, log, opts = {} }) {
   const nlsBuilt = buildNlsDict({ paths, canonicalEn, packDoc, log, opts: builderOpts });
   const domBuilt = buildDomDict({ paths, log });
 
-  const dictPayload = { translation: webappDict.translation, review: webappDict.review };
+  // 注入 payload：内部展平键（含 `~>`）展开回嵌套对象；扁平键原样保留。
+  // 词库产物（dict/webapp.*.json）仍是展平形态，便于逐键对账与机翻续跑。
+  const transPayload = expandNestedKeys(webappDict.translation);
+  const revPayload = expandNestedKeys(webappDict.review);
+  if (transPayload.conflicts.length || revPayload.conflicts.length) {
+    log?.warn?.('嵌套键展开冲突（保留扁平键）', {
+      translation: transPayload.conflicts.slice(0, 8),
+      review: revPayload.conflicts.slice(0, 8),
+    });
+    result.warnings.push(`嵌套键展开冲突 ${transPayload.conflicts.length + revPayload.conflicts.length} 条（已保留扁平键）`);
+  }
+  const dictPayload = { translation: transPayload.value, review: revPayload.value };
   const dictHash = stableDictHash({ ...dictPayload, dom: domBuilt.values });
 
   // 机翻层哈希（A18 溯源 / 幂等）；被 --rollback-dict 禁用的层不参与构建（builders 已收到 mtDisabled）

@@ -10,7 +10,7 @@ import { buildWebappDict, writeDictProducts } from './dict-webapp.mjs';
 import { buildNlsDict, loadPackContents, buildEnIndex } from './dict-nls.mjs';
 import { buildDomDict, writeDomProduct } from './dict-dom.mjs';
 import { pristineSource, writeDroppedKeys } from './patch.mjs';
-import { countEntries, countStringLeaves, stableDictHash } from './dict.mjs';
+import { countEntries, countStringLeaves, stableDictHash, flattenCatalog } from './dict.mjs';
 import { validateError, gateError } from './errors.mjs';
 import { loadFill as loadFillImpl } from './dict.mjs';
 
@@ -132,15 +132,15 @@ function buildMtQueue({ paths, canonical, nlsKeys, canonicalEn, webapp, nls, pac
     classes[cls].push({ class: cls, module: mod, key, en, srcHash: hash(mod, key, en), batch: 1 });
   }
 
-  // i18next 缺口
-  for (const [ns, node] of Object.entries(canonical.translation)) {
+  // i18next 缺口（嵌套命名空间递归展开，键用 `~>`；与词库的展平口径一致）
+  for (const [ns, node] of Object.entries(flattenCatalog(canonical.translation))) {
     for (const [key, en] of Object.entries(node || {})) {
       if (typeof en !== 'string') continue;
       if (webapp.translation?.[ns]?.[key]) continue;
       classes.i18next.push({ class: 'i18next', module: ns, key, en, srcHash: hash(ns, key, en), batch: 1 });
     }
   }
-  for (const [ns, node] of Object.entries(canonical.review)) {
+  for (const [ns, node] of Object.entries(flattenCatalog(canonical.review))) {
     for (const [key, en] of Object.entries(node || {})) {
       if (typeof en !== 'string') continue;
       if (webapp.review?.[ns]?.[key]) continue;
