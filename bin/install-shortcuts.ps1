@@ -16,7 +16,7 @@
 
 param(
     [string]$RepoRoot = (Split-Path -Parent $PSScriptRoot),
-    [string]$AppRoot  = 'C:\Devin\App',
+    [string]$AppRoot  = 'D:\Devin\App',
     [string]$UserData = "$env:APPDATA\Devin"
 )
 

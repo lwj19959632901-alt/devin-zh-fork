@@ -1,5 +1,6 @@
 // 常量与共享契约。任何跨模块的固定串都只在这里定义一次。
 // 依据：DESIGN v3 §3.2 / §5.2 / §8.3。
+import fs from 'node:fs';
 
 /** 退出码语义（DESIGN v3 §8.3，README 同步） */
 export const EXIT = Object.freeze({
@@ -56,10 +57,19 @@ export const TARGET_BUILD = Object.freeze({
   nlsMessageCount: 27543,
 });
 
-/** 默认安装位置 */
-export const DEFAULT_APP_DIR = 'C:\\Devin\\App\\resources\\app';
-export const DEFAULT_EXE = 'C:\\Devin\\App\\Devin.exe';
-export const DEFAULT_UPDATER = 'C:\\Devin\\App\\tools\\inno_updater.exe';
+/** 默认安装位置（2026-11-14 迁移：D 盘为主，C 盘仅作旧位置兜底） */
+const _D_ROOT = 'D:\\Devin\\App';
+const _C_ROOT = 'C:\\Devin\\App';
+const _ROOT = (() => {
+  try {
+    return fs.existsSync(_D_ROOT + '\\Devin.exe') ? _D_ROOT : _C_ROOT;
+  } catch {
+    return _D_ROOT;
+  }
+})();
+export const DEFAULT_APP_DIR = _ROOT + '\\resources\\app';
+export const DEFAULT_EXE = _ROOT + '\\Devin.exe';
+export const DEFAULT_UPDATER = _ROOT + '\\tools\\inno_updater.exe';
 
 /** 受管文件名后缀 */
 export const STATE_SUFFIX = '.zh-desktop-state.json';
