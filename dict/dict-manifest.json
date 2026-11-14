@@ -1,10 +1,14 @@
 {
  "schema": "devin-zh-dict-manifest/v1",
- "generatedAt": "2026-11-13T17:19:25.312Z",
+ "generatedAt": "2026-11-14T04:50:11.586Z",
  "model": "spark-x2.6",
- "provenance": "mt-spark-x2.6",
+ "provenance": "mixed(manual-termfix-20261114,mt-glm-5.3-flash)",
+ "provenanceSources": [
+  "manual-termfix-20261114",
+  "mt-glm-5.3-flash"
+ ],
  "tools": {
-  "lane": "node C:/Users/<user>/.zcode/skills/local-ai/llm.mjs chat --cloud spark \"<prompt>\"",
+  "lane": "provenance=mixed(manual-termfix-20261114,mt-glm-5.3-flash)（由外部 jsonl 提供，未记录具体命令）",
   "gaps": "tools/derive-gaps.mjs",
   "filler": "tools/shard-fill.mjs",
   "merger": "tools/merge-fills.mjs",
@@ -16,8 +20,8 @@
  },
  "evidence": {
   "gaps.json": {
-   "sha256": "9753f1332c1fcf80661e38a90778e88012fd3378f995652e5c694150ee9d3ba7",
-   "bytes": 5217602,
+   "sha256": "f0ca69dadb9a263a21b1fd53b7e9cfe59ecbaa13a77d852eb4a722b3c3292485",
+   "bytes": 5368004,
    "totals": {
     "translation": 11230,
     "review": 468,
@@ -27,8 +31,8 @@
    }
   },
   "report.json": {
-   "sha256": "3f0e55162a8673f8bcf92c97ce442c9bda5b89d2c8f9bb31a49f810f66771564",
-   "bytes": 17912,
+   "sha256": "f68ae2d504039158832cbbb8c491f6f232fb8e8cdcc8d16573c43dbe50f355ae",
+   "bytes": 26220,
    "totals": {
     "translation": 11230,
     "review": 468,
@@ -40,21 +44,21 @@
    "droppedTotal": 8794
   },
   "plural-report.json": {
-   "sha256": "c163bb725e3a09ee0b9e1cc56fba5ce34405b469ef447b68e142b95585a6a875",
-   "bytes": 2152
+   "sha256": "7b3f0820538a19b8a4d9db395b2c35c8d11d016bc918c793272854ad6708c280",
+   "bytes": 2233
   }
  },
  "counts": {
-  "filled": 10951,
+  "filled": 11622,
   "byClass": {
-   "i18next": 4583,
+   "i18next": 5254,
    "review": 310,
    "pack-A": 2251,
    "pack-B": 3807,
    "unknown": 0
   },
-  "okRecords": 15118,
-  "distinctKeys": 10951,
+  "okRecords": 15793,
+  "distinctKeys": 11626,
   "duplicates": 2181,
   "conflicts": 1863,
   "conflictSamples": [
@@ -181,12 +185,31 @@
   ],
   "sourceChanged": 0,
   "sourceChangedSamples": [],
-  "sourceMissing": 0,
+  "sourceMissing": 154,
   "sourceHashMismatch": 0,
   "fallback": 2,
-  "validationDropped": 0,
-  "validationDroppedByReason": {},
-  "validationSamples": [],
+  "validationDropped": 4,
+  "validationDroppedByReason": {
+   "identity": 4
+  },
+  "validationSamples": [
+   {
+    "key": "i18next|localSettings|models~>latency",
+    "reason": "identity"
+   },
+   {
+    "key": "i18next|campaigns|panel~>budget~>acu",
+    "reason": "identity"
+   },
+   {
+    "key": "i18next|quotePill|closeQuote",
+    "reason": "identity"
+   },
+   {
+    "key": "i18next|quotePill|openQuote",
+    "reason": "identity"
+   }
+  ],
   "rejected": 297,
   "rejectedRecordsRaw": 809,
   "rejectedByClass": {
@@ -203,12 +226,12 @@
    "identifier-changed": 3
   },
   "brandRejected": 1,
-  "remaining": 297,
+  "remaining": 6430,
   "remainingByClass": {
-   "i18next": 213,
-   "review": 9,
-   "pack-A": 35,
-   "pack-B": 40
+   "i18next": 6106,
+   "review": 158,
+   "pack-A": 21,
+   "pack-B": 145
   }
  },
  "shards": {
@@ -302,6 +325,237 @@
     "mtime": "2026-11-13T15:00:47.792Z"
    },
    {
+    "file": "fill-glm53f-1.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 7664,
+    "rows": 33,
+    "okRecords": 33,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T04:39:14.502Z"
+   },
+   {
+    "file": "fill-glm53f-10.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 8175,
+    "rows": 40,
+    "okRecords": 40,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T04:39:14.503Z"
+   },
+   {
+    "file": "fill-glm53f-11.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 7651,
+    "rows": 38,
+    "okRecords": 38,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T04:39:14.505Z"
+   },
+   {
+    "file": "fill-glm53f-12.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 8389,
+    "rows": 40,
+    "okRecords": 40,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T04:39:14.506Z"
+   },
+   {
+    "file": "fill-glm53f-13.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 9512,
+    "rows": 40,
+    "okRecords": 40,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T04:39:14.507Z"
+   },
+   {
+    "file": "fill-glm53f-14.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 9106,
+    "rows": 40,
+    "okRecords": 40,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T04:39:14.508Z"
+   },
+   {
+    "file": "fill-glm53f-15.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 10205,
+    "rows": 40,
+    "okRecords": 40,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T04:39:14.509Z"
+   },
+   {
+    "file": "fill-glm53f-16.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 7510,
+    "rows": 36,
+    "okRecords": 36,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T04:39:14.511Z"
+   },
+   {
+    "file": "fill-glm53f-17.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 8000,
+    "rows": 40,
+    "okRecords": 40,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T04:39:14.513Z"
+   },
+   {
+    "file": "fill-glm53f-2.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 2888,
+    "rows": 16,
+    "okRecords": 16,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T04:39:14.514Z"
+   },
+   {
+    "file": "fill-glm53f-3.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 7802,
+    "rows": 40,
+    "okRecords": 40,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T04:39:14.516Z"
+   },
+   {
+    "file": "fill-glm53f-4.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 6730,
+    "rows": 38,
+    "okRecords": 38,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T04:39:14.518Z"
+   },
+   {
+    "file": "fill-glm53f-5.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 8863,
+    "rows": 40,
+    "okRecords": 40,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T04:39:14.519Z"
+   },
+   {
+    "file": "fill-glm53f-6.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 8190,
+    "rows": 40,
+    "okRecords": 40,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T04:39:14.521Z"
+   },
+   {
+    "file": "fill-glm53f-7.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 10761,
+    "rows": 40,
+    "okRecords": 40,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T04:39:14.522Z"
+   },
+   {
+    "file": "fill-glm53f-8.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 6829,
+    "rows": 39,
+    "okRecords": 39,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T04:39:14.524Z"
+   },
+   {
+    "file": "fill-glm53f-9.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 8038,
+    "rows": 40,
+    "okRecords": 40,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T04:39:14.525Z"
+   },
+   {
+    "file": "fill-glm53f2-1.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 2659,
+    "rows": 10,
+    "okRecords": 10,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T04:49:56.004Z"
+   },
+   {
+    "file": "fill-glm53f2-2.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 2255,
+    "rows": 10,
+    "okRecords": 10,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T04:49:56.004Z"
+   },
+   {
+    "file": "fill-glm53f2-3.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 2120,
+    "rows": 10,
+    "okRecords": 10,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T04:49:56.005Z"
+   },
+   {
+    "file": "fill-glm53f2-4.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 960,
+    "rows": 5,
+    "okRecords": 5,
+    "rejectedRecords": 0,
+    "mtime": "2026-11-14T04:49:56.006Z"
+   },
+   {
     "file": "fill-termfix-1794590258009-17740.jsonl",
     "kind": "fill",
     "machine": "main",
@@ -316,8 +570,8 @@
   "targets": [],
   "byMachine": {
    "main": {
-    "okRecords": 15118,
-    "keys": 10951,
+    "okRecords": 15793,
+    "keys": 11626,
     "rejectedRecords": 297,
     "files": [
      "fill-1794564209416-2908.jsonl",
@@ -328,7 +582,28 @@
      "fill-1794571774463-30420.jsonl",
      "fill-1794574727178-33004.jsonl",
      "fill-1794580561394-39032.jsonl",
-     "fill-termfix-1794590258009-17740.jsonl"
+     "fill-termfix-1794590258009-17740.jsonl",
+     "fill-glm53f-1.jsonl",
+     "fill-glm53f-10.jsonl",
+     "fill-glm53f-11.jsonl",
+     "fill-glm53f-12.jsonl",
+     "fill-glm53f-13.jsonl",
+     "fill-glm53f-14.jsonl",
+     "fill-glm53f-15.jsonl",
+     "fill-glm53f-16.jsonl",
+     "fill-glm53f-17.jsonl",
+     "fill-glm53f-2.jsonl",
+     "fill-glm53f-3.jsonl",
+     "fill-glm53f-4.jsonl",
+     "fill-glm53f-5.jsonl",
+     "fill-glm53f-6.jsonl",
+     "fill-glm53f-7.jsonl",
+     "fill-glm53f-8.jsonl",
+     "fill-glm53f-9.jsonl",
+     "fill-glm53f2-1.jsonl",
+     "fill-glm53f2-2.jsonl",
+     "fill-glm53f2-3.jsonl",
+     "fill-glm53f2-4.jsonl"
     ]
    }
   },
@@ -416,14 +691,14 @@
  "droppedKeys": {
   "present": true,
   "file": "{{LOCAL_PATH}}",
-  "sha256": "16e15127f5a7c83d86aa020a9391a6b07f08388fe4a6e79072be3c62f227c909",
-  "total": 9914,
-  "uniqueTotal": 7764,
+  "sha256": "d8f212d4e8d5522ec41dcbb2995b3f39cdf0e196ebb9051ea7481511e90d13ce",
+  "total": 8794,
+  "uniqueTotal": 7241,
   "bySource": {
    "klarkxy": 3852,
-   "upstream": 1723,
-   "goodway-mt": 4125,
-   "upstream-review": 214
+   "upstream": 1894,
+   "goodway-mt": 2837,
+   "upstream-review": 211
   },
   "namespaces": 203,
   "samples": [
@@ -617,38 +892,38 @@
  },
  "files": {
   "zh.fill.translation.json": {
-   "sha256": "f1f841ea5aab1e4d28d34cb2ddf42d0d7da2301c29df5c0c91ec3cee92080657",
-   "bytes": 1379888,
+   "sha256": "677cd325366ebc0ffa3e12a2b050fb37ee4938eb17501069e337b29b9d82773b",
+   "bytes": 1706092,
    "role": "mt-fill"
   },
   "zh.fill.review.json": {
-   "sha256": "c20d7bca45837c7af18cf01edab22503efa3f5749760927816df99bd48a3ab69",
-   "bytes": 88725,
+   "sha256": "6a1a7f7087ce26c6861179d24d8a1c79f78f3c12d51c2e109290a20fa7099db8",
+   "bytes": 98761,
    "role": "mt-fill"
   },
   "langpack.fill.json": {
-   "sha256": "5dae958d1c8e091e86f234123ea3df3b68bd6768adcfcde0a9d5764060bffe9c",
-   "bytes": 1985276,
+   "sha256": "76bbdfa2fb6f25eea476655dab2fdf0de8aa6289b6aa72b84f5f69bf91ac757b",
+   "bytes": 2188368,
    "role": "mt-fill"
   },
   "webapp.translation.json": {
-   "sha256": "82b40bb47ecdf38611f9b045f3d68767517da50d685ac52ec89f218e75f7711d",
-   "bytes": 541422,
+   "sha256": "45788dedbb3f570cdee5f12e70277da077ba740f41505523261c55a8757770b6",
+   "bytes": 975230,
    "role": "dict"
   },
   "webapp.review.json": {
-   "sha256": "1dc026b8151b84d7dbe90f4255166d3dd0d57fd1dcc85aeb985c845b4f68ab99",
-   "bytes": 35751,
+   "sha256": "c0fdde175b9926b989082edcd1bee6e4ab3f00bc83353f0c049bbd3c7ef081d3",
+   "bytes": 53815,
    "role": "dict"
   },
   "nls.devin.json": {
-   "sha256": "bd848553011043d3494c55de2c677e2996ad136791a8339db8d4c7982934d123",
-   "bytes": 25668,
+   "sha256": "3b91e85d16b4432b5e85c2bc03fe3ceb29acd9e05011696dee61829705f48130",
+   "bytes": 26070,
    "role": "dict"
   },
   "nls.pack-fill.json": {
-   "sha256": "0bd4872927a9517ab8490a3095887b257abfe66672a06e4845eeec23f034a0c1",
-   "bytes": 44056,
+   "sha256": "70d218ea7a8853d7247c5a044597d80d9a750f0d36ea46546b60c2aafc4967b0",
+   "bytes": 604860,
    "role": "dict"
   },
   "dom.json": {
@@ -657,23 +932,23 @@
    "role": "dict"
   },
   "mt-queue.json": {
-   "sha256": "a944e7c0f1fd0b3dee60aa50edf55a54e424d60c0b9ed0a59a086a4c72230a38",
-   "bytes": 2483028,
+   "sha256": "54aed371206fce1c96d2f24ee53f864ac55aebd77d7d64b2a4ff5becc3838ff1",
+   "bytes": 3644112,
    "role": "dict"
   },
   "gaps.json": {
-   "sha256": "9753f1332c1fcf80661e38a90778e88012fd3378f995652e5c694150ee9d3ba7",
-   "bytes": 5217602,
+   "sha256": "f0ca69dadb9a263a21b1fd53b7e9cfe59ecbaa13a77d852eb4a722b3c3292485",
+   "bytes": 5368004,
    "role": "dict"
   },
   "report.json": {
-   "sha256": "3f0e55162a8673f8bcf92c97ce442c9bda5b89d2c8f9bb31a49f810f66771564",
-   "bytes": 17912,
+   "sha256": "f68ae2d504039158832cbbb8c491f6f232fb8e8cdcc8d16573c43dbe50f355ae",
+   "bytes": 26220,
    "role": "dict"
   },
   "plural-report.json": {
-   "sha256": "c163bb725e3a09ee0b9e1cc56fba5ce34405b469ef447b68e142b95585a6a875",
-   "bytes": 2152,
+   "sha256": "7b3f0820538a19b8a4d9db395b2c35c8d11d016bc918c793272854ad6708c280",
+   "bytes": 2233,
    "role": "dict"
   },
   "dropped-keys.json": {
@@ -685,7 +960,7 @@
  "fills": {
   "translation": {
    "name": "zh.fill.translation.json",
-   "entries": 4583
+   "entries": 5254
   },
   "review": {
    "name": "zh.fill.review.json",

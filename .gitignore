@@ -13,3 +13,4 @@ dict/_work/test-dict/
 # 翻译过程态（断点续跑日志）：不进 git，备份到 SCNet
 dict/_work/*.jsonl
 dict/_work/nested-gaps.json
+dict/_work/nested-missing.json
