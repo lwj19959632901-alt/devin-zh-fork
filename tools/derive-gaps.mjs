@@ -22,6 +22,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { discoverPack } from './gate-check.mjs';
 import { DEFAULT_APP_DIR } from '../src/consts.mjs';
+import { flattenStringLeaves, NESTED_SEP } from '../src/dict.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(HERE, '..');
@@ -283,9 +284,24 @@ function countStrings(cat) {
       nonString++;
       continue;
     }
-    for (const x of Object.values(v)) typeof x === 'string' ? n++ : nonString++;
+    // 嵌套命名空间：递归取字符串叶子；对象键不再是“非字符串”，而是更深一层
+    for (const x of Object.values(v)) {
+      if (typeof x === 'string') n++;
+      else if (x && typeof x === 'object' && !Array.isArray(x)) n += flattenStringLeaves(x).length;
+      else nonString++;
+    }
   }
   return { strings: n, nonString };
+}
+
+/** 把 `{ns:{key:zh}}`（值可能是嵌套对象）拍平成 `[{ns,key,zh}]`，键用 `~>` 连接 */
+function flattenLayer(doc) {
+  const out = [];
+  for (const [ns, node] of Object.entries(doc || {})) {
+    if (!node || typeof node !== 'object' || Array.isArray(node)) continue;
+    for (const leaf of flattenStringLeaves(node)) out.push({ ns, key: leaf.key, zh: leaf.value });
+  }
+  return out;
 }
 
 /* ------------------------------ 校验 ------------------------------ */
@@ -445,10 +461,12 @@ export async function deriveGaps(opts = {}) {
   if (missingSources.length) log(`! 缺词典（按缺层处理）：${missingSources.join(', ')}`);
 
   /* --- 3) translation 缺口 --- */
+  // 嵌套命名空间（schedules/botOverview/...）递归展开到字符串叶子，键写成 `a~>b~>c`；
+  // 扁平键保持原样（含点号的真实键如 `models.default` 不会被拆）
   const transPairs = [];
   for (const [ns, node] of Object.entries(trans.cat)) {
     if (!node || typeof node !== 'object' || Array.isArray(node)) continue;
-    for (const [key, en] of Object.entries(node)) if (typeof en === 'string') transPairs.push({ ns, key, en });
+    for (const leaf of flattenStringLeaves(node)) transPairs.push({ ns, key: leaf.key, en: leaf.value });
   }
   const transIndex = new Map(transPairs.map((p) => [`${p.ns}\u0000${p.key}`, p]));
   // H8：标点归一后的二级索引（只用于匹配，不改源键）。多个源键归一后撞车则不使用，避免误配。
@@ -498,14 +516,8 @@ export async function deriveGaps(opts = {}) {
     }
   };
 
-  for (const [ns, node] of Object.entries(kl || {})) {
-    if (!node || typeof node !== 'object') continue;
-    for (const [k, zh] of Object.entries(node)) addTrans('klarkxy', ns, k, zh, transStats.kl);
-  }
-  for (const [ns, node] of Object.entries(up || {})) {
-    if (!node || typeof node !== 'object') continue;
-    for (const [k, zh] of Object.entries(node)) addTrans('upstream', ns, k, zh, transStats.up);
-  }
+  for (const { ns, key, zh } of flattenLayer(kl)) addTrans('klarkxy', ns, key, zh, transStats.kl);
+  for (const { ns, key, zh } of flattenLayer(up)) addTrans('upstream', ns, key, zh, transStats.up);
   // goodway：扁平 "ns.key" → { "English": "中文" }；只接受单 pair 且英文与目标源逐字一致
   {
     const nsSorted = Object.keys(trans.cat).sort((a, b) => b.length - a.length);
@@ -529,7 +541,13 @@ export async function deriveGaps(opts = {}) {
       const split = splitFlat(flat);
       if (split && transIndex.has(`${split.ns}\u0000${split.key}`)) {
         hit = transIndex.get(`${split.ns}\u0000${split.key}`);
-      } else {
+      } else if (split) {
+        // goodway 的复合键用 '.'：先按原样找，找不到再试「点 → 嵌套分隔符」
+        // （嵌套 ns 的叶子在 en 目录里是 `a~>b`；只在精确未命中时回退，避免误配真实含点键）
+        const alt = `${split.ns}\u0000${split.key.replace(/\./g, NESTED_SEP)}`;
+        if (transIndex.has(alt)) hit = transIndex.get(alt);
+      }
+      if (!hit) {
         const cand = flatNormIndex.get(normalizePunct(flat));
         if (cand && cand.length === 1) {
           hit = cand[0];
@@ -587,7 +605,7 @@ export async function deriveGaps(opts = {}) {
   const revPairs = [];
   for (const [ns, node] of Object.entries(review.cat)) {
     if (!node || typeof node !== 'object' || Array.isArray(node)) continue;
-    for (const [key, en] of Object.entries(node)) if (typeof en === 'string') revPairs.push({ ns, key, en });
+    for (const leaf of flattenStringLeaves(node)) revPairs.push({ ns, key: leaf.key, en: leaf.value });
   }
   const revIndex = new Map(revPairs.map((p) => [`${p.ns}\u0000${p.key}`, p]));
   const revNormIndex = new Map();
@@ -598,9 +616,7 @@ export async function deriveGaps(opts = {}) {
   }
   const revMerged = new Map();
   const revStats = newLayerStats();
-  for (const [ns, node] of Object.entries(upReview || {})) {
-    if (!node || typeof node !== 'object') continue;
-    for (const [k, zh] of Object.entries(node)) {
+  for (const { ns, key: k, zh } of flattenLayer(upReview)) {
       revStats.in++;
       let pair = revIndex.get(`${ns}\u0000${k}`);
       let punct = null;
@@ -633,7 +649,6 @@ export async function deriveGaps(opts = {}) {
         revStats.punctNormalized++;
         punctAudit.push({ source: 'upstream-review', ...punct });
       }
-    }
   }
   const revGap = [];
   let revUntranslatable = 0;
