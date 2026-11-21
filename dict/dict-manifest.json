@@ -1,16 +1,17 @@
 {
  "schema": "devin-zh-dict-manifest/v1",
- "generatedAt": "2026-11-14T11:26:04.948Z",
+ "generatedAt": "2026-11-21T08:36:20.291Z",
  "model": "spark-x2.6",
- "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash,mt-scnet-max)",
+ "provenance": "mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash,mt-glm53flash-20261121,mt-scnet-max)",
  "provenanceSources": [
   "manual-termfix-20261114",
   "manual-termfix2",
   "mt-glm-5.3-flash",
+  "mt-glm53flash-20261121",
   "mt-scnet-max"
  ],
  "tools": {
-  "lane": "provenance=mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash,mt-scnet-max)（由外部 jsonl 提供，未记录具体命令）",
+  "lane": "provenance=mixed(manual-termfix-20261114,manual-termfix2,mt-glm-5.3-flash,mt-glm53flash-20261121,mt-scnet-max)（由外部 jsonl 提供，未记录具体命令）",
   "gaps": "tools/derive-gaps.mjs",
   "filler": "tools/shard-fill.mjs",
   "merger": "tools/merge-fills.mjs",
@@ -18,51 +19,51 @@
  },
  "gapsSource": {
   "file": "{{LOCAL_PATH}}",
-  "entries": 17899
+  "entries": 22795
  },
  "evidence": {
   "gaps.json": {
-   "sha256": "9753f1332c1fcf80661e38a90778e88012fd3378f995652e5c694150ee9d3ba7",
-   "bytes": 5217602,
+   "sha256": "21c1e6d84c8e385af78f5d51efdef1db3ec96c92819f9d59a4aa5760ce9c3ebd",
+   "bytes": 5853906,
    "totals": {
-    "translation": 11230,
-    "review": 468,
-    "langpackA": 2248,
-    "langpackB": 3953,
-    "total": 17899
+    "translation": 21940,
+    "review": 676,
+    "langpackA": 130,
+    "langpackB": 49,
+    "total": 22795
    }
   },
   "report.json": {
-   "sha256": "b0870d9bd1c0e2c0f7509f2539068437b0ff6799ae861aa9c8a2a994e644624b",
-   "bytes": 27100,
+   "sha256": "13a959008f5a78809631c70f6ac0f98b1f47bee43870faa26834e8e2cbde1953",
+   "bytes": 27412,
    "totals": {
-    "translation": 11230,
-    "review": 468,
-    "langpackA": 2248,
-    "langpackB": 3953,
-    "total": 17899
+    "translation": 21940,
+    "review": 676,
+    "langpackA": 130,
+    "langpackB": 49,
+    "total": 22795
    },
    "pluralHalfPairs": 9,
-   "droppedTotal": 8794
+   "droppedTotal": 9383
   },
   "plural-report.json": {
-   "sha256": "7d023768f0f6852aa5ca8260a8d1df9c1a8803d8bf1043ecc8f0abcd68da921a",
-   "bytes": 2435
+   "sha256": "62b4723d263b19e97e57e8fd857c1210a044580b3ebfde95e4c5125ee3e403fb",
+   "bytes": 2152
   }
  },
  "counts": {
-  "filled": 17534,
+  "filled": 29022,
   "byClass": {
-   "i18next": 11021,
-   "review": 455,
+   "i18next": 22279,
+   "review": 685,
    "pack-A": 2251,
    "pack-B": 3807,
    "unknown": 0
   },
-  "okRecords": 21758,
-  "distinctKeys": 17561,
-  "duplicates": 2180,
-  "conflicts": 1884,
+  "okRecords": 33309,
+  "distinctKeys": 29071,
+  "duplicates": 2181,
+  "conflicts": 1897,
   "conflictSamples": [
    {
     "key": "i18next|artifactShares|yourEnterprise",
@@ -185,83 +186,441 @@
     "keptAt": "2026-11-13T17:17:38.009Z"
    }
   ],
-  "sourceChanged": 0,
-  "sourceChangedSamples": [],
-  "sourceMissing": 172,
-  "sourceHashMismatch": 0,
-  "fallback": 2,
-  "validationDropped": 27,
+  "sourceChanged": 171,
+  "sourceChangedSamples": [
+   {
+    "key": "i18next|artifactShares|shareDescription",
+    "hashes": [
+     "ddb1985d622e9584a3c378576e50cf0f2d627b5b3596039efb31d80e8a452cfc"
+    ],
+    "machines": [
+     "main"
+    ]
+   },
+   {
+    "key": "i18next|automations|managedWebhookBadgeTooltipNoAccess",
+    "hashes": [
+     "197d934113cb594c6524fd6596152c6fba5a5eadf2de248d183a988b3afab4a9"
+    ],
+    "machines": [
+     "main"
+    ]
+   },
+   {
+    "key": "i18next|automations|migrateToResponderBody",
+    "hashes": [
+     "89555964f989c94da3d3b8e38456f5690661aec8fa4e58544b139a58206821a9"
+    ],
+    "machines": [
+     "main"
+    ]
+   },
+   {
+    "key": "i18next|automations|scanFindingRemediationSummary",
+    "hashes": [
+     "1bfb6131af426b3b660baf5e06dd0b23ed8dfb8e3cb105667d3a40a0748c785e"
+    ],
+    "machines": [
+     "main"
+    ]
+   },
+   {
+    "key": "i18next|automations|triggerPolicyBlockedTooltip",
+    "hashes": [
+     "09966b6fa659559388bb6ddb89c7225d3ac887686ea7fd6ba678bba0016b8832"
+    ],
+    "machines": [
+     "main"
+    ]
+   },
+   {
+    "key": "i18next|automations|triggerPolicyLoadingTooltip",
+    "hashes": [
+     "fa0f96d811f58b61130a4442844082c3286b166acb88203bd31a96c3ce39d622"
+    ],
+    "machines": [
+     "main"
+    ]
+   },
+   {
+    "key": "i18next|onboarding|reviewReposDescription",
+    "hashes": [
+     "a9f4fa5be6dd4e9f6af2d11b54b28d5d8faddd5f5b20bf4352c7ca902ec728a3"
+    ],
+    "machines": [
+     "main"
+    ]
+   },
+   {
+    "key": "i18next|onboarding|reviewReposTitle",
+    "hashes": [
+     "e570869f673089c41da63010e554ebbacb8ad6d07212b32f6705c02f5fa69d14"
+    ],
+    "machines": [
+     "main"
+    ]
+   },
+   {
+    "key": "i18next|onboarding|startupSlackChannelBody",
+    "hashes": [
+     "a2dade9e7ebe2e7e998a55d683d786fd60d49cf7eddcee0f89d95e3ada8d81c4"
+    ],
+    "machines": [
+     "main"
+    ]
+   },
+   {
+    "key": "i18next|session|botFromFolderChildren_one",
+    "hashes": [
+     "5aa38c8fd3558a1994c7f3f8040ff56ee00103fdb07a1a1c6e2c30d37acfbab5"
+    ],
+    "machines": [
+     "main"
+    ]
+   }
+  ],
+  "sourceMissing": 7036,
+  "sourceHashMismatch": 151,
+  "fallback": 127,
+  "validationDropped": 49,
   "validationDroppedByReason": {
-   "identity": 26,
-   "brand-swapped": 1
+   "placeholder-mismatch": 23,
+   "tag-mismatch": 2,
+   "identity": 20,
+   "brand-swapped": 4
   },
   "validationSamples": [
    {
-    "key": "i18next|localSettings|models~>latency",
-    "reason": "identity"
+    "key": "i18next|automations|scanFindingRemediationSummary",
+    "reason": "placeholder-mismatch"
    },
    {
-    "key": "i18next|campaigns|panel~>budget~>acu",
-    "reason": "identity"
+    "key": "i18next|onboarding|startupSlackChannelBody",
+    "reason": "placeholder-mismatch"
    },
    {
-    "key": "i18next|quotePill|closeQuote",
-    "reason": "identity"
+    "key": "i18next|botArtifacts|defaultBotName",
+    "reason": "placeholder-mismatch"
    },
    {
-    "key": "i18next|quotePill|openQuote",
-    "reason": "identity"
+    "key": "i18next|bots|budgetRequestDescription",
+    "reason": "tag-mismatch"
    },
    {
-    "key": "i18next|noDevinAccount|description",
-    "reason": "brand-swapped"
+    "key": "i18next|bots|imessagePendingDescription",
+    "reason": "placeholder-mismatch"
    },
    {
-    "key": "i18next|analyticsRevamp|cloud~>keys~>wiki",
-    "reason": "identity"
+    "key": "i18next|bots|listSubtitle",
+    "reason": "placeholder-mismatch"
    },
    {
-    "key": "i18next|analyticsRevamp|local~>billingProducts~>ai_gateway",
-    "reason": "identity"
+    "key": "i18next|bots|imessageDescription",
+    "reason": "placeholder-mismatch"
    },
    {
-    "key": "i18next|devinActivityStatus|queuedStatus",
-    "reason": "identity"
+    "key": "i18next|bots|imessageLinkedDescription",
+    "reason": "placeholder-mismatch"
    },
    {
-    "key": "i18next|inbox|context~>pr",
-    "reason": "identity"
+    "key": "i18next|bots|settingsPrAuthorDescription",
+    "reason": "placeholder-mismatch"
    },
    {
-    "key": "i18next|settings|managedWebhookColumnName",
-    "reason": "identity"
+    "key": "i18next|bots|settingsSlackAppIsInChannel",
+    "reason": "placeholder-mismatch"
    }
   ],
-  "rejected": 276,
-  "rejectedRecordsRaw": 809,
+  "rejected": 692,
+  "rejectedRecordsRaw": 1414,
   "rejectedByClass": {
-   "i18next": 193,
+   "i18next": 601,
    "pack-A": 35,
    "pack-B": 40,
-   "review": 8
+   "review": 16
   },
   "rejectedByReason": {
-   "identity": 270,
-   "no-cjk": 3,
+   "no-cjk": 257,
+   "brand": 268,
+   "identity": 164,
    "brand-swapped": 1,
    "identifier-changed": 2
   },
   "brandRejected": 1,
-  "remaining": 536,
+  "remaining": 809,
   "remainingByClass": {
-   "i18next": 357,
-   "review": 13,
-   "pack-A": 21,
-   "pack-B": 145
+   "i18next": 629,
+   "review": 15,
+   "pack-A": 119,
+   "pack-B": 46
   }
  },
  "shards": {
   "files": [
+   {
+    "file": "fill-1121-00.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 106052,
+    "rows": 507,
+    "okRecords": 491,
+    "rejectedRecords": 16,
+    "mtime": "2026-11-21T08:30:12.971Z"
+   },
+   {
+    "file": "fill-1121-01.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 101707,
+    "rows": 507,
+    "okRecords": 493,
+    "rejectedRecords": 14,
+    "mtime": "2026-11-21T05:49:02.008Z"
+   },
+   {
+    "file": "fill-1121-02.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 107745,
+    "rows": 507,
+    "okRecords": 473,
+    "rejectedRecords": 34,
+    "mtime": "2026-11-21T05:53:55.909Z"
+   },
+   {
+    "file": "fill-1121-03.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 112551,
+    "rows": 507,
+    "okRecords": 445,
+    "rejectedRecords": 62,
+    "mtime": "2026-11-21T06:08:22.124Z"
+   },
+   {
+    "file": "fill-1121-04.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 122266,
+    "rows": 507,
+    "okRecords": 459,
+    "rejectedRecords": 48,
+    "mtime": "2026-11-21T06:07:11.306Z"
+   },
+   {
+    "file": "fill-1121-05.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 111582,
+    "rows": 507,
+    "okRecords": 475,
+    "rejectedRecords": 32,
+    "mtime": "2026-11-21T06:17:12.636Z"
+   },
+   {
+    "file": "fill-1121-06.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 108978,
+    "rows": 507,
+    "okRecords": 494,
+    "rejectedRecords": 13,
+    "mtime": "2026-11-21T06:17:21.919Z"
+   },
+   {
+    "file": "fill-1121-07.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 112304,
+    "rows": 507,
+    "okRecords": 482,
+    "rejectedRecords": 25,
+    "mtime": "2026-11-21T06:29:43.948Z"
+   },
+   {
+    "file": "fill-1121-08.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 107309,
+    "rows": 507,
+    "okRecords": 478,
+    "rejectedRecords": 29,
+    "mtime": "2026-11-21T06:33:35.774Z"
+   },
+   {
+    "file": "fill-1121-09.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 115232,
+    "rows": 507,
+    "okRecords": 488,
+    "rejectedRecords": 19,
+    "mtime": "2026-11-21T06:48:15.923Z"
+   },
+   {
+    "file": "fill-1121-10.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 126533,
+    "rows": 507,
+    "okRecords": 499,
+    "rejectedRecords": 8,
+    "mtime": "2026-11-21T06:44:05.180Z"
+   },
+   {
+    "file": "fill-1121-11.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 116425,
+    "rows": 507,
+    "okRecords": 481,
+    "rejectedRecords": 26,
+    "mtime": "2026-11-21T07:04:58.572Z"
+   },
+   {
+    "file": "fill-1121-12.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 124187,
+    "rows": 507,
+    "okRecords": 437,
+    "rejectedRecords": 70,
+    "mtime": "2026-11-21T06:57:15.554Z"
+   },
+   {
+    "file": "fill-1121-13.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 101376,
+    "rows": 507,
+    "okRecords": 465,
+    "rejectedRecords": 42,
+    "mtime": "2026-11-21T07:18:17.881Z"
+   },
+   {
+    "file": "fill-1121-14.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 118600,
+    "rows": 507,
+    "okRecords": 486,
+    "rejectedRecords": 21,
+    "mtime": "2026-11-21T07:15:23.317Z"
+   },
+   {
+    "file": "fill-1121-15.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 104313,
+    "rows": 507,
+    "okRecords": 471,
+    "rejectedRecords": 36,
+    "mtime": "2026-11-21T07:30:28.867Z"
+   },
+   {
+    "file": "fill-1121-16.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 107224,
+    "rows": 507,
+    "okRecords": 491,
+    "rejectedRecords": 16,
+    "mtime": "2026-11-21T07:30:30.226Z"
+   },
+   {
+    "file": "fill-1121-17.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 106282,
+    "rows": 507,
+    "okRecords": 481,
+    "rejectedRecords": 26,
+    "mtime": "2026-11-21T07:45:44.540Z"
+   },
+   {
+    "file": "fill-1121-18.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 105797,
+    "rows": 507,
+    "okRecords": 492,
+    "rejectedRecords": 15,
+    "mtime": "2026-11-21T07:44:41.542Z"
+   },
+   {
+    "file": "fill-1121-19.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 114047,
+    "rows": 507,
+    "okRecords": 502,
+    "rejectedRecords": 5,
+    "mtime": "2026-11-21T07:57:10.041Z"
+   },
+   {
+    "file": "fill-1121-20.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 95758,
+    "rows": 507,
+    "okRecords": 503,
+    "rejectedRecords": 4,
+    "mtime": "2026-11-21T07:55:30.409Z"
+   },
+   {
+    "file": "fill-1121-21.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 113182,
+    "rows": 507,
+    "okRecords": 506,
+    "rejectedRecords": 1,
+    "mtime": "2026-11-21T08:08:03.330Z"
+   },
+   {
+    "file": "fill-1121-22.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 112623,
+    "rows": 507,
+    "okRecords": 499,
+    "rejectedRecords": 8,
+    "mtime": "2026-11-21T08:09:06.726Z"
+   },
+   {
+    "file": "fill-1121-23.jsonl",
+    "kind": "fill",
+    "machine": "main",
+    "shard": null,
+    "bytes": 109155,
+    "rows": 495,
+    "okRecords": 460,
+    "rejectedRecords": 35,
+    "mtime": "2026-11-21T08:21:12.893Z"
+   },
    {
     "file": "fill-1794564209416-2908.jsonl",
     "kind": "fill",
@@ -1344,9 +1703,9 @@
   "targets": [],
   "byMachine": {
    "main": {
-    "okRecords": 21758,
-    "keys": 17561,
-    "rejectedRecords": 276,
+    "okRecords": 33309,
+    "keys": 29071,
+    "rejectedRecords": 692,
     "files": [
      "fill-1794564209416-2908.jsonl",
      "fill-1794564296395-26640.jsonl",
@@ -1445,7 +1804,31 @@
      "fill-rest-03-5.jsonl",
      "fill-rest-03-6.jsonl",
      "fill-rest-03-2.jsonl",
-     "fill-rest-03-3.jsonl"
+     "fill-rest-03-3.jsonl",
+     "fill-1121-01.jsonl",
+     "fill-1121-02.jsonl",
+     "fill-1121-04.jsonl",
+     "fill-1121-03.jsonl",
+     "fill-1121-05.jsonl",
+     "fill-1121-06.jsonl",
+     "fill-1121-07.jsonl",
+     "fill-1121-08.jsonl",
+     "fill-1121-10.jsonl",
+     "fill-1121-09.jsonl",
+     "fill-1121-12.jsonl",
+     "fill-1121-11.jsonl",
+     "fill-1121-14.jsonl",
+     "fill-1121-13.jsonl",
+     "fill-1121-15.jsonl",
+     "fill-1121-16.jsonl",
+     "fill-1121-18.jsonl",
+     "fill-1121-17.jsonl",
+     "fill-1121-20.jsonl",
+     "fill-1121-19.jsonl",
+     "fill-1121-21.jsonl",
+     "fill-1121-22.jsonl",
+     "fill-1121-23.jsonl",
+     "fill-1121-00.jsonl"
     ]
    }
   },
@@ -1462,87 +1845,87 @@
   {
    "class": "i18next",
    "module": "automations",
-   "key": "dayInitialFriday",
-   "reason": "identity",
-   "machine": "main"
-  },
-  {
-   "class": "i18next",
-   "module": "automations",
-   "key": "dayInitialMonday",
-   "reason": "identity",
-   "machine": "main"
-  },
-  {
-   "class": "i18next",
-   "module": "automations",
-   "key": "dayInitialSaturday",
-   "reason": "identity",
-   "machine": "main"
-  },
-  {
-   "class": "i18next",
-   "module": "automations",
-   "key": "dayInitialSunday",
-   "reason": "identity",
-   "machine": "main"
-  },
-  {
-   "class": "i18next",
-   "module": "automations",
-   "key": "dayInitialThursday",
-   "reason": "identity",
-   "machine": "main"
-  },
-  {
-   "class": "i18next",
-   "module": "automations",
-   "key": "dayInitialTuesday",
-   "reason": "identity",
-   "machine": "main"
-  },
-  {
-   "class": "i18next",
-   "module": "automations",
-   "key": "dayInitialWednesday",
-   "reason": "identity",
-   "machine": "main"
-  },
-  {
-   "class": "i18next",
-   "module": "automations",
    "key": "destinationTargetDevin",
-   "reason": "identity",
+   "reason": "no-cjk",
    "machine": "main"
   },
   {
    "class": "i18next",
    "module": "automations",
    "key": "introDevin",
-   "reason": "identity",
+   "reason": "brand",
    "machine": "main"
   },
   {
    "class": "i18next",
    "module": "automations",
    "key": "jira",
+   "reason": "brand",
+   "machine": "main"
+  },
+  {
+   "class": "i18next",
+   "module": "automations",
+   "key": "linear",
+   "reason": "brand",
+   "machine": "main"
+  },
+  {
+   "class": "i18next",
+   "module": "automations",
+   "key": "mcpNameWithScope",
+   "reason": "no-cjk",
+   "machine": "main"
+  },
+  {
+   "class": "i18next",
+   "module": "automations",
+   "key": "microsoftTeams",
+   "reason": "brand",
+   "machine": "main"
+  },
+  {
+   "class": "i18next",
+   "module": "automations",
+   "key": "rruleInTimeZone",
+   "reason": "no-cjk",
+   "machine": "main"
+  },
+  {
+   "class": "i18next",
+   "module": "automations",
+   "key": "runAsServiceUserNamed",
+   "reason": "no-cjk",
+   "machine": "main"
+  },
+  {
+   "class": "i18next",
+   "module": "automations",
+   "key": "scanFindingRemediationSeverities",
    "reason": "identity",
+   "machine": "main"
+  },
+  {
+   "class": "i18next",
+   "module": "automations",
+   "key": "slack",
+   "reason": "brand",
    "machine": "main"
   }
  ],
  "droppedKeys": {
   "present": true,
   "file": "{{LOCAL_PATH}}",
-  "sha256": "d8f212d4e8d5522ec41dcbb2995b3f39cdf0e196ebb9051ea7481511e90d13ce",
-  "total": 8794,
-  "uniqueTotal": 7241,
+  "sha256": "5d5df8992be1b126907fe48f8cfe16d332c22fce1c84b77bcb4c3a110f21a1b0",
+  "total": 9383,
+  "uniqueTotal": 7613,
   "bySource": {
-   "klarkxy": 3852,
-   "upstream": 1894,
-   "goodway-mt": 2837,
-   "upstream-review": 211
+   "klarkxy": 4124,
+   "upstream": 2016,
+   "goodway-mt": 2933,
+   "upstream-review": 310
   },
-  "namespaces": 203,
+  "namespaces": 218,
   "samples": [
    {
     "source": "klarkxy",
@@ -1616,10 +1999,7 @@
     "class": "pack-B",
     "module": "vs/sessions/contrib/chat/browser/sessionComparisonResult",
     "key": "sessionComparisonResult.attemptMetricsDescription",
-    "en": {
-     "from": "Time is the provider-reported duration of the terminal first turn. Token counts marked 'at least' are partial and are not considered for the token usage winner.",
-     "to": "Time is the provider-reported duration of the terminal first turn. Token counts marked 'at least' are partial and are not considered for the token usage winner."
-    },
+    "en": null,
     "zh": {
      "from": "时间为提供商报告的终端首轮时长。标记为“至少”的 Token 计数不完整，不计入 Token 用量胜出者。",
      "to": "时间为提供商报告的终端首轮时长。标记为\"至少\"的 Token 计数不完整，不计入 Token 用量胜出者。"
@@ -1629,10 +2009,7 @@
     "class": "pack-B",
     "module": "vs/sessions/contrib/chat/common/welcomePhrases",
     "key": "newSession.welcome.cook",
-    "en": {
-     "from": "Let’s cook",
-     "to": "Let's cook"
-    },
+    "en": null,
     "zh": {
      "from": "开工",
      "to": "开工"
@@ -1642,10 +2019,7 @@
     "class": "pack-B",
     "module": "vs/sessions/contrib/chat/common/welcomePhrases",
     "key": "newSession.welcome.named.cook",
-    "en": {
-     "from": "Let’s cook, {0}",
-     "to": "Let's cook, {0}"
-    },
+    "en": null,
     "zh": {
      "from": "开工，{0}",
      "to": "开工，{0}"
@@ -1655,10 +2029,7 @@
     "class": "pack-B",
     "module": "vs/sessions/contrib/chat/common/welcomePhrases",
     "key": "newSession.welcome.named.ship",
-    "en": {
-     "from": "Let’s ship something, {0}",
-     "to": "Let's ship something, {0}"
-    },
+    "en": null,
     "zh": {
      "from": "发布点东西，{0}",
      "to": "发布点东西，{0}"
@@ -1668,10 +2039,7 @@
     "class": "pack-B",
     "module": "vs/sessions/contrib/chat/common/welcomePhrases",
     "key": "newSession.welcome.ship",
-    "en": {
-     "from": "Let’s ship something",
-     "to": "Let's ship something"
-    },
+    "en": null,
     "zh": {
      "from": "发布点东西",
      "to": "发布点东西"
@@ -1681,10 +2049,7 @@
     "class": "pack-B",
     "module": "vs/sessions/contrib/providers/agentHost/browser/devContainerAgentHostSessionsProvider",
     "key": "devContainerAgentHost.providerUnavailable",
-    "en": {
-     "from": "Dev Container sessions provider '{0}' is not available.",
-     "to": "Dev Container sessions provider '{0}' is not available."
-    },
+    "en": null,
     "zh": {
      "from": "Dev Container 会话提供程序“{0}”不可用。",
      "to": "Dev Container 会话提供程序\"{0}\"不可用。"
@@ -1694,10 +2059,7 @@
     "class": "pack-B",
     "module": "vs/sessions/contrib/sessions/browser/views/sessionsListNotification",
     "key": "notificationHelp",
-    "en": {
-     "from": "{0}\nThis notice appears after marking sessions done or archiving them. Use Tab and Shift+Tab to reach Undo and Dismiss. Press Enter or Space to activate them, or Escape to dismiss the notice.\nUndo restores the sessions and their previous custom groups, if those groups still exist. It does not restart stopped requests.\nThe notice disappears after 10 seconds. The countdown pauses while the notice is hovered, focused, or this help is open. The bar along the bottom shows the remaining time.",
-     "to": "{0}\nThis notice appears after marking sessions done or archiving them. Use Tab and Shift+Tab to reach Undo and Dismiss. Press Enter or Space to activate them, or Escape to dismiss the notice.\nUndo restores the sessions and their previous custom groups, if those groups still exist. It does not restart stopped requests.\nThe notice disappears after 10 seconds. The countdown pauses while the notice is hovered, focused, or this help is open. The bar along the bottom shows the remaining time."
-    },
+    "en": null,
     "zh": {
      "from": "{0}\n将会话标记为完成或归档后，会显示此通知。使用 Tab 和 Shift+Tab 可定位到“撤销”和“关闭”。按 Enter 或 Space 激活它们，或按 Escape 关闭通知。\n如果之前的自定义分组仍然存在，撤销将恢复会话及其先前的自定义分组。它不会重新启动已停止的请求。\n通知将在 10 秒后消失。当通知被悬停、聚焦或此帮助打开时，倒计时将暂停。底部的条显示剩余时间。",
      "to": "{0}\n将会话标记为完成或归档后，会显示此通知。使用 Tab 和 Shift+Tab 可定位到\"撤销\"和\"关闭\"。按 Enter 或 Space 激活它们，或按 Escape 关闭通知。\n如果之前的自定义分组仍然存在，撤销将恢复会话及其先前的自定义分组。它不会重新启动已停止的请求。\n通知将在 10 秒后消失。当通知被悬停、聚焦或此帮助打开时，倒计时将暂停。底部的条显示剩余时间。"
@@ -1721,8 +2083,8 @@
     "module": "consumption",
     "key": "limitReachedNextSkipped",
     "en": {
-     "from": "Limit reached — the next auto-review on this PR will be skipped.",
-     "to": "Limit reached - the next auto-review on this PR will be skipped."
+     "from": "Limit reached. The next automatic analysis for this PR will be skipped.",
+     "to": "Limit reached. The next automatic analysis for this PR will be skipped."
     },
     "zh": {
      "from": "已达到限制 — 此 PR 的下一次自动审查将被跳过。",
@@ -1734,18 +2096,18 @@
  },
  "files": {
   "zh.fill.translation.json": {
-   "sha256": "090849bc4949319d980bfd552ea6bdc17ed91b53e3d81373376d06d32879f0c0",
-   "bytes": 3444213,
+   "sha256": "82bab73e4d22da2779b33d46e6d44a9a51cce40cb2a316708d4a1b72f04f5055",
+   "bytes": 6708967,
    "role": "mt-fill"
   },
   "zh.fill.review.json": {
-   "sha256": "941033f712b67ef8205ef7da3fa6c0022e1af90ed7559600b164c383ce972a9c",
-   "bytes": 145753,
+   "sha256": "9dc8b3eabdd2aae4b38a6843e8b503d60775b96b7b767008e7f7cb48d1a72040",
+   "bytes": 215450,
    "role": "mt-fill"
   },
   "langpack.fill.json": {
-   "sha256": "d1304d1e2af58d5f0431c314882fc3ad7af89e504683edca2d442bfb940e5e7e",
-   "bytes": 2360570,
+   "sha256": "a50b41d003d21d44c5f1356562cee7780fbf1291d5a4d6db0158d336f28d9c07",
+   "bytes": 2506015,
    "role": "mt-fill"
   },
   "webapp.translation.json": {
@@ -1774,39 +2136,39 @@
    "role": "dict"
   },
   "mt-queue.json": {
-   "sha256": "48efce5c077162929bda5d97e648a6e5bf4f48b59383584013e2c542c4b42cfb",
-   "bytes": 3632179,
+   "sha256": "d67b606373980db829fca72e48590d0383c43607e45324c89bd33245aa528309",
+   "bytes": 5746004,
    "role": "dict"
   },
   "gaps.json": {
-   "sha256": "9753f1332c1fcf80661e38a90778e88012fd3378f995652e5c694150ee9d3ba7",
-   "bytes": 5217602,
+   "sha256": "21c1e6d84c8e385af78f5d51efdef1db3ec96c92819f9d59a4aa5760ce9c3ebd",
+   "bytes": 5853906,
    "role": "dict"
   },
   "report.json": {
-   "sha256": "b0870d9bd1c0e2c0f7509f2539068437b0ff6799ae861aa9c8a2a994e644624b",
-   "bytes": 27100,
+   "sha256": "13a959008f5a78809631c70f6ac0f98b1f47bee43870faa26834e8e2cbde1953",
+   "bytes": 27412,
    "role": "dict"
   },
   "plural-report.json": {
-   "sha256": "7d023768f0f6852aa5ca8260a8d1df9c1a8803d8bf1043ecc8f0abcd68da921a",
-   "bytes": 2435,
+   "sha256": "62b4723d263b19e97e57e8fd857c1210a044580b3ebfde95e4c5125ee3e403fb",
+   "bytes": 2152,
    "role": "dict"
   },
   "dropped-keys.json": {
-   "sha256": "d8f212d4e8d5522ec41dcbb2995b3f39cdf0e196ebb9051ea7481511e90d13ce",
-   "bytes": 490548,
+   "sha256": "5d5df8992be1b126907fe48f8cfe16d332c22fce1c84b77bcb4c3a110f21a1b0",
+   "bytes": 519715,
    "role": "dict"
   }
  },
  "fills": {
   "translation": {
    "name": "zh.fill.translation.json",
-   "entries": 11021
+   "entries": 22279
   },
   "review": {
    "name": "zh.fill.review.json",
-   "entries": 455
+   "entries": 685
   },
   "langpack": {
    "name": "langpack.fill.json",
