@@ -34,8 +34,33 @@
           "reason": "aad85b58 是旧扩展 n1n3vasthr33h 的补丁态（同目录 main.i18n.json.zh-state.json 记 sourceHash=dd07fd81、patchedHash=aad85b58）；Open VSX 1.131.0 原件实测为 dd07fd81"
         }
       ]
+    },
+    "a165b2eb0a68542b92a3c89cc68b4700e819a409": {
+      "version": "1.141.2",
+      "windsurfVersion": "3.14.30833",
+      "date": "2026-11-20T11:48:06-05:00",
+      "official": {
+        "out/vs/sessions/sessions.desktop.main.js": "40936cdfa076d52e8029b9147fe4d2d3ce11e336f6957860b0e845687c58b5b2",
+        "out/vs/workbench/windsurf-chat-client/index.js": "fe1d4263d861ef95569d3385d2d8d193361a1984582078e7950db054ac3c4611",
+        "language-pack/main.i18n.json": "dd07fd811a728567b1360c4d48f55f5717bf4145df1e7245412bd846c6e14517",
+        "out/vs/workbench/devin-webapp-host/assets/chunk-entry-host-editor-mode-menu-2k2EH-7U.js": "c0af92a728058fb4fef66bbdef2b0c8edc0b32ef94c2a300cd439f638ac40155",
+        "out/nls.messages.json": "4b4c4bddb821c23e85f25c197ac60c6cfee4e66ec5b4a9eef64d8bc261414be3"
+      },
+      "packSource": {
+        "kind": "openvsx-vsix",
+        "packHash": "dd07fd811a728567b1360c4d48f55f5717bf4145df1e7245412bd846c6e14517",
+        "version": "1.131.0",
+        "engines": "^1.131.0",
+        "vsixSha256": "7ffc9dbe980f95942ed56752c1d6ca5f40855013aedd34cf40257929be4d1895",
+        "fileInVsix": "extension/translations/main.i18n.json",
+        "sourceFile": "{{LOCAL_PATH}}",
+        "verifiedAt": "2026-11-21T05:05:57.868Z"
+      },
+      "basis": "checksums+markers",
+      "recordedAt": "2026-11-21T05:05:57.868Z",
+      "recordedFrom": "D:\\Devin\\App\\resources\\app"
     }
   },
-  "recordedAt": "2026-11-13T10:38:10.680Z",
-  "recordedFrom": "C:\\Devin\\App\\resources\\app"
+  "recordedAt": "2026-11-21T05:05:57.868Z",
+  "recordedFrom": "D:\\Devin\\App\\resources\\app"
 }

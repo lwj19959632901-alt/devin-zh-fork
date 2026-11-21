@@ -12,7 +12,7 @@ import { makePackVsix } from '../helpers/zip.mjs';
 import { gateCheck, recordOfficial, EXIT, formatTable } from '../../../tools/gate-check.mjs';
 import { sha256FileSync } from '../../../src/fsx.mjs';
 
-const COMMIT = '0122b42e158c7ca62960222fb9725f087cd9544f';
+const COMMIT = 'a165b2eb0a68542b92a3c89cc68b4700e819a409';
 
 /** 从 fixture 的 builds.json 抽出一份 gate-check 基线（official 5 条） */
 function baselineFromFixture(ws, { packSource } = {}) {

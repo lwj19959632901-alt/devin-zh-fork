@@ -10,7 +10,7 @@ import { makeWorkspace, rmWorkspace, runCli, tryCli, serialTest, wsArgs, FIXTURE
 import { verifyChecksums } from '../../../src/checksums.mjs';
 import { sha256FileSync, countOccurrences } from '../../../src/fsx.mjs';
 
-const COMMIT = '0122b42e158c7ca62960222fb9725f087cd9544f';
+const COMMIT = 'a165b2eb0a68542b92a3c89cc68b4700e819a409';
 const CHUNK = 'entry-host-editor-mode-menu-Fixture1.js';
 const MANAGED = [
   'vs/sessions/sessions.desktop.main.js',

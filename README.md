@@ -54,7 +54,15 @@ node bin\devin-zh.mjs --restore
 - journal：出现“既非 `afterHash` 也非 `beforeHash`”的第三方内容、或 journal 损坏时**保留 journal** 并报 `manual`，`patch` 据此拒绝继续（不会静默丢掉崩溃现场）。
 
 ## 升级语义
-Devin OTA 会覆盖 `resources/app`，注入随即消失。wrapper 按构建指纹（`product.json.commit` + 5 个受管文件 SHA-256）识别新版并重打；若新版改动了注入锚点，**fail-closed 中止并报错**，不产生半新半旧状态。词库与工具链在应用目录之外，升级不受影响。
+Devin OTA 会覆盖 `resources/app`，注入随即消失；**语言包在 extensions 目录幸存**（保持补丁态，`.en-backup` 仍为官方原件，patch 的 preRestore 会自动处理）。wrapper 的自动重打只对构建指纹完全一致的场景有效；**OTA 换了 commit 属于新构建，需要一轮人工适配**（2026-11-21 实测 3.12.59 → 3.14.30833）：
+
+1. 在活体官方态下实测指纹：三处注入锚点正则各恰命中 1 次；同步 `src/consts.mjs` TARGET_BUILD（version/windsurfVersion/commit/nlsMessageCount）；按旧条目结构给 `dict/builds.json` 新增该 commit 条目（targets/files/extraFiles 哈希全部实测，official 留给 record-official 填）。
+2. `patch --record-official --from-install-dir <安装目录> --pack-vsix <官方 VSIX>`（写 builds.json 基线）。
+3. `--restore`——把幸存的补丁态语言包还原成官方态（`tools/gate-check.mjs --record-official` 只允许 pristine 录制，这是唯一录制窗口）。
+4. `tools/gate-check.mjs --record-official --app <安装目录> --pack-vsix <官方 VSIX>`（写 builds.official.json 预检基线）。
+5. `patch --dry-run` 预演 → 实跑 `patch` → 验收四件套（`--verify` / `behavior-check` / `gate-check` verdict=patched / `node --test`）。
+
+新版 chunk 若改命名前缀（实测 `entry-host-*` → `chunk-entry-host-*`），同步改 `tools/gate-check.mjs` 的 webapp glob 与 `src/builds.mjs` `officialKeysFor` 的 `(chunk-)?` 兼容。锚点若失配，fail-closed 中止并报错，不产生半新半旧状态。词库与工具链在应用目录之外，升级不受影响；新构建新增字符串（3.14 约 1.2 万条）走机翻分片管线补齐（`derive-gaps` → 分片子代理 → `merge-fills` → 重打）。
 
 ## 许可
 本仓库代码 MIT。第三方来源与 commit 见 `NOTICE.md`。英文原文版权归各自权利人。

@@ -90,6 +90,86 @@
         "note": "语言包哈希来自独立来源（VSIX 原件或与 builds.official.json 交叉核对）"
       },
       "packUnverified": false
+    },
+    "a165b2eb0a68542b92a3c89cc68b4700e819a409": {
+      "version": "1.141.2",
+      "windsurfVersion": "3.14.30833",
+      "codeiumVersion": "3.14.30833",
+      "targets": [
+        "out/vs/workbench/devin-webapp-host/assets/chunk-app-initial-DCLV34dl.js",
+        "out/vs/workbench/devin-webapp-host/assets/chunk-app-initial-BDwdgn6V.js",
+        "out/vs/workbench/devin-webapp-host/assets/chunk-entry-host-index-CfLK8VwM.js",
+        "out/vs/workbench/devin-webapp-host/assets/chunk-entry-host-editor-mode-menu-2k2EH-7U.js"
+      ],
+      "files": {
+        "out/vs/workbench/devin-webapp-host/assets/chunk-app-initial-DCLV34dl.js": "6c9e1bb0ac41defdfb764ab668844882b31c70e091841dd0aa0f61af3b9a7ebe",
+        "out/vs/workbench/devin-webapp-host/assets/chunk-app-initial-BDwdgn6V.js": "071e5eff6800e575529a1bb6c720e6b23a74f2547640a51bf622158ad9f7e261",
+        "out/vs/workbench/devin-webapp-host/assets/chunk-entry-host-index-CfLK8VwM.js": "59100038c5742e89084f109f0357f9285eb17854595f06505a832fb53f5da37f",
+        "out/vs/workbench/devin-webapp-host/assets/chunk-entry-host-editor-mode-menu-2k2EH-7U.js": "c0af92a728058fb4fef66bbdef2b0c8edc0b32ef94c2a300cd439f638ac40155",
+        "out/vs/workbench/devin-webapp-host/assets/chunk-rolldown-runtime-C0FnF6B9.js": "e0a79ad36c6ca1ffbc796c80aa5661803a9d1bc684e29d1587f48b4ba9a82714",
+        "out/vs/workbench/devin-webapp-host/editor-mode-menu.js": "24e1247a850fba475b614222c67e6a397642f7bf40a9da18a925ade9e9ed0b6c",
+        "out/vs/workbench/devin-webapp-host/index.js": "77b5fb113ba6d160e6c87e77c15664aa44ea40ce905b894cc4c9c4521dc16806"
+      },
+      "extraFiles": {
+        "product.json": "5209e7fafcc82fbad40930743e3e08014d2b2b2982672f98fc9c8625beff0c8d",
+        "out/nls.messages.json": "4b4c4bddb821c23e85f25c197ac60c6cfee4e66ec5b4a9eef64d8bc261414be3",
+        "out/nls.messages.js": "0ed881289ff676f9e3f79572493eb618e1c3b8c4b492e0cce5d6550888416866",
+        "out/nls.keys.json": "22a2bd0b03b99e95e0c99f7afdbf68dac923baf59c888414d422f441847b665b",
+        "out/nls.metadata.json": "e18a5332ba3826fc52522a2829999b05e8c506b7741eaab12bd47fd6dab4ccc6"
+      },
+      "pack": {
+        "version": "1.131.0",
+        "engines": "^1.131.0",
+        "officialContentHash": "dd07fd811a728567b1360c4d48f55f5717bf4145df1e7245412bd846c6e14517"
+      },
+      "nls": {
+        "messageCount": 27547,
+        "moduleCount": 2188,
+        "devinModules": 51,
+        "devinKeys": 359
+      },
+      "notes": [
+        {
+          "at": "2026-11-21T12:00:00.000Z",
+          "field": "(entry)",
+          "why": "OTA 3.12.59→3.14.30833（commit 0122b42e…→a165b2eb…，底座 1.141.2 不变）冲掉注入层，本条目为新构建指纹表；files/extraFiles/nls 哈希与计数全部从 D:\\Devin\\App\\resources\\app 官方态实测（2026-11-21）。targets 是 index.js 实际 import 的 4 个 chunk——比 3.12.59 多出 chunk-entry-host-index-CfLK8VwM.js（主会话计划清单按 3 件写，实测为 4 件）。webapp 受管 chunk 自 3.14 起带 chunk- 前缀（chunk-entry-host-editor-mode-menu-2k2EH-7U.js），gate-check 的 glob 已同步放宽为 *entry-host-editor-mode-menu-*.js。nls 块：messageCount 27547 / moduleCount 2188 为 nls.messages.json 长度与 nls.keys.json 模块数实测；devinModules/devinKeys 按 nls.metadata.json 模块路径匹配 /devin|windsurf/i（src/catalog.mjs devinModulesFromMetadata 同口径）实测为 51/359（旧条目 53/361 推导法不可复考，故此处置换口径并在此注明）。official/packSource 留给 --record-official 录制。"
+        }
+      ],
+      "checksumsCount": 12,
+      "extraFileSemantics": {
+        "product.json": {
+          "kind": "mutable-carrier",
+          "semantic": "version+windsurfVersion+commit 与 build 一致 且 product.json.checksums 逐条实算 12/12",
+          "hashRole": "reference-only: 实测字节哈希只记在 officialFilesHash，不参与门禁（B1）"
+        }
+      },
+      "official": {
+        "out/vs/sessions/sessions.desktop.main.js": "40936cdfa076d52e8029b9147fe4d2d3ce11e336f6957860b0e845687c58b5b2",
+        "out/vs/workbench/windsurf-chat-client/index.js": "fe1d4263d861ef95569d3385d2d8d193361a1984582078e7950db054ac3c4611",
+        "out/vs/workbench/devin-webapp-host/assets/chunk-entry-host-editor-mode-menu-2k2EH-7U.js": "c0af92a728058fb4fef66bbdef2b0c8edc0b32ef94c2a300cd439f638ac40155",
+        "out/nls.messages.json": "4b4c4bddb821c23e85f25c197ac60c6cfee4e66ec5b4a9eef64d8bc261414be3",
+        "language-pack/main.i18n.json": "dd07fd811a728567b1360c4d48f55f5717bf4145df1e7245412bd846c6e14517"
+      },
+      "officialSource": "recorded-from-install-dir",
+      "officialRecordedAt": "2026-11-21T05:04:10.700Z",
+      "officialRecordedFrom": "D:\\Devin\\App\\resources\\app",
+      "officialFilesHash": {
+        "product.json": "5209e7fafcc82fbad40930743e3e08014d2b2b2982672f98fc9c8625beff0c8d"
+      },
+      "packSource": {
+        "kind": "openvsx-vsix",
+        "packHash": "dd07fd811a728567b1360c4d48f55f5717bf4145df1e7245412bd846c6e14517",
+        "version": "1.131.0",
+        "engines": "^1.131.0",
+        "vsixSha256": "7ffc9dbe980f95942ed56752c1d6ca5f40855013aedd34cf40257929be4d1895",
+        "fileInVsix": "extension/translations/main.i18n.json",
+        "sourceFile": "{{LOCAL_PATH}}",
+        "verifiedAt": "2026-11-21T05:04:10.700Z",
+        "livePackHash": "33a51390c67c03ceef3b45c6eb9843869051c2e5767139a573283a4c8fdc2836",
+        "liveMatches": false,
+        "note": "语言包哈希来自独立来源（VSIX 原件或与 builds.official.json 交叉核对）"
+      },
+      "packUnverified": false
     }
   }
 }

@@ -9,7 +9,7 @@ import { makeWorkspace, rmWorkspace } from '../helpers/fixture.mjs';
 import { recordOfficial, checkGate, isMutableExtra } from '../../../src/builds.mjs';
 import { sha256FileSync } from '../../../src/fsx.mjs';
 
-const COMMIT = '0122b42e158c7ca62960222fb9725f087cd9544f';
+const COMMIT = 'a165b2eb0a68542b92a3c89cc68b4700e819a409';
 
 function prepExtraFiles(ws, { mutate } = {}) {
   const builds = JSON.parse(fs.readFileSync(ws.builds, 'utf8'));

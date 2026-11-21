@@ -16,10 +16,10 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = path.resolve(HERE, '..', '..', '..');
 export const FIXTURE_DIR = path.resolve(HERE, '..', '..', 'app-fixture');
 
-const COMMIT = '0122b42e158c7ca62960222fb9725f087cd9544f';
+const COMMIT = 'a165b2eb0a68542b92a3c89cc68b4700e819a409';
 const VERSION = '1.141.2';
-const WINDSURF = '3.12.59';
-export const NLS_TOTAL = 27543; // 门禁判据（TARGET_BUILD.nlsMessageCount）——fixture 必须同长
+const WINDSURF = '3.14.30833';
+export const NLS_TOTAL = 27547; // 门禁判据（TARGET_BUILD.nlsMessageCount）——fixture 必须同长
 const MENUBAR_MOD = 'vs/workbench/contrib/windsurfDesktopShell/browser/desktopShellMenubar';
 const DIALOGS_MOD = 'vs/workbench/contrib/devinFixtureDialogs/browser/fixtureDialogs';
 const CHUNK_NAME = 'entry-host-editor-mode-menu-Fixture1.js';

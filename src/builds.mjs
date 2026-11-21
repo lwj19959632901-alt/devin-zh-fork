@@ -29,10 +29,11 @@ export const OFFICIAL_KEYS = Object.freeze([
  */
 export function officialKeysFor(build) {
   const staticKeys = OFFICIAL_KEYS.filter((k) => !k.includes('/assets/entry-host-editor-mode-menu-'));
-  const targets = (build?.targets || []).filter((p) => /assets\/entry-host-editor-mode-menu-/.test(p));
+  // 3.14 起受管 chunk 改名带 chunk- 前缀（chunk-entry-host-editor-mode-menu-*.js）
+  const targets = (build?.targets || []).filter((p) => /assets\/(chunk-)?entry-host-editor-mode-menu-/.test(p));
   if (targets.length === 1) return [...staticKeys, targets[0]];
-  // 兜底：targets 里任一 assets/*.js（排除 app-initial / rolldown 等非受管 chunk）
-  const fallback = (build?.targets || []).filter((p) => /\/assets\/[^/]+\.js$/.test(p) && !/app-initial|rolldown/.test(p));
+  // 兜底：targets 里任一 assets/*.js（排除 app-initial / rolldown / entry-host-index 等非受管 chunk）
+  const fallback = (build?.targets || []).filter((p) => /\/assets\/[^/]+\.js$/.test(p) && !/app-initial|rolldown|entry-host-index/.test(p));
   if (fallback.length === 1) return [...staticKeys, fallback[0]];
   return OFFICIAL_KEYS;
 }

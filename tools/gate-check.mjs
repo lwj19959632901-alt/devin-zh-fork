@@ -5,7 +5,7 @@
 //   1) sessions   out/vs/sessions/sessions.desktop.main.js
 //   2) chat       out/vs/workbench/windsurf-chat-client/index.js
 //   3) pack       language-pack/main.i18n.json（真实路径 <extensions>/language-pack-zh-hans*/translations/main.i18n.json）
-//   4) webapp     out/vs/workbench/devin-webapp-host/assets/entry-host-editor-mode-menu-*.js（glob）
+//   4) webapp     out/vs/workbench/devin-webapp-host/assets/*entry-host-editor-mode-menu-*.js（glob；3.14 起带 chunk- 前缀）
 //   5) nls        out/nls.messages.json
 //
 // 参考基线：dict/builds.official.json（不存在 → officialRecorded=false）。
@@ -60,7 +60,9 @@ export const MANAGED = Object.freeze([
   { id: 'pack', rel: 'language-pack/main.i18n.json', text: false, pack: true },
   {
     id: 'webapp',
-    rel: 'out/vs/workbench/devin-webapp-host/assets/entry-host-editor-mode-menu-*.js',
+    // 3.14 起受管 chunk 改名带 chunk- 前缀（chunk-entry-host-editor-mode-menu-*.js），
+    // glob 展开是锚定开头的正则，开头加 * 才能继续命中
+    rel: 'out/vs/workbench/devin-webapp-host/assets/*entry-host-editor-mode-menu-*.js',
     text: true,
     glob: true,
   },
@@ -379,6 +381,19 @@ export async function gateCheck(opts = {}) {
   const packExpected = resolvePackExpectation(opts, baselinePackSource, official);
   const checksums = product.checksums || {};
   const specs = resolveManaged(appDir);
+
+  // 录制路径的 webapp 单命中防御：glob 放宽到 * 前缀后命中面变宽，
+  // 若相邻 entry-host-* chunk 也命中，静默取 files[0] 会把错误的文件录进官方基线。
+  // 非 record 路径保持原样（多命中时在逐文件输出里带 reason 提示）。
+  if (opts.record) {
+    const webappSpec = specs.find((s) => s.id === 'webapp');
+    if (!webappSpec || webappSpec.matches.length !== 1) {
+      const hits = (webappSpec?.matches || []).map((m) => `\n  - ${path.basename(m)}`).join('');
+      throw new UsageError(
+        `--record-official：webapp glob 命中 ${webappSpec?.matches.length ?? 0} 个文件（期望恰好 1 个），拒绝录制：${hits}`,
+      );
+    }
+  }
 
   const checks = [];
   for (const spec of specs) {

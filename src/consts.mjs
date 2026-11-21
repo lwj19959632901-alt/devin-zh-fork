@@ -50,11 +50,11 @@ export const CHECKSUM_ALLOWED = Object.freeze([
 /** 引擎目标构建（DESIGN §7.1） */
 export const TARGET_BUILD = Object.freeze({
   version: '1.141.2',
-  windsurfVersion: '3.12.59',
-  commit: '0122b42e158c7ca62960222fb9725f087cd9544f',
+  windsurfVersion: '3.14.30833',
+  commit: 'a165b2eb0a68542b92a3c89cc68b4700e819a409',
   packVersion: '1.131.0',
   packEngines: '^1.131.0',
-  nlsMessageCount: 27543,
+  nlsMessageCount: 27547,
 });
 
 /** 默认安装位置（2026-11-14 迁移：D 盘为主，C 盘仅作旧位置兜底） */
