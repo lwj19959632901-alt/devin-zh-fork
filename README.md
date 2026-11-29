@@ -65,4 +65,4 @@ Devin OTA 会覆盖 `resources/app`，注入随即消失；**语言包在 extens
 新版 chunk 若改命名前缀（实测 `entry-host-*` → `chunk-entry-host-*`），同步改 `tools/gate-check.mjs` 的 webapp glob 与 `src/builds.mjs` `officialKeysFor` 的 `(chunk-)?` 兼容。锚点若失配，fail-closed 中止并报错，不产生半新半旧状态。词库与工具链在应用目录之外，升级不受影响；新构建新增字符串（3.14 约 1.2 万条）走机翻分片管线补齐（`derive-gaps` → 分片子代理 → `merge-fills` → 重打）。
 
 ## 许可
-本仓库代码 MIT。第三方来源与 commit 见 `NOTICE.md`。英文原文版权归各自权利人。
+**本仓库自研代码采用 [PolyForm Noncommercial License 1.0.0](LICENSE)——仅限个人自用等非商业用途，禁止任何商业用途**（商用需另行取得授权）。`staging/` 内来自三家上游项目的 MIT 资产仍按其原 MIT 条款使用（来源与 commit 见 `NOTICE.md`）；英文原文版权归 Cognition / Microsoft 等各自权利人。
