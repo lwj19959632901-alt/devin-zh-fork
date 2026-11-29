@@ -13,7 +13,7 @@
 - 换车历史：`ee119ef0`(scnet flash 25m) → `271ca79b`(Start Plan flash 3m) → `e25f94f2`(sensenova glm-5.3 38m，末 31m 空转 rate_limited) → `ecf01167`(Start Plan flash 顶班)
 - 每次换车都会重派阶段 6 实现员（agent 步骤未 settle 不进缓存），但**磁盘上已写的 src/bin/_test 全部保留**，新实现员读着继续；四次重派后必须查重复/半截文件
 - 阶段状态：1–6 ✅（阶段 6 用时 22m29s，实现员自报 60/60；**主会话复跑 `node --test _test` = 60/60**）、**7 被跳过❌（自测瞬时 59/1，原因是主会话正在重生成词库/manifest，非补丁器缺陷）**、8 独立复核 🔄、9 报告待
-- 已推 GitHub：`7bd4a2a`(首次 dict) → `fcb7d1f`(词库修正 P0+297 条) → `8f07ab3`(src/bin/docs 实现完成)
+- 已推 GitHub：三次提交（首次 dict → 词库修正 P0+297 条 → src/bin/docs 实现完成；SHA 已随 2026-11-29 历史重写失效）
 - **下一步**：等 8/9 收尾 → settings-only amend 重跑 7–9（1–6 走缓存），活体 patch 才会真正执行
 - **翻译最终数（dict/dict-manifest.json 23:00）**：缺口 11,249 → 已填 **10,951（97.35%）**；rejected 297（identity 287 / no-cjk 4 / brand 1 / placeholder 2 / identifier 3），按设计**不硬填、留英文**；分类：i18next 4,583、review 310、pack-A 2,251、pack-B 3,807；provenance `mt-spark-x2.6`
   - 覆盖率换算：i18next 10,726+4,583=15,309/15,539（98.5%）；review 828+310=1,138/1,147（99.2%）；语言包补译 6,058/6,134（98.8%）
@@ -22,7 +22,7 @@
 ## 关键路径
 | 内容 | 路径 |
 |---|---|
-| 工作根 | `{{LOCAL_PATH}}`（git 仓，私有远端 `lwj19959632901-alt/devin-zh-fork`，HEAD `219a99e`，199 文件） |
+| 工作根 | `{{LOCAL_PATH}}`（git 仓，远端 `lwj19959632901-alt/devin-zh-fork` 已于 2026-11-29 脱敏开源并重写历史，旧 HEAD SHA 已失效） |
 | 设计/评审 | `DESIGN.md`（v3, 98,598B）/ `REVIEW-1.md`（2 P0+10 P1+20 P2） |
 | 补丁器 | `src/`（29 模块：gate/migrate/patch/restore/journal/checksums/inject/nls/startup-detector…）、`bin/` |
 | 工具 | `tools/`：gate-check / derive-gaps / fill-missing / behavior-check / **shard-fill** / **merge-fills** |
